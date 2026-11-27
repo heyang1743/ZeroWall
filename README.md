@@ -1,8 +1,12 @@
 # ZeroWall
 
+**English** | [简体中文](README.zh-CN.md)
+
 **ZeroWall** is a pure user-mode, zero-kernel-driver smart firewall for **Windows 10 (1809+) and Windows 11 (x64 / ARM64)**.
 
 Built entirely on Windows native security APIs — **Windows Filtering Platform (WFP)**, **ETW**, **Policy-based QoS**, **Authenticode**, and optional **Windows Defender Firewall (`INetFwPolicy2`)** — ZeroWall eliminates custom kernel driver BSOD risks while remaining 100% compatible with **HVCI (Memory Integrity)** and **Secure Boot**.
+
+> Download the latest Installer or Portable build from **[Releases](https://github.com/heyang1743/ZeroWall/releases/latest)**.
 
 ---
 
@@ -63,7 +67,7 @@ C:\Qt\6.8.3\msvc2022_64\bin\windeployqt.exe --release --no-translations ..\dist-
 Download the [Slint C++ MSVC AMD64 SDK](https://github.com/slint-ui/slint/releases) (e.g. `v1.19.1`) into `build\slint-sdk`, then run:
 ```bat
 call "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars64.bat"
-cmake -S src\slint_ui -B build\build-slint-ui -G "Visual Studio 17 2022" -A x64 -DCMAKE_PREFIX_PATH=D:/fort/build/slint-sdk
+cmake -S src\slint_ui -B build\build-slint-ui -G "Visual Studio 17 2022" -A x64 -DCMAKE_PREFIX_PATH=<path-to-slint-sdk>
 cmake --build build\build-slint-ui --config Release --parallel
 ```
 Output: `build\build-slint-ui\Release\ZeroWallUI.exe` + `slint_cpp.dll` (place alongside `ZeroWall.exe`).
