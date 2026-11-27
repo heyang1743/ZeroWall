@@ -1,0 +1,4932 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="tr_TR" sourcelanguage="en_US">
+<context>
+    <name>ActionRange</name>
+    <message>
+        <source>Allow</source>
+        <translation>İzin Ver</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>Engelle </translation>
+    </message>
+    <message>
+        <source>Ask</source>
+        <translation>Sor</translation>
+    </message>
+    <message>
+        <source>Drop</source>
+        <translation>Düşür</translation>
+    </message>
+</context>
+<context>
+    <name>ActivityTreeModel</name>
+    <message>
+        <source>Process %1</source>
+        <translation>İşlem %1</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Program</translation>
+    </message>
+    <message>
+        <source>PID</source>
+        <translation>PID</translation>
+    </message>
+    <message>
+        <source>Parent</source>
+        <translation>Üst İşlem</translation>
+    </message>
+    <message>
+        <source>Protocol</source>
+        <translation>Protokol</translation>
+    </message>
+    <message>
+        <source>Local Address</source>
+        <translation>Yerel Adres</translation>
+    </message>
+    <message>
+        <source>Local Port</source>
+        <translation>Yerel Port </translation>
+    </message>
+    <message>
+        <source>Remote Address</source>
+        <translation>Uzak Adres</translation>
+    </message>
+    <message>
+        <source>Remote Port</source>
+        <translation>Uzak Port </translation>
+    </message>
+    <message>
+        <source>Host Name</source>
+        <translation>Sunucu Adı</translation>
+    </message>
+    <message>
+        <source>Direction</source>
+        <translation>Yön</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>Neden</translation>
+    </message>
+    <message>
+        <source>DL Speed</source>
+        <translation>İndirme Hızı</translation>
+    </message>
+    <message>
+        <source>UL Speed</source>
+        <translation>Yükleme Hızı</translation>
+    </message>
+    <message>
+        <source>DL Total</source>
+        <translation>Toplam İndirme</translation>
+    </message>
+    <message>
+        <source>UL Total</source>
+        <translation>Toplam Yükleme</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>Bağlantılar</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Zaman</translation>
+    </message>
+</context>
+<context>
+    <name>ActivityWindow</name>
+    <message>
+        <source>Search</source>
+        <translation>Ara</translation>
+    </message>
+    <message>
+        <source>Copy as Filter</source>
+        <translation>Filtre Olarak Kopyala</translation>
+    </message>
+    <message>
+        <source>Lookup IP</source>
+        <translation>IP Adresini Sorgula </translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>Filtre Simülatörü</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>Bul</translation>
+    </message>
+    <message>
+        <source>Activity</source>
+        <translation>Etkinlik</translation>
+    </message>
+    <message>
+        <source>Stretch last column</source>
+        <translation>Son Sütunu Uzat</translation>
+    </message>
+</context>
+<context>
+    <name>AddressesPage</name>
+    <message>
+        <source>Add Local Networks</source>
+        <translation>Yerel Ağları Ekle</translation>
+    </message>
+    <message>
+        <source># Examples:</source>
+        <translation># Örnekler:</translation>
+    </message>
+    <message>
+        <source>Local Area Network</source>
+        <translation>Yerel Alan Ağı</translation>
+    </message>
+    <message>
+        <source>Internet</source>
+        <translation>İnternet</translation>
+    </message>
+    <message>
+        <source>Filter Local Addresses</source>
+        <translation>Yerel Ağları Filtrele</translation>
+    </message>
+    <message>
+        <source>Filter Local Loopback (127.0.0.0/8) and Broadcast (255.255.255.255) Addresses</source>
+        <translation>Yerel Loopback (127.0.0.0/8) ve Broadcast (255.255.255.255) Adreslerini Filtrele</translation>
+    </message>
+    <message>
+        <source>Filter Local Network</source>
+        <translation>Yerel Ağı Filtrele </translation>
+    </message>
+</context>
+<context>
+    <name>AppConnsWindow</name>
+    <message>
+        <source>Program Connections</source>
+        <translation>Program Bağlantıları</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove all connections of the program?</source>
+        <translation>Programın tüm bağlantılarını kaldırmak istediğinizden emin misiniz?</translation>
+    </message>
+</context>
+<context>
+    <name>AppInfoRow</name>
+    <message>
+        <source>Copy Path</source>
+        <translation>Dosya Yolunu Kopyala</translation>
+    </message>
+    <message>
+        <source>Open Folder</source>
+        <translation>Klasörü Aç</translation>
+    </message>
+</context>
+<context>
+    <name>AppLinks</name>
+    <message>
+        <source>Profile</source>
+        <translation>Profil</translation>
+    </message>
+    <message>
+        <source>Logs</source>
+        <translation>Günlükler</translation>
+    </message>
+    <message>
+        <source>Service Logs</source>
+        <translation>Hizmet Günlükleri</translation>
+    </message>
+    <message>
+        <source>Releases</source>
+        <translation>Sürümler</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Yardım</translation>
+    </message>
+</context>
+<context>
+    <name>AppListModel</name>
+    <message>
+        <source>Creation Time</source>
+        <translation>Oluşturma Zamanı</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Ad</translation>
+    </message>
+    <message>
+        <source>Filters</source>
+        <translation>Filtreler</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>Gruplar</translation>
+    </message>
+    <message>
+        <source>Group</source>
+        <translation>Grup</translation>
+    </message>
+    <message>
+        <source>Speed Limits</source>
+        <translation>Hız Sınırları</translation>
+    </message>
+    <message>
+        <source>File Path</source>
+        <translation>Dosya Yolu </translation>
+    </message>
+    <message>
+        <source>Kill Process</source>
+        <translation>İşlemi Sonlandır</translation>
+    </message>
+    <message>
+        <source>Action</source>
+        <translation>Eylem</translation>
+    </message>
+    <message>
+        <source>Scheduled</source>
+        <translation>Süre Sınırı</translation>
+    </message>
+    <message>
+        <source>Rule</source>
+        <translation>Kural</translation>
+    </message>
+    <message>
+        <source>Block Internet Traffic</source>
+        <translation>İnternet Trafiğini Engelle </translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>Bölgeler</translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation>Notlar</translation>
+    </message>
+    <message>
+        <source>Allowed Zones:</source>
+        <translation>İzin Verilen Bölgeler:</translation>
+    </message>
+    <message>
+        <source>Blocked Zones:</source>
+        <translation>Engellenen Bölgeler:</translation>
+    </message>
+    <message>
+        <source>Time left: %1</source>
+        <translation>Kalan Süre: %1</translation>
+    </message>
+</context>
+<context>
+    <name>AppPendingConnSearchModel</name>
+    <message>
+        <source>No longer paused</source>
+        <translation>Artık duraklatılmış değil</translation>
+    </message>
+    <message>
+        <source>Blocked in %1 s</source>
+        <translation>%1 sn içinde engellendi</translation>
+    </message>
+</context>
+<context>
+    <name>AppPendingConnsWindow</name>
+    <message>
+        <source>Paused Connections</source>
+        <translation>Duraklatılan Bağlantılar</translation>
+    </message>
+    <message>
+        <source>Allow the process till its exit or for the time by the menu</source>
+        <translation>İşleme çıkışına kadar veya menüdeki süre boyunca izin ver</translation>
+    </message>
+    <message>
+        <source>Continue by the current rules: the still paused ones are blocked</source>
+        <translation>Mevcut kurallarla devam et: hâlâ duraklatılmış olanlar engellenir</translation>
+    </message>
+    <message>
+        <source>Allow once</source>
+        <translation>Bir kez izin ver</translation>
+    </message>
+    <message>
+        <source>Allow Process</source>
+        <translation>İşleme İzin Ver</translation>
+    </message>
+    <message>
+        <source>Block once</source>
+        <translation>Bir kez engelle</translation>
+    </message>
+    <message>
+        <source>Continue</source>
+        <translation>Devam</translation>
+    </message>
+    <message>
+        <source>10 seconds</source>
+        <translation>10 saniye</translation>
+    </message>
+    <message>
+        <source>30 seconds</source>
+        <translation>30 saniye</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 Dakika</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 dakika</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 dakika</translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation>30 Dakika</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 Saat</translation>
+    </message>
+    <message>
+        <source>3 hours</source>
+        <translation>3 Saat</translation>
+    </message>
+    <message>
+        <source>6 hours</source>
+        <translation>6 Saat</translation>
+    </message>
+</context>
+<context>
+    <name>AppStatModel</name>
+    <message>
+        <source>All</source>
+        <translation>Tümü</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Program</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>İndir</translation>
+    </message>
+    <message>
+        <source>Upload</source>
+        <translation>Yükle</translation>
+    </message>
+</context>
+<context>
+    <name>BackupController</name>
+    <message>
+        <source>Export Backup</source>
+        <translation>Yedeği Dışa Aktar</translation>
+    </message>
+    <message>
+        <source>Backup Exported Successfully</source>
+        <translation>Yedek Başarıyla Dışa Aktarıldı</translation>
+    </message>
+    <message>
+        <source>Cannot Export Backup</source>
+        <translation>Yedekleme Dışa Aktarılamıyor</translation>
+    </message>
+    <message>
+        <source>Import Backup</source>
+        <translation>Yedeği İçe Aktar</translation>
+    </message>
+    <message>
+        <source>Backup Imported Successfully</source>
+        <translation>Yedekleme Başarıyla İçe Aktarıldı </translation>
+    </message>
+    <message>
+        <source>Cannot Import Backup</source>
+        <translation>Yedekleme İçe Aktarılamıyor</translation>
+    </message>
+    <message>
+        <source>All Options and Programs will be replaced after successful import. Continue?
+
+Make sure that you have a fresh backup.</source>
+        <translation>Başarılı içe aktarma işleminden sonra tüm Ayarlar ve Programlar değiştirilecektir. Devam edilsin mi? 
+
+Yeni bir yedeğin olduğundan emin ol.</translation>
+    </message>
+    <message>
+        <source>Only new Programs will be added after successful import. Continue?</source>
+        <translation>Yalnızca yeni programlar başarılı içe aktarma işleminden sonra eklenecektir. Devam edilsin mi?</translation>
+    </message>
+</context>
+<context>
+    <name>ConfBuffer</name>
+    <message>
+        <source>Too many application paths</source>
+        <translation>Çok Fazla Uygulama Yolu </translation>
+    </message>
+    <message>
+        <source>Too many IP addresses</source>
+        <translation>Çok Fazla IP Adresi</translation>
+    </message>
+    <message>
+        <source>Length of Application&apos;s Path must be &lt; %1</source>
+        <translation>Uygulama&apos;nın Yolu &lt; %1 Olmalıdır</translation>
+    </message>
+    <message>
+        <source>Too many values</source>
+        <translation>Çok Fazla Değer </translation>
+    </message>
+</context>
+<context>
+    <name>ConfManager</name>
+    <message>
+        <source>Configuration Error</source>
+        <translation>Yapılandırma Hatası</translation>
+    </message>
+    <message>
+        <source>Please first install ZeroWall v%1 and save Options from it.</source>
+        <translation>Lütfen Önce ZeroWall v%1’i Yükle ve Ayarları Kaydet.</translation>
+    </message>
+    <message>
+        <source>Cannot load Settings</source>
+        <translation>Ayarlar Yüklenemiyor </translation>
+    </message>
+</context>
+<context>
+    <name>ConnListModel</name>
+    <message>
+        <source>In</source>
+        <translation>Gelen</translation>
+    </message>
+    <message>
+        <source>Out</source>
+        <translation>Giden</translation>
+    </message>
+    <message>
+        <source>Blocked</source>
+        <translation>Engellendi</translation>
+    </message>
+    <message>
+        <source>Allowed</source>
+        <translation>İzinli</translation>
+    </message>
+    <message>
+        <source>Blocked Internet address</source>
+        <translation>Engellenen İnternet adresi</translation>
+    </message>
+    <message>
+        <source>Paused by &quot;Ask to Connect&quot;</source>
+        <translation>&quot;Bağlantı Kurmayı İste&quot; ile duraklatıldı</translation>
+    </message>
+    <message>
+        <source>Allowed once by &quot;Ask to Connect&quot;</source>
+        <translation>&quot;Bağlantı Kurmayı İste&quot; ile bir kez izin verildi</translation>
+    </message>
+    <message>
+        <source>Blocked by &quot;Ask to Connect&quot;</source>
+        <translation>&quot;Bağlantı Kurmayı İste&quot; ile engellendi</translation>
+    </message>
+    <message>
+        <source>Process allowed by &quot;Ask to Connect&quot;</source>
+        <translation>&quot;Bağlantı Kurmayı İste&quot; ile işleme izin verildi</translation>
+    </message>
+    <message>
+        <source>DNS Forwarder</source>
+        <translation>DNS Yönlendirici</translation>
+    </message>
+    <message>
+        <source>Inherited</source>
+        <translation>Devralınmış</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Program</translation>
+    </message>
+    <message>
+        <source>Protocol</source>
+        <translation>Protokol</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Zaman</translation>
+    </message>
+    <message>
+        <source>Process ID</source>
+        <translation>İşlem ID</translation>
+    </message>
+    <message>
+        <source>Existing connection</source>
+        <translation>Mevcut bağlantı</translation>
+    </message>
+    <message>
+        <source>Disabled Group</source>
+        <translation>Devre Dışı Grup</translation>
+    </message>
+    <message>
+        <source>Block Internet</source>
+        <translation>İnterneti Engelle</translation>
+    </message>
+    <message>
+        <source>Direction</source>
+        <translation>Yön</translation>
+    </message>
+    <message>
+        <source>Action</source>
+        <translation>Eylem</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>Neden</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>Filtreleme Modu </translation>
+    </message>
+    <message>
+        <source>Zone</source>
+        <translation>Bölge</translation>
+    </message>
+    <message>
+        <source>Rule</source>
+        <translation>Kural</translation>
+    </message>
+    <message>
+        <source>Global Rule before App Rules</source>
+        <translation>Uygulama Kurallarından Önce Global Kurallar </translation>
+    </message>
+    <message>
+        <source>Global Rule after App Rules</source>
+        <translation>Uygulama Kurallarından Sonra Global Kural </translation>
+    </message>
+    <message>
+        <source>&quot;Ask to Connect&quot; limit reached</source>
+        <translation>&quot;Bağlantı Kurmayı İste&quot; sınırına ulaşıldı</translation>
+    </message>
+    <message>
+        <source>Block Inbound</source>
+        <translation>Gelenleri Engelle</translation>
+    </message>
+    <message>
+        <source>Program&apos;s Network Filter</source>
+        <translation>Programın Ağ Filtresi</translation>
+    </message>
+    <message>
+        <source>Block Outbound</source>
+        <translation>Gidenleri Engelle</translation>
+    </message>
+    <message>
+        <source>Allowed Internet address</source>
+        <translation>İzin verilen İnternet adresi</translation>
+    </message>
+    <message>
+        <source>Block DNS port</source>
+        <translation>DNS Portunu Engelle</translation>
+    </message>
+    <message>
+        <source>Block DNS over TLS port</source>
+        <translation>DNS over TLS Portunu Engelle</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Bilinmeyen</translation>
+    </message>
+    <message>
+        <source>Rule: %1</source>
+        <translation>Kural: %1</translation>
+    </message>
+    <message>
+        <source>Zone: %1</source>
+        <translation>Bölge: %1</translation>
+    </message>
+    <message>
+        <source>Loopback</source>
+        <translation>Geri Döngü</translation>
+    </message>
+    <message>
+        <source>Terminating Rule</source>
+        <translation>Sonlandırma Kuralı</translation>
+    </message>
+    <message>
+        <source>Inherited from: %1</source>
+        <translation>Devralınan: %1</translation>
+    </message>
+    <message>
+        <source>Dropped</source>
+        <translation>Düşürüldü</translation>
+    </message>
+    <message>
+        <source>Local Host Name</source>
+        <translation>Yerel Sunucu Adı</translation>
+    </message>
+    <message>
+        <source>Local IP</source>
+        <translation>Yerel IP</translation>
+    </message>
+    <message>
+        <source>Local Port</source>
+        <translation>Yerel Port </translation>
+    </message>
+    <message>
+        <source>Remote Host Name</source>
+        <translation>Uzak Sunucu Adı</translation>
+    </message>
+    <message>
+        <source>Remote IP</source>
+        <translation>Uzak IP</translation>
+    </message>
+    <message>
+        <source>Remote Port</source>
+        <translation>Uzak Port </translation>
+    </message>
+</context>
+<context>
+    <name>ConnectionsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Düzenle</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Kopyala</translation>
+    </message>
+    <message>
+        <source>Add Program</source>
+        <translation>Program Ekle</translation>
+    </message>
+    <message>
+        <source>Allowed connections are collected</source>
+        <translation>İzin verilen bağlantılar toplanıyor</translation>
+    </message>
+    <message>
+        <source>Allowed connections are not collected</source>
+        <translation>İzin verilen bağlantılar toplanmıyor</translation>
+    </message>
+    <message>
+        <source>Blocked connections are collected</source>
+        <translation>Engellenen bağlantılar toplanıyor</translation>
+    </message>
+    <message>
+        <source>Blocked connections are not collected</source>
+        <translation>Engellenen bağlantılar toplanmıyor</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>Filtre Ekle</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>Filtre Simülatörü</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Kaldır</translation>
+    </message>
+    <message>
+        <source>Clear All</source>
+        <translation>Tümünü Temizle</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>Bul</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Ara</translation>
+    </message>
+    <message>
+        <source>List Options</source>
+        <translation>Liste Ayarları</translation>
+    </message>
+    <message>
+        <source>Auto scroll</source>
+        <translation>Otomatik Kaydır </translation>
+    </message>
+    <message>
+        <source>Only the connections of alerted programs or marked by the Alert action are collected</source>
+        <translation>Yalnızca uyarı verilen veya Uyarı eylemiyle işaretlenen programların bağlantıları toplanıyor</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove connections till this row?</source>
+        <translation>Bu satıra kadar olan bağlantıları kaldırmak istediğinden emin misin?</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove all connections?</source>
+        <translation>Tüm bağlantıları kaldırmak istediğinden emin misin?</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the found connections?</source>
+        <translation>Bulunan bağlantıları kaldırmak istediğinden emin misin?</translation>
+    </message>
+    <message>
+        <source>Only the last connections are searched: older ones may be found after that.</source>
+        <translation>Yalnızca son bağlantılar aranır: daha eskileri bundan sonra bulunabilir.</translation>
+    </message>
+    <message>
+        <source>Copy as Filter</source>
+        <translation>Filtre Olarak Kopyala</translation>
+    </message>
+    <message>
+        <source>Stretch last column</source>
+        <translation>Son Sütunu Uzat</translation>
+    </message>
+    <message>
+        <source>Lookup IP</source>
+        <translation>IP Adresini Sorgula </translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>Bağlantılar</translation>
+    </message>
+</context>
+<context>
+    <name>DateUtil</name>
+    <message>
+        <source>&gt;%1h</source>
+        <translation>&gt;%1h</translation>
+    </message>
+    <message>
+        <source>%1h</source>
+        <translation>%1h</translation>
+    </message>
+    <message>
+        <source>%1m</source>
+        <translation>%1m</translation>
+    </message>
+    <message>
+        <source>%1s</source>
+        <translation>%1s</translation>
+    </message>
+    <message>
+        <source>%1d</source>
+        <translation>%1g</translation>
+    </message>
+</context>
+<context>
+    <name>DbErrorManager</name>
+    <message>
+        <source>Profile&apos;s drive mounted</source>
+        <translation>&apos; Profilin Sürücüsü Bağlandı</translation>
+    </message>
+</context>
+<context>
+    <name>DnsPage</name>
+    <message>
+        <source>Without the Service, the DNS options don&apos;t work</source>
+        <translation>Hizmet olmadan DNS seçenekleri çalışmaz</translation>
+    </message>
+    <message>
+        <source>DNS Forwarder</source>
+        <translation>DNS Yönlendirici</translation>
+    </message>
+    <message>
+        <source>Filter DNS</source>
+        <translation>DNS&apos;i Filtrele</translation>
+    </message>
+    <message>
+        <source>Resolve the host names by the upstream DNS servers, adding the addresses of the Hosts Zones used by the IP Addresses, Programs and Rules and of the host() filters before answering; the names of the Block Zones are not found (only with the Service). The programs resolving the names by DNS over HTTPS themselves, e.g. the browsers with Secure DNS, bypass the DNS Forwarder</source>
+        <translation>Host adlarını üst DNS sunucuları üzerinden çözümle; yanıtlamadan önce IP Adresleri, Programlar ve Kurallar tarafından kullanılan Host Bölgelerinin ve host() filtrelerinin adreslerini ekle; Engelleme Bölgelerinin adları bulunmaz (yalnızca Hizmet ile). Adları DNS over HTTPS ile kendileri çözümleyen programlar, ör. Güvenli DNS kullanan tarayıcılar, DNS Yönlendiriciyi atlar</translation>
+    </message>
+    <message>
+        <source>Ask each server for &quot;example.com&quot; and check that the system&apos;s DNS queries are sent to the DNS Forwarder (only with the Service)</source>
+        <translation>Her sunucuya &quot;example.com&quot; için sorun ve sistemin DNS sorgularının DNS Yönlendiriciye gönderildiğini denetleyin (yalnızca Hizmet ile)</translation>
+    </message>
+    <message>
+        <source>Block Zones:</source>
+        <translation>Engelleme Bölgeleri:</translation>
+    </message>
+    <message>
+        <source>The names of the enabled Hosts Zones are not found, even if a host() filter lists them</source>
+        <translation>Etkin Host Bölgelerinin adları, bir host() filtresi listelese bile bulunmaz</translation>
+    </message>
+    <message>
+        <source>Block ports 53 and 853 for other programs</source>
+        <translation>Diğer Programlar için 53 ve 853 Portlarını Engelle</translation>
+    </message>
+    <message>
+        <source>Upstream DNS servers:</source>
+        <translation>Üst DNS Sunucuları:</translation>
+    </message>
+    <message>
+        <source>the rule of the Name Resolution Policy Table is overridden, e.g. by the Group Policy&apos;s rules, or the connections to the port 53 of the loopback are blocked, e.g. by a VPN&apos;s DNS leak protection</source>
+        <translation>Ad Çözümleme İlkesi Tablosu&apos;nun kuralı geçersiz kılınıyor, ör. Grup İlkesi&apos;nin kurallarıyla, ya da geri döngünün 53 portuna bağlantılar engelleniyor, ör. bir VPN&apos;in DNS sızıntısı korumasıyla</translation>
+    </message>
+    <message>
+        <source>The system&apos;s DNS queries aren&apos;t sent to the DNS Forwarder: %1</source>
+        <translation>Sistemin DNS sorguları DNS Yönlendiriciye gönderilmiyor: %1</translation>
+    </message>
+    <message>
+        <source>Adapters&apos; DNS servers</source>
+        <translation>Bağdaştırıcıların DNS Sunucuları</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Özel</translation>
+    </message>
+    <message>
+        <source>Block the connections of the programs other than ZeroWall&apos;s Service to the DNS servers&apos; port 53 and to the DNS over TLS and over QUIC servers&apos; port 853, while DNS is filtered: they can&apos;t resolve the names past the DNS Forwarder by these protocols. The programs using their own DNS resolver instead of the system&apos;s one can&apos;t resolve the names at all. Turn it on after checking that the names are resolved with DNS filtered: while the DNS Forwarder fails, e.g. its port is blocked by a VPN, no name is resolved. DNS over HTTPS goes to the port 443 of the web sites, which isn&apos;t blocked</source>
+        <translation>DNS filtrelenirken ZeroWall Hizmeti dışındaki programların DNS sunucularının 53 portuna ve DNS over TLS ve over QUIC sunucularının 853 portuna bağlantılarını engelle: bu programlar adları bu protokollerle DNS Yönlendiriciyi atlayarak çözümleyemez. Sistemin yerine kendi DNS çözümleyicisini kullanan programlar adları hiç çözümleyemez. Adların DNS filtrelenirken çözümlendiğini denetledikten sonra açın: DNS Yönlendirici çalışmadığı sürece, ör. portu bir VPN tarafından engellendiğinde, hiçbir ad çözümlenmez. DNS over HTTPS, web sitelerinin engellenmeyen 443 portuna gider</translation>
+    </message>
+    <message>
+        <source>Test</source>
+        <translation>Test Et</translation>
+    </message>
+    <message>
+        <source>A server per line: addresses, e.g. &quot;1.1.1.1&quot;, or DNS over HTTPS URLs with the server&apos;s address, e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</source>
+        <translation>Satır başına bir sunucu: adresler, ör. &quot;1.1.1.1&quot; veya sunucunun adresini içeren DNS over HTTPS URL&apos;leri, ör. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</translation>
+    </message>
+    <message>
+        <source>System&apos;s DNS queries</source>
+        <translation>Sistemin DNS Sorguları</translation>
+    </message>
+    <message>
+        <source>Sent to the DNS Forwarder</source>
+        <translation>DNS Yönlendiriciye Gönderiliyor</translation>
+    </message>
+    <message>
+        <source>Not sent to the DNS Forwarder</source>
+        <translation>DNS Yönlendiriciye Gönderilmiyor</translation>
+    </message>
+    <message>
+        <source>%1; the names aren&apos;t resolved while the ports 53 and 853 are blocked for other programs</source>
+        <translation>%1; 53 ve 853 numaralı portlar diğer programlar için engellendiği sürece adlar çözümlenmez</translation>
+    </message>
+    <message>
+        <source>the rule of the Name Resolution Policy Table can&apos;t be added</source>
+        <translation>Ad Çözümleme İlkesi Tablosu&apos;nun kuralı eklenemiyor</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers mix plain and DNS over HTTPS ones</source>
+        <translation>DNS Yönlendirici başlatılmadı: kaydedilen üst DNS sunucuları düz ve DNS over HTTPS sunucularını karıştırıyor</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers are invalid</source>
+        <translation>DNS Yönlendirici başlatılmadı: kaydedilen üst DNS sunucuları geçersiz</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder isn&apos;t started: can&apos;t listen on the port 53: %1</source>
+        <translation>DNS Yönlendirici başlatılmadı: 53 numaralı port dinlenemiyor: %1</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder doesn&apos;t match the Hosts Zones&apos; names or matches the outdated ones: their database can&apos;t be opened or written: %1</source>
+        <translation>DNS Yönlendirici adları Host Bölgeleriyle eşleştirmiyor veya eskileriyle eşleştiriyor: veritabanları açılamıyor veya yazılamıyor: %1</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder doesn&apos;t block the names of the enabled Block Zones not updated yet: update them in the Zones window</source>
+        <translation>DNS Yönlendirici, henüz güncellenmemiş etkin Engelleme Bölgelerinin adlarını engellemiyor: bunları Bölgeler penceresinde güncelleyin</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder doesn&apos;t resolve the names: the names of the enabled Block Zones aren&apos;t loaded</source>
+        <translation>DNS Yönlendirici adları çözümlemiyor: etkin Engelleme Bölgelerinin adları yüklenmedi</translation>
+    </message>
+    <message>
+        <source>Error: %1</source>
+        <translation>Hata: %1</translation>
+    </message>
+    <message>
+        <source>Testing...</source>
+        <translation>Test Ediliyor...</translation>
+    </message>
+    <message>
+        <source>Timeout</source>
+        <translation>Zaman Aşımı</translation>
+    </message>
+    <message>
+        <source>Loop: the server is the DNS Forwarder itself</source>
+        <translation>Döngü: sunucu DNS Yönlendiricinin kendisi</translation>
+    </message>
+    <message>
+        <source>Invalid server</source>
+        <translation>Geçersiz Sunucu</translation>
+    </message>
+    <message>
+        <source>%1 ms</source>
+        <translation>%1 ms</translation>
+    </message>
+    <message>
+        <source>Plain and DNS over HTTPS servers can&apos;t be mixed</source>
+        <translation>Düz DNS ve DNS over HTTPS sunucuları karıştırılamaz</translation>
+    </message>
+</context>
+<context>
+    <name>FilterEditDialog</name>
+    <message>
+        <source>Action:</source>
+        <translation>Eylem:</translation>
+    </message>
+    <message>
+        <source>The Rule&apos;s action is applied</source>
+        <translation>Kuralın eylemi uygulanır</translation>
+    </message>
+    <message>
+        <source>Block silently, without a response</source>
+        <translation>Yanıt vermeden sessizce engelle</translation>
+    </message>
+    <message>
+        <source>Direction:</source>
+        <translation>Yön:</translation>
+    </message>
+    <message>
+        <source>Any</source>
+        <translation>Herhangi</translation>
+    </message>
+    <message>
+        <source>Inbound</source>
+        <translation>Gelen</translation>
+    </message>
+    <message>
+        <source>Filter Configuration Error</source>
+        <translation>Filtre Yapılandırma Hatası</translation>
+    </message>
+    <message>
+        <source>By Rule</source>
+        <translation>Kurala Göre</translation>
+    </message>
+    <message>
+        <source>Ask to Connect: pause the connection till the user&apos;s decision</source>
+        <translation>Bağlantı Kurmayı İste: kullanıcı karar verene kadar bağlantıyı duraklat</translation>
+    </message>
+    <message>
+        <source>Outbound</source>
+        <translation>Giden</translation>
+    </message>
+    <message>
+        <source>Protocol:</source>
+        <translation>Protokol:</translation>
+    </message>
+    <message>
+        <source>Area:</source>
+        <translation>Alan:</translation>
+    </message>
+    <message>
+        <source>Localhost</source>
+        <translation>Localhost</translation>
+    </message>
+    <message>
+        <source>LAN</source>
+        <translation>LAN</translation>
+    </message>
+    <message>
+        <source>LAN: by the &quot;Local Area Network&quot; addresses in Options</source>
+        <translation>LAN: Seçeneklerdeki &quot;Yerel Alan Ağı&quot; adreslerine göre</translation>
+    </message>
+    <message>
+        <source>Internet</source>
+        <translation>İnternet</translation>
+    </message>
+    <message>
+        <source>Host:</source>
+        <translation>Host:</translation>
+    </message>
+    <message>
+        <source>The name only</source>
+        <translation>Yalnızca ad</translation>
+    </message>
+    <message>
+        <source>Its subdomains</source>
+        <translation>Alt alan adları</translation>
+    </message>
+    <message>
+        <source>The name and its subdomains</source>
+        <translation>Ad ve alt alan adları</translation>
+    </message>
+    <message>
+        <source>A mask in the name</source>
+        <translation>Addaki bir maske</translation>
+    </message>
+    <message>
+        <source>Remote IP:</source>
+        <translation>Uzak IP:</translation>
+    </message>
+    <message>
+        <source>Remote Port:</source>
+        <translation>Uzak Port:</translation>
+    </message>
+    <message>
+        <source>Local IP:</source>
+        <translation>Yerel IP:</translation>
+    </message>
+    <message>
+        <source>Equal to the Remote IP</source>
+        <translation>Uzak IP&apos;ye eşit</translation>
+    </message>
+    <message>
+        <source>Local Port:</source>
+        <translation>Yerel Port:</translation>
+    </message>
+    <message>
+        <source>Equal to the Remote Port</source>
+        <translation>Uzak Port&apos;a eşit</translation>
+    </message>
+    <message>
+        <source>ICMP Type:</source>
+        <translation>ICMP Türü:</translation>
+    </message>
+    <message>
+        <source>ICMP Code:</source>
+        <translation>ICMP Kodu:</translation>
+    </message>
+    <message>
+        <source>Options:</source>
+        <translation>Seçenekler:</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Günlük</translation>
+    </message>
+    <message>
+        <source>Collect the connection, even if the Rule doesn&apos;t</source>
+        <translation>Kural toplamasa bile bağlantıyı topla</translation>
+    </message>
+    <message>
+        <source>No Log</source>
+        <translation>Günlük Yok</translation>
+    </message>
+    <message>
+        <source>Don&apos;t collect the connection</source>
+        <translation>Bağlantıyı toplama</translation>
+    </message>
+    <message>
+        <source>Alert</source>
+        <translation>Uyarı</translation>
+    </message>
+    <message>
+        <source>Collect the connection as alerted, also with &quot;Alerted only&quot;</source>
+        <translation>Bağlantıyı uyarı verilmiş olarak topla, &quot;Yalnızca Uyarı Verilenler&quot; ile de</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Metin</translation>
+    </message>
+    <message>
+        <source>Copy Text</source>
+        <translation>Metni Kopyala</translation>
+    </message>
+    <message>
+        <source>Paste Text</source>
+        <translation>Metni Yapıştır</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Tamam</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>İptal Et</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>Filtre Ekle</translation>
+    </message>
+    <message>
+        <source>Edit Filter</source>
+        <translation>Filtreyi Düzenle</translation>
+    </message>
+    <message>
+        <source>All, except these</source>
+        <translation>Bunlar hariç hepsi</translation>
+    </message>
+    <message>
+        <source>The text must be one line of filters</source>
+        <translation>Metin, tek satırlık filtrelerden oluşmalıdır</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Temizle</translation>
+    </message>
+</context>
+<context>
+    <name>FilterSimController</name>
+    <message>
+        <source>Cannot simulate the connection</source>
+        <translation>Bağlantı simüle edilemiyor</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>Filtre Simülatörü</translation>
+    </message>
+</context>
+<context>
+    <name>FilterSimWindow</name>
+    <message>
+        <source>Ask to Connect</source>
+        <translation>Bağlantı Kurmayı İste</translation>
+    </message>
+    <message>
+        <source>Ignored: other firewalls decide</source>
+        <translation>Yok sayıldı: diğer güvenlik duvarları karar verir</translation>
+    </message>
+    <message>
+        <source>Block Zone of the DNS Forwarder</source>
+        <translation>DNS Yönlendiricinin Engelleme Bölgesi</translation>
+    </message>
+    <message>
+        <source>The IP is of the names, which the DNS Forwarder matches the host name by now. The canonical names and the HTTPS records&apos; targets of its answer aren&apos;t known here.</source>
+        <translation>IP, DNS Yönlendiricinin şu anda host adını eşleştirdiği adlara ait sayılır. Yanıtının kanonik adları ve HTTPS kayıtlarının hedefleri burada bilinmiyor.</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder doesn&apos;t resolve the host name.</source>
+        <translation>DNS Yönlendirici host adını çözümlemiyor.</translation>
+    </message>
+    <message>
+        <source>The system&apos;s DNS queries aren&apos;t sent to the DNS Forwarder: the driver doesn&apos;t get the names&apos; addresses.</source>
+        <translation>Sistemin DNS sorguları DNS Yönlendiriciye gönderilmiyor: sürücü adların adreslerini almıyor.</translation>
+    </message>
+    <message>
+        <source>The driver&apos;s result may differ: it depends on the host names of the remote IP (the host() filters and the Hosts Zones). Enter the Host Name to simulate them.</source>
+        <translation>Sürücünün sonucu farklı olabilir: uzak IP&apos;nin host adlarına (host() filtreleri ve Host Bölgeleri) bağlıdır. Bunları simüle etmek için Host Adı&apos;nı girin.</translation>
+    </message>
+    <message>
+        <source>Not found</source>
+        <translation>Bulunamadı</translation>
+    </message>
+    <message>
+        <source>Connection</source>
+        <translation>Bağlantı</translation>
+    </message>
+    <message>
+        <source>Program Path:</source>
+        <translation>Program Yolu:</translation>
+    </message>
+    <message>
+        <source>Select File</source>
+        <translation>Dosya Seç</translation>
+    </message>
+    <message>
+        <source>Direction:</source>
+        <translation>Yön:</translation>
+    </message>
+    <message>
+        <source>Protocol:</source>
+        <translation>Protokol:</translation>
+    </message>
+    <message>
+        <source>Remote IP:</source>
+        <translation>Uzak IP:</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Port:</translation>
+    </message>
+    <message>
+        <source>Host Name:</source>
+        <translation>Host Adı:</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Bilinmeyen</translation>
+    </message>
+    <message>
+        <source>The name, which the program resolved to the remote IP: the IP is of the host() filters&apos; and the Hosts Zones&apos; names, which the DNS Forwarder matches the name by.</source>
+        <translation>Programın uzak IP&apos;ye çözümlediği ad: IP, DNS Yönlendiricinin bu adı eşleştirdiği host() filtrelerinin ve Host Bölgelerinin adlarına ait sayılır.</translation>
+    </message>
+    <message>
+        <source>Local IP:</source>
+        <translation>Yerel IP:</translation>
+    </message>
+    <message>
+        <source>Any</source>
+        <translation>Herhangi</translation>
+    </message>
+    <message>
+        <source>Loopback</source>
+        <translation>Geri Döngü</translation>
+    </message>
+    <message>
+        <source>The connection to an address of this computer. The addresses 127.0.0.0/8 and ::1 are always loopback.</source>
+        <translation>Bu bilgisayarın bir adresine bağlantı. 127.0.0.0/8 ve ::1 adresleri her zaman geri döngüdür.</translation>
+    </message>
+    <message>
+        <source>DNS Forwarder</source>
+        <translation>DNS Yönlendirici</translation>
+    </message>
+    <message>
+        <source>The connection of ZeroWall&apos;s Service, allowed while DNS is filtered. Without the Service it&apos;s filtered as the other programs&apos; ones.</source>
+        <translation>ZeroWall Hizmetinin DNS filtrelenirken izin verilen bağlantısı. Hizmet olmadan diğer programlarınkiler gibi filtrelenir.</translation>
+    </message>
+    <message>
+        <source>Network Profile:</source>
+        <translation>Ağ Profili:</translation>
+    </message>
+    <message>
+        <source>Simulate</source>
+        <translation>Simüle Et</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Sonuç</translation>
+    </message>
+    <message>
+        <source>Action:</source>
+        <translation>Eylem:</translation>
+    </message>
+    <message>
+        <source>Reason:</source>
+        <translation>Neden:</translation>
+    </message>
+    <message>
+        <source>Rule:</source>
+        <translation>Kural:</translation>
+    </message>
+    <message>
+        <source>Zone:</source>
+        <translation>Bölge:</translation>
+    </message>
+    <message>
+        <source>Program:</source>
+        <translation>Program:</translation>
+    </message>
+    <message>
+        <source>The program is checked by its path: the settings propagated from a parent process aren&apos;t taken into account.</source>
+        <translation>Program yoluna göre denetlenir: üst işlemden aktarılan ayarlar dikkate alınmaz.</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>Filtre Simülatörü</translation>
+    </message>
+    <message>
+        <source>Inbound</source>
+        <translation>Gelen</translation>
+    </message>
+    <message>
+        <source>Outbound</source>
+        <translation>Giden</translation>
+    </message>
+    <message>
+        <source>Programs (*.exe);;All files (*.*)</source>
+        <translation>Programlar (*.exe);;Tüm dosyalar (*.*)</translation>
+    </message>
+    <message>
+        <source>Invalid remote IP address</source>
+        <translation>Geçersiz uzak IP adresi</translation>
+    </message>
+    <message>
+        <source>Invalid host name</source>
+        <translation>Geçersiz host adı</translation>
+    </message>
+    <message>
+        <source>Invalid local IP address</source>
+        <translation>Geçersiz yerel IP adresi</translation>
+    </message>
+</context>
+<context>
+    <name>FirewallConf</name>
+    <message>
+        <source>Block All Traffic (incl. Localhost)</source>
+        <translation>Tüm Trafiği Engelle (Localhost Dahil)</translation>
+    </message>
+    <message>
+        <source>Auto-Learn</source>
+        <translation>Otomatik Öğren</translation>
+    </message>
+    <message>
+        <source>Block, if not allowed</source>
+        <translation>İzin Verilmediyse Engelle</translation>
+    </message>
+    <message>
+        <source>Allow, if not blocked</source>
+        <translation>Engellenmediyse İzin Ver </translation>
+    </message>
+    <message>
+        <source>Ignore, if not blocked or allowed</source>
+        <translation>Engellenmediyse veya İzin Verilmediyse Yok Say </translation>
+    </message>
+    <message>
+        <source>Internet Addresses</source>
+        <translation>İnternet Adresleri</translation>
+    </message>
+    <message>
+        <source>Local Network Addresses</source>
+        <translation>Yerel Ağ Adresleri</translation>
+    </message>
+    <message>
+        <source>Allow Addresses</source>
+        <translation>Adreslere İzin Ver</translation>
+    </message>
+    <message>
+        <source>Block Addresses</source>
+        <translation>Adresleri Engelle</translation>
+    </message>
+    <message>
+        <source>Ask to Connect</source>
+        <translation>Bağlantı Kurmayı İste</translation>
+    </message>
+    <message>
+        <source>Block Internet Traffic</source>
+        <translation>İnternet Trafiğini Engelle </translation>
+    </message>
+    <message>
+        <source>No Block</source>
+        <translation>Engelleme Yok </translation>
+    </message>
+    <message>
+        <source>Block Internet and LAN Traffic</source>
+        <translation>İnternet ve LAN Trafiğini Engelle </translation>
+    </message>
+    <message>
+        <source>Block LAN Traffic</source>
+        <translation>LAN Trafiğini Engelle </translation>
+    </message>
+</context>
+<context>
+    <name>FontSelector</name>
+    <message>
+        <source>Select Font</source>
+        <translation>Yazı Tipi Seç</translation>
+    </message>
+</context>
+<context>
+    <name>FortManager</name>
+    <message>
+        <source>Application is already running!</source>
+        <translation>Uygulama Zaten Çalışıyor! </translation>
+    </message>
+    <message>
+        <source>The Driver isn&apos;t started: Memory Integrity (HVCI) is enabled!</source>
+        <translation>Sürücü başlatılmadı: Bellek Bütünlüğü (HVCI) etkin!</translation>
+    </message>
+    <message>
+        <source>Turn off the Memory Integrity in Windows Security: Device Security &gt; Core Isolation, then restart the computer.</source>
+        <translation>Windows Güvenliği&apos;nde Bellek Bütünlüğü&apos;nü kapatın: Cihaz Güvenliği &gt; Çekirdek Yalıtımı, ardından bilgisayarı yeniden başlatın.</translation>
+    </message>
+    <message>
+        <source>Install the Windows Service now?</source>
+        <translation>Windows Hizmeti şimdi yüklensin mi?</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to quit the program?</source>
+        <translation>Programdan çıkmak istediğinden emin misin?</translation>
+    </message>
+    <message>
+        <source>Remove the Windows Service and the Driver before quitting?</source>
+        <translation>Çıkmadan önce Windows Hizmeti ve Sürücü kaldırılsın mı?</translation>
+    </message>
+    <message>
+        <source>Quota Alert</source>
+        <translation>Kota Alarmı</translation>
+    </message>
+    <message>
+        <source>New version v%1 available!</source>
+        <translation>Yeni Sürüm v%1 Mevcut!</translation>
+    </message>
+    <message>
+        <source>Zone Addresses Updated: %1.</source>
+        <translation>Bölge Adresleri Güncellendi: %1.</translation>
+    </message>
+    <message>
+        <source>Run ZeroWall as Administrator or install its Windows Service to access the Driver!</source>
+        <translation>ZeroWall sürücüsüne erişmek için programı &quot;Yönetici&quot; olarak çalıştır veya Windows hizmetini yükle!</translation>
+    </message>
+</context>
+<context>
+    <name>FortSettings</name>
+    <message>
+        <source>Window closed</source>
+        <translation>Pencere Kapalı </translation>
+    </message>
+    <message>
+        <source>Session lockout</source>
+        <translation>Oturum Kilitleme</translation>
+    </message>
+    <message>
+        <source>Program exit</source>
+        <translation>Programdan Çıkış </translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 dakika</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 dakika</translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation>30 Dakika</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 Saat</translation>
+    </message>
+</context>
+<context>
+    <name>GraphEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>Ad:</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Varsayılan</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Tamam</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Uygula</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>İptal Et</translation>
+    </message>
+    <message>
+        <source>Edit Graph</source>
+        <translation>Tabloyu Düzenle</translation>
+    </message>
+</context>
+<context>
+    <name>GraphListModel</name>
+    <message>
+        <source>Graph</source>
+        <translation>Tablo</translation>
+    </message>
+    <message>
+        <source>Graph type</source>
+        <translation>Tablo Türü</translation>
+    </message>
+</context>
+<context>
+    <name>GraphOptionsArea</name>
+    <message>
+        <source>Window</source>
+        <translation>Pencere</translation>
+    </message>
+    <message>
+        <source>Window Geometry</source>
+        <translation>Pencere Geometrisi</translation>
+    </message>
+    <message>
+        <source>Taskbar</source>
+        <translation>Görev Çubuğu</translation>
+    </message>
+    <message>
+        <source>Graph</source>
+        <translation>Tablo</translation>
+    </message>
+    <message>
+        <source>Speed</source>
+        <translation>Hız</translation>
+    </message>
+    <message>
+        <source>Colors (Light | Dark)</source>
+        <translation>Renkler (Açık | Koyu)</translation>
+    </message>
+    <message>
+        <source>Hide on close</source>
+        <translation>Kapatıldığında Gizle</translation>
+    </message>
+    <message>
+        <source>Always on top</source>
+        <translation>Her Zaman En Üstte</translation>
+    </message>
+    <message>
+        <source>Frameless</source>
+        <translation>Çerçevesiz</translation>
+    </message>
+    <message>
+        <source>Click through</source>
+        <translation>Tıklayarak Geç</translation>
+    </message>
+    <message>
+        <source>Hide on hover</source>
+        <translation>Fareyle Üzerine Gelindiğinde Gizle</translation>
+    </message>
+    <message>
+        <source>Opacity:</source>
+        <translation>Saydamlık:</translation>
+    </message>
+    <message>
+        <source>Hover opacity:</source>
+        <translation>Fareyle Üzerine Gelindiğinde Saydamlık: </translation>
+    </message>
+    <message>
+        <source>Border width:</source>
+        <translation>Kenarlık Genişliği:</translation>
+    </message>
+    <message>
+        <source>Maximized</source>
+        <translation>Büyütülmüş</translation>
+    </message>
+    <message>
+        <source>X:</source>
+        <translation>X:</translation>
+    </message>
+    <message>
+        <source>Y:</source>
+        <translation>Y:</translation>
+    </message>
+    <message>
+        <source>Width:</source>
+        <translation>Genişlik:</translation>
+    </message>
+    <message>
+        <source>Height:</source>
+        <translation>Yükseklik:</translation>
+    </message>
+    <message>
+        <source>Show in taskbar</source>
+        <translation>Görev Çubuğunda Göster</translation>
+    </message>
+    <message>
+        <source>Show graph</source>
+        <translation>Tabloyu Göster</translation>
+    </message>
+    <message>
+        <source>Graph type:</source>
+        <translation>Grafik türü:</translation>
+    </message>
+    <message>
+        <source>Show:</source>
+        <translation>Göster:</translation>
+    </message>
+    <message>
+        <source>Total</source>
+        <translation>Toplam</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>İndir</translation>
+    </message>
+    <message>
+        <source>Upload</source>
+        <translation>Yükle</translation>
+    </message>
+    <message>
+        <source>Bar width:</source>
+        <translation>Çubuk genişliği:</translation>
+    </message>
+    <message>
+        <source>History length:</source>
+        <translation>Geçmiş Uzunluğu:</translation>
+    </message>
+    <message>
+        <source>How many seconds of the traffic the graph shows</source>
+        <translation>Grafiğin trafiğin kaç saniyesini gösterdiği</translation>
+    </message>
+    <message>
+        <source>Fixed speed:</source>
+        <translation>Sabit Hız: </translation>
+    </message>
+    <message>
+        <source>The constant top of the speed scale instead of the automatic one</source>
+        <translation>Otomatik ölçek yerine hız ölçeğinin sabit üst sınırı</translation>
+    </message>
+    <message>
+        <source>Animation</source>
+        <translation>Animasyon</translation>
+    </message>
+    <message>
+        <source>Axis lines:</source>
+        <translation>Eksen Çizgileri:</translation>
+    </message>
+    <message>
+        <source>Axis ticks</source>
+        <translation>Eksen işaretleri</translation>
+    </message>
+    <message>
+        <source>Grid lines</source>
+        <translation>Izgara Çizgileri</translation>
+    </message>
+    <message>
+        <source>Y axis scale labels</source>
+        <translation>Y Ekseni Ölçek Etiketleri</translation>
+    </message>
+    <message>
+        <source>Tick label font:</source>
+        <translation>Ölçek Değerleri Yazı Tipi:</translation>
+    </message>
+    <message>
+        <source>Show speed</source>
+        <translation>Hızı göster</translation>
+    </message>
+    <message>
+        <source>Speed label font:</source>
+        <translation>Hız Etiketi Yazı Tipi:</translation>
+    </message>
+    <message>
+        <source>Position:</source>
+        <translation>Konum:</translation>
+    </message>
+    <message>
+        <source>Inside the graph</source>
+        <translation>Tablonun İçinde</translation>
+    </message>
+    <message>
+        <source>Units:</source>
+        <translation>Birimler:</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Özel</translation>
+    </message>
+    <message>
+        <source>Auto-scale</source>
+        <translation>Otomatik Ölçeklendirme </translation>
+    </message>
+    <message>
+        <source>Background:</source>
+        <translation>Arka Plan:</translation>
+    </message>
+    <message>
+        <source>Border:</source>
+        <translation>Kenarlık:</translation>
+    </message>
+    <message>
+        <source>Download:</source>
+        <translation>İndir:</translation>
+    </message>
+    <message>
+        <source>Upload:</source>
+        <translation>Yükle:</translation>
+    </message>
+    <message>
+        <source>Total:</source>
+        <translation>Toplam:</translation>
+    </message>
+    <message>
+        <source>Axis:</source>
+        <translation>Yön:</translation>
+    </message>
+    <message>
+        <source>Tick label:</source>
+        <translation>Ölçek Değerleri: </translation>
+    </message>
+    <message>
+        <source>Speed label:</source>
+        <translation>Hız Etiketi:</translation>
+    </message>
+    <message>
+        <source>Grid:</source>
+        <translation>Izgara:</translation>
+    </message>
+</context>
+<context>
+    <name>GraphTypes</name>
+    <message>
+        <source>Traffic Graph</source>
+        <translation>Trafik Tablosu</translation>
+    </message>
+    <message>
+        <source>Column</source>
+        <translation>Sütun</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Çizgi</translation>
+    </message>
+    <message>
+        <source>Top</source>
+        <translation>Üst</translation>
+    </message>
+    <message>
+        <source>Bottom</source>
+        <translation>Alt</translation>
+    </message>
+    <message>
+        <source>Left</source>
+        <translation>Sol</translation>
+    </message>
+    <message>
+        <source>Right</source>
+        <translation>Sağ</translation>
+    </message>
+</context>
+<context>
+    <name>GraphsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Düzenle</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Ekle</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Kaldır</translation>
+    </message>
+    <message>
+        <source>Graphs</source>
+        <translation>Tablolar</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected graph?</source>
+        <translation>Seçili tabloyu kaldırmak istediğinizden emin misiniz?</translation>
+    </message>
+</context>
+<context>
+    <name>GroupEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>Ad:</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>Notlar:</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>Etkin</translation>
+    </message>
+    <message>
+        <source>Exclusive</source>
+        <translation>Ayrıcalıklı</translation>
+    </message>
+    <message>
+        <source>A program is enabled only if ANY of its exclusive groups is enabled, or, without exclusive groups, ANY of its groups is enabled.</source>
+        <translation>Bir program yalnızca özel gruplarından HERHANGİ BİRİ etkinse veya özel grubu yoksa gruplarından HERHANGİ BİRİ etkinse etkindir.</translation>
+    </message>
+    <message>
+        <source>Rule:</source>
+        <translation>Kural:</translation>
+    </message>
+    <message>
+        <source>The Rule is applied to the Group&apos;s programs before their own Rule, while the Group is active.</source>
+        <translation>Kural, Grup etkinken Grubun programlarına kendi Kurallarından önce uygulanır.</translation>
+    </message>
+    <message>
+        <source>The Group is active only in this Time Period.</source>
+        <translation>Grup yalnızca bu Zaman Diliminde etkindir.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Tamam</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>İptal Et</translation>
+    </message>
+    <message>
+        <source>Edit Group</source>
+        <translation>Grubu Düzenle</translation>
+    </message>
+</context>
+<context>
+    <name>GroupListModel</name>
+    <message>
+        <source>Group</source>
+        <translation>Grup</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>Zamanı Değiştir</translation>
+    </message>
+</context>
+<context>
+    <name>GroupsController</name>
+    <message>
+        <source>Group Configuration Error</source>
+        <translation>Grup Yapılandırma Hatası</translation>
+    </message>
+    <message>
+        <source>Cannot edit Group</source>
+        <translation>Grup Düzenlenemiyor</translation>
+    </message>
+    <message>
+        <source>Cannot delete Group</source>
+        <translation>Grup Silinemiyor</translation>
+    </message>
+    <message>
+        <source>Cannot update Group&apos;s name</source>
+        <translation>Grubun Adı Güncellenemiyor</translation>
+    </message>
+</context>
+<context>
+    <name>GroupsSelector</name>
+    <message>
+        <source>Select Groups.
+A program is enabled only if ANY of its exclusive groups is enabled, or, without exclusive groups, ANY of its groups is enabled.</source>
+        <translation>Grupları seç.
+Bir program yalnızca özel gruplarından HERHANGİ BİRİ etkinse veya özel grubu yoksa gruplarından HERHANGİ BİRİ etkinse etkindir.</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>Gruplar</translation>
+    </message>
+    <message>
+        <source>(exclusive)</source>
+        <translation>(özel)</translation>
+    </message>
+</context>
+<context>
+    <name>GroupsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Düzenle</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Ekle</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Kaldır</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>Gruplar</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected group?</source>
+        <translation>Seçili grubu kaldırmak istediğinden emin misin?</translation>
+    </message>
+</context>
+<context>
+    <name>HostRange</name>
+    <message>
+        <source>Bad host name</source>
+        <translation>Geçersiz Host Adı</translation>
+    </message>
+    <message>
+        <source>Too many host name masks</source>
+        <translation>Çok Fazla Host Adı Maskesi</translation>
+    </message>
+</context>
+<context>
+    <name>HostZonesSelector</name>
+    <message>
+        <source>Select Hosts Zones</source>
+        <translation>Host Bölgelerini Seç</translation>
+    </message>
+</context>
+<context>
+    <name>IcmpSelector</name>
+    <message>
+        <source>Echo Reply</source>
+        <translation>Yankı Yanıtı</translation>
+    </message>
+    <message>
+        <source>Destination Unreachable</source>
+        <translation>Hedef Ulaşılamıyor</translation>
+    </message>
+    <message>
+        <source>Network Unreachable</source>
+        <translation>Ağ Ulaşılamıyor</translation>
+    </message>
+    <message>
+        <source>Host Unreachable</source>
+        <translation>Ana Bilgisayar Ulaşılamıyor</translation>
+    </message>
+    <message>
+        <source>Protocol Unreachable</source>
+        <translation>Protokol Ulaşılamıyor</translation>
+    </message>
+    <message>
+        <source>Port Unreachable</source>
+        <translation>Port Ulaşılamıyor</translation>
+    </message>
+    <message>
+        <source>Fragmentation Needed</source>
+        <translation>Parçalama Gerekli</translation>
+    </message>
+    <message>
+        <source>Source Route Failed</source>
+        <translation>Kaynak Yolu Başarısız</translation>
+    </message>
+    <message>
+        <source>Administratively Prohibited</source>
+        <translation>Yönetimsel Olarak Yasak</translation>
+    </message>
+    <message>
+        <source>Redirect</source>
+        <translation>Yeniden Yönlendirme</translation>
+    </message>
+    <message>
+        <source>Redirect for Network</source>
+        <translation>Ağ İçin Yeniden Yönlendirme</translation>
+    </message>
+    <message>
+        <source>Redirect for Host</source>
+        <translation>Ana Bilgisayar İçin Yeniden Yönlendirme</translation>
+    </message>
+    <message>
+        <source>Echo Request</source>
+        <translation>Yankı İsteği</translation>
+    </message>
+    <message>
+        <source>Router Advertisement</source>
+        <translation>Yönlendirici Duyurusu</translation>
+    </message>
+    <message>
+        <source>Router Solicitation</source>
+        <translation>Yönlendirici Talebi</translation>
+    </message>
+    <message>
+        <source>Time Exceeded</source>
+        <translation>Süre Aşıldı</translation>
+    </message>
+    <message>
+        <source>TTL Exceeded in Transit</source>
+        <translation>Aktarımda TTL Aşıldı</translation>
+    </message>
+    <message>
+        <source>Fragment Reassembly Time Exceeded</source>
+        <translation>Parça Birleştirme Süresi Aşıldı</translation>
+    </message>
+    <message>
+        <source>Parameter Problem</source>
+        <translation>Parametre Sorunu</translation>
+    </message>
+    <message>
+        <source>Pointer Indicates the Error</source>
+        <translation>İşaretçi Hatayı Gösteriyor</translation>
+    </message>
+    <message>
+        <source>Missing a Required Option</source>
+        <translation>Gerekli Seçenek Eksik</translation>
+    </message>
+    <message>
+        <source>Bad Length</source>
+        <translation>Hatalı Uzunluk</translation>
+    </message>
+    <message>
+        <source>Timestamp Request</source>
+        <translation>Zaman Damgası İsteği</translation>
+    </message>
+    <message>
+        <source>Timestamp Reply</source>
+        <translation>Zaman Damgası Yanıtı</translation>
+    </message>
+    <message>
+        <source>No Route</source>
+        <translation>Yol Yok</translation>
+    </message>
+    <message>
+        <source>Address Unreachable</source>
+        <translation>Adres Ulaşılamıyor</translation>
+    </message>
+    <message>
+        <source>Packet Too Big</source>
+        <translation>Paket Çok Büyük</translation>
+    </message>
+    <message>
+        <source>Hop Limit Exceeded in Transit</source>
+        <translation>Aktarımda Atlama Sınırı Aşıldı</translation>
+    </message>
+    <message>
+        <source>Erroneous Header Field</source>
+        <translation>Hatalı Başlık Alanı</translation>
+    </message>
+    <message>
+        <source>Unrecognized Next Header</source>
+        <translation>Tanınmayan Sonraki Başlık</translation>
+    </message>
+    <message>
+        <source>Unrecognized IPv6 Option</source>
+        <translation>Tanınmayan IPv6 Seçeneği</translation>
+    </message>
+    <message>
+        <source>Multicast Listener Query</source>
+        <translation>Çok Noktaya Yayın Dinleyici Sorgusu</translation>
+    </message>
+    <message>
+        <source>Multicast Listener Report</source>
+        <translation>Çok Noktaya Yayın Dinleyici Raporu</translation>
+    </message>
+    <message>
+        <source>Multicast Listener Done</source>
+        <translation>Çok Noktaya Yayın Dinleyici Bitti</translation>
+    </message>
+    <message>
+        <source>Neighbor Solicitation</source>
+        <translation>Komşu Talebi</translation>
+    </message>
+    <message>
+        <source>Neighbor Advertisement</source>
+        <translation>Komşu Duyurusu</translation>
+    </message>
+    <message>
+        <source>Multicast Listener Report v2</source>
+        <translation>Çok Noktaya Yayın Dinleyici Raporu v2</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Özel</translation>
+    </message>
+</context>
+<context>
+    <name>IfacePage</name>
+    <message>
+        <source>Global</source>
+        <translation>Global</translation>
+    </message>
+    <message>
+        <source>Hot Keys</source>
+        <translation>Kısayollar</translation>
+    </message>
+    <message>
+        <source>ZeroWall</source>
+        <translation>Fort</translation>
+    </message>
+    <message>
+        <source>Tray</source>
+        <translation>Tepsi</translation>
+    </message>
+    <message>
+        <source>Action Confirmations</source>
+        <translation>İşlem Onayları</translation>
+    </message>
+    <message>
+        <source>Use System Regional Settings</source>
+        <translation>Sistem Bölgesel Ayarlarını Kullan</translation>
+    </message>
+    <message>
+        <source>Language:</source>
+        <translation>Dil:</translation>
+    </message>
+    <message>
+        <source>Theme:</source>
+        <translation>Tema:</translation>
+    </message>
+    <message>
+        <source>Style Sheet:</source>
+        <translation>Stil Sayfası:</translation>
+    </message>
+    <message>
+        <source>Select File</source>
+        <translation>Dosya Seç</translation>
+    </message>
+    <message>
+        <source>Font:</source>
+        <translation>Yazı Tipi:</translation>
+    </message>
+    <message>
+        <source>Icon Size in Lists:</source>
+        <translation>Listelerdeki Simge Boyutu:</translation>
+    </message>
+    <message>
+        <source>Hide the windows from screenshots and screen recordings</source>
+        <translation>Pencereleri ekran görüntülerinden ve ekran kayıtlarından gizle</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>Etkin</translation>
+    </message>
+    <message>
+        <source>Hot Key:</source>
+        <translation>Kısayol Tuşu:</translation>
+    </message>
+    <message>
+        <source>Shortcut:</source>
+        <translation>Kısayol:</translation>
+    </message>
+    <message>
+        <source>Show Splash screen on startup</source>
+        <translation>Başlangıçta Açılış Ekranını Göster</translation>
+    </message>
+    <message>
+        <source>Auto-focus Alert Window</source>
+        <translation>Uyarı Penceresine Otomatik Odaklan</translation>
+    </message>
+    <message>
+        <source>Clear the alert marks, when the Programs window is closed</source>
+        <translation>Programlar penceresi kapatıldığında uyarı işaretlerini temizle</translation>
+    </message>
+    <message>
+        <source>Like turning off Auto-Show Alert Window for New Programs, but quick to switch back</source>
+        <translation>Yeni programlar için uyarı penceresinin otomatik gösterilmesini kapatmak gibi, ama hızlıca geri açılabilir</translation>
+    </message>
+    <message>
+        <source>Show Icon</source>
+        <translation>Simgeyi Göster</translation>
+    </message>
+    <message>
+        <source>Animate Alert Icon</source>
+        <translation>Uyarı Simgesini Canlandır</translation>
+    </message>
+    <message>
+        <source>Maximum count of Groups in menu:</source>
+        <translation>Menüdeki Maksimum Grup Sayısı:</translation>
+    </message>
+    <message>
+        <source>Event:</source>
+        <translation>Etkinlik:</translation>
+    </message>
+    <message>
+        <source>Action:</source>
+        <translation>Eylem:</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Çıkış</translation>
+    </message>
+    <message>
+        <source>System</source>
+        <translation>Sistem</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Aydınlık</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Karanlık</translation>
+    </message>
+    <message>
+        <source>Block Traffic:</source>
+        <translation>Trafiği Engelle: </translation>
+    </message>
+    <message>
+        <source>Filter Mode:</source>
+        <translation>Filtreleme Modu: </translation>
+    </message>
+    <message>
+        <source>Single Click</source>
+        <translation>Tek Tıklama</translation>
+    </message>
+    <message>
+        <source>Ctrl + Single Click</source>
+        <translation>Ctrl + Tek Tıklama</translation>
+    </message>
+    <message>
+        <source>Alt + Single Click</source>
+        <translation>Alt + Tek Tıklama</translation>
+    </message>
+    <message>
+        <source>Double Click</source>
+        <translation>Çift Tıklama</translation>
+    </message>
+    <message>
+        <source>Middle Click</source>
+        <translation>Orta Tıklama</translation>
+    </message>
+    <message>
+        <source>Right Click</source>
+        <translation>Sağ Tıklama</translation>
+    </message>
+    <message>
+        <source>Show ZeroWall</source>
+        <translation>Fort&apos;u Göster</translation>
+    </message>
+    <message>
+        <source>Show Programs</source>
+        <translation>Programları Göster</translation>
+    </message>
+    <message>
+        <source>Show Programs Or Alert Window</source>
+        <translation>Programları veya Uyarı Penceresini Göster</translation>
+    </message>
+    <message>
+        <source>Show Options</source>
+        <translation>Ayarları Göster</translation>
+    </message>
+    <message>
+        <source>Show/Hide Traffic Graph</source>
+        <translation>Trafik Tablosunu Göster/Gizle</translation>
+    </message>
+    <message>
+        <source>Show Activity</source>
+        <translation>Etkinliği Göster</translation>
+    </message>
+    <message>
+        <source>Switch Filter Enabled</source>
+        <translation>Filtrelemeyi Etkinleştir</translation>
+    </message>
+    <message>
+        <source>Show Block Traffic Menu</source>
+        <translation>Trafik Engelleme Menüsünü Göster</translation>
+    </message>
+    <message>
+        <source>Show Filter Mode Menu</source>
+        <translation>Filtreleme Modu Menüsünü Göster </translation>
+    </message>
+    <message>
+        <source>Show Tray Menu</source>
+        <translation>Tepsi Menüsünü Göster</translation>
+    </message>
+    <message>
+        <source>Ignore</source>
+        <translation>Yok Say </translation>
+    </message>
+    <message>
+        <source>Style Sheets (*.qss);;All files (*.*)</source>
+        <translation>Stil Sayfaları (*.qss);;Tüm dosyalar (*.*)</translation>
+    </message>
+    <message>
+        <source>Exclude from screen capture</source>
+        <translation>Ekran Görüntüsünden Hariç Tut</translation>
+    </message>
+    <message>
+        <source>Show Alert Icon</source>
+        <translation>Uyarı Simgesini Göster </translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>Programlar</translation>
+    </message>
+    <message>
+        <source>Show the current state in the windows&apos; icons</source>
+        <translation>Mevcut Durumu Pencere Simgelerinde Göster</translation>
+    </message>
+    <message>
+        <source>Fort&apos;s windows&apos; icons follow the tray icon&apos;s state (Filter Mode, alerts)</source>
+        <translation>Fort pencerelerinin simgeleri tepsi simgesinin durumunu izler (Filtreleme Modu, uyarılar)</translation>
+    </message>
+    <message>
+        <source>Use System Notifications for New Programs</source>
+        <translation>Yeni Programlar İçin Sistem Bildirimlerini Kullan</translation>
+    </message>
+    <message>
+        <source>Auto-Show Alert Window for New Programs</source>
+        <translation>Yeni Programlar İçin Otomatik Bildirim Penceresi Göster</translation>
+    </message>
+    <message>
+        <source>Alert Modes</source>
+        <translation>Uyarı Modları</translation>
+    </message>
+    <message>
+        <source>Alert Window is Always on top</source>
+        <translation>Uyarı Penceresi Her Zaman En Üstte</translation>
+    </message>
+    <message>
+        <source>Operations from Tray Menu</source>
+        <translation>Tepsi Menüsündeki İşlemler</translation>
+    </message>
+    <message>
+        <source>Sound Alert</source>
+        <translation>Sesli Uyarı </translation>
+    </message>
+    <message>
+        <source>Style:</source>
+        <translation>Stil:</translation>
+    </message>
+    <message>
+        <source>Auto-Clear alerts on window close</source>
+        <translation>Pencere Kapatıldığında Uyarıları Otomatik Olarak Temizle</translation>
+    </message>
+    <message>
+        <source>Snooze Alerts</source>
+        <translation>Uyarıları Ertele</translation>
+    </message>
+    <message>
+        <source>Show Traffic</source>
+        <translation>Trafiği Göster</translation>
+    </message>
+    <message>
+        <source>Show Connections</source>
+        <translation>Bağlantıları Göster</translation>
+    </message>
+    <message>
+        <source>Switch Snooze Alerts</source>
+        <translation>Uyarıları Erteleme Seçeneğini Aç/Kapat</translation>
+    </message>
+    <message>
+        <source>Auto-Show Window</source>
+        <translation>Pencereyi Otomatik Göster</translation>
+    </message>
+    <message>
+        <source>Auto-Show Window, when Tray Icon is hidden</source>
+        <translation>Tepsi Simgesi Gizlendiğinde Pencereyi Otomatik Olarak Göster </translation>
+    </message>
+    <message>
+        <source>Auto-focus the alert window, when it&apos;s shown</source>
+        <translation>Uyarı Penceresi, Gösterildiğinde Otomatik Odaklanır &apos;</translation>
+    </message>
+    <message>
+        <source>Switch Window visibility</source>
+        <translation>Pencere Görünürlüğünü Değiştir </translation>
+    </message>
+</context>
+<context>
+    <name>InstallationButton</name>
+    <message>
+        <source>Installation</source>
+        <translation>Kurulum</translation>
+    </message>
+</context>
+<context>
+    <name>InstallationWindow</name>
+    <message>
+        <source>Driver</source>
+        <translation>Sürücü</translation>
+    </message>
+    <message>
+        <source>Reinstall</source>
+        <translation>Yeniden Yükle</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Kaldır</translation>
+    </message>
+    <message>
+        <source>Are you sure to reinstall the Driver?</source>
+        <translation>Sürücüyü yeniden yüklemek istediğinden emin misin?</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the Driver?</source>
+        <translation>Sürücüyü kaldırmak istediğinden emin misin?</translation>
+    </message>
+    <message>
+        <source>Portable</source>
+        <translation>Taşınabilir</translation>
+    </message>
+    <message>
+        <source>Uninstall</source>
+        <translation>Kaldır</translation>
+    </message>
+    <message>
+        <source>Are you sure to uninstall the ZeroWall?</source>
+        <translation>ZeroWall&apos;u kaldırmak istediğinden emin misin?</translation>
+    </message>
+    <message>
+        <source>Windows Service</source>
+        <translation>Windows Hizmeti</translation>
+    </message>
+    <message>
+        <source>Install</source>
+        <translation>Yükle</translation>
+    </message>
+    <message>
+        <source>Run ZeroWall as a Service in background</source>
+        <translation>ZeroWall&apos;u Arka Planda Bir Hizmet Olarak Çalıştır</translation>
+    </message>
+    <message>
+        <source>Installation</source>
+        <translation>Kurulum</translation>
+    </message>
+    <message>
+        <source>Driver Installed</source>
+        <translation>Sürücü Yüklendi</translation>
+    </message>
+    <message>
+        <source>Driver Not Installed</source>
+        <translation>Sürücü Yüklenmedi</translation>
+    </message>
+    <message>
+        <source>Service Installed</source>
+        <translation>Hizmet Yüklendi</translation>
+    </message>
+    <message>
+        <source>Service Not Installed</source>
+        <translation>Hizmet Yüklenmedi</translation>
+    </message>
+    <message>
+        <source>Are you sure to install the Service?</source>
+        <translation>Servisi yüklemek istediğinden emin misin?</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the Service?</source>
+        <translation>Servisi kaldırmak istediğinden emin misin?</translation>
+    </message>
+    <message>
+        <source>Windows Service installation changed.</source>
+        <translation>Windows Hizmeti Kurulumu Değiştirildi.</translation>
+    </message>
+    <message>
+        <source>Integration</source>
+        <translation>Bütünleştir</translation>
+    </message>
+    <message>
+        <source>Windows Explorer integration</source>
+        <translation>Windows Explorer Entegrasyonu</translation>
+    </message>
+    <message>
+        <source>Control Panel: Sounds integration</source>
+        <translation>Kontrol Paneli: Ses Entegrasyonu</translation>
+    </message>
+    <message>
+        <source>Auto-run:</source>
+        <translation>Otomatik Başlat:</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>Devre Dışı</translation>
+    </message>
+    <message>
+        <source>For current user</source>
+        <translation>Geçerli Kullanıcı İçin </translation>
+    </message>
+    <message>
+        <source>For all users</source>
+        <translation>Tüm Kullanıcılar İçin</translation>
+    </message>
+    <message>
+        <source>Portable Installed</source>
+        <translation>Taşınabilir Kuruldu</translation>
+    </message>
+</context>
+<context>
+    <name>IpRange</name>
+    <message>
+        <source>Bad format</source>
+        <translation>Geçersiz Format </translation>
+    </message>
+    <message>
+        <source>Bad mask</source>
+        <translation>Geçersiz Maske </translation>
+    </message>
+    <message>
+        <source>Bad IP address</source>
+        <translation>Geçersiz IP Adresi </translation>
+    </message>
+    <message>
+        <source>Bad second IP address</source>
+        <translation>Geçersiz ikinci IP adresi</translation>
+    </message>
+    <message>
+        <source>Bad range</source>
+        <translation>Geçersiz Aralık</translation>
+    </message>
+</context>
+<context>
+    <name>LabelColor</name>
+    <message>
+        <source>Select color for %1</source>
+        <translation>%1 İçin Renk Seç </translation>
+    </message>
+    <message>
+        <source>Select dark color for %1</source>
+        <translation>%1 İçin Koyu Renk Seç </translation>
+    </message>
+</context>
+<context>
+    <name>MainMenuBar</name>
+    <message>
+        <source>File</source>
+        <translation>Dosya</translation>
+    </message>
+    <message>
+        <source>Tools</source>
+        <translation>Araçlar</translation>
+    </message>
+    <message>
+        <source>Review Alerts</source>
+        <translation>Uyarıları İncele</translation>
+    </message>
+    <message>
+        <source>Installation</source>
+        <translation>Kurulum</translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation>Pencere</translation>
+    </message>
+    <message>
+        <source>Backup</source>
+        <translation>Yedekle</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Dışa Aktar</translation>
+    </message>
+    <message>
+        <source>Import</source>
+        <translation>İçe Aktar</translation>
+    </message>
+    <message>
+        <source>Import new programs</source>
+        <translation>Yeni Programları İçe Aktar </translation>
+    </message>
+    <message>
+        <source>Reset Layout</source>
+        <translation>Düzeni Sıfırla</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Yardım</translation>
+    </message>
+    <message>
+        <source>Check for Updates</source>
+        <translation>Güncellemeleri Kontrol Et</translation>
+    </message>
+    <message>
+        <source>About</source>
+        <translation>Hakkında</translation>
+    </message>
+</context>
+<context>
+    <name>MainWindow</name>
+    <message>
+        <source>No Password</source>
+        <translation>Parola yok</translation>
+    </message>
+    <message>
+        <source>Open a panel from the tool bar&apos;s menus.
+Or move a window here by its menu&apos;s &quot;Dock to ZeroWall&quot; item.</source>
+        <translation>Araç çubuğunun menülerinden bir panel açın.
+Veya bir pencereyi menüsündeki &quot;Fort&apos;a Yerleştir&quot; öğesiyle buraya taşıyın.</translation>
+    </message>
+    <message>
+        <source>Lock</source>
+        <translation>Kilitle</translation>
+    </message>
+    <message>
+        <source>Unlock</source>
+        <translation>Kilidi Aç</translation>
+    </message>
+</context>
+<context>
+    <name>MenuButton</name>
+    <message>
+        <source>Menu</source>
+        <translation>Menü</translation>
+    </message>
+</context>
+<context>
+    <name>OptMainPage</name>
+    <message>
+        <source>Options</source>
+        <translation>Ayarlar</translation>
+    </message>
+    <message>
+        <source>IP Addresses</source>
+        <translation>IP Adresleri</translation>
+    </message>
+    <message>
+        <source>DNS</source>
+        <translation>DNS</translation>
+    </message>
+    <message>
+        <source>Statistics</source>
+        <translation>İstatistikler</translation>
+    </message>
+    <message>
+        <source>Schedule</source>
+        <translation>Zamanlama</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Tamam</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Uygula</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>İptal Et</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Varsayılan</translation>
+    </message>
+    <message>
+        <source>Reset to default all options</source>
+        <translation>Tüm Ayarları Varsayılan Ayarlara Sıfırla </translation>
+    </message>
+    <message>
+        <source>Reset to default current tab</source>
+        <translation>Geçerli Sekmeyi Varsayılan Ayarlara Sıfırla</translation>
+    </message>
+    <message>
+        <source>Interface</source>
+        <translation>Arayüz</translation>
+    </message>
+</context>
+<context>
+    <name>OptionsButton</name>
+    <message>
+        <source>Options</source>
+        <translation>Ayarlar</translation>
+    </message>
+</context>
+<context>
+    <name>OptionsController</name>
+    <message>
+        <source>Cannot save the options</source>
+        <translation>Ayarlar Kaydedilemiyor</translation>
+    </message>
+</context>
+<context>
+    <name>OptionsPage</name>
+    <message>
+        <source>Traffic</source>
+        <translation>Trafik</translation>
+    </message>
+    <message>
+        <source>Filter Enabled</source>
+        <translation>Filtreleme Etkin</translation>
+    </message>
+    <message>
+        <source>Block the traffic of programs in a disabled Group</source>
+        <translation>Devre dışı bir Gruptaki programların trafiğini engelle</translation>
+    </message>
+    <message>
+        <source>Filter Off duration:</source>
+        <translation>Filtre Kapalı Süresi:</translation>
+    </message>
+    <message>
+        <source>How long the filter stays disabled, then it is enabled again (Disabled: no limit)</source>
+        <translation>Filtrenin ne kadar süre devre dışı kalacağı, sonra tekrar etkinleştirilir (Devre Dışı: sınırsız)</translation>
+    </message>
+    <message>
+        <source>Auto-learn duration:</source>
+        <translation>Otomatik Öğrenme Süresi:</translation>
+    </message>
+    <message>
+        <source>How long the Auto-Learn Filter Mode lasts, then it switches to &quot;Ask to Connect&quot; (Disabled: no limit)</source>
+        <translation>Otomatik Öğren Filtreleme Modunun ne kadar süreceği, sonra &quot;Bağlantı Kurmayı İste&quot; moduna geçer (Devre Dışı: sınırsız)</translation>
+    </message>
+    <message>
+        <source>Ask to Connect timeout:</source>
+        <translation>Bağlantı Kurmayı İste Zaman Aşımı:</translation>
+    </message>
+    <message>
+        <source>How long a connection waits for your decision, then it is blocked</source>
+        <translation>Bir bağlantının kararınızı ne kadar bekleyeceği, sonra engellenir</translation>
+    </message>
+    <message>
+        <source>Keep the boot-time filter, so the traffic is blocked before the firewall starts and while it is stopped</source>
+        <translation>Önyükleme filtresini koru; böylece trafik güvenlik duvarı başlamadan önce ve durdurulmuşken engellenir</translation>
+    </message>
+    <message>
+        <source>Don&apos;t answer the incoming connection attempts to the closed ports</source>
+        <translation>Kapalı portlara gelen bağlantı denemelerini yanıtlama</translation>
+    </message>
+    <message>
+        <source>Don&apos;t allow to stop or pause the Service</source>
+        <translation>Hizmeti durdurmaya veya duraklatmaya izin verme</translation>
+    </message>
+    <message>
+        <source>Reject the control commands from the command line</source>
+        <translation>Komut satırından gelen denetim komutlarını reddet</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>Parola:</translation>
+    </message>
+    <message>
+        <source>Add unknown programs which try to connect to the alerted ones</source>
+        <translation>Bağlanmaya çalışan bilinmeyen programları uyarı verilenlere ekle</translation>
+    </message>
+    <message>
+        <source>Remove learnt programs on Auto-Learn Off</source>
+        <translation>Otomatik Öğrenme Kapalıyken Öğrenilen Programları Kaldır</translation>
+    </message>
+    <message>
+        <source>Delete the alerted programs, when the Auto-Learn Filter Mode is left</source>
+        <translation>Otomatik Öğren Filtreleme Modundan çıkıldığında uyarı verilen programları sil</translation>
+    </message>
+    <message>
+        <source>Don&apos;t delete the programs of the drives which are not mounted now</source>
+        <translation>Şu anda bağlı olmayan sürücülerin programlarını silme</translation>
+    </message>
+    <message>
+        <source>Write the driver&apos;s configuration changes to the System event log</source>
+        <translation>Sürücünün yapılandırma değişikliklerini Sistem olay günlüğüne yaz</translation>
+    </message>
+    <message>
+        <source>10 seconds</source>
+        <translation>10 saniye</translation>
+    </message>
+    <message>
+        <source>30 seconds</source>
+        <translation>30 saniye</translation>
+    </message>
+    <message>
+        <source>Lock the password (unlocked till &quot;%1&quot;)</source>
+        <translation>Parolayı Kilitle (&quot;%1&quot; Tarihine Kadar Açık)</translation>
+    </message>
+    <message>
+        <source>Installed</source>
+        <translation>Yüklü</translation>
+    </message>
+    <message>
+        <source>Not Installed</source>
+        <translation>Yüklü Değil</translation>
+    </message>
+    <message>
+        <source>Logs</source>
+        <translation>Günlükler</translation>
+    </message>
+    <message>
+        <source>Log debug messages</source>
+        <translation>Hata Ayıklama Mesajlarını Günlüğe Kaydet </translation>
+    </message>
+    <message>
+        <source>Show log messages in console</source>
+        <translation>Konsolda Günlük Mesajlarını Göster </translation>
+    </message>
+    <message>
+        <source>Filter Mode:</source>
+        <translation>Filtreleme Modu: </translation>
+    </message>
+    <message>
+        <source>Self Protection</source>
+        <translation>Kendi Kendini Koruma</translation>
+    </message>
+    <message>
+        <source>Disable Service controls</source>
+        <translation>Hizmet Kontrollerini Devre Dışı Bırak</translation>
+    </message>
+    <message>
+        <source>Check password on Uninstall</source>
+        <translation>Kaldırma İşleminde Parolayı Kontrol Et</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>Programlar</translation>
+    </message>
+    <message>
+        <source>Block traffic when ZeroWall is not running</source>
+        <translation>ZeroWall Çalışmadığında Trafiği Engelle </translation>
+    </message>
+    <message>
+        <source>Collect New Programs</source>
+        <translation>Yeni Programları Topla</translation>
+    </message>
+    <message>
+        <source>Purge Obsolete only on mounted drives</source>
+        <translation>Yalnızca Takılı Sürücülerde Eski Dosyaları Temizle</translation>
+    </message>
+    <message>
+        <source>Block Traffic:</source>
+        <translation>Trafiği Engelle: </translation>
+    </message>
+    <message>
+        <source>Auto Update</source>
+        <translation>Otomatik Güncelle</translation>
+    </message>
+    <message>
+        <source>Keep current version</source>
+        <translation>Mevcut Sürümü Sakla</translation>
+    </message>
+    <message>
+        <source>Auto-download new version</source>
+        <translation>Yeni Sürümü Otomatik Olarak İndir </translation>
+    </message>
+    <message>
+        <source>Auto-install after download</source>
+        <translation>İndirdikten Sonra Otomatik Olarak Kur </translation>
+    </message>
+    <message>
+        <source>Stealth mode (Prevent port scanning)</source>
+        <translation>Gizlilik Modu (Port Taramasını Önle)</translation>
+    </message>
+    <message>
+        <source>Block traffic for disabled Groups</source>
+        <translation>Devre dışı Gruplar için trafiği engelle</translation>
+    </message>
+    <message>
+        <source>Speed Limiter Enabled</source>
+        <translation>Hız Sınırlayıcı Etkin</translation>
+    </message>
+    <message>
+        <source>Disable command line management</source>
+        <translation>Komut Satırı Yönetimini Devre Dışı Bırak </translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Özel</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>Devre Dışı</translation>
+    </message>
+    <message>
+        <source>20 seconds</source>
+        <translation>20 Saniye</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 Dakika</translation>
+    </message>
+    <message>
+        <source>2 minutes</source>
+        <translation>2 Dakika</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 Dakika</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 Dakika</translation>
+    </message>
+    <message>
+        <source> second(s)</source>
+        <translation> Saniye</translation>
+    </message>
+    <message>
+        <source>Trace Driver Events</source>
+        <translation>Sürücü Olaylarını İzle </translation>
+    </message>
+    <message>
+        <source>Don&apos;t delete the last downloaded installer after installation</source>
+        <translation>&apos; Kurulumdan Sonra En Son İndirilen Yükleyiciyi Sakla </translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 Saat</translation>
+    </message>
+    <message>
+        <source>1 day</source>
+        <translation>1 Gün</translation>
+    </message>
+</context>
+<context>
+    <name>OptionsWindow</name>
+    <message>
+        <source>Options</source>
+        <translation>Ayarlar</translation>
+    </message>
+</context>
+<context>
+    <name>PanelDock</name>
+    <message>
+        <source>Close</source>
+        <translation>Kapat</translation>
+    </message>
+</context>
+<context>
+    <name>PasswordDialog</name>
+    <message>
+        <source>Please enter the password:</source>
+        <translation>Lütfen Parolayı Gir:</translation>
+    </message>
+    <message>
+        <source>Unlock till:</source>
+        <translation>Kilidin Açık Kalacağı Süre:</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Tamam</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>İptal Et</translation>
+    </message>
+    <message>
+        <source>Password input</source>
+        <translation>Parola Girişi</translation>
+    </message>
+</context>
+<context>
+    <name>PortRange</name>
+    <message>
+        <source>Bad format</source>
+        <translation>Geçersiz Format </translation>
+    </message>
+    <message>
+        <source>Bad range</source>
+        <translation>Geçersiz Aralık </translation>
+    </message>
+    <message>
+        <source>Bad Port</source>
+        <translation>Geçersiz Port</translation>
+    </message>
+</context>
+<context>
+    <name>ProfileRange</name>
+    <message>
+        <source>Public</source>
+        <translation>Genel</translation>
+    </message>
+    <message>
+        <source>Private</source>
+        <translation>Özel</translation>
+    </message>
+    <message>
+        <source>Domain</source>
+        <translation>Etki Alanı</translation>
+    </message>
+</context>
+<context>
+    <name>ProgGeneralPage</name>
+    <message>
+        <source>Wildcard Paths:</source>
+        <translation>Joker Karakter Yolları:</translation>
+    </message>
+    <message>
+        <source>File Path:</source>
+        <translation>Dosya Yolu: </translation>
+    </message>
+    <message>
+        <source>Select File</source>
+        <translation>Dosya Seç</translation>
+    </message>
+    <message>
+        <source>Switch Wildcard</source>
+        <translation>Joker Değiştir</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>Ad:</translation>
+    </message>
+    <message>
+        <source>Get Program Name</source>
+        <translation>Program Adını Al</translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation>Notlar</translation>
+    </message>
+    <message>
+        <source>Set Icon</source>
+        <translation>Simgeyi Ayarla</translation>
+    </message>
+    <message>
+        <source>Delete Icon</source>
+        <translation>Simgeyi Sil</translation>
+    </message>
+    <message>
+        <source>Rules inheritance:</source>
+        <translation>Kuralların Devralınması:</translation>
+    </message>
+    <message>
+        <source>Ask to Connect: pause the connection till the user&apos;s decision</source>
+        <translation>Bağlantı Kurmayı İste: kullanıcı karar verene kadar bağlantıyı duraklat</translation>
+    </message>
+    <message>
+        <source>Kill Process</source>
+        <translation>İşlemi Sonlandır</translation>
+    </message>
+    <message>
+        <source>Schedule</source>
+        <translation>Zamanla</translation>
+    </message>
+    <message>
+        <source>Allow and Save</source>
+        <translation>İzin Ver ve Kaydet</translation>
+    </message>
+    <message>
+        <source>Block and Save</source>
+        <translation>Engelle ve Kaydet</translation>
+    </message>
+    <message>
+        <source>Remove Later</source>
+        <translation>Daha Sonra Kaldır</translation>
+    </message>
+    <message>
+        <source># Examples:</source>
+        <translation># Örnekler:</translation>
+    </message>
+    <message>
+        <source># All programs in the sub-path:</source>
+        <translation># Alt Yoldaki Tüm Programlar:</translation>
+    </message>
+    <message>
+        <source># Name wildcard:</source>
+        <translation># Joker Adı:</translation>
+    </message>
+    <message>
+        <source># Environment Variable:</source>
+        <translation># Ortam Değişkeni:</translation>
+    </message>
+    <message>
+        <source>Propagate to all child processes</source>
+        <translation>Tüm Alt Süreçlere Yay</translation>
+    </message>
+    <message>
+        <source>Propagate to designated child processes</source>
+        <translation>Belirlenmiş Alt İşlemlere Yay</translation>
+    </message>
+    <message>
+        <source>Receive from the parent process</source>
+        <translation>Üst İşlemden Al</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Kaldır</translation>
+    </message>
+    <message>
+        <source>In:</source>
+        <translation>Giriş:</translation>
+    </message>
+    <message>
+        <source>At:</source>
+        <translation>Tarih:</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Özel</translation>
+    </message>
+    <message>
+        <source>1 second</source>
+        <translation>1 Saniye</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 Dakika</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 Dakika</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 Dakika</translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation>30 Dakika</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 Saat</translation>
+    </message>
+    <message>
+        <source>3 hours</source>
+        <translation>3 Saat</translation>
+    </message>
+    <message>
+        <source>6 hours</source>
+        <translation>6 Saat</translation>
+    </message>
+    <message>
+        <source>12 hours</source>
+        <translation>12 Saat</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>Gün</translation>
+    </message>
+    <message>
+        <source>Week</source>
+        <translation>Hafta</translation>
+    </message>
+    <message>
+        <source>Month</source>
+        <translation>Ay</translation>
+    </message>
+    <message>
+        <source> minute(s)</source>
+        <translation> Dakika</translation>
+    </message>
+    <message>
+        <source>%1 minute(s)</source>
+        <translation>%1 Dakika</translation>
+    </message>
+    <message>
+        <source>Programs (*.exe);;All files (*.*)</source>
+        <translation>Programlar (*.exe);;Tüm dosyalar (*.*)</translation>
+    </message>
+    <message>
+        <source>Icon for program</source>
+        <translation>Program Simgesi </translation>
+    </message>
+    <message>
+        <source>Icons (*.ico; *.png; *.exe)</source>
+        <translation>Simgeler (*.ico; *.png; *.exe)</translation>
+    </message>
+    <message>
+        <source>Allow Temporarily</source>
+        <translation>Geçici Olarak İzin Ver</translation>
+    </message>
+    <message>
+        <source>Block Temporarily</source>
+        <translation>Geçici Olarak Engelle</translation>
+    </message>
+</context>
+<context>
+    <name>ProgMainPage</name>
+    <message>
+        <source>General</source>
+        <translation>Genel</translation>
+    </message>
+    <message>
+        <source>Network Filters</source>
+        <translation>Ağ Filtreleri</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <translation>Diğer</translation>
+    </message>
+    <message>
+        <source>Paused Connections</source>
+        <translation>Duraklatılan Bağlantılar</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>Bağlantılar</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Hizmet</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Tamam</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>İptal Et</translation>
+    </message>
+    <message>
+        <source>Rules</source>
+        <translation>Kurallar</translation>
+    </message>
+</context>
+<context>
+    <name>ProgMorePage</name>
+    <message>
+        <source>Kill child processes</source>
+        <translation>Alt Süreçleri Sonlandır</translation>
+    </message>
+    <message>
+        <source>Stop the program from starting new child processes (restart the program after changing this option)</source>
+        <translation>Programın yeni alt süreçler başlatmasını engelle (bu seçeneği değiştirdikten sonra programı yeniden başlatın)</translation>
+    </message>
+    <message>
+        <source>Parked</source>
+        <translation>Beklemede</translation>
+    </message>
+    <message>
+        <source>Don&apos;t purge as obsolete</source>
+        <translation>&apos; Eskimiş Olanlar Silinmesin</translation>
+    </message>
+    <message>
+        <source>Collect allowed connections</source>
+        <translation>İzin Verilen Bağlantıları Topla</translation>
+    </message>
+    <message>
+        <source>Collect blocked connections</source>
+        <translation>Engellenen Bağlantıları Topla</translation>
+    </message>
+    <message>
+        <source>Collect Traffic Statistics</source>
+        <translation>Trafik İstatistiklerini Topla </translation>
+    </message>
+</context>
+<context>
+    <name>ProgNetworkPage</name>
+    <message>
+        <source>Block:</source>
+        <translation>Engelle:</translation>
+    </message>
+    <message>
+        <source>In</source>
+        <translation>Gelen</translation>
+    </message>
+    <message>
+        <source>Block Inbound Connections</source>
+        <translation>Gelen Bağlantıları Engelle</translation>
+    </message>
+    <message>
+        <source>Out</source>
+        <translation>Giden</translation>
+    </message>
+    <message>
+        <source>Block Outbound Connections</source>
+        <translation>Giden Bağlantıları Engelle</translation>
+    </message>
+    <message>
+        <source>Internet</source>
+        <translation>İnternet</translation>
+    </message>
+    <message>
+        <source>Block Internet Traffic</source>
+        <translation>İnternet Trafiğini Engelle </translation>
+    </message>
+    <message>
+        <source>Download:</source>
+        <translation>İndir:</translation>
+    </message>
+    <message>
+        <source>Upload:</source>
+        <translation>Yükle:</translation>
+    </message>
+    <message>
+        <source>No Limit</source>
+        <translation>Sınır Yok</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>Filtre Ekle</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Kaldır</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>Düzenle</translation>
+    </message>
+    <message>
+        <source>Move Up</source>
+        <translation>Yukarıya Taşı</translation>
+    </message>
+    <message>
+        <source>Move Down</source>
+        <translation>Aşağıya Taşı</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramAlertWindow</name>
+    <message>
+        <source>Alert Program</source>
+        <translation>Program Uyarısı</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramEditController</name>
+    <message>
+        <source>Attention: This option is very dangerous!!!
+
+Be careful when killing a system services or other important programs!
+It can cause a Windows malfunction or totally unusable.</source>
+        <translation>Dikkat: Bu seçenek çok tehlikelidir!!!
+
+Sistem hizmetlerini veya diğer önemli programları sonlandırırken dikkatli ol! Bu, Windows&apos;un düzgün çalışmamasına veya tamamen kullanılamaz hale gelmesine neden olabilir.</translation>
+    </message>
+    <message>
+        <source>Attention: This option only affects new processes!
+
+Please restart the running program to take effect of this option.</source>
+        <translation>Dikkat: Bu seçenek yalnızca yeni süreçleri etkiler!
+
+Bu seçeneğin geçerli olması için lütfen çalışan programı yeniden başlat.</translation>
+    </message>
+    <message>
+        <source>Failed to save the program!
+Please check other program with the same path.</source>
+        <translation>Program kaydedilemedi! 
+Lütfen aynı yolu kullanan başka bir programı dene.</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramEditDialog</name>
+    <message>
+        <source>Edit Wildcard</source>
+        <translation>Jokeri Düzenle</translation>
+    </message>
+    <message>
+        <source>Edit Program</source>
+        <translation>Programı Düzenle</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramsController</name>
+    <message>
+        <source>App Configuration Error</source>
+        <translation>Uygulama Yapılandırma Hatası</translation>
+    </message>
+    <message>
+        <source>Cannot update program&apos;s state</source>
+        <translation>&apos; Programın Durumu Güncellenemiyor</translation>
+    </message>
+    <message>
+        <source>Cannot delete program</source>
+        <translation>Program Silinemiyor</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Düzenle</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Ekle</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Kaldır</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>Programlar</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected program(s)?</source>
+        <translation>Seçili programları kaldırmak istediğinden emin misin?</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove all non-existent programs?</source>
+        <translation>Var olmayan tüm programları kaldırmak istediğinden emin misin?</translation>
+    </message>
+    <message>
+        <source>Purge Obsolete</source>
+        <translation>Eski Öğeleri Temizle</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Ara</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>Bul</translation>
+    </message>
+    <message>
+        <source>Kill Process</source>
+        <translation>İşlemi Sonlandır</translation>
+    </message>
+    <message>
+        <source>Add Wildcard</source>
+        <translation>Joker Ekle</translation>
+    </message>
+    <message>
+        <source>Review Alerts</source>
+        <translation>Uyarıları İncele</translation>
+    </message>
+    <message>
+        <source>Filters</source>
+        <translation>Filtreler</translation>
+    </message>
+    <message>
+        <source>Clear Filters</source>
+        <translation>Filtreleri Temizle</translation>
+    </message>
+    <message>
+        <source>Wildcard Paths</source>
+        <translation>Joker Yolları</translation>
+    </message>
+    <message>
+        <source>Parked</source>
+        <translation>Beklemede</translation>
+    </message>
+    <message>
+        <source>Clear Alerts</source>
+        <translation>Uyarıları Temizle</translation>
+    </message>
+    <message>
+        <source>Are you sure to clear alerts?</source>
+        <translation>Uyarıları temizlemek istediğinden emin misin?</translation>
+    </message>
+    <message>
+        <source>Alerts</source>
+        <translation>Uyarılar</translation>
+    </message>
+    <message>
+        <source>Stretch last column</source>
+        <translation>Son Sütunu Uzat </translation>
+    </message>
+    <message>
+        <source>Remove Alerted Programs</source>
+        <translation>Uyarı Verilen Programları Kaldır</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove alerted programs?</source>
+        <translation>Uyarı verilen programları kaldırmak istediğinden emin misin?</translation>
+    </message>
+    <message>
+        <source>Copy Path</source>
+        <translation>Dosya Yolunu Kopyala</translation>
+    </message>
+    <message>
+        <source>Open Folder</source>
+        <translation>Klasörü Aç</translation>
+    </message>
+    <message>
+        <source>Timer</source>
+        <translation>Zamanlayıcı</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>Bağlantılar</translation>
+    </message>
+    <message>
+        <source>Obsolete</source>
+        <translation>Eski</translation>
+    </message>
+    <message>
+        <source>Filter by Groups</source>
+        <translation>Gruplara Göre Filtrele</translation>
+    </message>
+    <message>
+        <source>Disable</source>
+        <translation>Kapalı</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 Dakika</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 Dakika</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 Dakika</translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation>30 Dakika</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 Saat</translation>
+    </message>
+    <message>
+        <source>3 hours</source>
+        <translation>3 Saat</translation>
+    </message>
+    <message>
+        <source>6 hours</source>
+        <translation>6 Saat</translation>
+    </message>
+</context>
+<context>
+    <name>ProtoRange</name>
+    <message>
+        <source>Bad format</source>
+        <translation>Geçersiz Format</translation>
+    </message>
+    <message>
+        <source>Bad range</source>
+        <translation>Geçersiz Alan</translation>
+    </message>
+    <message>
+        <source>Bad Protocol</source>
+        <translation>Geçersiz Protokol</translation>
+    </message>
+</context>
+<context>
+    <name>ProtocolSelector</name>
+    <message>
+        <source>Custom</source>
+        <translation>Özel</translation>
+    </message>
+</context>
+<context>
+    <name>QuotaManager</name>
+    <message>
+        <source>Day traffic quota exceeded!</source>
+        <translation>Günlük Trafik Kotası Aşıldı!</translation>
+    </message>
+    <message>
+        <source>Month traffic quota exceeded!</source>
+        <translation>Aylık Trafik Kotası Aşıldı! </translation>
+    </message>
+</context>
+<context>
+    <name>RpcManager</name>
+    <message>
+        <source>Service isn&apos;t available.</source>
+        <translation>Hizmet Mevcut Değil: &apos;</translation>
+    </message>
+    <message>
+        <source>Service isn&apos;t responding.</source>
+        <translation>Hizmet Cevap Vermiyor: &apos;</translation>
+    </message>
+</context>
+<context>
+    <name>RuleEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>Ad:</translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation>Notlar</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>Etkin</translation>
+    </message>
+    <message>
+        <source>Show the Rule in the tray menu to switch it on and off</source>
+        <translation>Kuralı açıp kapatmak için tepsi menüsünde göster</translation>
+    </message>
+    <message>
+        <source>Ask to Connect: pause the connection till the user&apos;s decision</source>
+        <translation>Bağlantı Kurmayı İste: kullanıcı karar verene kadar bağlantıyı duraklat</translation>
+    </message>
+    <message>
+        <source>Exclusive</source>
+        <translation>Ayrıcalıklı</translation>
+    </message>
+    <message>
+        <source>Allow Rule: its Preset Rules are checked only when its own zones and text match</source>
+        <translation>İzin Kuralı: Önceden Ayarlanmış Kuralları yalnızca kendi bölgeleri ve metni eşleştiğinde denetlenir</translation>
+    </message>
+    <message>
+        <source>Test the zones only by the &quot;zones&quot; filter of the Rule&apos;s text, not as the Rule&apos;s own condition</source>
+        <translation>Bölgeleri Kuralın kendi koşulu olarak değil, yalnızca Kural metnindeki &quot;zones&quot; filtresiyle sına</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>Filtre Ekle</translation>
+    </message>
+    <message>
+        <source>The Rule is active only in this Time Period.</source>
+        <translation>Kural yalnızca bu Zaman Diliminde etkindir.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Tamam</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>İptal Et</translation>
+    </message>
+    <message>
+        <source>Edit Rule</source>
+        <translation>Kuralı Düzenle</translation>
+    </message>
+    <message>
+        <source>Type:</source>
+        <translation>Tür:</translation>
+    </message>
+    <message>
+        <source># Examples:</source>
+        <translation># Örnekler:</translation>
+    </message>
+    <message>
+        <source># IP address and port:</source>
+        <translation># IP adresi ve Port:</translation>
+    </message>
+    <message>
+        <source>General</source>
+        <translation>Genel</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Ön Ayarlar</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <translation>Diğer</translation>
+    </message>
+    <message>
+        <source>The default Preset Rule is updated by the program&apos;s new versions: your changes will be lost, except the Enabled and Tray Menu flags. Duplicate it to keep them.
+
+Save the changes?</source>
+        <translation>Varsayılan Önceden Ayarlanmış Kural programın yeni sürümleriyle güncellenir: Etkin ve Tepsi Menüsü işaretleri dışındaki değişiklikleriniz kaybolacaktır. Korumak için çoğaltın.
+
+Değişiklikler kaydedilsin mi?</translation>
+    </message>
+    <message>
+        <source>Global rules count exceeded!</source>
+        <translation>Global Kuralların Sayısı Aşıldı! </translation>
+    </message>
+    <message>
+        <source>Tray Menu</source>
+        <translation>Tepsi Menüsü</translation>
+    </message>
+    <message>
+        <source>Usages</source>
+        <translation>Kullanımlar</translation>
+    </message>
+    <message>
+        <source>Inline Zones</source>
+        <translation>Sıralı Bölgeler</translation>
+    </message>
+    <message>
+        <source>Collect allowed connections</source>
+        <translation>İzin Verilen Bağlantıları Topla</translation>
+    </message>
+    <message>
+        <source>Collect blocked connections</source>
+        <translation>Engellenen Bağlantıları Topla</translation>
+    </message>
+</context>
+<context>
+    <name>RuleListModel</name>
+    <message>
+        <source>Terminating Rule:</source>
+        <translation>Sonlandırma Kuralı:</translation>
+    </message>
+    <message>
+        <source>Rule</source>
+        <translation>Kural</translation>
+    </message>
+    <message>
+        <source>Terminating Rule</source>
+        <translation>Sonlandırma Kuralı</translation>
+    </message>
+    <message>
+        <source>Time Period</source>
+        <translation>Zaman Dilimi</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>Zamanı Değiştir</translation>
+    </message>
+    <message>
+        <source>Application Rules</source>
+        <translation>Uygulama Kuralları</translation>
+    </message>
+    <message>
+        <source>Global Rules, applied before App Rules</source>
+        <translation>Global Kurallar, Uygulama Kuralları&apos;ndan Önce Uygulanır</translation>
+    </message>
+    <message>
+        <source>Global Rules, applied after App Rules</source>
+        <translation>Global Kurallar, Uygulama Kuralları&apos;ndan Sonra Uygulanır</translation>
+    </message>
+    <message>
+        <source>Preset Rules</source>
+        <translation>Önceden Ayarlanmış Kurallar</translation>
+    </message>
+</context>
+<context>
+    <name>RuleSelector</name>
+    <message>
+        <source>Rule</source>
+        <translation>Kural</translation>
+    </message>
+    <message>
+        <source>Select Rule</source>
+        <translation>Kural Seç</translation>
+    </message>
+</context>
+<context>
+    <name>RuleSetArea</name>
+    <message>
+        <source>Add Preset Rule</source>
+        <translation>Önceden Ayarlanmış Kural Ekle</translation>
+    </message>
+    <message>
+        <source>Add Rule</source>
+        <translation>Kural Ekle</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Kaldır</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>Düzenle</translation>
+    </message>
+    <message>
+        <source>Move Up</source>
+        <translation>Yukarıya Taşı</translation>
+    </message>
+    <message>
+        <source>Move Down</source>
+        <translation>Aşağıya Taşı</translation>
+    </message>
+</context>
+<context>
+    <name>RuleTextParser</name>
+    <message>
+        <source>Bad symbol: %1</source>
+        <translation>Geçersiz Sembol: %1 </translation>
+    </message>
+    <message>
+        <source>Unexpected start of line</source>
+        <translation>Beklenmedik Satır Başlangıcı </translation>
+    </message>
+    <message>
+        <source>Unexpected end of list</source>
+        <translation>Beklenmedik Liste Sonu </translation>
+    </message>
+    <message>
+        <source>Max list depth exceeded: %1</source>
+        <translation>Maksimum Liste Derinliği Aşıldı: %1 </translation>
+    </message>
+    <message>
+        <source>Unexpected symbol of list end</source>
+        <translation>Liste Sonu Beklenmedik Sembol </translation>
+    </message>
+    <message>
+        <source>Extra filter name: %1</source>
+        <translation>Ek Filtreleme Adı: %1</translation>
+    </message>
+    <message>
+        <source>Bad filter name: %1</source>
+        <translation>Geçersiz Filtreleme Adı: %1</translation>
+    </message>
+    <message>
+        <source>Unexpected end of values list</source>
+        <translation>Değerler Listesi Beklenmedik Şekilde Sonlandı </translation>
+    </message>
+    <message>
+        <source>Unexpected end of value</source>
+        <translation>Beklenmedik Değer Sonu </translation>
+    </message>
+    <message>
+        <source>No filter name</source>
+        <translation>Filtreleme Adı Yok</translation>
+    </message>
+</context>
+<context>
+    <name>RulesController</name>
+    <message>
+        <source>Rule Configuration Error</source>
+        <translation>Kural Yapılandırma Hatası</translation>
+    </message>
+    <message>
+        <source>Cannot edit Rule</source>
+        <translation>Kural Düzenlenemiyor </translation>
+    </message>
+    <message>
+        <source>Cannot delete Rule</source>
+        <translation>Kural Silinemiyor </translation>
+    </message>
+    <message>
+        <source>Cannot update Rule&apos;s name</source>
+        <translation>Kuralın Adı Güncellenemiyor &apos;</translation>
+    </message>
+    <message>
+        <source>Cannot add the default Preset Rules</source>
+        <translation>Varsayılan Önceden Ayarlanmış Kurallar eklenemiyor</translation>
+    </message>
+</context>
+<context>
+    <name>RulesWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Düzenle</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Ekle</translation>
+    </message>
+    <message>
+        <source>Duplicate</source>
+        <translation>Çoğalt</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Kaldır</translation>
+    </message>
+    <message>
+        <source>Add Default Preset Rules</source>
+        <translation>Varsayılan Önceden Ayarlanmış Kuralları Ekle</translation>
+    </message>
+    <message>
+        <source>Rules</source>
+        <translation>Kurallar</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected rule?</source>
+        <translation>Seçili kuralı kaldırmak istediğinden emin misin?</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Ara</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Tamam</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>İptal Et</translation>
+    </message>
+    <message>
+        <source>Select Rule</source>
+        <translation>Kural Seç</translation>
+    </message>
+</context>
+<context>
+    <name>SchedulePage</name>
+    <message>
+        <source>Run</source>
+        <translation>Çalıştır</translation>
+    </message>
+    <message>
+        <source>Abort</source>
+        <translation>Bırak</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Özel</translation>
+    </message>
+    <message>
+        <source>Hourly</source>
+        <translation>Saatte Bir</translation>
+    </message>
+    <message>
+        <source>Each 6 hours</source>
+        <translation>Her 6 Saatte Bir</translation>
+    </message>
+    <message>
+        <source>Each 12 hours</source>
+        <translation>Her 12 Saatte Bir</translation>
+    </message>
+    <message>
+        <source>Daily</source>
+        <translation>Günde Bir</translation>
+    </message>
+    <message>
+        <source>Weekly</source>
+        <translation>Haftada Bir </translation>
+    </message>
+    <message>
+        <source>Monthly</source>
+        <translation>Ayda Bir </translation>
+    </message>
+    <message>
+        <source>Run On Startup</source>
+        <translation>Başlangıçta Çalıştır</translation>
+    </message>
+    <message>
+        <source>Options</source>
+        <translation>Ayarlar</translation>
+    </message>
+    <message>
+        <source>Maximum retries count:</source>
+        <translation>Maksimum Yeniden Deneme Sayısı: </translation>
+    </message>
+    <message>
+        <source>Delay startup by the retry delay</source>
+        <translation>Başlatmayı Yeniden Deneme Gecikmesi Kadar Geciktir</translation>
+    </message>
+    <message>
+        <source>Run the task on startup after the delay to retry, not at once</source>
+        <translation>Görevi başlangıçta hemen değil, yeniden deneme gecikmesinden sonra çalıştır</translation>
+    </message>
+    <message>
+        <source>Retry delay:</source>
+        <translation>Yeniden Deneme Gecikmesi:</translation>
+    </message>
+    <message>
+        <source>Each 5 minutes</source>
+        <translation>Her 5 dakikada</translation>
+    </message>
+    <message>
+        <source>Each 15 minutes</source>
+        <translation>Her 15 dakikada</translation>
+    </message>
+    <message>
+        <source>Each 30 minutes</source>
+        <translation>Her 30 dakikada</translation>
+    </message>
+    <message>
+        <source> minute(s)</source>
+        <translation> Dakika</translation>
+    </message>
+    <message>
+        <source>20 seconds</source>
+        <translation>20 Saniye</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 Dakika</translation>
+    </message>
+    <message>
+        <source>2 minutes</source>
+        <translation>2 Dakika </translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 Dakika </translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 Dakika </translation>
+    </message>
+    <message>
+        <source> second(s)</source>
+        <translation> Saniye</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>Kapalı</translation>
+    </message>
+</context>
+<context>
+    <name>ServiceListModel</name>
+    <message>
+        <source>Service Name</source>
+        <translation>Hizmet Adı</translation>
+    </message>
+    <message>
+        <source>Display Name</source>
+        <translation>Görünen Ad</translation>
+    </message>
+    <message>
+        <source>Command Line</source>
+        <translation>Komut Satırı</translation>
+    </message>
+    <message>
+        <source>The changes were reset by the system. Make the service trackable again.</source>
+        <translation>Değişiklikler sistem tarafından sıfırlandı. Hizmeti yeniden izlenebilir yapın.</translation>
+    </message>
+    <message>
+        <source>Please restart the service to apply the changes.</source>
+        <translation>Değişiklikleri uygulamak için lütfen hizmeti yeniden başlatın.</translation>
+    </message>
+    <message>
+        <source>Please restart the computer to apply the changes.</source>
+        <translation>Değişiklikleri uygulamak için lütfen bilgisayarı yeniden başlatın.</translation>
+    </message>
+</context>
+<context>
+    <name>ServicesWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Düzenle</translation>
+    </message>
+    <message>
+        <source>Make Trackable</source>
+        <translation>İzlenebilir Hale Getir</translation>
+    </message>
+    <message>
+        <source>Revert Changes</source>
+        <translation>Değişiklikleri Geri Al</translation>
+    </message>
+    <message>
+        <source>Restart Service</source>
+        <translation>Hizmeti Yeniden Başlat</translation>
+    </message>
+    <message>
+        <source>Add Program</source>
+        <translation>Program Ekle</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>Bul</translation>
+    </message>
+    <message>
+        <source>Run the service in its own process, so Fort can see it separately from the other services</source>
+        <translation>Hizmeti kendi sürecinde çalıştır; böylece Fort onu diğer hizmetlerden ayrı görebilir</translation>
+    </message>
+    <message>
+        <source>Restore the original configuration of the service</source>
+        <translation>Hizmetin özgün yapılandırmasını geri yükle</translation>
+    </message>
+    <message>
+        <source>Restart the service to apply the changes</source>
+        <translation>Değişiklikleri uygulamak için hizmeti yeniden başlat</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Yenile</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Ara</translation>
+    </message>
+    <message>
+        <source>Services</source>
+        <translation>Hizmetler</translation>
+    </message>
+    <message>
+        <source>Restart the service &quot;%1&quot;?</source>
+        <translation>&quot;%1&quot; hizmeti yeniden başlatılsın mı?</translation>
+    </message>
+    <message>
+        <source>Restart the service &quot;%1&quot; to apply the changes?</source>
+        <translation>Değişiklikleri uygulamak için &quot;%1&quot; hizmeti yeniden başlatılsın mı?</translation>
+    </message>
+    <message>
+        <source>Please restart the computer to apply the changes.</source>
+        <translation>Değişiklikleri uygulamak için lütfen bilgisayarı yeniden başlatın.</translation>
+    </message>
+    <message>
+        <source>Cannot restart the service &quot;%1&quot;.</source>
+        <translation>&quot;%1&quot; hizmeti yeniden başlatılamıyor.</translation>
+    </message>
+</context>
+<context>
+    <name>SpeedLimitEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>Ad:</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>Notlar:</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>Etkin</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>İndir</translation>
+    </message>
+    <message>
+        <source>Upload</source>
+        <translation>Yükle</translation>
+    </message>
+    <message>
+        <source>Speed:</source>
+        <translation>Hız:</translation>
+    </message>
+    <message>
+        <source>Latency:</source>
+        <translation>Gecikme:</translation>
+    </message>
+    <message>
+        <source>Optional delay of the packets</source>
+        <translation>Paketlerin isteğe bağlı gecikmesi</translation>
+    </message>
+    <message>
+        <source>Packet Loss:</source>
+        <translation>Paket Kaybı:</translation>
+    </message>
+    <message>
+        <source>Optional share of the packets to drop (simulated)</source>
+        <translation>Düşürülecek paketlerin isteğe bağlı oranı (simüle edilir)</translation>
+    </message>
+    <message>
+        <source>Buffer Size:</source>
+        <translation>Arabellek Boyutu:</translation>
+    </message>
+    <message>
+        <source>Size of the packets&apos; queue; the overflowing packets are dropped (0: unlimited)</source>
+        <translation>Paket kuyruğunun boyutu; taşan paketler düşürülür (0: sınırsız)</translation>
+    </message>
+    <message>
+        <source>The Speed Limit is active only in this Time Period.</source>
+        <translation>Hız Sınırı yalnızca bu Zaman Diliminde etkindir.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Tamam</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>İptal Et</translation>
+    </message>
+    <message>
+        <source>Edit Speed Limit</source>
+        <translation>Hız Sınırını Düzenle</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Özel</translation>
+    </message>
+</context>
+<context>
+    <name>SpeedLimitListModel</name>
+    <message>
+        <source>Buffer overflow: %1
+Packet loss: %2</source>
+        <translation>Arabellek taşması: %1
+Paket kaybı: %2</translation>
+    </message>
+    <message>
+        <source>Speed Limit</source>
+        <translation>Hız Sınırı</translation>
+    </message>
+    <message>
+        <source>Queue</source>
+        <translation>Kuyruk</translation>
+    </message>
+    <message>
+        <source>Dropped</source>
+        <translation>Düşürüldü</translation>
+    </message>
+    <message>
+        <source>Direction</source>
+        <translation>Yön</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>Zamanı Değiştir</translation>
+    </message>
+</context>
+<context>
+    <name>SpeedLimitsController</name>
+    <message>
+        <source>Speed Limit Configuration Error</source>
+        <translation>Hız Sınırı Yapılandırma Hatası</translation>
+    </message>
+    <message>
+        <source>Cannot edit Speed Limit</source>
+        <translation>Hız Sınırı Düzenlenemiyor</translation>
+    </message>
+    <message>
+        <source>Cannot delete Speed Limit</source>
+        <translation>Hız Sınırı Silinemiyor</translation>
+    </message>
+    <message>
+        <source>Cannot update Speed Limit&apos;s name</source>
+        <translation>Hız Sınırının Adı Güncellenemiyor</translation>
+    </message>
+</context>
+<context>
+    <name>SpeedLimitsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Düzenle</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Ekle</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Kaldır</translation>
+    </message>
+    <message>
+        <source>Speed Limits</source>
+        <translation>Hız Sınırları</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected speed limit?</source>
+        <translation>Seçili hız sınırını kaldırmak istediğinden emin misin?</translation>
+    </message>
+</context>
+<context>
+    <name>StatisticsButton</name>
+    <message>
+        <source>Statistics</source>
+        <translation>İstatistikler</translation>
+    </message>
+</context>
+<context>
+    <name>StatisticsPage</name>
+    <message>
+        <source>Collect Traffic Statistics</source>
+        <translation>Trafik İstatistiklerini Topla</translation>
+    </message>
+    <message>
+        <source>Collect Traffic, when Filter Disabled</source>
+        <translation>Filtreleme Devre Dışı Bırakıldığında Trafiği Topla</translation>
+    </message>
+    <message>
+        <source>Keep counting the traffic while the filter is off</source>
+        <translation>Filtre kapalıyken trafiği saymaya devam et</translation>
+    </message>
+    <message>
+        <source>Count the packets which other drivers send again through the firewall</source>
+        <translation>Diğer sürücülerin güvenlik duvarından yeniden gönderdiği paketleri say</translation>
+    </message>
+    <message>
+        <source>Month starts on:</source>
+        <translation>Ayın Başlangıç Günü:</translation>
+    </message>
+    <message>
+        <source>Keep data for &apos;Hourly&apos;:</source>
+        <translation>&apos; Şu Saat &apos; İçin Veriyi Sakla</translation>
+    </message>
+    <message>
+        <source> day(s)</source>
+        <translation> Gün</translation>
+    </message>
+    <message>
+        <source>Keep data for &apos;Daily&apos;:</source>
+        <translation>&apos; Şu Gün &apos; İçin Veriyi Sakla</translation>
+    </message>
+    <message>
+        <source>Keep data for &apos;Monthly&apos;:</source>
+        <translation>&apos; Şu Ay &apos; İçin Veriyi Sakla</translation>
+    </message>
+    <message>
+        <source> month(s)</source>
+        <translation> ay</translation>
+    </message>
+    <message>
+        <source>Day&apos;s Quota:</source>
+        <translation>&apos; Günlük Kota:</translation>
+    </message>
+    <message>
+        <source>Month&apos;s Quota:</source>
+        <translation>&apos; Aylık Kota:</translation>
+    </message>
+    <message>
+        <source>Collect only the connections of alerted programs or marked by the Alert action</source>
+        <translation>Yalnızca uyarı verilen veya Uyarı eylemiyle işaretlenen programların bağlantılarını topla</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Özel</translation>
+    </message>
+    <message>
+        <source>Forever</source>
+        <translation>Her zaman</translation>
+    </message>
+    <message>
+        <source>3 months</source>
+        <translation>3 Ay</translation>
+    </message>
+    <message>
+        <source>6 months</source>
+        <translation>6 Ay</translation>
+    </message>
+    <message>
+        <source>1 year</source>
+        <translation>1 Yıl</translation>
+    </message>
+    <message>
+        <source>3 years</source>
+        <translation>3 Yıl</translation>
+    </message>
+    <message>
+        <source>5 years</source>
+        <translation>5 Yıl</translation>
+    </message>
+    <message>
+        <source>10 years</source>
+        <translation>10 Yıl</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>Kapalı</translation>
+    </message>
+    <message>
+        <source>Traffic</source>
+        <translation>Trafik</translation>
+    </message>
+    <message>
+        <source>Collect Traffic re-injected by other drivers</source>
+        <translation>Diğer sürücüler tarafından yeniden enjekte edilen trafiği topla</translation>
+    </message>
+    <message>
+        <source>The Traffic is collected only in this Time Period.</source>
+        <translation>Trafik yalnızca bu Zaman Diliminde toplanır.</translation>
+    </message>
+    <message>
+        <source>Collect allowed connections</source>
+        <translation>İzin Verilen Bağlantıları Topla</translation>
+    </message>
+    <message>
+        <source>Collect blocked connections</source>
+        <translation>Engellenen Bağlantıları Topla</translation>
+    </message>
+    <message>
+        <source>Alerted only</source>
+        <translation>Yalnızca Uyarı Verilenler</translation>
+    </message>
+    <message>
+        <source>Block Internet traffic when quota exceeds</source>
+        <translation>Kota Aşıldığında İnternet Trafiğini Engelle </translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>Bağlantılar</translation>
+    </message>
+    <message>
+        <source>Keep count for connections:</source>
+        <translation>Bağlantı Sayısını Sakla: </translation>
+    </message>
+    <message>
+        <source>Clear connections on exit (reduce disk writes)</source>
+        <translation>Çıkışta Bağlantıları Temizle (Disk Yazma İşlemini Azalt)</translation>
+    </message>
+</context>
+<context>
+    <name>TaskInfo</name>
+    <message>
+        <source>ZeroWall Update Checker</source>
+        <translation>ZeroWall Güncelleme Denetleyicisi</translation>
+    </message>
+    <message>
+        <source>Zones Downloader</source>
+        <translation>Bölgesel İndirici</translation>
+    </message>
+    <message>
+        <source>Purge Obsolete Programs</source>
+        <translation>Eski Programları Temizle</translation>
+    </message>
+</context>
+<context>
+    <name>TaskListModel</name>
+    <message>
+        <source>Name</source>
+        <translation>Adı</translation>
+    </message>
+    <message>
+        <source>Last Run</source>
+        <translation>Son Çalıştırma</translation>
+    </message>
+    <message>
+        <source>Last Success</source>
+        <translation>Son Kontrol</translation>
+    </message>
+    <message>
+        <source>Run On Startup</source>
+        <translation>Başlangıçta Çalıştır</translation>
+    </message>
+    <message>
+        <source>Interval, minutes</source>
+        <translation>Aralık, dakika</translation>
+    </message>
+    <message>
+        <source>Maximum retries count</source>
+        <translation>Maksimum Yeniden Deneme Sayısı </translation>
+    </message>
+</context>
+<context>
+    <name>TerminatingRuleSelector</name>
+    <message>
+        <source>Terminating Rule:</source>
+        <translation>Sonlandırma Kuralı:</translation>
+    </message>
+    <message>
+        <source>Alert</source>
+        <translation>Uyarı</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>Ad:</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>Notlar:</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>Etkin</translation>
+    </message>
+    <message>
+        <source>The disabled Time Period doesn&apos;t restrict its Groups and Speed Limits.</source>
+        <translation>Devre dışı Zaman Dilimi, Gruplarını ve Hız Sınırlarını kısıtlamaz.</translation>
+    </message>
+    <message>
+        <source>Intervals:</source>
+        <translation>Aralıklar:</translation>
+    </message>
+    <message>
+        <source>The Time Period is active in ANY of its intervals.</source>
+        <translation>Zaman Dilimi, aralıklarından HERHANGİ BİRİNDE etkindir.</translation>
+    </message>
+    <message>
+        <source>Add Interval</source>
+        <translation>Aralık Ekle</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Tamam</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>İptal Et</translation>
+    </message>
+    <message>
+        <source>Edit Time Period</source>
+        <translation>Zaman Dilimini Düzenle</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodIntervalEdit</name>
+    <message>
+        <source>From</source>
+        <translation>Başlangıç</translation>
+    </message>
+    <message>
+        <source>To (the same time means the whole 24 hours)</source>
+        <translation>Bitiş (aynı saat, tüm 24 saat anlamına gelir)</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Kaldır</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodListModel</name>
+    <message>
+        <source>Time Period</source>
+        <translation>Zaman Dilimi</translation>
+    </message>
+    <message>
+        <source>Intervals</source>
+        <translation>Aralıklar</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>Zamanı Değiştir</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodSelector</name>
+    <message>
+        <source>Time Period:</source>
+        <translation>Zaman Dilimi:</translation>
+    </message>
+    <message>
+        <source>No Period</source>
+        <translation>Dilim Yok</translation>
+    </message>
+    <message>
+        <source>Time Periods</source>
+        <translation>Zaman Dilimleri</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodsController</name>
+    <message>
+        <source>Time Period Configuration Error</source>
+        <translation>Zaman Dilimi Yapılandırma Hatası</translation>
+    </message>
+    <message>
+        <source>Cannot edit Time Period</source>
+        <translation>Zaman Dilimi Düzenlenemiyor</translation>
+    </message>
+    <message>
+        <source>Cannot delete Time Period</source>
+        <translation>Zaman Dilimi Silinemiyor</translation>
+    </message>
+    <message>
+        <source>Cannot update Time Period&apos;s name</source>
+        <translation>Zaman Diliminin Adı Güncellenemiyor</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Düzenle</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Ekle</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Kaldır</translation>
+    </message>
+    <message>
+        <source>Time Periods</source>
+        <translation>Zaman Dilimleri</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected time period?</source>
+        <translation>Seçili zaman dilimini kaldırmak istediğinden emin misin?</translation>
+    </message>
+</context>
+<context>
+    <name>TrafListModel</name>
+    <message>
+        <source>Date</source>
+        <translation>Tarih</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>İndir</translation>
+    </message>
+    <message>
+        <source>Upload</source>
+        <translation>Yükle</translation>
+    </message>
+    <message>
+        <source>Sum</source>
+        <translation>Toplam</translation>
+    </message>
+</context>
+<context>
+    <name>TrafficWindow</name>
+    <message>
+        <source>Refresh</source>
+        <translation>Yenile</translation>
+    </message>
+    <message>
+        <source>Reset Total</source>
+        <translation>Toplamı Sıfırla</translation>
+    </message>
+    <message>
+        <source>Clear All</source>
+        <translation>Tümünü Temizle</translation>
+    </message>
+    <message>
+        <source>Units:</source>
+        <translation>Birimler:</translation>
+    </message>
+    <message>
+        <source>Adaptive</source>
+        <translation>Uyarlanabilir</translation>
+    </message>
+    <message>
+        <source>Bytes</source>
+        <translation>Baytlar</translation>
+    </message>
+    <message>
+        <source>Hourly</source>
+        <translation>Her Saat</translation>
+    </message>
+    <message>
+        <source>Daily</source>
+        <translation>Her Gün</translation>
+    </message>
+    <message>
+        <source>Monthly</source>
+        <translation>Her Ay</translation>
+    </message>
+    <message>
+        <source>Total</source>
+        <translation>Toplam</translation>
+    </message>
+    <message>
+        <source>Are you sure to reset total statistics?</source>
+        <translation>Toplam istatistikleri sıfırlamak istediğinden emin misin?</translation>
+    </message>
+    <message>
+        <source>Are you sure to clear all statistics?</source>
+        <translation>Tüm istatistikleri silmek istediğinden emin misin?</translation>
+    </message>
+    <message>
+        <source>Make Active When Window Opens</source>
+        <translation>Pencere Açıldığında Etkinleştir</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>Düzenle</translation>
+    </message>
+    <message>
+        <source>Add Program</source>
+        <translation>Program Ekle</translation>
+    </message>
+    <message>
+        <source>Remove Program</source>
+        <translation>Programı Kaldır</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>Bul</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Ara</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove statistics for selected program?</source>
+        <translation>Seçilen program için istatistikleri kaldırmak istediğinden emin misin?</translation>
+    </message>
+    <message>
+        <source>Traffic</source>
+        <translation>Trafik</translation>
+    </message>
+</context>
+<context>
+    <name>TranslationManager</name>
+    <message>
+        <source>System Language</source>
+        <translation>Sistem Dili</translation>
+    </message>
+</context>
+<context>
+    <name>TrayIcon</name>
+    <message>
+        <source>Programs</source>
+        <translation>Programlar</translation>
+    </message>
+    <message>
+        <source>Options</source>
+        <translation>Ayarlar</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>Bölgeler</translation>
+    </message>
+    <message>
+        <source>Speed Limits</source>
+        <translation>Hız Sınırları</translation>
+    </message>
+    <message>
+        <source>Time Periods</source>
+        <translation>Zaman Dilimleri</translation>
+    </message>
+    <message>
+        <source>Activity</source>
+        <translation>Etkinlik</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>Filtre Simülatörü</translation>
+    </message>
+    <message>
+        <source>Traffic Graph</source>
+        <translation>Trafik Tablosu</translation>
+    </message>
+    <message>
+        <source>Filter Enabled</source>
+        <translation>Filtreleme Etkin</translation>
+    </message>
+    <message>
+        <source>Group Modifier</source>
+        <translation>Grup Değiştirici</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Çıkış</translation>
+    </message>
+    <message>
+        <source>Statistics</source>
+        <translation>İstatistikler</translation>
+    </message>
+    <message>
+        <source>Graphs</source>
+        <translation>Tablolar</translation>
+    </message>
+    <message>
+        <source>New program(s) request network access</source>
+        <translation>Yeni programlar ağ erişimi istiyor</translation>
+    </message>
+    <message>
+        <source>Are you sure to switch the &quot;%1&quot;?</source>
+        <translation>Değiştirmek istediğinden emin misin?: &quot;%1&quot;</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>Filtreleme Modu </translation>
+    </message>
+    <message>
+        <source>Are you sure to select the &quot;%1&quot;?</source>
+        <translation>Seçmek istediğinden emin misin: &quot;%1&quot;?</translation>
+    </message>
+    <message>
+        <source>ZeroWall</source>
+        <translation>Fort</translation>
+    </message>
+    <message>
+        <source>Rules</source>
+        <translation>Kurallar</translation>
+    </message>
+    <message>
+        <source>Block Traffic</source>
+        <translation>Trafiği Engelle </translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>Gruplar</translation>
+    </message>
+    <message>
+        <source>Services</source>
+        <translation>Hizmetler</translation>
+    </message>
+    <message>
+        <source>Snooze Alerts</source>
+        <translation>Uyarıları Ertele</translation>
+    </message>
+    <message>
+        <source>Rule Modifier</source>
+        <translation>Kural Değiştirici</translation>
+    </message>
+    <message>
+        <source>Traffic</source>
+        <translation>Trafik</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>Bağlantılar</translation>
+    </message>
+</context>
+<context>
+    <name>UpdatesWindow</name>
+    <message>
+        <source>New Version</source>
+        <translation>Yeni Sürüm</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>İndir</translation>
+    </message>
+    <message>
+        <source>Updates</source>
+        <translation>Güncellemeler</translation>
+    </message>
+    <message>
+        <source>No Update</source>
+        <translation>Güncelleme Yok</translation>
+    </message>
+    <message>
+        <source>Install</source>
+        <translation>Yükle</translation>
+    </message>
+    <message>
+        <source>Check for Updates</source>
+        <translation>Güncellemeleri Kontrol Et</translation>
+    </message>
+    <message>
+        <source>Current Version</source>
+        <translation>Mevcut Versiyon</translation>
+    </message>
+</context>
+<context>
+    <name>UsagesModel</name>
+    <message>
+        <source>IP Addresses</source>
+        <translation>IP Adresleri</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>Programlar</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>Gruplar</translation>
+    </message>
+</context>
+<context>
+    <name>ValueRange</name>
+    <message>
+        <source>Error at line %1: %2 (%3)</source>
+        <translation>Hata Satırı %1: %2 (%3) </translation>
+    </message>
+</context>
+<context>
+    <name>WeekDaysSelector</name>
+    <message>
+        <source>All</source>
+        <translation>Tümü</translation>
+    </message>
+    <message>
+        <source>Week Days</source>
+        <translation>Hafta Günleri</translation>
+    </message>
+    <message>
+        <source>No Days</source>
+        <translation>Gün Yok</translation>
+    </message>
+</context>
+<context>
+    <name>WindowManager</name>
+    <message>
+        <source>About</source>
+        <translation>Hakkında</translation>
+    </message>
+    <message>
+        <source>Restart Now?</source>
+        <translation>Yeniden Başlatılsın Mı?</translation>
+    </message>
+    <message>
+        <source>Restart Required</source>
+        <translation>Yeniden Başlatma Gerekli</translation>
+    </message>
+</context>
+<context>
+    <name>WindowMenuButton</name>
+    <message>
+        <source>Window Menu</source>
+        <translation>Pencere Menüsü</translation>
+    </message>
+    <message>
+        <source>Undock from ZeroWall</source>
+        <translation>Fort&apos;tan Ayır</translation>
+    </message>
+    <message>
+        <source>Dock to ZeroWall</source>
+        <translation>Fort&apos;a Yerleştir</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Yardım</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Kapat</translation>
+    </message>
+</context>
+<context>
+    <name>ZoneEditDialog</name>
+    <message>
+        <source>General</source>
+        <translation>Genel</translation>
+    </message>
+    <message>
+        <source>Usages</source>
+        <translation>Kullanımlar</translation>
+    </message>
+    <message>
+        <source>Source:</source>
+        <translation>Kaynak:</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>Etkin</translation>
+    </message>
+    <message>
+        <source>Custom URL</source>
+        <translation>Özel URL</translation>
+    </message>
+    <message>
+        <source>Use own URL and Form Data instead of the Source&apos;s ones</source>
+        <translation>Kaynağınkiler yerine kendi URL&apos;ni ve Form Verilerini kullan</translation>
+    </message>
+    <message>
+        <source>URL:</source>
+        <translation>URL:</translation>
+    </message>
+    <message>
+        <source>Form Data:</source>
+        <translation>Form Verisi:</translation>
+    </message>
+    <message>
+        <source>The data sent with the download request</source>
+        <translation>İndirme isteğiyle gönderilen veriler</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Tamam</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>İptal Et</translation>
+    </message>
+    <message>
+        <source>Edit Zone</source>
+        <translation>Bölgeyi Düzenle</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>Adı:</translation>
+    </message>
+</context>
+<context>
+    <name>ZoneListModel</name>
+    <message>
+        <source>Zone</source>
+        <translation>Bölge</translation>
+    </message>
+    <message>
+        <source>Source</source>
+        <translation>Kaynak</translation>
+    </message>
+    <message>
+        <source>Last Success</source>
+        <translation>Son Kontrol</translation>
+    </message>
+    <message>
+        <source>Addresses</source>
+        <translation>Adresler</translation>
+    </message>
+    <message>
+        <source>Last Download</source>
+        <translation>Son İndirme</translation>
+    </message>
+    <message>
+        <source>Addresses from Inline Text</source>
+        <translation>Metin İçi Adresler</translation>
+    </message>
+    <message>
+        <source>Addresses from Local File</source>
+        <translation>Yerel Dosyadaki Adresler</translation>
+    </message>
+    <message>
+        <source>Hosts from Inline Text</source>
+        <translation>Metin İçi Hostlar</translation>
+    </message>
+    <message>
+        <source>Hosts from Local File</source>
+        <translation>Yerel Dosyadaki Hostlar</translation>
+    </message>
+    <message>
+        <source>Hosts with Subdomains from Local File</source>
+        <translation>Yerel Dosyadaki Alt Alan Adlı Hostlar</translation>
+    </message>
+    <message>
+        <source>Hosts with Subdomains from Hosts File</source>
+        <translation>Hosts Dosyasındaki Alt Alan Adlı Hostlar</translation>
+    </message>
+    <message>
+        <source>WindowsSpyBlocker</source>
+        <translation>WindowsSpyBlocker</translation>
+    </message>
+    <message>
+        <source>FireHOL Level-1</source>
+        <translation>FireHOL Level-1</translation>
+    </message>
+    <message>
+        <source>TAS-IX Addresses</source>
+        <translation>TAS-IX Adresleri</translation>
+    </message>
+    <message>
+        <source>NetAPI Honeypot Attackers</source>
+        <translation>NetAPI Honeypot Saldırganları</translation>
+    </message>
+    <message>
+        <source>OISD Big</source>
+        <translation>OISD Big</translation>
+    </message>
+    <message>
+        <source>StevenBlack Hosts</source>
+        <translation>StevenBlack Hosts</translation>
+    </message>
+</context>
+<context>
+    <name>ZonesController</name>
+    <message>
+        <source>Cannot edit Zone</source>
+        <translation>Bölge Düzenlenemiyor </translation>
+    </message>
+    <message>
+        <source>Cannot delete Zone</source>
+        <translation>Bölge Silinemiyor </translation>
+    </message>
+    <message>
+        <source>Cannot update Zone&apos;s name</source>
+        <translation>Bölge Adı Güncellenemiyor: &apos; </translation>
+    </message>
+    <message>
+        <source>Zone Configuration Error</source>
+        <translation>Bölge Yapılandırma Hatası</translation>
+    </message>
+</context>
+<context>
+    <name>ZonesSelector</name>
+    <message>
+        <source>Select Zones</source>
+        <translation>Bölge Seç</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>Bölgeler</translation>
+    </message>
+</context>
+<context>
+    <name>ZonesWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Düzenle</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Ekle</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Kaldır</translation>
+    </message>
+    <message>
+        <source>Save As Text</source>
+        <translation>Metin Olarak Kaydet</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>Bölgeler</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected zone?</source>
+        <translation>Seçilen bölgeyi kaldırmak istediğinden emin misin?</translation>
+    </message>
+    <message>
+        <source>Text files (*.txt);;All files (*.*)</source>
+        <translation>Metin Dosyaları (*.txt);;Bütün Dosyalar (*.*)</translation>
+    </message>
+    <message>
+        <source>Cannot save Zone addresses as text file</source>
+        <translation>Bölge Adresleri Metin Dosyası Olarak Kaydedilemiyor </translation>
+    </message>
+    <message>
+        <source>Download the Zone?</source>
+        <translation>Bölge İndirilsin mi?</translation>
+    </message>
+    <message>
+        <source>Update Zones</source>
+        <translation>Bölgeleri Güncelle</translation>
+    </message>
+</context>
+</TS>

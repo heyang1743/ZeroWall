@@ -1,0 +1,275 @@
+#include "pendingconnmanager.h"
+
+#include <QLoggingCategory>
+
+#include <sqlite/dbquery.h>
+#include <sqlite/dbutil.h>
+#include <sqlite/dbvar.h>
+#include <sqlite/sqlitedb.h>
+#include <sqlite/sqlitestmt.h>
+
+#include <conf/app.h>
+#include <conf/confappmanager.h>
+#include <conf/firewallconf.h>
+#include <driver/drivercommon.h>
+#include <driver/drivermanager.h>
+#include <fortglobal.h>
+#include <log/logentryconn.h>
+#include <util/conf/confbuffer.h>
+#include <util/dateutil.h>
+#include <util/fileutil.h>
+
+#include "deletetimedoutconnsjob.h"
+#include "logpendingconnjob.h"
+#include "statsql.h"
+
+namespace {
+
+const QLoggingCategory LC("pendingConn");
+
+inline constexpr int timerPeriodMsec = 1000;
+
+/* By its action or as the alerted one by the "Ask to Connect" Filter Mode */
+bool isAppAsked(const App &app)
+{
+    return app.ask || (app.alerted && Fort::conf().askToConnect());
+}
+
+bool updateEngineFlows(const QVector<quint64> &flowIds, PendingConnManager::ConnDecision decision)
+{
+    auto driverManager = Fort::driverManager();
+    bool ok = false;
+
+    switch (decision) {
+    case PendingConnManager::ConnBlock:
+        ok = driverManager->blockPendingFlows(flowIds);
+        break;
+    case PendingConnManager::ConnAllow:
+        ok = driverManager->allowPendingFlows(flowIds);
+        break;
+    default: // Continue
+        ok = driverManager->reauthPendingFlows(flowIds);
+        break;
+    }
+
+    if (!ok) {
+        qCWarning(LC) << "Update engine error:" << driverManager->errorMessage();
+    }
+
+    return ok;
+}
+
+}
+
+PendingConnManager::PendingConnManager(
+        const QString &filePath, QObject *parent, quint32 openFlags) :
+    StatConnManager(filePath, parent, openFlags)
+{
+}
+
+void PendingConnManager::setUp()
+{
+    StatConnManager::setUp();
+
+    // The pending connections don't survive the restart: don't wait for the disk writes
+    if (!sqliteDb()->isReadOnly()) {
+        sqliteDb()->setSynchronous(SqliteDb::SyncOff);
+    }
+}
+
+bool PendingConnManager::logConn(const LogEntryConn &entry, bool urgent)
+{
+    if (!StatConnManager::logConn(entry, urgent))
+        return false;
+
+    m_lastConnTime = entry.connTime();
+
+    if (!m_timer.isActive()) {
+        m_timer.start();
+    }
+
+    return true;
+}
+
+bool PendingConnManager::decideConn(qint64 connId, ConnDecision decision)
+{
+    const auto list = DbQuery(roSqliteDb())
+                              .sql(StatSql::sqlSelectConnFlow)
+                              .vars({ connId, expireTime() })
+                              .execute(2)
+                              .toList();
+
+    const quint64 flowId = list.value(0).toULongLong();
+
+    if (flowId == 0)
+        return false;
+
+    // The not decided connection stays pending till its timeout
+    if (!updateEngineFlows({ flowId }, decision))
+        return false;
+
+    deleteConns({ connId });
+
+    return true;
+}
+
+bool PendingConnManager::allowProcess(quint32 processId, quint32 seconds)
+{
+    if (processId == 0)
+        return false;
+
+    auto driverManager = Fort::driverManager();
+    if (!driverManager->allowProcess(processId, seconds)) {
+        qCWarning(LC) << "Allow process error:" << driverManager->errorMessage();
+        return false;
+    }
+
+    deleteProcessConns(processId);
+
+    return true;
+}
+
+PendingConnManager::ConnApp PendingConnManager::oldestConnApp(
+        qint64 excludeConfAppId, const QString &excludePath) const
+{
+    const auto list = DbQuery(roSqliteDb())
+                              .sql(StatSql::sqlSelectOldestConnApp)
+                              .vars({ expireTime(), excludeConfAppId, excludePath })
+                              .execute(2)
+                              .toList();
+
+    return {
+        .confAppId = list.value(0).toLongLong(),
+        .appPath = list.value(1).toString(),
+    };
+}
+
+int PendingConnManager::appConnsCount(const App &app) const
+{
+    return DbQuery(roSqliteDb())
+            .sql(StatSql::sqlSelectAppPendingConnsCount)
+            .vars({ DbVar::nullable(app.appId), DbVar::nullable(app.connFilterPath()),
+                    expireTime() })
+            .execute()
+            .toInt();
+}
+
+qint64 PendingConnManager::expireTime()
+{
+    return DateUtil::getUnixTime() - Fort::conf().askToConnectSeconds();
+}
+
+void PendingConnManager::setupWorker()
+{
+    StatConnManager::setupWorker();
+
+    m_timer.setInterval(timerPeriodMsec);
+
+    connect(&m_timer, &QTimer::timeout, this, &PendingConnManager::deleteTimedOutConns);
+
+    connect(this, &PendingConnManager::timedOutConnsDeleted, this,
+            &PendingConnManager::blockTimedOutConns);
+}
+
+void PendingConnManager::setupConfManager()
+{
+    auto confAppManager = Fort::dependency<ConfAppManager>();
+
+    connect(confAppManager, &ConfAppManager::appsDriverUpdated, this,
+            &PendingConnManager::reauthApps);
+}
+
+LogConnJob *PendingConnManager::createLogConnJob(const LogEntryConn &entry) const
+{
+    return new LogPendingConnJob(entry);
+}
+
+const char *PendingConnManager::migrationsSqlDir() const
+{
+    return ":/stat/migrations/conn_pending";
+}
+
+void PendingConnManager::checkClearConnOnStartup()
+{
+    /* The pending connections don't survive the restart: recreate the DB by the current schema */
+    FileUtil::removeFilesByPrefix(sqliteDb()->filePath());
+}
+
+void PendingConnManager::checkClearConnOnExit()
+{
+    deleteConn();
+
+    runQueuedJobs();
+}
+
+void PendingConnManager::reauthApps(const QVector<qint64> &appIdList)
+{
+    auto confAppManager = Fort::confAppManager();
+
+    for (const qint64 appId : appIdList) {
+        const App app = confAppManager->appById(appId);
+
+        // The asked program's pending connections are kept
+        if (app.isValid() && !isAppAsked(app)) {
+            reauthAppConns(app);
+        }
+    }
+}
+
+void PendingConnManager::reauthAppConns(const App &app)
+{
+    SqliteStmt stmt;
+    if (!DbQuery(roSqliteDb())
+                    .sql(StatSql::sqlSelectAppPendingConns)
+                    .vars({ app.appId, app.connFilterPath(), expireTime() })
+                    .prepare(stmt))
+        return;
+
+    QVector<qint64> connIds;
+    QVector<quint64> flowIds;
+
+    while (stmt.step() == SqliteStmt::StepRow) {
+        connIds.append(stmt.columnInt64(0));
+        flowIds.append(stmt.columnInt64(1));
+    }
+
+    if (connIds.isEmpty())
+        return;
+
+    if (!updateEngineFlows(flowIds, ConnContinue))
+        return;
+
+    deleteConns(connIds);
+}
+
+void PendingConnManager::deleteProcessConns(quint32 processId)
+{
+    SqliteStmt stmt;
+    if (!DbQuery(roSqliteDb())
+                    .sql(StatSql::sqlSelectProcPendingConnIds)
+                    .vars({ processId })
+                    .prepare(stmt))
+        return;
+
+    deleteConns(DbUtil::stepIds(&stmt));
+}
+
+void PendingConnManager::deleteTimedOutConns()
+{
+    const qint64 expireTime = PendingConnManager::expireTime();
+
+    // Processed after the queued logging: finds all the logged connections
+    enqueueJob(WorkerJobPtr(new DeleteTimedOutConnsJob(expireTime)));
+
+    /* All the logged connections are timed out */
+    if (m_lastConnTime <= expireTime) {
+        m_timer.stop();
+    }
+}
+
+void PendingConnManager::blockTimedOutConns(const QVector<quint64> &flowIds)
+{
+    updateEngineFlows(flowIds, ConnBlock);
+
+    emitConnChanged();
+}

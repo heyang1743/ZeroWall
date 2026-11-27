@@ -1,0 +1,15 @@
+*.cab
+*.dll
+*.exe
+*.log
+*.pdb
+*.qm
+*.sys
+
+build*/
+googletest/
+
+/deploy/out/*.sig
+/src/.qtcreator/
+
+CLAUDE.local.md

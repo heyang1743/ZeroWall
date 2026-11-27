@@ -1,0 +1,9 @@
+ZeroWall v1.0.0 (2026)
+=======================
+- Initial open-source release of ZeroWall: pure user-mode, zero-kernel-driver Windows 10/11 smart firewall.
+- Engine A (Default ON): Pure user-mode WFP Management API (Fwpm*) 64-bit weighted static filter compiler.
+- Engine B (Default OFF, opt-in): Isolated Windows Defender Firewall (INetFwPolicy2 / wf.msc) sync under rule group "ZeroWall".
+- Telemetry & Rate Limiting: ETW (Kernel-Network / Kernel-Process), WFP NetEvent (SeSecurityPrivilege), IP Helper snapshots, and Policy-based QoS upload throttling.
+- Smart Risk Guard: 6-dimension behavioral risk scoring engine with offline Authenticode (embedded + Windows catalog) auto-trust for valid CA-signed software.
+- Built-in 6-category whitelist presets, local machine app scanner/importer, and curated Threat Intelligence Zone feeds (Feodo C2, Spamhaus DROP, Tor Exit, HaGeZi TIF/PRO, FireHOL, OISD, StevenBlack).
+- Ultra-lightweight native Slint C++20 desktop UI (ZeroWallUI.exe) decoupled from ZeroWallSvc over a local Named-Pipe JSON-RPC bridge (\\.\pipe\ZeroWallApi).

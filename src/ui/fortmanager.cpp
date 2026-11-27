@@ -1,0 +1,733 @@
+#include "fortmanager.h"
+
+#include <QApplication>
+#include <QLoggingCategory>
+#include <QMessageBox>
+#include <QThreadPool>
+
+#include <fort_version.h>
+
+#include <activity/activitymanager.h>
+#include <appinfo/appinfocache.h>
+#include <conf/firewallconf.h>
+#include <control/controlmanager.h>
+#include <dns/dnsclientmanager.h>
+#include <dns/dnsmanager.h>
+#include <driver/drivercommon.h>
+#include <engine/winfw/winfwbackend.h>
+#include <form/dialog/dialogutil.h>
+#include <form/dialog/passworddialog.h>
+#include <fortglobal.h>
+#include <fortsettings.h>
+#include <hostinfo/hostinfocache.h>
+#include <manager/envmanager.h>
+#include <manager/hotkeymanager.h>
+#include <manager/logger.h>
+#include <manager/nativeeventfilter.h>
+#include <manager/servicemanager.h>
+#include <manager/translationmanager.h>
+#include <model/grouplistmodel.h>
+#include <model/speedlimitlistmodel.h>
+#include <model/timeperiodlistmodel.h>
+#include <model/zonelistmodel.h>
+#include <rpc/activitymanagerrpc.h>
+#include <rpc/appinfomanagerrpc.h>
+#include <rpc/autoupdatemanagerrpc.h>
+#include <rpc/confappmanagerrpc.h>
+#include <rpc/confgroupmanagerrpc.h>
+#include <rpc/confmanagerrpc.h>
+#include <rpc/confrulemanagerrpc.h>
+#include <rpc/confspeedlimitmanagerrpc.h>
+#include <rpc/conftimeperiodmanagerrpc.h>
+#include <rpc/confzonemanagerrpc.h>
+#include <rpc/dberrormanagerrpc.h>
+#include <rpc/dnsmanagerrpc.h>
+#include <rpc/drivermanagerrpc.h>
+#include <rpc/logmanagerrpc.h>
+#include <rpc/pendingconnmanagerrpc.h>
+#include <rpc/quotamanagerrpc.h>
+#include <rpc/rpcmanager.h>
+#include <rpc/serviceinfomanagerrpc.h>
+#include <rpc/statconnmanagerrpc.h>
+#include <rpc/statmanagerrpc.h>
+#include <rpc/taskmanagerrpc.h>
+#include <rpc/windowmanagerfake.h>
+#include <rpc/zerowallapiserver.h>
+#include <sqlite/sqlitedb.h>
+#include <task/taskinfozonedownloader.h>
+#include <user/iniuser.h>
+#include <user/usersettings.h>
+#include <util/dateutil.h>
+#include <util/fileutil.h>
+#include <util/ioc/ioccontainer.h>
+#include <util/osutil.h>
+#include <util/startuputil.h>
+
+using namespace Fort;
+
+namespace {
+
+const QLoggingCategory LC("fortManager");
+
+void installService()
+{
+    StartupUtil::setServiceInstalled(true);
+}
+
+void uninstallService()
+{
+    StartupUtil::setServiceInstalled(false);
+}
+
+inline void setupMasterServices(IocContainer *ioc, const FortSettings *settings)
+{
+    ioc->setService(new ConfManager(settings->confFilePath()));
+    ioc->setService(new ConfAppManager());
+    ioc->setService(new ConfRuleManager());
+    ioc->setService(new ConfZoneManager());
+    ioc->setService(new ConfTimePeriodManager());
+    ioc->setService(new ConfGroupManager());
+    ioc->setService(new ConfSpeedLimitManager());
+    ioc->setService(new QuotaManager());
+    ioc->setService(new StatManager(settings->statFilePath()));
+    ioc->setService(new StatConnManager(settings->statConnFilePath()));
+    ioc->setService(new PendingConnManager(settings->pendingConnFilePath()));
+    ioc->setService(new AutoUpdateManager(settings->updatePath()));
+    ioc->setService(new DriverManager());
+    ioc->setService(new AppInfoManager(settings->cacheFilePath()));
+    ioc->setService(new DnsClientManager(settings->dnsHostsFilePath()));
+    ioc->setService(new ActivityManager(settings->activityFilePath()));
+    ioc->setService(new LogManager());
+    ioc->setService(new ServiceInfoManager());
+    ioc->setService(new TaskManager());
+    ioc->setService(new DbErrorManager());
+    ioc->setService(new ZeroWallApiServer());
+}
+
+inline void setupClientServices(IocContainer *ioc, const FortSettings *settings)
+{
+    ioc->setService<ConfManager>(new ConfManagerRpc(settings->confFilePath()));
+    ioc->setService<ConfAppManager>(new ConfAppManagerRpc());
+    ioc->setService<ConfRuleManager>(new ConfRuleManagerRpc());
+    ioc->setService<ConfZoneManager>(new ConfZoneManagerRpc());
+    ioc->setService<ConfTimePeriodManager>(new ConfTimePeriodManagerRpc());
+    ioc->setService<ConfGroupManager>(new ConfGroupManagerRpc());
+    ioc->setService<ConfSpeedLimitManager>(new ConfSpeedLimitManagerRpc());
+    ioc->setService<QuotaManager>(new QuotaManagerRpc());
+    ioc->setService<StatManager>(new StatManagerRpc(settings->statFilePath()));
+    ioc->setService<StatConnManager>(new StatConnManagerRpc(settings->statConnFilePath()));
+    ioc->setService<PendingConnManager>(new PendingConnManagerRpc(settings->pendingConnFilePath()));
+    ioc->setService<AutoUpdateManager>(new AutoUpdateManagerRpc(settings->updatePath()));
+    ioc->setService<DriverManager>(new DriverManagerRpc());
+    ioc->setService<AppInfoManager>(
+            new AppInfoManagerRpc(settings->cacheFilePath(), settings->noCache()));
+    ioc->setService<ActivityManager>(new ActivityManagerRpc(settings->activityFilePath()));
+    ioc->setService<LogManager>(new LogManagerRpc());
+    ioc->setService<ServiceInfoManager>(new ServiceInfoManagerRpc());
+    ioc->setService<TaskManager>(new TaskManagerRpc());
+    ioc->setService<DbErrorManager>(new DbErrorManagerRpc());
+    ioc->setService<DnsManager>(new DnsManagerRpc());
+}
+
+inline void setupServices(IocContainer *ioc, const FortSettings *settings)
+{
+    if (settings->isMaster()) {
+        setupMasterServices(ioc, settings);
+    } else {
+        setupClientServices(ioc, settings);
+    }
+
+    if (settings->hasService()) {
+        ioc->setService(new RpcManager());
+    }
+
+    if (settings->isService()) {
+        ioc->setService<WindowManager>(new WindowManagerFake());
+
+        // For Service only
+        ioc->setService(new DnsManager());
+    } else {
+        ioc->setService(new WindowManager());
+
+        // For UI only
+        ioc->setService(new HotKeyManager());
+        ioc->setService(new UserSettings());
+        ioc->setService(new TranslationManager());
+    }
+
+    ioc->setService(new NativeEventFilter());
+    ioc->setService(new AppInfoCache());
+    ioc->setService(new HostInfoCache());
+    ioc->setService(new ZoneListModel());
+    ioc->setService(new GroupListModel());
+    ioc->setService(new SpeedLimitListModel());
+    ioc->setService(new TimePeriodListModel());
+}
+
+}
+
+FortManager::FortManager(QObject *parent) : QObject(parent) { }
+
+FortManager::~FortManager()
+{
+    if (m_initialized) {
+        closeDriver();
+
+        emit aboutToDestroy();
+    }
+
+    deleteManagers();
+
+    OsUtil::closeMutex(m_instanceMutex);
+}
+
+bool FortManager::checkRunningInstance(bool isService, bool isLaunch)
+{
+    bool isSingleInstance;
+    m_instanceMutex =
+            OsUtil::createMutex(isService ? "Global\\" APP_BASE : APP_BASE, isSingleInstance);
+    if (isSingleInstance)
+        return true;
+
+    if (isService) {
+        qCWarning(LC) << "Quit due Service is already running!";
+    } else if (!isLaunch) {
+        if (!controlManager()->postCommand(Control::CommandMain, { "show" })) {
+            QMessageBox::warning(nullptr, QString(), tr("Application is already running!"));
+        }
+    }
+    return false;
+}
+
+void FortManager::initialize()
+{
+    m_initialized = true;
+
+    OsUtil::setCurrentThreadName("Main");
+
+    setupThreadPool();
+    setupLogger();
+
+    checkStartService();
+
+    createManagers();
+
+    setupEnvManager();
+    setupConfManager();
+    setupConfRuleManager();
+    setupConfGroupManager();
+    setupConfSpeedLimitManager();
+    setupConfZoneManager();
+    setupQuotaManager();
+    setupStatManager();
+    setupTaskManager();
+    setupServiceInfoManager();
+    setupWindowManager();
+}
+
+void FortManager::start()
+{
+    if (!setupDriver()) {
+        checkDriverAccess();
+    }
+
+    loadConf();
+}
+
+void FortManager::setupThreadPool()
+{
+    QThreadPool::globalInstance()->setMaxThreadCount(16);
+}
+
+void FortManager::setupLogger()
+{
+    Logger *logger = Logger::instance();
+
+    const auto settings = Fort::settings();
+
+    logger->setIsPortable(settings->isPortable());
+    logger->setIsService(settings->isService());
+    logger->setHasService(settings->hasService());
+    logger->setPath(settings->logsPath());
+    logger->setForceDebug(settings->forceDebug());
+}
+
+void FortManager::updateLogger()
+{
+    const auto &ini = Fort::ini();
+
+    Logger *logger = Logger::instance();
+
+    logger->setDebug(ini.logDebug());
+    logger->setConsole(ini.logConsole());
+}
+
+void FortManager::createManagers()
+{
+    IocContainer *ioc = IoCPinned();
+
+    const auto settings = Fort::settings();
+
+    setupServices(ioc, settings);
+
+    if (settings->isMaster()) {
+        // TODO: COMPAT: Remove after v4.1.0 (via v4.0.0)
+        FileUtil::removeFile(settings->statFilePath() + "-block");
+    }
+
+    ioc->setUpAll();
+
+    if (settings->isMaster()) {
+        OsUtil::endRestartClients();
+    }
+}
+
+void FortManager::deleteManagers()
+{
+    IocContainer *ioc = IoCPinned();
+
+    ioc->tearDownAll();
+    ioc->autoDeleteAll();
+}
+
+void FortManager::install(const char *arg)
+{
+    if (!arg)
+        return;
+
+    switch (arg[0]) {
+    case 'b': { // "boot-filter"
+        DriverCommon::provRegister(/*bootFilter=*/true); // Register booted provider
+    } break;
+    case 'p': { // "portable"
+        FortManager::setupPortableResource();
+        StartupUtil::setPortable(true);
+    } break;
+    case 'a': { // "auto-run"
+        StartupUtil::setAutoRunMode(StartupUtil::StartupAllUsers);
+    } break;
+    case 's': { // "service"
+        installService();
+    } break;
+    case 'r': { // "run-service"
+        StartupUtil::startServiceAndWait();
+    } break;
+    case 'e': { // "explorer"
+        StartupUtil::setExplorerIntegrated(true);
+    } break;
+    }
+}
+
+void FortManager::uninstall(const char *arg)
+{
+    if (arg && *arg == 's') { // "service"
+        uninstallService();
+        return;
+    }
+
+    StartupUtil::setExplorerIntegrated(false); // Remove Windows Explorer integration
+    if (arg && *arg == 'e') // "explorer"
+        return;
+
+    // COMPAT: Remove Global Windows Explorer integration
+    StartupUtil::clearGlobalExplorerIntegrated();
+
+    StartupUtil::stopService(ServiceControlStopUninstall); // Quit clients & Stop service
+    StartupUtil::setServiceInstalled(false); // Uninstall service
+
+    DnsManager::removeNrptRule(); // Remove the DNS forwarding of a crashed service
+    WinFwBackend::clearAllFortRules(); // Remove any user-enabled Windows Defender Firewall rules
+
+    if (!arg) { // !"most"
+        StartupUtil::setAutoRunMode(StartupUtil::StartupDisabled); // Remove auto-run
+
+        DriverCommon::provUnregister(); // Unregister booted provider
+    }
+}
+
+bool FortManager::setServiceInstalled(bool install)
+{
+    if (settings()->isUserAdmin()) {
+        StartupUtil::setServiceInstalled(install);
+    } else {
+        // Request the Administrator's rights
+        OsUtil::runAsAdmin(install ? "-i service" : "-u service");
+    }
+
+    return (StartupUtil::isServiceInstalled() == install);
+}
+
+bool FortManager::setupDriver()
+{
+    auto driverManager = Fort::driverManager();
+
+    if (!driverManager->openDevice())
+        return false;
+
+    if (!setupDriverConf()) {
+        driverManager->closeDevice();
+        return false;
+    }
+
+    return true;
+}
+
+void FortManager::closeDriver()
+{
+    updateLogManager(false);
+
+    // Process the log read before its cancelling, else its flows' changes are lost on the stop
+    QCoreApplication::sendPostedEvents(logManager(), QEvent::MetaCall);
+
+    updateStatManager(false);
+
+    driverManager()->closeDevice();
+
+    QCoreApplication::sendPostedEvents(this);
+}
+
+void FortManager::checkStartService()
+{
+    const auto settings = Fort::settings();
+
+    if (settings->isMaster() || StartupUtil::isServiceRunning())
+        return;
+
+    if (settings->isUserAdmin()) {
+        StartupUtil::startServiceAndWait();
+    } else {
+        // Request Administrator rights (UAC) to start the stopped Windows Service
+        OsUtil::runAsAdmin("-i run-service");
+    }
+}
+
+void FortManager::checkDriverAccess()
+{
+    const auto settings = Fort::settings();
+
+    const bool hasService = settings->hasService();
+    const bool isAdmin = settings->isUserAdmin();
+
+    if (hasService || isAdmin)
+        return;
+
+    // Ask after the windows' initialization
+    QMetaObject::invokeMethod(this, &FortManager::askInstallService, Qt::QueuedConnection);
+}
+
+void FortManager::askInstallService()
+{
+    const QString text = tr("Run ZeroWall as Administrator or install its Windows Service"
+                            " to access the Windows Filtering Platform!")
+            + "\n\n" + tr("Install the Windows Service now?");
+
+    windowManager()->showConfirmBox(
+            this,
+            [&] {
+                if (setServiceInstalled(true)) {
+                    OsUtil::restart();
+                }
+            },
+            text);
+}
+
+void FortManager::quitProgram()
+{
+    // The portable installation's Service is removed on request
+    if (canAskRemoveService()) {
+        askRemoveServiceAndQuit();
+        return;
+    }
+
+    if (iniUser().confirmQuit()) {
+        windowManager()->showConfirmBox(
+                this, [&] { windowManager()->quit(); },
+                tr("Are you sure you want to quit the program?"));
+    } else {
+        windowManager()->quit();
+    }
+}
+
+bool FortManager::canAskRemoveService() const
+{
+    const auto settings = Fort::settings();
+
+    // The Service is installed as Administrator from a non-admin portable UI
+    if (settings->isUserAdmin())
+        return false;
+
+    return settings->isPortable() && StartupUtil::isServiceInstalled();
+}
+
+void FortManager::askRemoveServiceAndQuit()
+{
+    windowManager()->showChoiceBox(this,
+            [&](int button) {
+                if (button == QMessageBox::Cancel)
+                    return;
+
+                // The UAC prompt may be cancelled
+                if (button == QMessageBox::Yes && !setServiceInstalled(false))
+                    return;
+
+                windowManager()->quit();
+            },
+            { .icon = QMessageBox::Question,
+                    .buttons = QMessageBox::Yes | QMessageBox::No | QMessageBox::Cancel,
+                    .text = tr("Remove the Windows Service before quitting?") });
+}
+
+void FortManager::setupEnvManager()
+{
+    auto envManager = Fort::envManager();
+
+    connect(nativeEventFilter(), &NativeEventFilter::environmentChanged, envManager,
+            &EnvManager::onEnvironmentChanged);
+
+    connect(envManager, &EnvManager::environmentUpdated, this, [&] { updateDriverConf(); });
+}
+
+void FortManager::setupConfManager()
+{
+    auto confManager = Fort::confManager();
+
+    connect(confManager, &ConfManager::imported, this, [&] {
+        // Close the windows as on quit and show them as on start
+        windowManager()->closeAllWindows(/*isAppQuitting=*/true);
+        windowManager()->initialize();
+
+        // The Rules, Groups and Speed Limits are written to the driver on its setup only,
+        // the Zones by their task
+        if (confAppManager()->canUpdateDriverConf()) {
+            confRuleManager()->updateDriverRules();
+            confGroupManager()->updateDriverGroups();
+            confSpeedLimitManager()->updateDriverSpeedLimits();
+        }
+    });
+
+    connect(confManager, &ConfManager::confChanged, this, [&](bool onlyFlags, uint editedFlags) {
+        if ((editedFlags & FirewallConf::IniEdited) != 0) {
+            updateLogger();
+            if (settings()->isMaster()) {
+                driverManager()->setWinFirewallEnabled(ini().winFirewallEnabled());
+            }
+        }
+
+        if (!onlyFlags || (editedFlags & FirewallConf::FlagsEdited) != 0) {
+            updateDriverConf(onlyFlags);
+        }
+    });
+}
+
+void FortManager::setupConfRuleManager()
+{
+    connect(confRuleManager(), &ConfRuleManager::ruleRemoved, this,
+            [&](int /*ruleId*/, int appRulesCount) {
+                if (appRulesCount > 0) {
+                    updateDriverConf(); // Update all apps
+                }
+            });
+}
+
+void FortManager::setupConfGroupManager()
+{
+    // The deleted Group's id can be reused: clear it from the driver's apps
+    connect(confGroupManager(), &ConfGroupManager::groupRemoved, this, [&] { updateDriverConf(); });
+}
+
+void FortManager::setupConfSpeedLimitManager()
+{
+    // The deleted Speed Limit's id can be reused: clear it from the driver's apps
+    connect(confSpeedLimitManager(), &ConfSpeedLimitManager::speedLimitRemoved, this,
+            [&] { updateDriverConf(); });
+}
+
+void FortManager::setupConfZoneManager()
+{
+    // The deleted Zone's id can be reused: clear it from the driver's address lists, apps, rules
+    // and Zones with their runtime IPs (ConfZoneManager's earlier connection clears the address
+    // lists in the conf, ZoneListModel's one removes the Zone from the model)
+    connect(confZoneManager(), &ConfZoneManager::zoneRemoved, this, [&] {
+        if (!confAppManager()->canUpdateDriverConf())
+            return;
+
+        updateDriverConf();
+        confRuleManager()->updateDriverRules();
+        updateDriverZones(taskManager()->taskInfoZoneDownloader()->loadZonesData());
+    });
+}
+
+void FortManager::setupQuotaManager()
+{
+    connect(quotaManager(), &QuotaManager::alert, this, [&](qint8 alertType) {
+        windowManager()->showInfoBox(QuotaManager::alertTypeText(alertType), tr("Quota Alert"));
+    });
+}
+
+void FortManager::setupStatManager()
+{
+    // The long-lived connections are optimized daily
+    connect(statManager(), &StatManager::dayChanged, this, [&] {
+        confManager()->sqliteDb()->optimize();
+        statManager()->sqliteDb()->optimize();
+        statConnManager()->optimizeDb();
+        pendingConnManager()->optimizeDb();
+        appInfoManager()->optimizeDb();
+    });
+}
+
+void FortManager::setupTaskManager()
+{
+    auto taskManager = Fort::taskManager();
+
+    connect(taskManager, &TaskManager::appVersionDownloaded, this, [&](const QString &version) {
+        windowManager()->showTrayMessage(
+                tr("New version v%1 available!").arg(version), tray::MessageNewVersion);
+    });
+
+    connect(taskManager, &TaskManager::zonesDownloaded, this, [&](const QStringList &zoneNames) {
+        windowManager()->showTrayMessage(
+                tr("Zone Addresses Updated: %1.").arg(zoneNames.join(", ")), tray::MessageZones);
+    });
+
+    connect(taskManager, &TaskManager::zonesUpdated, confZoneManager(),
+            &ConfZoneManager::updateDriverZones);
+
+    connect(taskManager, &TaskManager::taskDoubleClicked, this, [&](qint8 taskType) {
+        auto windowManager = Fort::windowManager();
+
+        switch (taskType) {
+        case TaskInfo::UpdateChecker: {
+            windowManager->showUpdatesWindow();
+        } break;
+        case TaskInfo::ZoneDownloader: {
+            windowManager->showZonesWindow();
+        } break;
+        case TaskInfo::AppPurger: {
+            windowManager->showProgramsWindow();
+        } break;
+        }
+    });
+}
+
+void FortManager::setupServiceInfoManager()
+{
+    connect(serviceInfoManager(), &ServiceInfoManager::servicesStarted, confManager(),
+            &ConfManager::updateDriverServices);
+}
+
+void FortManager::setupWindowManager()
+{
+    connect(windowManager(), &WindowManager::requestQuit, this, &FortManager::quitProgram);
+}
+
+void FortManager::processRestartRequired(const QString &info)
+{
+    qCDebug(LC) << "Restart required:" << info;
+
+    if (settings()->isService()) {
+        serviceManager()->restart();
+    } else {
+        OsUtil::restart();
+    }
+}
+
+void FortManager::loadConf()
+{
+    auto confManager = Fort::confManager();
+    const auto settings = Fort::settings();
+
+    // Validate migration
+    if (!confManager->checkCanMigrate(settings)) {
+        exit(-1); // Exit the program
+    }
+
+    qCDebug(LC) << "Started as"
+                << (settings->isService()                   ? "Service"
+                                   : settings->hasService() ? "Client"
+                                                            : "Program");
+
+    confManager->load();
+
+    if (settings->isMaster() && ini().winFirewallEnabled()) {
+        driverManager()->setWinFirewallEnabled(true);
+    }
+}
+
+bool FortManager::setupDriverConf()
+{
+    auto confManager = Fort::confManager();
+
+    if (!confManager->validateDriver())
+        return false;
+
+    // Services
+    confManager->updateServices();
+
+    // Zones
+    updateDriverZones(taskManager()->taskInfoZoneDownloader()->zones());
+
+    // Rules
+    confRuleManager()->updateDriverRules();
+
+    // Groups
+    confGroupManager()->updateDriverGroups();
+
+    // Speed Limits
+    confSpeedLimitManager()->updateDriverSpeedLimits();
+
+    return true;
+}
+
+void FortManager::updateDriverZones(const ZonesData &zones)
+{
+    confZoneManager()->updateDriverZones(
+            zones.dataZonesMask, zones.enabledMask, zones.dataSize, zones.zonesData);
+}
+
+void FortManager::updateDriverConf(bool onlyFlags)
+{
+    auto confAppManager = Fort::confAppManager();
+
+    if (!confAppManager->canUpdateDriverConf())
+        return;
+
+    updateLogManager(false);
+
+    const bool ok = confAppManager->updateDriverConf(onlyFlags);
+    if (ok) {
+        updateStatManager(true);
+    }
+
+    updateLogManager(true);
+}
+
+void FortManager::updateLogManager(bool active)
+{
+    logManager()->setActive(active);
+}
+
+void FortManager::updateStatManager(bool active)
+{
+    statManager()->setActive(active);
+}
+
+void FortManager::setupPortableResource()
+{
+    Q_INIT_RESOURCE(zerowall_readme);
+}
+
+void FortManager::setupResources()
+{
+    Q_INIT_RESOURCE(activity_migrations);
+    Q_INIT_RESOURCE(appinfo_migrations);
+    Q_INIT_RESOURCE(conf_migrations);
+    Q_INIT_RESOURCE(conf_rule);
+    Q_INIT_RESOURCE(conf_zone);
+    Q_INIT_RESOURCE(dns_migrations);
+    Q_INIT_RESOURCE(dns_provider);
+    Q_INIT_RESOURCE(stat_migrations);
+
+    Q_INIT_RESOURCE(zerowall_icons);
+    Q_INIT_RESOURCE(zerowall_scripts);
+}

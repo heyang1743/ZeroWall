@@ -1,0 +1,157 @@
+{
+    "version": "2026112701",
+    "trusted_publishers": [
+        "Microsoft Corporation",
+        "Microsoft Windows",
+        "Google LLC",
+        "Mozilla Corporation",
+        "Apple Inc.",
+        "Tencent Technology",
+        "Beijing ByteDance",
+        "Alibaba",
+        "Alipay",
+        "DingTalk",
+        "NetEase",
+        "Baidu",
+        "Kingsoft",
+        "Huawei",
+        "Valve Corp.",
+        "Epic Games",
+        "JetBrains s.r.o.",
+        "GitHub, Inc.",
+        "NVIDIA Corporation",
+        "Intel Corporation",
+        "Advanced Micro Devices",
+        "Discord Inc.",
+        "Telegram FZ-LLC",
+        "Slack Technologies",
+        "Zoom Video Communications",
+        "Spotify AB",
+        "OpenAI",
+        "Anthropic",
+        "Docker Inc",
+        "Brave Software",
+        "Opera Norway",
+        "Vivaldi Technologies",
+        "Logitech",
+        "Oracle America",
+        "Adobe Inc.",
+        "Python Software Foundation",
+        "OpenJS Foundation",
+        "Cloudflare, Inc.",
+        "VideoLAN"
+    ],
+    "categories": [
+        {
+            "id": "windows-core",
+            "name": "Windows Core Networking (Essential)",
+            "description": "Essential Windows kernel and networking services (DNS, DHCP, NLA, Time, Certificates).",
+            "default_selected": true,
+            "entries": [
+                { "name": "NT Kernel & System", "path": "System", "wildcard": false },
+                { "name": "DNS Client (Dnscache)", "path": "\\svchost\\Dnscache", "wildcard": false },
+                { "name": "DHCP Client (Dhcp)", "path": "\\svchost\\Dhcp", "wildcard": false },
+                { "name": "Network Location Awareness (NlaSvc)", "path": "\\svchost\\NlaSvc", "wildcard": false },
+                { "name": "Network List Service (netprofm)", "path": "\\svchost\\netprofm", "wildcard": false },
+                { "name": "Windows Time (W32Time)", "path": "\\svchost\\W32Time", "wildcard": false },
+                { "name": "Cryptographic Services (CryptSvc)", "path": "\\svchost\\CryptSvc", "wildcard": false }
+            ]
+        },
+        {
+            "id": "windows-update-security",
+            "name": "Windows Update & Security",
+            "description": "Windows Update, Delivery Optimization, BITS, Defender and SmartScreen.",
+            "default_selected": false,
+            "entries": [
+                { "name": "Windows Update (wuauserv)", "path": "\\svchost\\wuauserv", "wildcard": false },
+                { "name": "Delivery Optimization (DoSvc)", "path": "\\svchost\\DoSvc", "wildcard": false },
+                { "name": "Background Intelligent Transfer (BITS)", "path": "\\svchost\\BITS", "wildcard": false },
+                { "name": "Windows Defender Antivirus", "path": "*\\MsMpEng.exe", "wildcard": true },
+                { "name": "Windows Defender SmartScreen", "path": "%SystemRoot%\\System32\\smartscreen.exe", "wildcard": false }
+            ]
+        },
+        {
+            "id": "browsers",
+            "name": "Web Browsers",
+            "description": "Popular web browsers across any installation drive or version.",
+            "default_selected": false,
+            "entries": [
+                { "name": "Google Chrome", "path": "*\\chrome.exe", "wildcard": true },
+                { "name": "Microsoft Edge", "path": "*\\msedge.exe", "wildcard": true },
+                { "name": "Mozilla Firefox", "path": "*\\firefox.exe", "wildcard": true },
+                { "name": "Brave Browser", "path": "*\\brave.exe", "wildcard": true },
+                { "name": "Opera Browser", "path": "*\\opera.exe", "wildcard": true },
+                { "name": "Vivaldi Browser", "path": "*\\vivaldi.exe", "wildcard": true },
+                { "name": "Arc Browser", "path": "*\\Arc.exe", "wildcard": true }
+            ]
+        },
+        {
+            "id": "communication-office",
+            "name": "Communication & Office",
+            "description": "Messaging, conferencing, cloud sync, and productivity suites.",
+            "default_selected": false,
+            "entries": [
+                { "name": "WeChat", "path": "*\\WeChat.exe", "wildcard": true },
+                { "name": "WeChat (Weixin)", "path": "*\\Weixin.exe", "wildcard": true },
+                { "name": "Tencent QQ", "path": "*\\QQ.exe", "wildcard": true },
+                { "name": "WeCom (Enterprise WeChat)", "path": "*\\WXWork.exe", "wildcard": true },
+                { "name": "DingTalk", "path": "*\\DingTalk.exe", "wildcard": true },
+                { "name": "Feishu", "path": "*\\Feishu.exe", "wildcard": true },
+                { "name": "Lark", "path": "*\\Lark.exe", "wildcard": true },
+                { "name": "Telegram Desktop", "path": "*\\Telegram.exe", "wildcard": true },
+                { "name": "Discord", "path": "*\\Discord.exe", "wildcard": true },
+                { "name": "Slack", "path": "*\\slack.exe", "wildcard": true },
+                { "name": "Zoom", "path": "*\\Zoom.exe", "wildcard": true },
+                { "name": "Microsoft Teams", "path": "*\\ms-teams.exe", "wildcard": true },
+                { "name": "Microsoft Word", "path": "*\\WINWORD.EXE", "wildcard": true },
+                { "name": "Microsoft Excel", "path": "*\\EXCEL.EXE", "wildcard": true },
+                { "name": "Microsoft PowerPoint", "path": "*\\POWERPNT.EXE", "wildcard": true },
+                { "name": "Microsoft Outlook", "path": "*\\OUTLOOK.EXE", "wildcard": true },
+                { "name": "WPS Office", "path": "*\\wps.exe", "wildcard": true },
+                { "name": "Microsoft OneDrive", "path": "*\\OneDrive.exe", "wildcard": true }
+            ]
+        },
+        {
+            "id": "dev-tools",
+            "name": "Developer Tools",
+            "description": "IDEs, Git, runtimes, package managers, and container tools.",
+            "default_selected": false,
+            "entries": [
+                { "name": "Visual Studio Code", "path": "*\\Code.exe", "wildcard": true },
+                { "name": "Visual Studio", "path": "*\\devenv.exe", "wildcard": true },
+                { "name": "Git", "path": "*\\git.exe", "wildcard": true },
+                { "name": "Git HTTPS Helper", "path": "*\\git-remote-https.exe", "wildcard": true },
+                { "name": "OpenSSH Client", "path": "*\\ssh.exe", "wildcard": true },
+                { "name": "Node.js", "path": "*\\node.exe", "wildcard": true },
+                { "name": "Python", "path": "*\\python.exe", "wildcard": true },
+                { "name": "uv Package Manager", "path": "*\\uv.exe", "wildcard": true },
+                { "name": "cURL", "path": "*\\curl.exe", "wildcard": true },
+                { "name": "Windows Package Manager (winget)", "path": "*\\winget.exe", "wildcard": true },
+                { "name": "IntelliJ IDEA", "path": "*\\idea64.exe", "wildcard": true },
+                { "name": "PyCharm", "path": "*\\pycharm64.exe", "wildcard": true },
+                { "name": "CLion", "path": "*\\clion64.exe", "wildcard": true },
+                { "name": "GoLand", "path": "*\\goland64.exe", "wildcard": true },
+                { "name": "WebStorm", "path": "*\\webstorm64.exe", "wildcard": true },
+                { "name": "Docker Desktop", "path": "*\\Docker Desktop.exe", "wildcard": true },
+                { "name": "Docker Backend", "path": "*\\com.docker.backend.exe", "wildcard": true },
+                { "name": "PowerShell", "path": "*\\pwsh.exe", "wildcard": true }
+            ]
+        },
+        {
+            "id": "media-gaming",
+            "name": "Media & Gaming",
+            "description": "Game launchers, music players, streaming and video apps.",
+            "default_selected": false,
+            "entries": [
+                { "name": "Steam Client", "path": "*\\steam.exe", "wildcard": true },
+                { "name": "Steam Web Helper", "path": "*\\steamwebhelper.exe", "wildcard": true },
+                { "name": "Epic Games Launcher", "path": "*\\EpicGamesLauncher.exe", "wildcard": true },
+                { "name": "Spotify", "path": "*\\Spotify.exe", "wildcard": true },
+                { "name": "NetEase Cloud Music", "path": "*\\cloudmusic.exe", "wildcard": true },
+                { "name": "QQ Music", "path": "*\\QQMusic.exe", "wildcard": true },
+                { "name": "VLC Media Player", "path": "*\\vlc.exe", "wildcard": true },
+                { "name": "OBS Studio", "path": "*\\obs64.exe", "wildcard": true }
+            ]
+        }
+    ]
+}

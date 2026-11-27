@@ -1,0 +1,198 @@
+import { ScrollView } from "std-widgets.slint";
+import { Theme, Card, PillBadge, SoftButton, ToggleSwitch } from "../theme.slint";
+import { ZoneConfiguredItem, ZoneCatalogItem } from "../types.slint";
+
+export component ZonesPage inherits VerticalLayout {
+    in property <[ZoneConfiguredItem]> configured: [];
+    in property <[ZoneCatalogItem]> catalog: [];
+
+    callback refresh-zones();
+    callback subscribe-zone(string);
+    callback toggle-zone(int, bool);
+    callback delete-zone(int);
+    callback update-all-zones();
+
+    spacing: 14px;
+    padding: 20px;
+
+    HorizontalLayout {
+        alignment: space-between;
+        VerticalLayout {
+            spacing: 2px;
+            Text {
+                text: "Threat Intelligence Feeds";
+                color: Theme.text-primary;
+                font-size: 20px;
+                font-weight: 700;
+            }
+            Text {
+                text: "Subscribe to live IP & domain blocklists (Botnet C2, Malware, Trackers)";
+                color: Theme.text-secondary;
+                font-size: 12px;
+            }
+        }
+
+        HorizontalLayout {
+            spacing: 8px;
+            SoftButton {
+                text: "Update All Feeds";
+                primary: true;
+                clicked => { root.update-all-zones(); }
+            }
+        }
+    }
+
+    ScrollView {
+        vertical-stretch: 1;
+
+        VerticalLayout {
+            spacing: 16px;
+            padding-right: 6px;
+
+            // Active subscribed feeds
+            VerticalLayout {
+                spacing: 8px;
+                Text {
+                    text: "Active Subscriptions (" + root.configured.length + ")";
+                    color: Theme.text-secondary;
+                    font-size: 12px;
+                    font-weight: 700;
+                }
+
+                if root.configured.length == 0 : Card {
+                    height: 60px;
+                    HorizontalLayout {
+                        padding: 16px;
+                        alignment: center;
+                        Text {
+                            text: "No threat intelligence feeds subscribed yet — pick any feed below to enable one-click protection.";
+                            color: Theme.text-muted;
+                            font-size: 12px;
+                            vertical-alignment: center;
+                        }
+                    }
+                }
+
+                for z in root.configured : Card {
+                    height: 58px;
+                    HorizontalLayout {
+                        padding-left: 14px;
+                        padding-right: 14px;
+                        spacing: 12px;
+                        alignment: space-between;
+
+                        VerticalLayout {
+                            alignment: center;
+                            spacing: 2px;
+                            horizontal-stretch: 1;
+
+                            HorizontalLayout {
+                                spacing: 8px;
+                                alignment: start;
+                                Text {
+                                    text: z.name;
+                                    color: Theme.text-primary;
+                                    font-size: 13px;
+                                    font-weight: 600;
+                                }
+                                if z.global-block : PillBadge {
+                                    text: "GLOBAL BLOCK";
+                                    fg: Theme.danger;
+                                    bg: Theme.danger-soft;
+                                }
+                            }
+                            Text {
+                                text: z.source-code + "  ·  " + z.address-count + " entries loaded";
+                                color: Theme.text-muted;
+                                font-size: 11px;
+                            }
+                        }
+
+                        HorizontalLayout {
+                            spacing: 10px;
+                            alignment: end;
+
+                            Rectangle {
+                                width: 44px;
+                                height: 24px;
+                                y: (parent.height - self.height) / 2;
+                                ToggleSwitch {
+                                    checked: z.enabled;
+                                    toggled(v) => { root.toggle-zone(z.zone-id, v); }
+                                }
+                            }
+
+                            Rectangle {
+                                height: 32px;
+                                y: (parent.height - self.height) / 2;
+                                SoftButton {
+                                    text: "Remove";
+                                    clicked => { root.delete-zone(z.zone-id); }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Built-in catalog
+            VerticalLayout {
+                spacing: 8px;
+                Text {
+                    text: "Built-in Threat Intelligence Catalog";
+                    color: Theme.text-secondary;
+                    font-size: 12px;
+                    font-weight: 700;
+                }
+
+                for item in root.catalog : Card {
+                    height: 56px;
+                    HorizontalLayout {
+                        padding-left: 14px;
+                        padding-right: 14px;
+                        spacing: 12px;
+                        alignment: space-between;
+
+                        VerticalLayout {
+                            alignment: center;
+                            spacing: 2px;
+                            horizontal-stretch: 1;
+
+                            HorizontalLayout {
+                                spacing: 8px;
+                                alignment: start;
+                                Text {
+                                    text: item.title;
+                                    color: Theme.text-primary;
+                                    font-size: 13px;
+                                    font-weight: 600;
+                                }
+                                PillBadge {
+                                    text: item.zone-type == "gen" ? "IP List" : "Domain List";
+                                    fg: Theme.accent;
+                                    bg: Theme.accent-soft;
+                                }
+                            }
+                            Text {
+                                text: "Feed ID: " + item.code;
+                                color: Theme.text-muted;
+                                font-size: 11px;
+                            }
+                        }
+
+                        Rectangle {
+                            height: 32px;
+                            y: (parent.height - self.height) / 2;
+                            SoftButton {
+                                text: item.subscribed ? "Subscribed" : "Subscribe & Block";
+                                primary: !item.subscribed;
+                                enabled: !item.subscribed;
+                                clicked => { root.subscribe-zone(item.code); }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

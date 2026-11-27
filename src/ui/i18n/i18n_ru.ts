@@ -1,0 +1,4933 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="ru_RU" sourcelanguage="en_US">
+<context>
+    <name>ActionRange</name>
+    <message>
+        <source>Allow</source>
+        <translation>Разрешить</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>Блокировать</translation>
+    </message>
+    <message>
+        <source>Ask</source>
+        <translation>Спрашивать</translation>
+    </message>
+    <message>
+        <source>Drop</source>
+        <translation>Отбросить</translation>
+    </message>
+</context>
+<context>
+    <name>ActivityTreeModel</name>
+    <message>
+        <source>Process %1</source>
+        <translation>Процесс %1</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Программа</translation>
+    </message>
+    <message>
+        <source>PID</source>
+        <translation>PID</translation>
+    </message>
+    <message>
+        <source>Parent</source>
+        <translation>Родитель</translation>
+    </message>
+    <message>
+        <source>Protocol</source>
+        <translation>Протокол</translation>
+    </message>
+    <message>
+        <source>Local Address</source>
+        <translation>Локал. адрес</translation>
+    </message>
+    <message>
+        <source>Local Port</source>
+        <translation>Локал. порт</translation>
+    </message>
+    <message>
+        <source>Remote Address</source>
+        <translation>Удал. адрес</translation>
+    </message>
+    <message>
+        <source>Remote Port</source>
+        <translation>Удал. порт</translation>
+    </message>
+    <message>
+        <source>Host Name</source>
+        <translation>Имя хоста</translation>
+    </message>
+    <message>
+        <source>Direction</source>
+        <translation>Направление</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>Причина</translation>
+    </message>
+    <message>
+        <source>DL Speed</source>
+        <translation>Скорость загрузки</translation>
+    </message>
+    <message>
+        <source>UL Speed</source>
+        <translation>Скорость отдачи</translation>
+    </message>
+    <message>
+        <source>DL Total</source>
+        <translation>Всего загружено</translation>
+    </message>
+    <message>
+        <source>UL Total</source>
+        <translation>Всего отдано</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>Соединения</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Время</translation>
+    </message>
+</context>
+<context>
+    <name>ActivityWindow</name>
+    <message>
+        <source>Search</source>
+        <translation>Поиск</translation>
+    </message>
+    <message>
+        <source>Copy as Filter</source>
+        <translation>Копировать как фильтр</translation>
+    </message>
+    <message>
+        <source>Lookup IP</source>
+        <translation>Поиск IP</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>Симулятор фильтра</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>Найти</translation>
+    </message>
+    <message>
+        <source>Activity</source>
+        <translation>Активность</translation>
+    </message>
+    <message>
+        <source>Stretch last column</source>
+        <translation>Растянуть последнюю колонку</translation>
+    </message>
+</context>
+<context>
+    <name>AddressesPage</name>
+    <message>
+        <source>Add Local Networks</source>
+        <translation>Добавить локальные сети</translation>
+    </message>
+    <message>
+        <source># Examples:</source>
+        <translation># Примеры:</translation>
+    </message>
+    <message>
+        <source>Local Area Network</source>
+        <translation>Локальная сеть</translation>
+    </message>
+    <message>
+        <source>Internet</source>
+        <translation>Интернет</translation>
+    </message>
+    <message>
+        <source>Filter Local Addresses</source>
+        <translation>Фильтр локальных адресов</translation>
+    </message>
+    <message>
+        <source>Filter Local Loopback (127.0.0.0/8) and Broadcast (255.255.255.255) Addresses</source>
+        <translation>Фильтр локальных адресов Loopback (127.0.0.0/8) и Broadcast (255.255.255.255)</translation>
+    </message>
+    <message>
+        <source>Filter Local Network</source>
+        <translation>Фильтр локальной сети</translation>
+    </message>
+</context>
+<context>
+    <name>AppConnsWindow</name>
+    <message>
+        <source>Program Connections</source>
+        <translation>Соединения программы</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove all connections of the program?</source>
+        <translation>Удалить все соединения программы?</translation>
+    </message>
+</context>
+<context>
+    <name>AppInfoRow</name>
+    <message>
+        <source>Copy Path</source>
+        <translation>Копировать путь</translation>
+    </message>
+    <message>
+        <source>Open Folder</source>
+        <translation>Открыть папку</translation>
+    </message>
+</context>
+<context>
+    <name>AppLinks</name>
+    <message>
+        <source>Profile</source>
+        <translation>Профиль</translation>
+    </message>
+    <message>
+        <source>Logs</source>
+        <translation>Логи</translation>
+    </message>
+    <message>
+        <source>Service Logs</source>
+        <translation>Логи службы</translation>
+    </message>
+    <message>
+        <source>Releases</source>
+        <translation>Релизы</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Справка</translation>
+    </message>
+</context>
+<context>
+    <name>AppListModel</name>
+    <message>
+        <source>Creation Time</source>
+        <translation>Время создания</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Наименование</translation>
+    </message>
+    <message>
+        <source>Filters</source>
+        <translation>Фильтры</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>Группы</translation>
+    </message>
+    <message>
+        <source>Group</source>
+        <translation>Группа</translation>
+    </message>
+    <message>
+        <source>Speed Limits</source>
+        <translation>Ограничения скорости</translation>
+    </message>
+    <message>
+        <source>File Path</source>
+        <translation>Путь к файлу</translation>
+    </message>
+    <message>
+        <source>Kill Process</source>
+        <translation>Завершить процесс</translation>
+    </message>
+    <message>
+        <source>Action</source>
+        <translation>Действие</translation>
+    </message>
+    <message>
+        <source>Scheduled</source>
+        <translation>Запланирован</translation>
+    </message>
+    <message>
+        <source>Rule</source>
+        <translation>Правило</translation>
+    </message>
+    <message>
+        <source>Block Internet Traffic</source>
+        <translation>Блокировать интернет-трафик</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>Зоны</translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation>Заметки</translation>
+    </message>
+    <message>
+        <source>Allowed Zones:</source>
+        <translation>Разрешённые Зоны:</translation>
+    </message>
+    <message>
+        <source>Blocked Zones:</source>
+        <translation>Запрещённые Зоны:</translation>
+    </message>
+    <message>
+        <source>Time left: %1</source>
+        <translation>Оставшееся время: %1</translation>
+    </message>
+</context>
+<context>
+    <name>AppPendingConnSearchModel</name>
+    <message>
+        <source>No longer paused</source>
+        <translation>Больше не приостановлено</translation>
+    </message>
+    <message>
+        <source>Blocked in %1 s</source>
+        <translation>Блокировка через %1 с</translation>
+    </message>
+</context>
+<context>
+    <name>AppPendingConnsWindow</name>
+    <message>
+        <source>Paused Connections</source>
+        <translation>Приостановленные соединения</translation>
+    </message>
+    <message>
+        <source>Allow the process till its exit or for the time by the menu</source>
+        <translation>Разрешить процесс до его завершения или на время из меню</translation>
+    </message>
+    <message>
+        <source>Continue by the current rules: the still paused ones are blocked</source>
+        <translation>Продолжить по текущим правилам: всё ещё приостановленные блокируются</translation>
+    </message>
+    <message>
+        <source>Allow once</source>
+        <translation>Разрешить однократно</translation>
+    </message>
+    <message>
+        <source>Allow Process</source>
+        <translation>Разрешить процесс</translation>
+    </message>
+    <message>
+        <source>Block once</source>
+        <translation>Блокировать однократно</translation>
+    </message>
+    <message>
+        <source>Continue</source>
+        <translation>Продолжить</translation>
+    </message>
+    <message>
+        <source>10 seconds</source>
+        <translation>10 секунд</translation>
+    </message>
+    <message>
+        <source>30 seconds</source>
+        <translation>30 секунд</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 минута</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 минут</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 минут</translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation>30 минут</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 час</translation>
+    </message>
+    <message>
+        <source>3 hours</source>
+        <translation>3 часа</translation>
+    </message>
+    <message>
+        <source>6 hours</source>
+        <translation>6 часов</translation>
+    </message>
+</context>
+<context>
+    <name>AppStatModel</name>
+    <message>
+        <source>All</source>
+        <translation>Все</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Программа</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>Загрузка</translation>
+    </message>
+    <message>
+        <source>Upload</source>
+        <translation>Отдача</translation>
+    </message>
+</context>
+<context>
+    <name>BackupController</name>
+    <message>
+        <source>Export Backup</source>
+        <translation>Экспорт резервной копии</translation>
+    </message>
+    <message>
+        <source>Backup Exported Successfully</source>
+        <translation>Резервная копия успешно экспортирована</translation>
+    </message>
+    <message>
+        <source>Cannot Export Backup</source>
+        <translation>Невозможно экспортировать резервную копию</translation>
+    </message>
+    <message>
+        <source>Import Backup</source>
+        <translation>Импорт резервной копии</translation>
+    </message>
+    <message>
+        <source>Backup Imported Successfully</source>
+        <translation>Резервная копия успешно импортирована</translation>
+    </message>
+    <message>
+        <source>Cannot Import Backup</source>
+        <translation>Невозможно импортировать резервную копию</translation>
+    </message>
+    <message>
+        <source>All Options and Programs will be replaced after successful import. Continue?
+
+Make sure that you have a fresh backup.</source>
+        <translation>Все опции и программы будут заменены после успешного импорта. Продолжить?
+
+Убедитесь, что у вас есть свежая резервная копия.</translation>
+    </message>
+    <message>
+        <source>Only new Programs will be added after successful import. Continue?</source>
+        <translation>После успешного импорта будут добавлены только новые программы. Продолжить?</translation>
+    </message>
+</context>
+<context>
+    <name>ConfBuffer</name>
+    <message>
+        <source>Too many application paths</source>
+        <translation>Слишком много путей приложений</translation>
+    </message>
+    <message>
+        <source>Too many IP addresses</source>
+        <translation>Слишком много IP-адресов</translation>
+    </message>
+    <message>
+        <source>Length of Application&apos;s Path must be &lt; %1</source>
+        <translation>Длина пути приложения должна быть &lt; %1</translation>
+    </message>
+    <message>
+        <source>Too many values</source>
+        <translation>Слишком много значений</translation>
+    </message>
+</context>
+<context>
+    <name>ConfManager</name>
+    <message>
+        <source>Configuration Error</source>
+        <translation>Ошибка конфигурации</translation>
+    </message>
+    <message>
+        <source>Please first install ZeroWall v%1 and save Options from it.</source>
+        <translation>Пожалуйста, сначала установите ZeroWall v%1 и сохраните в нём Опции.</translation>
+    </message>
+    <message>
+        <source>Cannot load Settings</source>
+        <translation>Невозможно загрузить Настройки</translation>
+    </message>
+</context>
+<context>
+    <name>ConnListModel</name>
+    <message>
+        <source>In</source>
+        <translation>Вх.</translation>
+    </message>
+    <message>
+        <source>Out</source>
+        <translation>Исх.</translation>
+    </message>
+    <message>
+        <source>Blocked</source>
+        <translation>Заблокировано</translation>
+    </message>
+    <message>
+        <source>Allowed</source>
+        <translation>Разрешено</translation>
+    </message>
+    <message>
+        <source>Blocked Internet address</source>
+        <translation>Заблокированный интернет-адрес</translation>
+    </message>
+    <message>
+        <source>Paused by &quot;Ask to Connect&quot;</source>
+        <translation>Приостановлено функцией &quot;Запрос на соединение&quot;</translation>
+    </message>
+    <message>
+        <source>Allowed once by &quot;Ask to Connect&quot;</source>
+        <translation>Разрешено однократно функцией &quot;Запрос на соединение&quot;</translation>
+    </message>
+    <message>
+        <source>Blocked by &quot;Ask to Connect&quot;</source>
+        <translation>Заблокировано функцией &quot;Запрос на соединение&quot;</translation>
+    </message>
+    <message>
+        <source>Process allowed by &quot;Ask to Connect&quot;</source>
+        <translation>Процесс разрешён функцией &quot;Запрос на соединение&quot;</translation>
+    </message>
+    <message>
+        <source>DNS Forwarder</source>
+        <translation>DNS-ретранслятор</translation>
+    </message>
+    <message>
+        <source>Inherited</source>
+        <translation>Унаследовано</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Программа</translation>
+    </message>
+    <message>
+        <source>Protocol</source>
+        <translation>Протокол</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Время</translation>
+    </message>
+    <message>
+        <source>Process ID</source>
+        <translation>ИД процесса</translation>
+    </message>
+    <message>
+        <source>Existing connection</source>
+        <translation>Существующее соединение</translation>
+    </message>
+    <message>
+        <source>Disabled Group</source>
+        <translation>Отключённая группа</translation>
+    </message>
+    <message>
+        <source>Block Internet</source>
+        <translation>Блокировка интернета</translation>
+    </message>
+    <message>
+        <source>Direction</source>
+        <translation>Направление</translation>
+    </message>
+    <message>
+        <source>Action</source>
+        <translation>Действие</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>Причина</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>Режим фильтра</translation>
+    </message>
+    <message>
+        <source>Zone</source>
+        <translation>Зона</translation>
+    </message>
+    <message>
+        <source>Rule</source>
+        <translation>Правило</translation>
+    </message>
+    <message>
+        <source>Global Rule before App Rules</source>
+        <translation>Глобальное правило перед правилами приложений</translation>
+    </message>
+    <message>
+        <source>Global Rule after App Rules</source>
+        <translation>Глобальное правило после правил приложений</translation>
+    </message>
+    <message>
+        <source>&quot;Ask to Connect&quot; limit reached</source>
+        <translation>Достигнут лимит функции &quot;Запрос на соединение&quot;</translation>
+    </message>
+    <message>
+        <source>Block Inbound</source>
+        <translation>Блокировать входящие</translation>
+    </message>
+    <message>
+        <source>Program&apos;s Network Filter</source>
+        <translation>Сетевой фильтр программы</translation>
+    </message>
+    <message>
+        <source>Block Outbound</source>
+        <translation>Блокировать исходящие</translation>
+    </message>
+    <message>
+        <source>Allowed Internet address</source>
+        <translation>Разрешённый интернет-адрес</translation>
+    </message>
+    <message>
+        <source>Block DNS port</source>
+        <translation>Блокировка порта DNS</translation>
+    </message>
+    <message>
+        <source>Block DNS over TLS port</source>
+        <translation>Блокировка порта DNS over TLS</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Неизвестно</translation>
+    </message>
+    <message>
+        <source>Rule: %1</source>
+        <translation>Правило: %1</translation>
+    </message>
+    <message>
+        <source>Zone: %1</source>
+        <translation>Зона: %1</translation>
+    </message>
+    <message>
+        <source>Loopback</source>
+        <translation>Loopback</translation>
+    </message>
+    <message>
+        <source>Terminating Rule</source>
+        <translation>Завершающее правило</translation>
+    </message>
+    <message>
+        <source>Inherited from: %1</source>
+        <translation>Унаследовано от: %1</translation>
+    </message>
+    <message>
+        <source>Dropped</source>
+        <translation>Отброшено</translation>
+    </message>
+    <message>
+        <source>Local Host Name</source>
+        <translation>Локал. имя хоста</translation>
+    </message>
+    <message>
+        <source>Local IP</source>
+        <translation>Локал. IP</translation>
+    </message>
+    <message>
+        <source>Local Port</source>
+        <translation>Локал. порт</translation>
+    </message>
+    <message>
+        <source>Remote Host Name</source>
+        <translation>Удал. имя хоста</translation>
+    </message>
+    <message>
+        <source>Remote IP</source>
+        <translation>Удал. IP</translation>
+    </message>
+    <message>
+        <source>Remote Port</source>
+        <translation>Удал. порт</translation>
+    </message>
+</context>
+<context>
+    <name>ConnectionsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Изменить</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Копировать</translation>
+    </message>
+    <message>
+        <source>Add Program</source>
+        <translation>Добавить программу</translation>
+    </message>
+    <message>
+        <source>Allowed connections are collected</source>
+        <translation>Разрешённые соединения собираются</translation>
+    </message>
+    <message>
+        <source>Allowed connections are not collected</source>
+        <translation>Разрешённые соединения не собираются</translation>
+    </message>
+    <message>
+        <source>Blocked connections are collected</source>
+        <translation>Заблокированные соединения собираются</translation>
+    </message>
+    <message>
+        <source>Blocked connections are not collected</source>
+        <translation>Заблокированные соединения не собираются</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>Добавить фильтр</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>Симулятор фильтра</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Удалить</translation>
+    </message>
+    <message>
+        <source>Clear All</source>
+        <translation>Очистить всё</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>Найти</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Поиск</translation>
+    </message>
+    <message>
+        <source>List Options</source>
+        <translation>Опции списка</translation>
+    </message>
+    <message>
+        <source>Auto scroll</source>
+        <translation>Автопрокрутка</translation>
+    </message>
+    <message>
+        <source>Only the connections of alerted programs or marked by the Alert action are collected</source>
+        <translation>Собираются только соединения оповещённых программ или помеченные действием Оповещение</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove connections till this row?</source>
+        <translation>Удалить соединения до выбранной строки?</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove all connections?</source>
+        <translation>Удалить все соединения?</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the found connections?</source>
+        <translation>Удалить найденные соединения?</translation>
+    </message>
+    <message>
+        <source>Only the last connections are searched: older ones may be found after that.</source>
+        <translation>Поиск идёт только среди последних соединений: более старые могут найтись после этого.</translation>
+    </message>
+    <message>
+        <source>Copy as Filter</source>
+        <translation>Копировать как фильтр</translation>
+    </message>
+    <message>
+        <source>Stretch last column</source>
+        <translation>Растянуть последнюю колонку</translation>
+    </message>
+    <message>
+        <source>Lookup IP</source>
+        <translation>Поиск IP</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>Соединения</translation>
+    </message>
+</context>
+<context>
+    <name>DateUtil</name>
+    <message>
+        <source>&gt;%1h</source>
+        <translation>&gt;%1ч</translation>
+    </message>
+    <message>
+        <source>%1h</source>
+        <translation>%1ч</translation>
+    </message>
+    <message>
+        <source>%1m</source>
+        <translation>%1м</translation>
+    </message>
+    <message>
+        <source>%1s</source>
+        <translation>%1с</translation>
+    </message>
+    <message>
+        <source>%1d</source>
+        <translation>%1д</translation>
+    </message>
+</context>
+<context>
+    <name>DbErrorManager</name>
+    <message>
+        <source>Profile&apos;s drive mounted</source>
+        <translation>Том профиля смонтирован</translation>
+    </message>
+</context>
+<context>
+    <name>DnsPage</name>
+    <message>
+        <source>Without the Service, the DNS options don&apos;t work</source>
+        <translation>Без Службы опции DNS не работают</translation>
+    </message>
+    <message>
+        <source>DNS Forwarder</source>
+        <translation>DNS-ретранслятор</translation>
+    </message>
+    <message>
+        <source>Filter DNS</source>
+        <translation>Фильтровать DNS</translation>
+    </message>
+    <message>
+        <source>Resolve the host names by the upstream DNS servers, adding the addresses of the Hosts Zones used by the IP Addresses, Programs and Rules and of the host() filters before answering; the names of the Block Zones are not found (only with the Service). The programs resolving the names by DNS over HTTPS themselves, e.g. the browsers with Secure DNS, bypass the DNS Forwarder</source>
+        <translation>Разрешать имена хостов через вышестоящие DNS-серверы, добавляя перед ответом адреса Зон хостов, используемых IP-адресами, Программами и Правилами, и фильтров host(); имена Зон блокировки не находятся (только со Службой). Программы, сами разрешающие имена по DNS over HTTPS, например браузеры с безопасным DNS, обходят DNS-ретранслятор</translation>
+    </message>
+    <message>
+        <source>Ask each server for &quot;example.com&quot; and check that the system&apos;s DNS queries are sent to the DNS Forwarder (only with the Service)</source>
+        <translation>Запросить у каждого сервера «example.com» и проверить, что системные DNS-запросы отправляются DNS-ретранслятору (только со службой)</translation>
+    </message>
+    <message>
+        <source>Block Zones:</source>
+        <translation>Зоны блокировки:</translation>
+    </message>
+    <message>
+        <source>The names of the enabled Hosts Zones are not found, even if a host() filter lists them</source>
+        <translation>Имена включённых Зон хостов не находятся, даже если их перечисляет фильтр host()</translation>
+    </message>
+    <message>
+        <source>Block ports 53 and 853 for other programs</source>
+        <translation>Блокировать порты 53 и 853 для других программ</translation>
+    </message>
+    <message>
+        <source>Upstream DNS servers:</source>
+        <translation>Вышестоящие DNS-серверы:</translation>
+    </message>
+    <message>
+        <source>the rule of the Name Resolution Policy Table is overridden, e.g. by the Group Policy&apos;s rules, or the connections to the port 53 of the loopback are blocked, e.g. by a VPN&apos;s DNS leak protection</source>
+        <translation>правило таблицы политик разрешения имён переопределено, например правилами групповой политики, или соединения с портом 53 loopback-адреса блокируются, например защитой VPN от утечек DNS</translation>
+    </message>
+    <message>
+        <source>The system&apos;s DNS queries aren&apos;t sent to the DNS Forwarder: %1</source>
+        <translation>Системные DNS-запросы не отправляются DNS-ретранслятору: %1</translation>
+    </message>
+    <message>
+        <source>Adapters&apos; DNS servers</source>
+        <translation>DNS-серверы адаптеров</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Другое</translation>
+    </message>
+    <message>
+        <source>Block the connections of the programs other than ZeroWall&apos;s Service to the DNS servers&apos; port 53 and to the DNS over TLS and over QUIC servers&apos; port 853, while DNS is filtered: they can&apos;t resolve the names past the DNS Forwarder by these protocols. The programs using their own DNS resolver instead of the system&apos;s one can&apos;t resolve the names at all. Turn it on after checking that the names are resolved with DNS filtered: while the DNS Forwarder fails, e.g. its port is blocked by a VPN, no name is resolved. DNS over HTTPS goes to the port 443 of the web sites, which isn&apos;t blocked</source>
+        <translation>Блокировать соединения программ, кроме Службы ZeroWall, с портом 53 DNS-серверов и с портом 853 серверов DNS over TLS и over QUIC, пока DNS фильтруется: они не смогут разрешать по этим протоколам имена в обход DNS-ретранслятора. Программы со своим DNS-резолвером вместо системного не смогут разрешать имена вообще. Включайте его после проверки того, что имена разрешаются с фильтрацией DNS: пока DNS-ретранслятор не работает, например его порт блокируется VPN, ни одно имя не разрешается. DNS over HTTPS идёт на порт 443 веб-сайтов, который не блокируется</translation>
+    </message>
+    <message>
+        <source>Test</source>
+        <translation>Проверить</translation>
+    </message>
+    <message>
+        <source>A server per line: addresses, e.g. &quot;1.1.1.1&quot;, or DNS over HTTPS URLs with the server&apos;s address, e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</source>
+        <translation>По серверу на строку: адреса, например &quot;1.1.1.1&quot;, или URL DNS over HTTPS с адресом сервера, например &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</translation>
+    </message>
+    <message>
+        <source>System&apos;s DNS queries</source>
+        <translation>Системные DNS-запросы</translation>
+    </message>
+    <message>
+        <source>Sent to the DNS Forwarder</source>
+        <translation>Отправляются DNS-ретранслятору</translation>
+    </message>
+    <message>
+        <source>Not sent to the DNS Forwarder</source>
+        <translation>Не отправляются DNS-ретранслятору</translation>
+    </message>
+    <message>
+        <source>%1; the names aren&apos;t resolved while the ports 53 and 853 are blocked for other programs</source>
+        <translation>%1; имена не разрешаются, пока порты 53 и 853 блокируются для других программ</translation>
+    </message>
+    <message>
+        <source>the rule of the Name Resolution Policy Table can&apos;t be added</source>
+        <translation>правило таблицы политик разрешения имён не удаётся добавить</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers mix plain and DNS over HTTPS ones</source>
+        <translation>DNS-ретранслятор не запущен: сохранённые вышестоящие DNS-серверы смешивают обычные серверы и серверы DNS over HTTPS</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers are invalid</source>
+        <translation>DNS-ретранслятор не запущен: сохранённые вышестоящие DNS-серверы некорректны</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder isn&apos;t started: can&apos;t listen on the port 53: %1</source>
+        <translation>DNS-ретранслятор не запущен: не удаётся слушать порт 53: %1</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder doesn&apos;t match the Hosts Zones&apos; names or matches the outdated ones: their database can&apos;t be opened or written: %1</source>
+        <translation>DNS-ретранслятор не сверяет имена с Зонами хостов или сверяет с устаревшими: их базу данных не удаётся открыть или записать: %1</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder doesn&apos;t block the names of the enabled Block Zones not updated yet: update them in the Zones window</source>
+        <translation>DNS-ретранслятор не блокирует имена включённых Зон блокировки, ещё не обновлённых: обновите их в окне Зоны</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder doesn&apos;t resolve the names: the names of the enabled Block Zones aren&apos;t loaded</source>
+        <translation>DNS-ретранслятор не разрешает имена: имена включённых Зон блокировки не загружены</translation>
+    </message>
+    <message>
+        <source>Error: %1</source>
+        <translation>Ошибка: %1</translation>
+    </message>
+    <message>
+        <source>Testing...</source>
+        <translation>Проверка...</translation>
+    </message>
+    <message>
+        <source>Timeout</source>
+        <translation>Тайм-аут</translation>
+    </message>
+    <message>
+        <source>Loop: the server is the DNS Forwarder itself</source>
+        <translation>Цикл: сервер — сам DNS-ретранслятор</translation>
+    </message>
+    <message>
+        <source>Invalid server</source>
+        <translation>Некорректный сервер</translation>
+    </message>
+    <message>
+        <source>%1 ms</source>
+        <translation>%1 мс</translation>
+    </message>
+    <message>
+        <source>Plain and DNS over HTTPS servers can&apos;t be mixed</source>
+        <translation>Обычные серверы и серверы DNS over HTTPS нельзя смешивать</translation>
+    </message>
+</context>
+<context>
+    <name>FilterEditDialog</name>
+    <message>
+        <source>Action:</source>
+        <translation>Действие:</translation>
+    </message>
+    <message>
+        <source>The Rule&apos;s action is applied</source>
+        <translation>Применяется действие Правила</translation>
+    </message>
+    <message>
+        <source>Block silently, without a response</source>
+        <translation>Блокировать молча, без ответа</translation>
+    </message>
+    <message>
+        <source>Direction:</source>
+        <translation>Направление:</translation>
+    </message>
+    <message>
+        <source>Any</source>
+        <translation>Любой</translation>
+    </message>
+    <message>
+        <source>Inbound</source>
+        <translation>Входящие</translation>
+    </message>
+    <message>
+        <source>Filter Configuration Error</source>
+        <translation>Ошибка конфигурации фильтра</translation>
+    </message>
+    <message>
+        <source>By Rule</source>
+        <translation>По правилу</translation>
+    </message>
+    <message>
+        <source>Ask to Connect: pause the connection till the user&apos;s decision</source>
+        <translation>Запрос на соединение: приостановить соединение до решения пользователя</translation>
+    </message>
+    <message>
+        <source>Outbound</source>
+        <translation>Исходящие</translation>
+    </message>
+    <message>
+        <source>Protocol:</source>
+        <translation>Протокол:</translation>
+    </message>
+    <message>
+        <source>Area:</source>
+        <translation>Область:</translation>
+    </message>
+    <message>
+        <source>Localhost</source>
+        <translation>Локальный хост</translation>
+    </message>
+    <message>
+        <source>LAN</source>
+        <translation>Локальная сеть</translation>
+    </message>
+    <message>
+        <source>LAN: by the &quot;Local Area Network&quot; addresses in Options</source>
+        <translation>Локальная сеть: по адресам &quot;Локальная сеть&quot; в Опциях</translation>
+    </message>
+    <message>
+        <source>Internet</source>
+        <translation>Интернет</translation>
+    </message>
+    <message>
+        <source>Host:</source>
+        <translation>Хост:</translation>
+    </message>
+    <message>
+        <source>The name only</source>
+        <translation>Только имя</translation>
+    </message>
+    <message>
+        <source>Its subdomains</source>
+        <translation>Его поддомены</translation>
+    </message>
+    <message>
+        <source>The name and its subdomains</source>
+        <translation>Имя и его поддомены</translation>
+    </message>
+    <message>
+        <source>A mask in the name</source>
+        <translation>Маска в имени</translation>
+    </message>
+    <message>
+        <source>Remote IP:</source>
+        <translation>Удалённый IP:</translation>
+    </message>
+    <message>
+        <source>Remote Port:</source>
+        <translation>Удалённый порт:</translation>
+    </message>
+    <message>
+        <source>Local IP:</source>
+        <translation>Локальный IP:</translation>
+    </message>
+    <message>
+        <source>Equal to the Remote IP</source>
+        <translation>Равен удалённому IP</translation>
+    </message>
+    <message>
+        <source>Local Port:</source>
+        <translation>Локальный порт:</translation>
+    </message>
+    <message>
+        <source>Equal to the Remote Port</source>
+        <translation>Равен удалённому порту</translation>
+    </message>
+    <message>
+        <source>ICMP Type:</source>
+        <translation>Тип ICMP:</translation>
+    </message>
+    <message>
+        <source>ICMP Code:</source>
+        <translation>Код ICMP:</translation>
+    </message>
+    <message>
+        <source>Options:</source>
+        <translation>Опции:</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Лог</translation>
+    </message>
+    <message>
+        <source>Collect the connection, even if the Rule doesn&apos;t</source>
+        <translation>Собирать соединение, даже если Правило не собирает</translation>
+    </message>
+    <message>
+        <source>No Log</source>
+        <translation>Без лога</translation>
+    </message>
+    <message>
+        <source>Don&apos;t collect the connection</source>
+        <translation>Не собирать соединение</translation>
+    </message>
+    <message>
+        <source>Alert</source>
+        <translation>Оповещение</translation>
+    </message>
+    <message>
+        <source>Collect the connection as alerted, also with &quot;Alerted only&quot;</source>
+        <translation>Собирать соединение как оповещение, также с &quot;Только оповещения&quot;</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Текст</translation>
+    </message>
+    <message>
+        <source>Copy Text</source>
+        <translation>Копировать текст</translation>
+    </message>
+    <message>
+        <source>Paste Text</source>
+        <translation>Вставить текст</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>ОК</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Отмена</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>Добавить фильтр</translation>
+    </message>
+    <message>
+        <source>Edit Filter</source>
+        <translation>Редактирование фильтра</translation>
+    </message>
+    <message>
+        <source>All, except these</source>
+        <translation>Все, кроме этих</translation>
+    </message>
+    <message>
+        <source>The text must be one line of filters</source>
+        <translation>Текст должен быть одной строкой фильтров</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Очистить</translation>
+    </message>
+</context>
+<context>
+    <name>FilterSimController</name>
+    <message>
+        <source>Cannot simulate the connection</source>
+        <translation>Не удалось смоделировать соединение</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>Симулятор фильтра</translation>
+    </message>
+</context>
+<context>
+    <name>FilterSimWindow</name>
+    <message>
+        <source>Ask to Connect</source>
+        <translation>Запрос на соединение</translation>
+    </message>
+    <message>
+        <source>Ignored: other firewalls decide</source>
+        <translation>Пропущено: решают другие брандмауэры</translation>
+    </message>
+    <message>
+        <source>Block Zone of the DNS Forwarder</source>
+        <translation>Зона блокировки DNS-ретранслятора</translation>
+    </message>
+    <message>
+        <source>The IP is of the names, which the DNS Forwarder matches the host name by now. The canonical names and the HTTPS records&apos; targets of its answer aren&apos;t known here.</source>
+        <translation>IP считается адресом имён, с которыми DNS-ретранслятор сейчас сверяет имя хоста. Канонические имена и цели HTTPS-записей его ответа здесь неизвестны.</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder doesn&apos;t resolve the host name.</source>
+        <translation>DNS-ретранслятор не разрешает имя хоста.</translation>
+    </message>
+    <message>
+        <source>The system&apos;s DNS queries aren&apos;t sent to the DNS Forwarder: the driver doesn&apos;t get the names&apos; addresses.</source>
+        <translation>Системные DNS-запросы не отправляются DNS-ретранслятору: драйвер не получает адреса имён.</translation>
+    </message>
+    <message>
+        <source>The driver&apos;s result may differ: it depends on the host names of the remote IP (the host() filters and the Hosts Zones). Enter the Host Name to simulate them.</source>
+        <translation>Результат драйвера может отличаться: он зависит от имён хостов удалённого IP (фильтров host() и Зон хостов). Введите имя хоста, чтобы смоделировать их.</translation>
+    </message>
+    <message>
+        <source>Not found</source>
+        <translation>Не найдена</translation>
+    </message>
+    <message>
+        <source>Connection</source>
+        <translation>Соединение</translation>
+    </message>
+    <message>
+        <source>Program Path:</source>
+        <translation>Путь к программе:</translation>
+    </message>
+    <message>
+        <source>Select File</source>
+        <translation>Выбрать файл</translation>
+    </message>
+    <message>
+        <source>Direction:</source>
+        <translation>Направление:</translation>
+    </message>
+    <message>
+        <source>Protocol:</source>
+        <translation>Протокол:</translation>
+    </message>
+    <message>
+        <source>Remote IP:</source>
+        <translation>Удалённый IP:</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Порт:</translation>
+    </message>
+    <message>
+        <source>Host Name:</source>
+        <translation>Имя хоста:</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Неизвестно</translation>
+    </message>
+    <message>
+        <source>The name, which the program resolved to the remote IP: the IP is of the host() filters&apos; and the Hosts Zones&apos; names, which the DNS Forwarder matches the name by.</source>
+        <translation>Имя, которое программа разрешила в удалённый IP: IP считается адресом имён фильтров host() и Зон хостов, с которыми DNS-ретранслятор сверяет это имя.</translation>
+    </message>
+    <message>
+        <source>Local IP:</source>
+        <translation>Локальный IP:</translation>
+    </message>
+    <message>
+        <source>Any</source>
+        <translation>Любой</translation>
+    </message>
+    <message>
+        <source>Loopback</source>
+        <translation>Loopback</translation>
+    </message>
+    <message>
+        <source>The connection to an address of this computer. The addresses 127.0.0.0/8 and ::1 are always loopback.</source>
+        <translation>Соединение с адресом этого компьютера. Адреса 127.0.0.0/8 и ::1 всегда loopback.</translation>
+    </message>
+    <message>
+        <source>DNS Forwarder</source>
+        <translation>DNS-ретранслятор</translation>
+    </message>
+    <message>
+        <source>The connection of ZeroWall&apos;s Service, allowed while DNS is filtered. Without the Service it&apos;s filtered as the other programs&apos; ones.</source>
+        <translation>Соединение Службы ZeroWall, разрешённое, пока DNS фильтруется. Без Службы оно фильтруется как соединения других программ.</translation>
+    </message>
+    <message>
+        <source>Network Profile:</source>
+        <translation>Сетевой профиль:</translation>
+    </message>
+    <message>
+        <source>Simulate</source>
+        <translation>Смоделировать</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Результат</translation>
+    </message>
+    <message>
+        <source>Action:</source>
+        <translation>Действие:</translation>
+    </message>
+    <message>
+        <source>Reason:</source>
+        <translation>Причина:</translation>
+    </message>
+    <message>
+        <source>Rule:</source>
+        <translation>Правило:</translation>
+    </message>
+    <message>
+        <source>Zone:</source>
+        <translation>Зона:</translation>
+    </message>
+    <message>
+        <source>Program:</source>
+        <translation>Программа:</translation>
+    </message>
+    <message>
+        <source>The program is checked by its path: the settings propagated from a parent process aren&apos;t taken into account.</source>
+        <translation>Программа проверяется по её пути: настройки, переданные от родительского процесса, не учитываются.</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>Симулятор фильтра</translation>
+    </message>
+    <message>
+        <source>Inbound</source>
+        <translation>Входящие</translation>
+    </message>
+    <message>
+        <source>Outbound</source>
+        <translation>Исходящие</translation>
+    </message>
+    <message>
+        <source>Programs (*.exe);;All files (*.*)</source>
+        <translation>Программы (*.exe);;Все файлы (*.*)</translation>
+    </message>
+    <message>
+        <source>Invalid remote IP address</source>
+        <translation>Некорректный удалённый IP-адрес</translation>
+    </message>
+    <message>
+        <source>Invalid host name</source>
+        <translation>Некорректное имя хоста</translation>
+    </message>
+    <message>
+        <source>Invalid local IP address</source>
+        <translation>Некорректный локальный IP-адрес</translation>
+    </message>
+</context>
+<context>
+    <name>FirewallConf</name>
+    <message>
+        <source>Block All Traffic (incl. Localhost)</source>
+        <translation>Блокировать весь трафик (включая локальный хост)</translation>
+    </message>
+    <message>
+        <source>Auto-Learn</source>
+        <translation>Автообучение</translation>
+    </message>
+    <message>
+        <source>Block, if not allowed</source>
+        <translation>Блокировать, если не разрешено</translation>
+    </message>
+    <message>
+        <source>Allow, if not blocked</source>
+        <translation>Разрешить, если не заблокировано</translation>
+    </message>
+    <message>
+        <source>Ignore, if not blocked or allowed</source>
+        <translation>Игнорировать, если не заблокировано и не разрешено</translation>
+    </message>
+    <message>
+        <source>Internet Addresses</source>
+        <translation>Адреса Интернета</translation>
+    </message>
+    <message>
+        <source>Local Network Addresses</source>
+        <translation>Адреса локальной сети</translation>
+    </message>
+    <message>
+        <source>Allow Addresses</source>
+        <translation>Разрешённые адреса</translation>
+    </message>
+    <message>
+        <source>Block Addresses</source>
+        <translation>Заблокированные адреса</translation>
+    </message>
+    <message>
+        <source>Ask to Connect</source>
+        <translation>Запрос на соединение</translation>
+    </message>
+    <message>
+        <source>Block Internet Traffic</source>
+        <translation>Блокировать интернет-трафик</translation>
+    </message>
+    <message>
+        <source>No Block</source>
+        <translation>Не блокировать</translation>
+    </message>
+    <message>
+        <source>Block Internet and LAN Traffic</source>
+        <translation>Блокировать интернет- и LAN-трафик</translation>
+    </message>
+    <message>
+        <source>Block LAN Traffic</source>
+        <translation>Блокировать LAN-трафик</translation>
+    </message>
+</context>
+<context>
+    <name>FontSelector</name>
+    <message>
+        <source>Select Font</source>
+        <translation>Выбрать шрифт</translation>
+    </message>
+</context>
+<context>
+    <name>FortManager</name>
+    <message>
+        <source>Application is already running!</source>
+        <translation>Приложение уже запущено!</translation>
+    </message>
+    <message>
+        <source>The Driver isn&apos;t started: Memory Integrity (HVCI) is enabled!</source>
+        <translation>Драйвер не запущен: включена целостность памяти (HVCI)!</translation>
+    </message>
+    <message>
+        <source>Turn off the Memory Integrity in Windows Security: Device Security &gt; Core Isolation, then restart the computer.</source>
+        <translation>Отключите &quot;Целостность памяти&quot; в Безопасности Windows: Безопасность устройства &gt; Изоляция ядра, затем перезагрузите компьютер.</translation>
+    </message>
+    <message>
+        <source>Install the Windows Service now?</source>
+        <translation>Установить службу Windows сейчас?</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to quit the program?</source>
+        <translation>Выйти из программы?</translation>
+    </message>
+    <message>
+        <source>Remove the Windows Service and the Driver before quitting?</source>
+        <translation>Удалить службу Windows и драйвер перед выходом?</translation>
+    </message>
+    <message>
+        <source>Quota Alert</source>
+        <translation>Предупреждение о квоте трафика</translation>
+    </message>
+    <message>
+        <source>New version v%1 available!</source>
+        <translation>Новая версия v%1 доступна!</translation>
+    </message>
+    <message>
+        <source>Zone Addresses Updated: %1.</source>
+        <translation>Адреса Зон обновлены: %1.</translation>
+    </message>
+    <message>
+        <source>Run ZeroWall as Administrator or install its Windows Service to access the Driver!</source>
+        <translation>Запустите ZeroWall от имени администратора или установите его службу Windows для доступа к драйверу!</translation>
+    </message>
+</context>
+<context>
+    <name>FortSettings</name>
+    <message>
+        <source>Window closed</source>
+        <translation>Закрытие окна</translation>
+    </message>
+    <message>
+        <source>Session lockout</source>
+        <translation>Блокировка сеанса</translation>
+    </message>
+    <message>
+        <source>Program exit</source>
+        <translation>Выход из приложения</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 минут</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 минут</translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation>30 минут</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 час</translation>
+    </message>
+</context>
+<context>
+    <name>GraphEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>Наименование:</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>По умолчанию</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>ОК</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Применить</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Отмена</translation>
+    </message>
+    <message>
+        <source>Edit Graph</source>
+        <translation>Редактирование графика</translation>
+    </message>
+</context>
+<context>
+    <name>GraphListModel</name>
+    <message>
+        <source>Graph</source>
+        <translation>График</translation>
+    </message>
+    <message>
+        <source>Graph type</source>
+        <translation>Тип графика</translation>
+    </message>
+</context>
+<context>
+    <name>GraphOptionsArea</name>
+    <message>
+        <source>Window</source>
+        <translation>Окно</translation>
+    </message>
+    <message>
+        <source>Window Geometry</source>
+        <translation>Геометрия окна</translation>
+    </message>
+    <message>
+        <source>Taskbar</source>
+        <translation>Панель задач</translation>
+    </message>
+    <message>
+        <source>Graph</source>
+        <translation>График</translation>
+    </message>
+    <message>
+        <source>Speed</source>
+        <translation>Скорость</translation>
+    </message>
+    <message>
+        <source>Colors (Light | Dark)</source>
+        <translation>Цвета (Светлый | Тёмный)</translation>
+    </message>
+    <message>
+        <source>Hide on close</source>
+        <translation>Скрыть при закрытии</translation>
+    </message>
+    <message>
+        <source>Always on top</source>
+        <translation>Всегда сверху</translation>
+    </message>
+    <message>
+        <source>Frameless</source>
+        <translation>Без рамок</translation>
+    </message>
+    <message>
+        <source>Click through</source>
+        <translation>Сквозной режим</translation>
+    </message>
+    <message>
+        <source>Hide on hover</source>
+        <translation>Скрыть при наведении</translation>
+    </message>
+    <message>
+        <source>Opacity:</source>
+        <translation>Непрозрачность:</translation>
+    </message>
+    <message>
+        <source>Hover opacity:</source>
+        <translation>Непрозрачность при наведении:</translation>
+    </message>
+    <message>
+        <source>Border width:</source>
+        <translation>Толщина рамки:</translation>
+    </message>
+    <message>
+        <source>Maximized</source>
+        <translation>Развёрнуто</translation>
+    </message>
+    <message>
+        <source>X:</source>
+        <translation>X:</translation>
+    </message>
+    <message>
+        <source>Y:</source>
+        <translation>Y:</translation>
+    </message>
+    <message>
+        <source>Width:</source>
+        <translation>Ширина:</translation>
+    </message>
+    <message>
+        <source>Height:</source>
+        <translation>Высота:</translation>
+    </message>
+    <message>
+        <source>Show in taskbar</source>
+        <translation>Показывать на панели задач</translation>
+    </message>
+    <message>
+        <source>Show graph</source>
+        <translation>Показывать график</translation>
+    </message>
+    <message>
+        <source>Graph type:</source>
+        <translation>Тип графика:</translation>
+    </message>
+    <message>
+        <source>Show:</source>
+        <translation>Показать:</translation>
+    </message>
+    <message>
+        <source>Total</source>
+        <translation>Общая</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>Загрузка</translation>
+    </message>
+    <message>
+        <source>Upload</source>
+        <translation>Отдача</translation>
+    </message>
+    <message>
+        <source>Bar width:</source>
+        <translation>Ширина столбца:</translation>
+    </message>
+    <message>
+        <source>History length:</source>
+        <translation>Длина истории:</translation>
+    </message>
+    <message>
+        <source>How many seconds of the traffic the graph shows</source>
+        <translation>Сколько секунд трафика показывает график</translation>
+    </message>
+    <message>
+        <source>Fixed speed:</source>
+        <translation>Фиксированная скорость:</translation>
+    </message>
+    <message>
+        <source>The constant top of the speed scale instead of the automatic one</source>
+        <translation>Постоянный верх шкалы скорости вместо автоматического</translation>
+    </message>
+    <message>
+        <source>Animation</source>
+        <translation>Анимация</translation>
+    </message>
+    <message>
+        <source>Axis lines:</source>
+        <translation>Линии осей:</translation>
+    </message>
+    <message>
+        <source>Axis ticks</source>
+        <translation>Деления на осях</translation>
+    </message>
+    <message>
+        <source>Grid lines</source>
+        <translation>Линии сетки</translation>
+    </message>
+    <message>
+        <source>Y axis scale labels</source>
+        <translation>Метки шкалы оси Y</translation>
+    </message>
+    <message>
+        <source>Tick label font:</source>
+        <translation>Шрифт меток:</translation>
+    </message>
+    <message>
+        <source>Show speed</source>
+        <translation>Показать скорость</translation>
+    </message>
+    <message>
+        <source>Speed label font:</source>
+        <translation>Шрифт метки скорости:</translation>
+    </message>
+    <message>
+        <source>Position:</source>
+        <translation>Положение:</translation>
+    </message>
+    <message>
+        <source>Inside the graph</source>
+        <translation>Внутри графика</translation>
+    </message>
+    <message>
+        <source>Units:</source>
+        <translation>Единицы:</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Другое</translation>
+    </message>
+    <message>
+        <source>Auto-scale</source>
+        <translation>Автомасштабирование</translation>
+    </message>
+    <message>
+        <source>Background:</source>
+        <translation>Фон:</translation>
+    </message>
+    <message>
+        <source>Border:</source>
+        <translation>Рамка:</translation>
+    </message>
+    <message>
+        <source>Download:</source>
+        <translation>Загрузка:</translation>
+    </message>
+    <message>
+        <source>Upload:</source>
+        <translation>Отдача:</translation>
+    </message>
+    <message>
+        <source>Total:</source>
+        <translation>Общая:</translation>
+    </message>
+    <message>
+        <source>Axis:</source>
+        <translation>Ось:</translation>
+    </message>
+    <message>
+        <source>Tick label:</source>
+        <translation>Метка:</translation>
+    </message>
+    <message>
+        <source>Speed label:</source>
+        <translation>Метка скорости:</translation>
+    </message>
+    <message>
+        <source>Grid:</source>
+        <translation>Сетка:</translation>
+    </message>
+</context>
+<context>
+    <name>GraphTypes</name>
+    <message>
+        <source>Traffic Graph</source>
+        <translation>График трафика</translation>
+    </message>
+    <message>
+        <source>Column</source>
+        <translation>Столбцы</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Линии</translation>
+    </message>
+    <message>
+        <source>Top</source>
+        <translation>Сверху</translation>
+    </message>
+    <message>
+        <source>Bottom</source>
+        <translation>Снизу</translation>
+    </message>
+    <message>
+        <source>Left</source>
+        <translation>Слева</translation>
+    </message>
+    <message>
+        <source>Right</source>
+        <translation>Справа</translation>
+    </message>
+</context>
+<context>
+    <name>GraphsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Изменить</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Добавить</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Удалить</translation>
+    </message>
+    <message>
+        <source>Graphs</source>
+        <translation>Графики</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected graph?</source>
+        <translation>Удалить выбранный график?</translation>
+    </message>
+</context>
+<context>
+    <name>GroupEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>Наименование:</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>Заметки:</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>Включено</translation>
+    </message>
+    <message>
+        <source>Exclusive</source>
+        <translation>Эксклюзивная</translation>
+    </message>
+    <message>
+        <source>A program is enabled only if ANY of its exclusive groups is enabled, or, without exclusive groups, ANY of its groups is enabled.</source>
+        <translation>Программа включена, только если включена ЛЮБАЯ из её эксклюзивных групп, или, без эксклюзивных групп, ЛЮБАЯ из её групп.</translation>
+    </message>
+    <message>
+        <source>Rule:</source>
+        <translation>Правило:</translation>
+    </message>
+    <message>
+        <source>The Rule is applied to the Group&apos;s programs before their own Rule, while the Group is active.</source>
+        <translation>Правило применяется к программам Группы перед их собственным Правилом, пока Группа активна.</translation>
+    </message>
+    <message>
+        <source>The Group is active only in this Time Period.</source>
+        <translation>Группа активна только в этот Период времени.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>ОК</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Отмена</translation>
+    </message>
+    <message>
+        <source>Edit Group</source>
+        <translation>Редактирование Группы</translation>
+    </message>
+</context>
+<context>
+    <name>GroupListModel</name>
+    <message>
+        <source>Group</source>
+        <translation>Группа</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>Время изменения</translation>
+    </message>
+</context>
+<context>
+    <name>GroupsController</name>
+    <message>
+        <source>Group Configuration Error</source>
+        <translation>Ошибка конфигурации Группы</translation>
+    </message>
+    <message>
+        <source>Cannot edit Group</source>
+        <translation>Невозможно изменить Группу</translation>
+    </message>
+    <message>
+        <source>Cannot delete Group</source>
+        <translation>Невозможно удалить Группу</translation>
+    </message>
+    <message>
+        <source>Cannot update Group&apos;s name</source>
+        <translation>Невозможно обновить наименование Группы</translation>
+    </message>
+</context>
+<context>
+    <name>GroupsSelector</name>
+    <message>
+        <source>Select Groups.
+A program is enabled only if ANY of its exclusive groups is enabled, or, without exclusive groups, ANY of its groups is enabled.</source>
+        <translation>Выберите Группы.
+Программа включена, только если включена ЛЮБАЯ из её эксклюзивных групп, или, без эксклюзивных групп, ЛЮБАЯ из её групп.</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>Группы</translation>
+    </message>
+    <message>
+        <source>(exclusive)</source>
+        <translation>(эксклюзивная)</translation>
+    </message>
+</context>
+<context>
+    <name>GroupsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Изменить</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Добавить</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Удалить</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>Группы</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected group?</source>
+        <translation>Удалить выбранную группу?</translation>
+    </message>
+</context>
+<context>
+    <name>HostRange</name>
+    <message>
+        <source>Bad host name</source>
+        <translation>Некорректное имя хоста</translation>
+    </message>
+    <message>
+        <source>Too many host name masks</source>
+        <translation>Слишком много масок имён хостов</translation>
+    </message>
+</context>
+<context>
+    <name>HostZonesSelector</name>
+    <message>
+        <source>Select Hosts Zones</source>
+        <translation>Выбрать Зоны хостов</translation>
+    </message>
+</context>
+<context>
+    <name>IcmpSelector</name>
+    <message>
+        <source>Echo Reply</source>
+        <translation>Эхо-ответ</translation>
+    </message>
+    <message>
+        <source>Destination Unreachable</source>
+        <translation>Назначение недостижимо</translation>
+    </message>
+    <message>
+        <source>Network Unreachable</source>
+        <translation>Сеть недостижима</translation>
+    </message>
+    <message>
+        <source>Host Unreachable</source>
+        <translation>Узел недостижим</translation>
+    </message>
+    <message>
+        <source>Protocol Unreachable</source>
+        <translation>Протокол недостижим</translation>
+    </message>
+    <message>
+        <source>Port Unreachable</source>
+        <translation>Порт недостижим</translation>
+    </message>
+    <message>
+        <source>Fragmentation Needed</source>
+        <translation>Требуется фрагментация</translation>
+    </message>
+    <message>
+        <source>Source Route Failed</source>
+        <translation>Сбой маршрута от источника</translation>
+    </message>
+    <message>
+        <source>Administratively Prohibited</source>
+        <translation>Административно запрещено</translation>
+    </message>
+    <message>
+        <source>Redirect</source>
+        <translation>Перенаправление</translation>
+    </message>
+    <message>
+        <source>Redirect for Network</source>
+        <translation>Перенаправление для сети</translation>
+    </message>
+    <message>
+        <source>Redirect for Host</source>
+        <translation>Перенаправление для узла</translation>
+    </message>
+    <message>
+        <source>Echo Request</source>
+        <translation>Эхо-запрос</translation>
+    </message>
+    <message>
+        <source>Router Advertisement</source>
+        <translation>Объявление маршрутизатора</translation>
+    </message>
+    <message>
+        <source>Router Solicitation</source>
+        <translation>Запрос маршрутизатора</translation>
+    </message>
+    <message>
+        <source>Time Exceeded</source>
+        <translation>Превышено время</translation>
+    </message>
+    <message>
+        <source>TTL Exceeded in Transit</source>
+        <translation>Превышено время жизни (TTL) при передаче</translation>
+    </message>
+    <message>
+        <source>Fragment Reassembly Time Exceeded</source>
+        <translation>Превышено время сборки фрагментов</translation>
+    </message>
+    <message>
+        <source>Parameter Problem</source>
+        <translation>Ошибка параметра</translation>
+    </message>
+    <message>
+        <source>Pointer Indicates the Error</source>
+        <translation>Указатель показывает ошибку</translation>
+    </message>
+    <message>
+        <source>Missing a Required Option</source>
+        <translation>Отсутствует обязательная опция</translation>
+    </message>
+    <message>
+        <source>Bad Length</source>
+        <translation>Неверная длина</translation>
+    </message>
+    <message>
+        <source>Timestamp Request</source>
+        <translation>Запрос метки времени</translation>
+    </message>
+    <message>
+        <source>Timestamp Reply</source>
+        <translation>Ответ с меткой времени</translation>
+    </message>
+    <message>
+        <source>No Route</source>
+        <translation>Нет маршрута</translation>
+    </message>
+    <message>
+        <source>Address Unreachable</source>
+        <translation>Адрес недостижим</translation>
+    </message>
+    <message>
+        <source>Packet Too Big</source>
+        <translation>Пакет слишком большой</translation>
+    </message>
+    <message>
+        <source>Hop Limit Exceeded in Transit</source>
+        <translation>Превышен предел переходов при передаче</translation>
+    </message>
+    <message>
+        <source>Erroneous Header Field</source>
+        <translation>Ошибочное поле заголовка</translation>
+    </message>
+    <message>
+        <source>Unrecognized Next Header</source>
+        <translation>Нераспознанный следующий заголовок</translation>
+    </message>
+    <message>
+        <source>Unrecognized IPv6 Option</source>
+        <translation>Нераспознанная опция IPv6</translation>
+    </message>
+    <message>
+        <source>Multicast Listener Query</source>
+        <translation>Запрос получателя многоадресной рассылки</translation>
+    </message>
+    <message>
+        <source>Multicast Listener Report</source>
+        <translation>Отчёт получателя многоадресной рассылки</translation>
+    </message>
+    <message>
+        <source>Multicast Listener Done</source>
+        <translation>Завершение получения многоадресной рассылки</translation>
+    </message>
+    <message>
+        <source>Neighbor Solicitation</source>
+        <translation>Запрос соседа</translation>
+    </message>
+    <message>
+        <source>Neighbor Advertisement</source>
+        <translation>Объявление соседа</translation>
+    </message>
+    <message>
+        <source>Multicast Listener Report v2</source>
+        <translation>Отчёт получателя многоадресной рассылки v2</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Другое</translation>
+    </message>
+</context>
+<context>
+    <name>IfacePage</name>
+    <message>
+        <source>Global</source>
+        <translation>Глобально</translation>
+    </message>
+    <message>
+        <source>Hot Keys</source>
+        <translation>Горячие клавиши</translation>
+    </message>
+    <message>
+        <source>ZeroWall</source>
+        <translation>Мой Форт</translation>
+    </message>
+    <message>
+        <source>Tray</source>
+        <translation>Трей</translation>
+    </message>
+    <message>
+        <source>Action Confirmations</source>
+        <translation>Подтверждения действий</translation>
+    </message>
+    <message>
+        <source>Use System Regional Settings</source>
+        <translation>Использовать системные региональные настройки</translation>
+    </message>
+    <message>
+        <source>Language:</source>
+        <translation>Язык:</translation>
+    </message>
+    <message>
+        <source>Theme:</source>
+        <translation>Тема:</translation>
+    </message>
+    <message>
+        <source>Style Sheet:</source>
+        <translation>Таблица стилей:</translation>
+    </message>
+    <message>
+        <source>Select File</source>
+        <translation>Выбрать файл</translation>
+    </message>
+    <message>
+        <source>Font:</source>
+        <translation>Шрифт:</translation>
+    </message>
+    <message>
+        <source>Icon Size in Lists:</source>
+        <translation>Размер значков в списках:</translation>
+    </message>
+    <message>
+        <source>Hide the windows from screenshots and screen recordings</source>
+        <translation>Скрывать окна со снимков и записей экрана</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>Включено</translation>
+    </message>
+    <message>
+        <source>Hot Key:</source>
+        <translation>Горячая клавиша:</translation>
+    </message>
+    <message>
+        <source>Shortcut:</source>
+        <translation>Комбинация клавиш:</translation>
+    </message>
+    <message>
+        <source>Show Splash screen on startup</source>
+        <translation>Показ Заставки при старте</translation>
+    </message>
+    <message>
+        <source>Auto-focus Alert Window</source>
+        <translation>Автофокус окна Оповещения</translation>
+    </message>
+    <message>
+        <source>Clear the alert marks, when the Programs window is closed</source>
+        <translation>Сбрасывать отметки оповещений при закрытии окна Программы</translation>
+    </message>
+    <message>
+        <source>Like turning off Auto-Show Alert Window for New Programs, but quick to switch back</source>
+        <translation>Как отключение автопоказа окна Оповещения для новых программ, но быстро включается обратно</translation>
+    </message>
+    <message>
+        <source>Show Icon</source>
+        <translation>Показать значок</translation>
+    </message>
+    <message>
+        <source>Animate Alert Icon</source>
+        <translation>Анимировать значок оповещения</translation>
+    </message>
+    <message>
+        <source>Maximum count of Groups in menu:</source>
+        <translation>Макс. количество групп в меню:</translation>
+    </message>
+    <message>
+        <source>Event:</source>
+        <translation>Событие:</translation>
+    </message>
+    <message>
+        <source>Action:</source>
+        <translation>Действие:</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Выход из программы</translation>
+    </message>
+    <message>
+        <source>System</source>
+        <translation>Системная</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Светлая</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Тёмная</translation>
+    </message>
+    <message>
+        <source>Block Traffic:</source>
+        <translation>Блокировка трафика:</translation>
+    </message>
+    <message>
+        <source>Filter Mode:</source>
+        <translation>Режим фильтра:</translation>
+    </message>
+    <message>
+        <source>Single Click</source>
+        <translation>Одиночный щелчок</translation>
+    </message>
+    <message>
+        <source>Ctrl + Single Click</source>
+        <translation>Ctrl + Одиночный щелчок</translation>
+    </message>
+    <message>
+        <source>Alt + Single Click</source>
+        <translation>Alt + Одиночный щелчок</translation>
+    </message>
+    <message>
+        <source>Double Click</source>
+        <translation>Двойной щелчок</translation>
+    </message>
+    <message>
+        <source>Middle Click</source>
+        <translation>Щелчок средней кнопкой</translation>
+    </message>
+    <message>
+        <source>Right Click</source>
+        <translation>Щелчок правой кнопкой</translation>
+    </message>
+    <message>
+        <source>Show ZeroWall</source>
+        <translation>Показать Мой Форт</translation>
+    </message>
+    <message>
+        <source>Show Programs</source>
+        <translation>Показать Программы</translation>
+    </message>
+    <message>
+        <source>Show Programs Or Alert Window</source>
+        <translation>Показать Программы или Окно Оповещения</translation>
+    </message>
+    <message>
+        <source>Show Options</source>
+        <translation>Показать Опции</translation>
+    </message>
+    <message>
+        <source>Show/Hide Traffic Graph</source>
+        <translation>Показать/Скрыть График трафика</translation>
+    </message>
+    <message>
+        <source>Show Activity</source>
+        <translation>Показать Активность</translation>
+    </message>
+    <message>
+        <source>Switch Filter Enabled</source>
+        <translation>Переключить &quot;Фильтр включён&quot;</translation>
+    </message>
+    <message>
+        <source>Show Block Traffic Menu</source>
+        <translation>Показать меню Блокировки трафика</translation>
+    </message>
+    <message>
+        <source>Show Filter Mode Menu</source>
+        <translation>Показать меню Режима фильтра</translation>
+    </message>
+    <message>
+        <source>Show Tray Menu</source>
+        <translation>Показать меню в трее</translation>
+    </message>
+    <message>
+        <source>Ignore</source>
+        <translation>Игнорировать</translation>
+    </message>
+    <message>
+        <source>Style Sheets (*.qss);;All files (*.*)</source>
+        <translation>Таблицы стилей (*.qss);;Все файлы (*.*)</translation>
+    </message>
+    <message>
+        <source>Exclude from screen capture</source>
+        <translation>Исключить из захвата экрана</translation>
+    </message>
+    <message>
+        <source>Show Alert Icon</source>
+        <translation>Показать значок оповещения</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>Программы</translation>
+    </message>
+    <message>
+        <source>Show the current state in the windows&apos; icons</source>
+        <translation>Показывать текущее состояние в значках окон</translation>
+    </message>
+    <message>
+        <source>Fort&apos;s windows&apos; icons follow the tray icon&apos;s state (Filter Mode, alerts)</source>
+        <translation>Значки окон Fort следуют состоянию значка в трее (режим фильтра, оповещения)</translation>
+    </message>
+    <message>
+        <source>Use System Notifications for New Programs</source>
+        <translation>Использовать системные уведомления о новых программах</translation>
+    </message>
+    <message>
+        <source>Auto-Show Alert Window for New Programs</source>
+        <translation>Автопоказ Окна Оповещения для новых программ</translation>
+    </message>
+    <message>
+        <source>Alert Modes</source>
+        <translation>Режимы оповещения</translation>
+    </message>
+    <message>
+        <source>Alert Window is Always on top</source>
+        <translation>Окно Оповещения всегда сверху</translation>
+    </message>
+    <message>
+        <source>Operations from Tray Menu</source>
+        <translation>Операции из меню трея</translation>
+    </message>
+    <message>
+        <source>Sound Alert</source>
+        <translation>Звуковое оповещение</translation>
+    </message>
+    <message>
+        <source>Style:</source>
+        <translation>Стиль:</translation>
+    </message>
+    <message>
+        <source>Auto-Clear alerts on window close</source>
+        <translation>Автоочистка оповещений при закрытии окна</translation>
+    </message>
+    <message>
+        <source>Snooze Alerts</source>
+        <translation>Отложить оповещения</translation>
+    </message>
+    <message>
+        <source>Show Traffic</source>
+        <translation>Показать Трафик</translation>
+    </message>
+    <message>
+        <source>Show Connections</source>
+        <translation>Показать Соединения</translation>
+    </message>
+    <message>
+        <source>Switch Snooze Alerts</source>
+        <translation>Переключить &quot;Отложить оповещения&quot;</translation>
+    </message>
+    <message>
+        <source>Auto-Show Window</source>
+        <translation>Автопоказ окна</translation>
+    </message>
+    <message>
+        <source>Auto-Show Window, when Tray Icon is hidden</source>
+        <translation>Автопоказ окна, когда значок в трее скрыт</translation>
+    </message>
+    <message>
+        <source>Auto-focus the alert window, when it&apos;s shown</source>
+        <translation>Автофокус окна оповещения при показе</translation>
+    </message>
+    <message>
+        <source>Switch Window visibility</source>
+        <translation>Переключить видимость окна</translation>
+    </message>
+</context>
+<context>
+    <name>InstallationButton</name>
+    <message>
+        <source>Installation</source>
+        <translation>Установка</translation>
+    </message>
+</context>
+<context>
+    <name>InstallationWindow</name>
+    <message>
+        <source>Driver</source>
+        <translation>Драйвер</translation>
+    </message>
+    <message>
+        <source>Reinstall</source>
+        <translation>Переустановить</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Удалить</translation>
+    </message>
+    <message>
+        <source>Are you sure to reinstall the Driver?</source>
+        <translation>Переустановить драйвер?</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the Driver?</source>
+        <translation>Удалить драйвер?</translation>
+    </message>
+    <message>
+        <source>Portable</source>
+        <translation>Портативный</translation>
+    </message>
+    <message>
+        <source>Uninstall</source>
+        <translation>Деинсталлировать</translation>
+    </message>
+    <message>
+        <source>Are you sure to uninstall the ZeroWall?</source>
+        <translation>Деинсталлировать ZeroWall?</translation>
+    </message>
+    <message>
+        <source>Windows Service</source>
+        <translation>Служба Windows</translation>
+    </message>
+    <message>
+        <source>Install</source>
+        <translation>Установить</translation>
+    </message>
+    <message>
+        <source>Run ZeroWall as a Service in background</source>
+        <translation>Запускать ZeroWall как Службу в фоне</translation>
+    </message>
+    <message>
+        <source>Installation</source>
+        <translation>Установка</translation>
+    </message>
+    <message>
+        <source>Driver Installed</source>
+        <translation>Драйвер установлен</translation>
+    </message>
+    <message>
+        <source>Driver Not Installed</source>
+        <translation>Драйвер не установлен</translation>
+    </message>
+    <message>
+        <source>Service Installed</source>
+        <translation>Служба установлена</translation>
+    </message>
+    <message>
+        <source>Service Not Installed</source>
+        <translation>Служба не установлена</translation>
+    </message>
+    <message>
+        <source>Are you sure to install the Service?</source>
+        <translation>Установить службу?</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the Service?</source>
+        <translation>Удалить службу?</translation>
+    </message>
+    <message>
+        <source>Windows Service installation changed.</source>
+        <translation>Установка Службы Windows изменена.</translation>
+    </message>
+    <message>
+        <source>Integration</source>
+        <translation>Интеграция</translation>
+    </message>
+    <message>
+        <source>Windows Explorer integration</source>
+        <translation>Интеграция с Windows Explorer</translation>
+    </message>
+    <message>
+        <source>Control Panel: Sounds integration</source>
+        <translation>Интеграция с Панелью Управления: Звуки</translation>
+    </message>
+    <message>
+        <source>Auto-run:</source>
+        <translation>Автозапуск:</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>Отключено</translation>
+    </message>
+    <message>
+        <source>For current user</source>
+        <translation>Для текущего пользователя</translation>
+    </message>
+    <message>
+        <source>For all users</source>
+        <translation>Для всех пользователей</translation>
+    </message>
+    <message>
+        <source>Portable Installed</source>
+        <translation>Портативно установлена</translation>
+    </message>
+</context>
+<context>
+    <name>IpRange</name>
+    <message>
+        <source>Bad format</source>
+        <translation>Некорректный формат</translation>
+    </message>
+    <message>
+        <source>Bad mask</source>
+        <translation>Некорректная маска</translation>
+    </message>
+    <message>
+        <source>Bad IP address</source>
+        <translation>Некорректный IP-адрес</translation>
+    </message>
+    <message>
+        <source>Bad second IP address</source>
+        <translation>Некорректный второй IP-адрес</translation>
+    </message>
+    <message>
+        <source>Bad range</source>
+        <translation>Некорректный диапазон</translation>
+    </message>
+</context>
+<context>
+    <name>LabelColor</name>
+    <message>
+        <source>Select color for %1</source>
+        <translation>Выберите цвет для %1</translation>
+    </message>
+    <message>
+        <source>Select dark color for %1</source>
+        <translation>Выберите тёмный цвет для %1</translation>
+    </message>
+</context>
+<context>
+    <name>MainMenuBar</name>
+    <message>
+        <source>File</source>
+        <translation>Файл</translation>
+    </message>
+    <message>
+        <source>Tools</source>
+        <translation>Инструменты</translation>
+    </message>
+    <message>
+        <source>Review Alerts</source>
+        <translation>Просмотр оповещений</translation>
+    </message>
+    <message>
+        <source>Installation</source>
+        <translation>Установка</translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation>Окно</translation>
+    </message>
+    <message>
+        <source>Backup</source>
+        <translation>Резервная копия</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Экспорт</translation>
+    </message>
+    <message>
+        <source>Import</source>
+        <translation>Импорт</translation>
+    </message>
+    <message>
+        <source>Import new programs</source>
+        <translation>Импорт новых программ</translation>
+    </message>
+    <message>
+        <source>Reset Layout</source>
+        <translation>Сбросить расположение</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Справка</translation>
+    </message>
+    <message>
+        <source>Check for Updates</source>
+        <translation>Проверить обновления</translation>
+    </message>
+    <message>
+        <source>About</source>
+        <translation>О программе</translation>
+    </message>
+</context>
+<context>
+    <name>MainWindow</name>
+    <message>
+        <source>No Password</source>
+        <translation>Нет пароля</translation>
+    </message>
+    <message>
+        <source>Open a panel from the tool bar&apos;s menus.
+Or move a window here by its menu&apos;s &quot;Dock to ZeroWall&quot; item.</source>
+        <translation>Откройте панель через меню на панели инструментов.
+Или переместите сюда окно пунктом его меню &quot;Встроить в Мой Форт&quot;.</translation>
+    </message>
+    <message>
+        <source>Lock</source>
+        <translation>Заблокировать</translation>
+    </message>
+    <message>
+        <source>Unlock</source>
+        <translation>Разблокировать</translation>
+    </message>
+</context>
+<context>
+    <name>MenuButton</name>
+    <message>
+        <source>Menu</source>
+        <translation>Меню</translation>
+    </message>
+</context>
+<context>
+    <name>OptMainPage</name>
+    <message>
+        <source>Options</source>
+        <translation>Опции</translation>
+    </message>
+    <message>
+        <source>IP Addresses</source>
+        <translation>IP-адреса</translation>
+    </message>
+    <message>
+        <source>DNS</source>
+        <translation>DNS</translation>
+    </message>
+    <message>
+        <source>Statistics</source>
+        <translation>Статистика</translation>
+    </message>
+    <message>
+        <source>Schedule</source>
+        <translation>Расписание</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>ОК</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Применить</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Отмена</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>По умолчанию</translation>
+    </message>
+    <message>
+        <source>Reset to default all options</source>
+        <translation>Сброс всех опций</translation>
+    </message>
+    <message>
+        <source>Reset to default current tab</source>
+        <translation>Сброс опций текущей вкладки</translation>
+    </message>
+    <message>
+        <source>Interface</source>
+        <translation>Интерфейс</translation>
+    </message>
+</context>
+<context>
+    <name>OptionsButton</name>
+    <message>
+        <source>Options</source>
+        <translation>Опции</translation>
+    </message>
+</context>
+<context>
+    <name>OptionsController</name>
+    <message>
+        <source>Cannot save the options</source>
+        <translation>Невозможно сохранить опции</translation>
+    </message>
+</context>
+<context>
+    <name>OptionsPage</name>
+    <message>
+        <source>Traffic</source>
+        <translation>Трафик</translation>
+    </message>
+    <message>
+        <source>Filter Enabled</source>
+        <translation>Фильтр включён</translation>
+    </message>
+    <message>
+        <source>Block the traffic of programs in a disabled Group</source>
+        <translation>Блокировать трафик программ из отключённой Группы</translation>
+    </message>
+    <message>
+        <source>Filter Off duration:</source>
+        <translation>Длительность отключения фильтра:</translation>
+    </message>
+    <message>
+        <source>How long the filter stays disabled, then it is enabled again (Disabled: no limit)</source>
+        <translation>Как долго фильтр остаётся отключённым, затем включается снова (Отключено: без ограничения)</translation>
+    </message>
+    <message>
+        <source>Auto-learn duration:</source>
+        <translation>Длительность автообучения:</translation>
+    </message>
+    <message>
+        <source>How long the Auto-Learn Filter Mode lasts, then it switches to &quot;Ask to Connect&quot; (Disabled: no limit)</source>
+        <translation>Как долго длится режим фильтра Автообучение, затем он переключается на &quot;Запрос на соединение&quot; (Отключено: без ограничения)</translation>
+    </message>
+    <message>
+        <source>Ask to Connect timeout:</source>
+        <translation>Тайм-аут запроса на соединение:</translation>
+    </message>
+    <message>
+        <source>How long a connection waits for your decision, then it is blocked</source>
+        <translation>Как долго соединение ждёт вашего решения, затем оно блокируется</translation>
+    </message>
+    <message>
+        <source>Keep the boot-time filter, so the traffic is blocked before the firewall starts and while it is stopped</source>
+        <translation>Сохранять фильтр времени загрузки: трафик блокируется до запуска брандмауэра и пока он остановлен</translation>
+    </message>
+    <message>
+        <source>Don&apos;t answer the incoming connection attempts to the closed ports</source>
+        <translation>Не отвечать на входящие попытки соединения с закрытыми портами</translation>
+    </message>
+    <message>
+        <source>Don&apos;t allow to stop or pause the Service</source>
+        <translation>Не разрешать останавливать и приостанавливать службу</translation>
+    </message>
+    <message>
+        <source>Reject the control commands from the command line</source>
+        <translation>Отклонять команды управления из командной строки</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>Пароль:</translation>
+    </message>
+    <message>
+        <source>Add unknown programs which try to connect to the alerted ones</source>
+        <translation>Добавлять в оповещённые неизвестные программы, пытающиеся соединиться</translation>
+    </message>
+    <message>
+        <source>Remove learnt programs on Auto-Learn Off</source>
+        <translation>Удалять изученные программы при выключении автообучения</translation>
+    </message>
+    <message>
+        <source>Delete the alerted programs, when the Auto-Learn Filter Mode is left</source>
+        <translation>Удалять оповещённые программы при выходе из режима фильтра Автообучение</translation>
+    </message>
+    <message>
+        <source>Don&apos;t delete the programs of the drives which are not mounted now</source>
+        <translation>Не удалять программы с дисков, которые сейчас не подключены</translation>
+    </message>
+    <message>
+        <source>Write the driver&apos;s configuration changes to the System event log</source>
+        <translation>Записывать изменения конфигурации драйвера в системный журнал событий</translation>
+    </message>
+    <message>
+        <source>10 seconds</source>
+        <translation>10 секунд</translation>
+    </message>
+    <message>
+        <source>30 seconds</source>
+        <translation>30 секунд</translation>
+    </message>
+    <message>
+        <source>Lock the password (unlocked till &quot;%1&quot;)</source>
+        <translation>Заблокировать пароль (разблокировано до &quot;%1&quot;)</translation>
+    </message>
+    <message>
+        <source>Installed</source>
+        <translation>Установлен</translation>
+    </message>
+    <message>
+        <source>Not Installed</source>
+        <translation>Не установлен</translation>
+    </message>
+    <message>
+        <source>Logs</source>
+        <translation>Логи</translation>
+    </message>
+    <message>
+        <source>Log debug messages</source>
+        <translation>Записывать отладочные сообщения в лог</translation>
+    </message>
+    <message>
+        <source>Show log messages in console</source>
+        <translation>Выводить сообщения лога в консоль</translation>
+    </message>
+    <message>
+        <source>Filter Mode:</source>
+        <translation>Режим фильтра:</translation>
+    </message>
+    <message>
+        <source>Self Protection</source>
+        <translation>Самозащита</translation>
+    </message>
+    <message>
+        <source>Disable Service controls</source>
+        <translation>Отключить управление Службой</translation>
+    </message>
+    <message>
+        <source>Check password on Uninstall</source>
+        <translation>Проверять пароль при деинсталляции</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>Программы</translation>
+    </message>
+    <message>
+        <source>Block traffic when ZeroWall is not running</source>
+        <translation>Блокировать трафик, когда ZeroWall не запущен</translation>
+    </message>
+    <message>
+        <source>Collect New Programs</source>
+        <translation>Собирать новые программы</translation>
+    </message>
+    <message>
+        <source>Purge Obsolete only on mounted drives</source>
+        <translation>Очищать устаревшее только на смонтированных дисках</translation>
+    </message>
+    <message>
+        <source>Block Traffic:</source>
+        <translation>Блокировка трафика:</translation>
+    </message>
+    <message>
+        <source>Auto Update</source>
+        <translation>Автообновление</translation>
+    </message>
+    <message>
+        <source>Keep current version</source>
+        <translation>Хранить текущую версию</translation>
+    </message>
+    <message>
+        <source>Auto-download new version</source>
+        <translation>Автоскачивание новой версии</translation>
+    </message>
+    <message>
+        <source>Auto-install after download</source>
+        <translation>Автоустановка после скачивания</translation>
+    </message>
+    <message>
+        <source>Stealth mode (Prevent port scanning)</source>
+        <translation>Скрытый режим (запрет сканирования портов)</translation>
+    </message>
+    <message>
+        <source>Block traffic for disabled Groups</source>
+        <translation>Блокировать трафик выключенных Групп</translation>
+    </message>
+    <message>
+        <source>Speed Limiter Enabled</source>
+        <translation>Ограничение скорости включено</translation>
+    </message>
+    <message>
+        <source>Disable command line management</source>
+        <translation>Отключить управление командной строкой</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Другое</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>Отключено</translation>
+    </message>
+    <message>
+        <source>20 seconds</source>
+        <translation>20 секунд</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 минута</translation>
+    </message>
+    <message>
+        <source>2 minutes</source>
+        <translation>2 минуты</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 минут</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 минут</translation>
+    </message>
+    <message>
+        <source> second(s)</source>
+        <translation> секунд(ы)</translation>
+    </message>
+    <message>
+        <source>Trace Driver Events</source>
+        <translation>Трассировка событий драйвера</translation>
+    </message>
+    <message>
+        <source>Don&apos;t delete the last downloaded installer after installation</source>
+        <translation>Не удалять последний загруженный установщик после установки</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 час</translation>
+    </message>
+    <message>
+        <source>1 day</source>
+        <translation>1 день</translation>
+    </message>
+</context>
+<context>
+    <name>OptionsWindow</name>
+    <message>
+        <source>Options</source>
+        <translation>Опции</translation>
+    </message>
+</context>
+<context>
+    <name>PanelDock</name>
+    <message>
+        <source>Close</source>
+        <translation>Закрыть</translation>
+    </message>
+</context>
+<context>
+    <name>PasswordDialog</name>
+    <message>
+        <source>Please enter the password:</source>
+        <translation>Введите пароль:</translation>
+    </message>
+    <message>
+        <source>Unlock till:</source>
+        <translation>Разблокировать до:</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>ОК</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Отмена</translation>
+    </message>
+    <message>
+        <source>Password input</source>
+        <translation>Ввод пароля</translation>
+    </message>
+</context>
+<context>
+    <name>PortRange</name>
+    <message>
+        <source>Bad format</source>
+        <translation>Некорректный формат</translation>
+    </message>
+    <message>
+        <source>Bad range</source>
+        <translation>Некорректный диапазон</translation>
+    </message>
+    <message>
+        <source>Bad Port</source>
+        <translation>Некорректный порт</translation>
+    </message>
+</context>
+<context>
+    <name>ProfileRange</name>
+    <message>
+        <source>Public</source>
+        <translation>Общедоступный</translation>
+    </message>
+    <message>
+        <source>Private</source>
+        <translation>Частный</translation>
+    </message>
+    <message>
+        <source>Domain</source>
+        <translation>Доменный</translation>
+    </message>
+</context>
+<context>
+    <name>ProgGeneralPage</name>
+    <message>
+        <source>Wildcard Paths:</source>
+        <translation>Маски путей:</translation>
+    </message>
+    <message>
+        <source>File Path:</source>
+        <translation>Путь к файлу:</translation>
+    </message>
+    <message>
+        <source>Select File</source>
+        <translation>Выбрать файл</translation>
+    </message>
+    <message>
+        <source>Switch Wildcard</source>
+        <translation>Переключить режим маски</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>Наименование:</translation>
+    </message>
+    <message>
+        <source>Get Program Name</source>
+        <translation>Получить наименование программы</translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation>Заметки</translation>
+    </message>
+    <message>
+        <source>Set Icon</source>
+        <translation>Установить значок</translation>
+    </message>
+    <message>
+        <source>Delete Icon</source>
+        <translation>Удалить значок</translation>
+    </message>
+    <message>
+        <source>Rules inheritance:</source>
+        <translation>Наследование правил:</translation>
+    </message>
+    <message>
+        <source>Ask to Connect: pause the connection till the user&apos;s decision</source>
+        <translation>Запрос на соединение: приостановить соединение до решения пользователя</translation>
+    </message>
+    <message>
+        <source>Kill Process</source>
+        <translation>Завершить процесс</translation>
+    </message>
+    <message>
+        <source>Schedule</source>
+        <translation>Запланировать</translation>
+    </message>
+    <message>
+        <source>Allow and Save</source>
+        <translation>Разрешить и сохранить</translation>
+    </message>
+    <message>
+        <source>Block and Save</source>
+        <translation>Блокировать и сохранить</translation>
+    </message>
+    <message>
+        <source>Remove Later</source>
+        <translation>Удалить позже</translation>
+    </message>
+    <message>
+        <source># Examples:</source>
+        <translation># Примеры:</translation>
+    </message>
+    <message>
+        <source># All programs in the sub-path:</source>
+        <translation># Все программы по пути:</translation>
+    </message>
+    <message>
+        <source># Name wildcard:</source>
+        <translation># Маска имени:</translation>
+    </message>
+    <message>
+        <source># Environment Variable:</source>
+        <translation># Переменная окружения:</translation>
+    </message>
+    <message>
+        <source>Propagate to all child processes</source>
+        <translation>Распространить на все дочерние процессы</translation>
+    </message>
+    <message>
+        <source>Propagate to designated child processes</source>
+        <translation>Распространить на указанные дочерние процессы</translation>
+    </message>
+    <message>
+        <source>Receive from the parent process</source>
+        <translation>Получить от родительского процесса</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Удалить</translation>
+    </message>
+    <message>
+        <source>In:</source>
+        <translation>Через:</translation>
+    </message>
+    <message>
+        <source>At:</source>
+        <translation>В:</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Другое</translation>
+    </message>
+    <message>
+        <source>1 second</source>
+        <translation>1 секунду</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 минуту</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 минут</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 минут</translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation>30 минут</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 час</translation>
+    </message>
+    <message>
+        <source>3 hours</source>
+        <translation>3 часа</translation>
+    </message>
+    <message>
+        <source>6 hours</source>
+        <translation>6 часов</translation>
+    </message>
+    <message>
+        <source>12 hours</source>
+        <translation>12 часов</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>День</translation>
+    </message>
+    <message>
+        <source>Week</source>
+        <translation>Неделя</translation>
+    </message>
+    <message>
+        <source>Month</source>
+        <translation>Месяц</translation>
+    </message>
+    <message>
+        <source> minute(s)</source>
+        <translation> минут(ы)</translation>
+    </message>
+    <message>
+        <source>%1 minute(s)</source>
+        <translation>%1 минут(ы)</translation>
+    </message>
+    <message>
+        <source>Programs (*.exe);;All files (*.*)</source>
+        <translation>Программы (*.exe);;Все файлы (*.*)</translation>
+    </message>
+    <message>
+        <source>Icon for program</source>
+        <translation>Значок для программы</translation>
+    </message>
+    <message>
+        <source>Icons (*.ico; *.png; *.exe)</source>
+        <translation>Значки (*.ico; *.png; *.exe)</translation>
+    </message>
+    <message>
+        <source>Allow Temporarily</source>
+        <translation>Разрешить временно</translation>
+    </message>
+    <message>
+        <source>Block Temporarily</source>
+        <translation>Блокировать временно</translation>
+    </message>
+</context>
+<context>
+    <name>ProgMainPage</name>
+    <message>
+        <source>General</source>
+        <translation>Общий</translation>
+    </message>
+    <message>
+        <source>Network Filters</source>
+        <translation>Сетевые фильтры</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <translation>Дополнительно</translation>
+    </message>
+    <message>
+        <source>Paused Connections</source>
+        <translation>Приостановленные соединения</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>Соединения</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Служба</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>ОК</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Отмена</translation>
+    </message>
+    <message>
+        <source>Rules</source>
+        <translation>Правила</translation>
+    </message>
+</context>
+<context>
+    <name>ProgMorePage</name>
+    <message>
+        <source>Kill child processes</source>
+        <translation>Завершать дочерние процессы</translation>
+    </message>
+    <message>
+        <source>Stop the program from starting new child processes (restart the program after changing this option)</source>
+        <translation>Не давать программе запускать новые дочерние процессы (перезапустите программу после изменения этой опции)</translation>
+    </message>
+    <message>
+        <source>Parked</source>
+        <translation>Припаркован</translation>
+    </message>
+    <message>
+        <source>Don&apos;t purge as obsolete</source>
+        <translation>Не удалять как устаревшее</translation>
+    </message>
+    <message>
+        <source>Collect allowed connections</source>
+        <translation>Собирать разрешённые соединения</translation>
+    </message>
+    <message>
+        <source>Collect blocked connections</source>
+        <translation>Собирать заблокированные соединения</translation>
+    </message>
+    <message>
+        <source>Collect Traffic Statistics</source>
+        <translation>Собирать статистику трафика</translation>
+    </message>
+</context>
+<context>
+    <name>ProgNetworkPage</name>
+    <message>
+        <source>Block:</source>
+        <translation>Блокировать:</translation>
+    </message>
+    <message>
+        <source>In</source>
+        <translation>Вх.</translation>
+    </message>
+    <message>
+        <source>Block Inbound Connections</source>
+        <translation>Блокировать входящие соединения</translation>
+    </message>
+    <message>
+        <source>Out</source>
+        <translation>Исх.</translation>
+    </message>
+    <message>
+        <source>Block Outbound Connections</source>
+        <translation>Блокировать исходящие соединения</translation>
+    </message>
+    <message>
+        <source>Internet</source>
+        <translation>Интернет</translation>
+    </message>
+    <message>
+        <source>Block Internet Traffic</source>
+        <translation>Блокировать интернет-трафик</translation>
+    </message>
+    <message>
+        <source>Download:</source>
+        <translation>Загрузка:</translation>
+    </message>
+    <message>
+        <source>Upload:</source>
+        <translation>Отдача:</translation>
+    </message>
+    <message>
+        <source>No Limit</source>
+        <translation>Без ограничения</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>Добавить фильтр</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Удалить</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>Изменить</translation>
+    </message>
+    <message>
+        <source>Move Up</source>
+        <translation>Передвинуть вверх</translation>
+    </message>
+    <message>
+        <source>Move Down</source>
+        <translation>Передвинуть вниз</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramAlertWindow</name>
+    <message>
+        <source>Alert Program</source>
+        <translation>Оповещение Программы</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramEditController</name>
+    <message>
+        <source>Attention: This option is very dangerous!!!
+
+Be careful when killing a system services or other important programs!
+It can cause a Windows malfunction or totally unusable.</source>
+        <translation>Внимание: эта опция очень опасна!!!
+
+Будьте осторожны, прекращая работу системных служб или других важных программ!
+Это может привести к сбоям в работе Windows или полной неработоспособности.</translation>
+    </message>
+    <message>
+        <source>Attention: This option only affects new processes!
+
+Please restart the running program to take effect of this option.</source>
+        <translation>Внимание: эта опция влияет только на новые процессы!
+
+Перезапустите запущенную программу, чтобы эта опция вступила в силу.</translation>
+    </message>
+    <message>
+        <source>Failed to save the program!
+Please check other program with the same path.</source>
+        <translation>Не удалось сохранить программу!
+Проверьте, есть ли другая программа по тому же пути.</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramEditDialog</name>
+    <message>
+        <source>Edit Wildcard</source>
+        <translation>Редактирование маски</translation>
+    </message>
+    <message>
+        <source>Edit Program</source>
+        <translation>Редактирование программы</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramsController</name>
+    <message>
+        <source>App Configuration Error</source>
+        <translation>Ошибка конфигурации Программы</translation>
+    </message>
+    <message>
+        <source>Cannot update program&apos;s state</source>
+        <translation>Невозможно обновить состояние программы</translation>
+    </message>
+    <message>
+        <source>Cannot delete program</source>
+        <translation>Невозможно удалить программу</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Изменить</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Добавить</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Удалить</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>Программы</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected program(s)?</source>
+        <translation>Удалить выбранные программы?</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove all non-existent programs?</source>
+        <translation>Очистить список от несуществующих программ?</translation>
+    </message>
+    <message>
+        <source>Purge Obsolete</source>
+        <translation>Очистить устаревшее</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Поиск</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>Найти</translation>
+    </message>
+    <message>
+        <source>Kill Process</source>
+        <translation>Завершить процесс</translation>
+    </message>
+    <message>
+        <source>Add Wildcard</source>
+        <translation>Добавить маску</translation>
+    </message>
+    <message>
+        <source>Review Alerts</source>
+        <translation>Просмотр оповещений</translation>
+    </message>
+    <message>
+        <source>Filters</source>
+        <translation>Фильтры</translation>
+    </message>
+    <message>
+        <source>Clear Filters</source>
+        <translation>Очистить фильтры</translation>
+    </message>
+    <message>
+        <source>Wildcard Paths</source>
+        <translation>Маски путей</translation>
+    </message>
+    <message>
+        <source>Parked</source>
+        <translation>Припаркован</translation>
+    </message>
+    <message>
+        <source>Clear Alerts</source>
+        <translation>Очистить оповещения</translation>
+    </message>
+    <message>
+        <source>Are you sure to clear alerts?</source>
+        <translation>Очистить оповещения?</translation>
+    </message>
+    <message>
+        <source>Alerts</source>
+        <translation>Оповещения</translation>
+    </message>
+    <message>
+        <source>Stretch last column</source>
+        <translation>Растянуть последнюю колонку</translation>
+    </message>
+    <message>
+        <source>Remove Alerted Programs</source>
+        <translation>Удалить оповещённые программы</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove alerted programs?</source>
+        <translation>Удалить оповещённые программы?</translation>
+    </message>
+    <message>
+        <source>Copy Path</source>
+        <translation>Копировать путь</translation>
+    </message>
+    <message>
+        <source>Open Folder</source>
+        <translation>Открыть папку</translation>
+    </message>
+    <message>
+        <source>Timer</source>
+        <translation>Таймер</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>Соединения</translation>
+    </message>
+    <message>
+        <source>Obsolete</source>
+        <translation>Устаревшие</translation>
+    </message>
+    <message>
+        <source>Filter by Groups</source>
+        <translation>Фильтр по Группам</translation>
+    </message>
+    <message>
+        <source>Disable</source>
+        <translation>Отключить</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 минута</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 минут</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 минут</translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation>30 минут</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 час</translation>
+    </message>
+    <message>
+        <source>3 hours</source>
+        <translation>3 часа</translation>
+    </message>
+    <message>
+        <source>6 hours</source>
+        <translation>6 часов</translation>
+    </message>
+</context>
+<context>
+    <name>ProtoRange</name>
+    <message>
+        <source>Bad format</source>
+        <translation>Некорректный формат</translation>
+    </message>
+    <message>
+        <source>Bad range</source>
+        <translation>Некорректный диапазон</translation>
+    </message>
+    <message>
+        <source>Bad Protocol</source>
+        <translation>Некорректный протокол</translation>
+    </message>
+</context>
+<context>
+    <name>ProtocolSelector</name>
+    <message>
+        <source>Custom</source>
+        <translation>Другое</translation>
+    </message>
+</context>
+<context>
+    <name>QuotaManager</name>
+    <message>
+        <source>Day traffic quota exceeded!</source>
+        <translation>Квота трафика на день исчерпана!</translation>
+    </message>
+    <message>
+        <source>Month traffic quota exceeded!</source>
+        <translation>Квота трафика на месяц исчерпана!</translation>
+    </message>
+</context>
+<context>
+    <name>RpcManager</name>
+    <message>
+        <source>Service isn&apos;t available.</source>
+        <translation>Служба недоступна.</translation>
+    </message>
+    <message>
+        <source>Service isn&apos;t responding.</source>
+        <translation>Служба не отвечает.</translation>
+    </message>
+</context>
+<context>
+    <name>RuleEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>Наименование:</translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation>Заметки</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>Включено</translation>
+    </message>
+    <message>
+        <source>Show the Rule in the tray menu to switch it on and off</source>
+        <translation>Показывать Правило в меню трея для его включения и выключения</translation>
+    </message>
+    <message>
+        <source>Ask to Connect: pause the connection till the user&apos;s decision</source>
+        <translation>Запрос на соединение: приостановить соединение до решения пользователя</translation>
+    </message>
+    <message>
+        <source>Exclusive</source>
+        <translation>Эксклюзивное</translation>
+    </message>
+    <message>
+        <source>Allow Rule: its Preset Rules are checked only when its own zones and text match</source>
+        <translation>Разрешающее правило: его Шаблонные правила проверяются, только если совпали его зоны и текст</translation>
+    </message>
+    <message>
+        <source>Test the zones only by the &quot;zones&quot; filter of the Rule&apos;s text, not as the Rule&apos;s own condition</source>
+        <translation>Проверять зоны только фильтром &quot;zones&quot; в тексте Правила, а не как собственное условие Правила</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>Добавить фильтр</translation>
+    </message>
+    <message>
+        <source>The Rule is active only in this Time Period.</source>
+        <translation>Правило активно только в этот Период времени.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>ОК</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Отмена</translation>
+    </message>
+    <message>
+        <source>Edit Rule</source>
+        <translation>Редактирование Правила</translation>
+    </message>
+    <message>
+        <source>Type:</source>
+        <translation>Тип:</translation>
+    </message>
+    <message>
+        <source># Examples:</source>
+        <translation># Примеры:</translation>
+    </message>
+    <message>
+        <source># IP address and port:</source>
+        <translation># IP-адрес и порт:</translation>
+    </message>
+    <message>
+        <source>General</source>
+        <translation>Общий</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Шаблонные</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <translation>Дополнительно</translation>
+    </message>
+    <message>
+        <source>The default Preset Rule is updated by the program&apos;s new versions: your changes will be lost, except the Enabled and Tray Menu flags. Duplicate it to keep them.
+
+Save the changes?</source>
+        <translation>Шаблонное правило по умолчанию обновляется новыми версиями программы: ваши изменения будут потеряны, кроме флагов &quot;Включено&quot; и &quot;Меню в трее&quot;. Дублируйте его, чтобы сохранить их.
+
+Сохранить изменения?</translation>
+    </message>
+    <message>
+        <source>Global rules count exceeded!</source>
+        <translation>Превышено количество глобальных правил!</translation>
+    </message>
+    <message>
+        <source>Tray Menu</source>
+        <translation>Меню в трее</translation>
+    </message>
+    <message>
+        <source>Usages</source>
+        <translation>Использование</translation>
+    </message>
+    <message>
+        <source>Inline Zones</source>
+        <translation>Встроить зоны</translation>
+    </message>
+    <message>
+        <source>Collect allowed connections</source>
+        <translation>Собирать разрешённые соединения</translation>
+    </message>
+    <message>
+        <source>Collect blocked connections</source>
+        <translation>Собирать заблокированные соединения</translation>
+    </message>
+</context>
+<context>
+    <name>RuleListModel</name>
+    <message>
+        <source>Terminating Rule:</source>
+        <translation>Завершающее правило:</translation>
+    </message>
+    <message>
+        <source>Rule</source>
+        <translation>Правило</translation>
+    </message>
+    <message>
+        <source>Terminating Rule</source>
+        <translation>Завершающее правило</translation>
+    </message>
+    <message>
+        <source>Time Period</source>
+        <translation>Период времени</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>Время изменения</translation>
+    </message>
+    <message>
+        <source>Application Rules</source>
+        <translation>Правила приложений</translation>
+    </message>
+    <message>
+        <source>Global Rules, applied before App Rules</source>
+        <translation>Глобальные правила, применяемые до правил приложений</translation>
+    </message>
+    <message>
+        <source>Global Rules, applied after App Rules</source>
+        <translation>Глобальные правила, применяемые после правил приложений</translation>
+    </message>
+    <message>
+        <source>Preset Rules</source>
+        <translation>Шаблонные правила</translation>
+    </message>
+</context>
+<context>
+    <name>RuleSelector</name>
+    <message>
+        <source>Rule</source>
+        <translation>Правило</translation>
+    </message>
+    <message>
+        <source>Select Rule</source>
+        <translation>Выбрать правило</translation>
+    </message>
+</context>
+<context>
+    <name>RuleSetArea</name>
+    <message>
+        <source>Add Preset Rule</source>
+        <translation>Добавить шаблонное правило</translation>
+    </message>
+    <message>
+        <source>Add Rule</source>
+        <translation>Добавить правило</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Удалить</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>Изменить</translation>
+    </message>
+    <message>
+        <source>Move Up</source>
+        <translation>Передвинуть вверх</translation>
+    </message>
+    <message>
+        <source>Move Down</source>
+        <translation>Передвинуть вниз</translation>
+    </message>
+</context>
+<context>
+    <name>RuleTextParser</name>
+    <message>
+        <source>Bad symbol: %1</source>
+        <translation>Неверный символ: %1</translation>
+    </message>
+    <message>
+        <source>Unexpected start of line</source>
+        <translation>Неожиданное начало строки</translation>
+    </message>
+    <message>
+        <source>Unexpected end of list</source>
+        <translation>Неожиданный конец списка</translation>
+    </message>
+    <message>
+        <source>Max list depth exceeded: %1</source>
+        <translation>Превышена максимальная глубина списка: %1</translation>
+    </message>
+    <message>
+        <source>Unexpected symbol of list end</source>
+        <translation>Неожиданный символ конца списка</translation>
+    </message>
+    <message>
+        <source>Extra filter name: %1</source>
+        <translation>Лишнее имя фильтра: %1</translation>
+    </message>
+    <message>
+        <source>Bad filter name: %1</source>
+        <translation>Неверное имя фильтра: %1</translation>
+    </message>
+    <message>
+        <source>Unexpected end of values list</source>
+        <translation>Неожиданный конец списка значений</translation>
+    </message>
+    <message>
+        <source>Unexpected end of value</source>
+        <translation>Неожиданное окончание значения</translation>
+    </message>
+    <message>
+        <source>No filter name</source>
+        <translation>Нет имени фильтра</translation>
+    </message>
+</context>
+<context>
+    <name>RulesController</name>
+    <message>
+        <source>Rule Configuration Error</source>
+        <translation>Ошибка конфигурации Правила</translation>
+    </message>
+    <message>
+        <source>Cannot edit Rule</source>
+        <translation>Невозможно изменить Правило</translation>
+    </message>
+    <message>
+        <source>Cannot delete Rule</source>
+        <translation>Невозможно удалить Правило</translation>
+    </message>
+    <message>
+        <source>Cannot update Rule&apos;s name</source>
+        <translation>Невозможно обновить наименование Правила</translation>
+    </message>
+    <message>
+        <source>Cannot add the default Preset Rules</source>
+        <translation>Невозможно добавить шаблонные правила по умолчанию</translation>
+    </message>
+</context>
+<context>
+    <name>RulesWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Изменить</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Добавить</translation>
+    </message>
+    <message>
+        <source>Duplicate</source>
+        <translation>Дублировать</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Удалить</translation>
+    </message>
+    <message>
+        <source>Add Default Preset Rules</source>
+        <translation>Добавить шаблонные правила по умолчанию</translation>
+    </message>
+    <message>
+        <source>Rules</source>
+        <translation>Правила</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected rule?</source>
+        <translation>Удалить выбранные правила?</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Поиск</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>ОК</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Отмена</translation>
+    </message>
+    <message>
+        <source>Select Rule</source>
+        <translation>Выбрать правило</translation>
+    </message>
+</context>
+<context>
+    <name>SchedulePage</name>
+    <message>
+        <source>Run</source>
+        <translation>Запустить</translation>
+    </message>
+    <message>
+        <source>Abort</source>
+        <translation>Остановить</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Другое</translation>
+    </message>
+    <message>
+        <source>Hourly</source>
+        <translation>Каждый час</translation>
+    </message>
+    <message>
+        <source>Each 6 hours</source>
+        <translation>Каждые 6 часов</translation>
+    </message>
+    <message>
+        <source>Each 12 hours</source>
+        <translation>Каждые 12 часов</translation>
+    </message>
+    <message>
+        <source>Daily</source>
+        <translation>Каждый день</translation>
+    </message>
+    <message>
+        <source>Weekly</source>
+        <translation>Каждую неделю</translation>
+    </message>
+    <message>
+        <source>Monthly</source>
+        <translation>Каждый месяц</translation>
+    </message>
+    <message>
+        <source>Run On Startup</source>
+        <translation>Запуск при старте</translation>
+    </message>
+    <message>
+        <source>Options</source>
+        <translation>Опции</translation>
+    </message>
+    <message>
+        <source>Maximum retries count:</source>
+        <translation>Максимальное количество повторных попыток:</translation>
+    </message>
+    <message>
+        <source>Delay startup by the retry delay</source>
+        <translation>Задерживать запуск на время повтора</translation>
+    </message>
+    <message>
+        <source>Run the task on startup after the delay to retry, not at once</source>
+        <translation>Запускать задачу при старте после задержки повтора, а не сразу</translation>
+    </message>
+    <message>
+        <source>Retry delay:</source>
+        <translation>Задержка повтора:</translation>
+    </message>
+    <message>
+        <source>Each 5 minutes</source>
+        <translation>Каждые 5 минут</translation>
+    </message>
+    <message>
+        <source>Each 15 minutes</source>
+        <translation>Каждые 15 минут</translation>
+    </message>
+    <message>
+        <source>Each 30 minutes</source>
+        <translation>Каждые 30 минут</translation>
+    </message>
+    <message>
+        <source> minute(s)</source>
+        <translation> минут(ы)</translation>
+    </message>
+    <message>
+        <source>20 seconds</source>
+        <translation>20 секунд</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 минута</translation>
+    </message>
+    <message>
+        <source>2 minutes</source>
+        <translation>2 минуты</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 минут</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 минут</translation>
+    </message>
+    <message>
+        <source> second(s)</source>
+        <translation> секунд(ы)</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>Отключено</translation>
+    </message>
+</context>
+<context>
+    <name>ServiceListModel</name>
+    <message>
+        <source>Service Name</source>
+        <translation>Имя службы</translation>
+    </message>
+    <message>
+        <source>Display Name</source>
+        <translation>Отображаемое имя</translation>
+    </message>
+    <message>
+        <source>Command Line</source>
+        <translation>Командная строка</translation>
+    </message>
+    <message>
+        <source>The changes were reset by the system. Make the service trackable again.</source>
+        <translation>Изменения были сброшены системой. Сделайте службу отслеживаемой снова.</translation>
+    </message>
+    <message>
+        <source>Please restart the service to apply the changes.</source>
+        <translation>Перезапустите службу для применения изменений.</translation>
+    </message>
+    <message>
+        <source>Please restart the computer to apply the changes.</source>
+        <translation>Перезагрузите компьютер для применения изменений.</translation>
+    </message>
+</context>
+<context>
+    <name>ServicesWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Изменить</translation>
+    </message>
+    <message>
+        <source>Make Trackable</source>
+        <translation>Сделать отслеживаемой</translation>
+    </message>
+    <message>
+        <source>Revert Changes</source>
+        <translation>Отменить изменения</translation>
+    </message>
+    <message>
+        <source>Restart Service</source>
+        <translation>Перезапустить службу</translation>
+    </message>
+    <message>
+        <source>Add Program</source>
+        <translation>Добавить программу</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>Найти</translation>
+    </message>
+    <message>
+        <source>Run the service in its own process, so Fort can see it separately from the other services</source>
+        <translation>Запускать службу в отдельном процессе, чтобы Fort видел её отдельно от других служб</translation>
+    </message>
+    <message>
+        <source>Restore the original configuration of the service</source>
+        <translation>Восстановить исходную конфигурацию службы</translation>
+    </message>
+    <message>
+        <source>Restart the service to apply the changes</source>
+        <translation>Перезапустить службу для применения изменений</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Обновить</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Поиск</translation>
+    </message>
+    <message>
+        <source>Services</source>
+        <translation>Службы</translation>
+    </message>
+    <message>
+        <source>Restart the service &quot;%1&quot;?</source>
+        <translation>Перезапустить службу &quot;%1&quot;?</translation>
+    </message>
+    <message>
+        <source>Restart the service &quot;%1&quot; to apply the changes?</source>
+        <translation>Перезапустить службу &quot;%1&quot; для применения изменений?</translation>
+    </message>
+    <message>
+        <source>Please restart the computer to apply the changes.</source>
+        <translation>Перезагрузите компьютер для применения изменений.</translation>
+    </message>
+    <message>
+        <source>Cannot restart the service &quot;%1&quot;.</source>
+        <translation>Невозможно перезапустить службу &quot;%1&quot;.</translation>
+    </message>
+</context>
+<context>
+    <name>SpeedLimitEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>Наименование:</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>Заметки:</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>Включено</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>Загрузка</translation>
+    </message>
+    <message>
+        <source>Upload</source>
+        <translation>Отдача</translation>
+    </message>
+    <message>
+        <source>Speed:</source>
+        <translation>Скорость:</translation>
+    </message>
+    <message>
+        <source>Latency:</source>
+        <translation>Задержка:</translation>
+    </message>
+    <message>
+        <source>Optional delay of the packets</source>
+        <translation>Необязательная задержка пакетов</translation>
+    </message>
+    <message>
+        <source>Packet Loss:</source>
+        <translation>Потеря пакетов:</translation>
+    </message>
+    <message>
+        <source>Optional share of the packets to drop (simulated)</source>
+        <translation>Необязательная доля пакетов, которые отбрасываются (имитация)</translation>
+    </message>
+    <message>
+        <source>Buffer Size:</source>
+        <translation>Размер буфера:</translation>
+    </message>
+    <message>
+        <source>Size of the packets&apos; queue; the overflowing packets are dropped (0: unlimited)</source>
+        <translation>Размер очереди пакетов; переполняющие её пакеты отбрасываются (0: без ограничения)</translation>
+    </message>
+    <message>
+        <source>The Speed Limit is active only in this Time Period.</source>
+        <translation>Ограничение скорости активно только в этот Период времени.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>ОК</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Отмена</translation>
+    </message>
+    <message>
+        <source>Edit Speed Limit</source>
+        <translation>Редактирование Ограничения скорости</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Другое</translation>
+    </message>
+</context>
+<context>
+    <name>SpeedLimitListModel</name>
+    <message>
+        <source>Buffer overflow: %1
+Packet loss: %2</source>
+        <translation>Переполнение буфера: %1
+Потеря пакетов: %2</translation>
+    </message>
+    <message>
+        <source>Speed Limit</source>
+        <translation>Ограничение скорости</translation>
+    </message>
+    <message>
+        <source>Queue</source>
+        <translation>Очередь</translation>
+    </message>
+    <message>
+        <source>Dropped</source>
+        <translation>Отброшено</translation>
+    </message>
+    <message>
+        <source>Direction</source>
+        <translation>Направление</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>Время изменения</translation>
+    </message>
+</context>
+<context>
+    <name>SpeedLimitsController</name>
+    <message>
+        <source>Speed Limit Configuration Error</source>
+        <translation>Ошибка конфигурации Ограничения скорости</translation>
+    </message>
+    <message>
+        <source>Cannot edit Speed Limit</source>
+        <translation>Невозможно изменить Ограничение скорости</translation>
+    </message>
+    <message>
+        <source>Cannot delete Speed Limit</source>
+        <translation>Невозможно удалить Ограничение скорости</translation>
+    </message>
+    <message>
+        <source>Cannot update Speed Limit&apos;s name</source>
+        <translation>Невозможно обновить наименование Ограничения скорости</translation>
+    </message>
+</context>
+<context>
+    <name>SpeedLimitsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Изменить</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Добавить</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Удалить</translation>
+    </message>
+    <message>
+        <source>Speed Limits</source>
+        <translation>Ограничения скорости</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected speed limit?</source>
+        <translation>Удалить выбранное ограничение скорости?</translation>
+    </message>
+</context>
+<context>
+    <name>StatisticsButton</name>
+    <message>
+        <source>Statistics</source>
+        <translation>Статистика</translation>
+    </message>
+</context>
+<context>
+    <name>StatisticsPage</name>
+    <message>
+        <source>Collect Traffic Statistics</source>
+        <translation>Собирать статистику трафика</translation>
+    </message>
+    <message>
+        <source>Collect Traffic, when Filter Disabled</source>
+        <translation>Собирать трафик, когда фильтр отключён</translation>
+    </message>
+    <message>
+        <source>Keep counting the traffic while the filter is off</source>
+        <translation>Продолжать подсчёт трафика, пока фильтр выключен</translation>
+    </message>
+    <message>
+        <source>Count the packets which other drivers send again through the firewall</source>
+        <translation>Считать пакеты, которые другие драйверы отправляют повторно через брандмауэр</translation>
+    </message>
+    <message>
+        <source>Month starts on:</source>
+        <translation>Месяц начинается с:</translation>
+    </message>
+    <message>
+        <source>Keep data for &apos;Hourly&apos;:</source>
+        <translation>Хранить данные для &apos;Почасовая&apos;:</translation>
+    </message>
+    <message>
+        <source> day(s)</source>
+        <translation> дней</translation>
+    </message>
+    <message>
+        <source>Keep data for &apos;Daily&apos;:</source>
+        <translation>Хранить данные для &apos;Ежедневная&apos;:</translation>
+    </message>
+    <message>
+        <source>Keep data for &apos;Monthly&apos;:</source>
+        <translation>Хранить данные для &apos;Ежемесячная&apos;:</translation>
+    </message>
+    <message>
+        <source> month(s)</source>
+        <translation> месяц(ев)</translation>
+    </message>
+    <message>
+        <source>Day&apos;s Quota:</source>
+        <translation>Квота на день:</translation>
+    </message>
+    <message>
+        <source>Month&apos;s Quota:</source>
+        <translation>Квота на месяц:</translation>
+    </message>
+    <message>
+        <source>Collect only the connections of alerted programs or marked by the Alert action</source>
+        <translation>Собирать только соединения оповещённых программ или помеченных действием Оповещение</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Другое</translation>
+    </message>
+    <message>
+        <source>Forever</source>
+        <translation>Навсегда</translation>
+    </message>
+    <message>
+        <source>3 months</source>
+        <translation>3 месяца</translation>
+    </message>
+    <message>
+        <source>6 months</source>
+        <translation>6 месяцев</translation>
+    </message>
+    <message>
+        <source>1 year</source>
+        <translation>1 год</translation>
+    </message>
+    <message>
+        <source>3 years</source>
+        <translation>3 года</translation>
+    </message>
+    <message>
+        <source>5 years</source>
+        <translation>5 лет</translation>
+    </message>
+    <message>
+        <source>10 years</source>
+        <translation>10 лет</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>Отключено</translation>
+    </message>
+    <message>
+        <source>Traffic</source>
+        <translation>Трафик</translation>
+    </message>
+    <message>
+        <source>Collect Traffic re-injected by other drivers</source>
+        <translation>Собирать трафик, переотправленный другими драйверами</translation>
+    </message>
+    <message>
+        <source>The Traffic is collected only in this Time Period.</source>
+        <translation>Трафик собирается только в этот Период времени.</translation>
+    </message>
+    <message>
+        <source>Collect allowed connections</source>
+        <translation>Собирать разрешённые соединения</translation>
+    </message>
+    <message>
+        <source>Collect blocked connections</source>
+        <translation>Собирать заблокированные соединения</translation>
+    </message>
+    <message>
+        <source>Alerted only</source>
+        <translation>Только оповещения</translation>
+    </message>
+    <message>
+        <source>Block Internet traffic when quota exceeds</source>
+        <translation>Блокировать интернет-трафик при превышении квоты</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>Соединения</translation>
+    </message>
+    <message>
+        <source>Keep count for connections:</source>
+        <translation>Количество хранимых соединений:</translation>
+    </message>
+    <message>
+        <source>Clear connections on exit (reduce disk writes)</source>
+        <translation>Очистить соединения при выходе (уменьшить записи на диск)</translation>
+    </message>
+</context>
+<context>
+    <name>TaskInfo</name>
+    <message>
+        <source>ZeroWall Update Checker</source>
+        <translation>Проверка обновлений ZeroWall</translation>
+    </message>
+    <message>
+        <source>Zones Downloader</source>
+        <translation>Загрузка Зон</translation>
+    </message>
+    <message>
+        <source>Purge Obsolete Programs</source>
+        <translation>Удалить устаревшие программы</translation>
+    </message>
+</context>
+<context>
+    <name>TaskListModel</name>
+    <message>
+        <source>Name</source>
+        <translation>Наименование</translation>
+    </message>
+    <message>
+        <source>Last Run</source>
+        <translation>Последний запуск</translation>
+    </message>
+    <message>
+        <source>Last Success</source>
+        <translation>Успешный запуск</translation>
+    </message>
+    <message>
+        <source>Run On Startup</source>
+        <translation>Запуск при старте</translation>
+    </message>
+    <message>
+        <source>Interval, minutes</source>
+        <translation>Интервал, минуты</translation>
+    </message>
+    <message>
+        <source>Maximum retries count</source>
+        <translation>Максимальное количество повторных попыток</translation>
+    </message>
+</context>
+<context>
+    <name>TerminatingRuleSelector</name>
+    <message>
+        <source>Terminating Rule:</source>
+        <translation>Завершающее правило:</translation>
+    </message>
+    <message>
+        <source>Alert</source>
+        <translation>Оповещение</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>Наименование:</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>Заметки:</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>Включено</translation>
+    </message>
+    <message>
+        <source>The disabled Time Period doesn&apos;t restrict its Groups and Speed Limits.</source>
+        <translation>Выключенный Период времени не ограничивает свои Группы и Ограничения скорости.</translation>
+    </message>
+    <message>
+        <source>Intervals:</source>
+        <translation>Интервалы:</translation>
+    </message>
+    <message>
+        <source>The Time Period is active in ANY of its intervals.</source>
+        <translation>Период времени активен в ЛЮБОМ из своих интервалов.</translation>
+    </message>
+    <message>
+        <source>Add Interval</source>
+        <translation>Добавить интервал</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>ОК</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Отмена</translation>
+    </message>
+    <message>
+        <source>Edit Time Period</source>
+        <translation>Редактирование Периода времени</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodIntervalEdit</name>
+    <message>
+        <source>From</source>
+        <translation>С</translation>
+    </message>
+    <message>
+        <source>To (the same time means the whole 24 hours)</source>
+        <translation>До (то же время означает все 24 часа)</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Удалить</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodListModel</name>
+    <message>
+        <source>Time Period</source>
+        <translation>Период времени</translation>
+    </message>
+    <message>
+        <source>Intervals</source>
+        <translation>Интервалы</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>Время изменения</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodSelector</name>
+    <message>
+        <source>Time Period:</source>
+        <translation>Период времени:</translation>
+    </message>
+    <message>
+        <source>No Period</source>
+        <translation>Без периода</translation>
+    </message>
+    <message>
+        <source>Time Periods</source>
+        <translation>Периоды времени</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodsController</name>
+    <message>
+        <source>Time Period Configuration Error</source>
+        <translation>Ошибка конфигурации Периода времени</translation>
+    </message>
+    <message>
+        <source>Cannot edit Time Period</source>
+        <translation>Невозможно изменить Период времени</translation>
+    </message>
+    <message>
+        <source>Cannot delete Time Period</source>
+        <translation>Невозможно удалить Период времени</translation>
+    </message>
+    <message>
+        <source>Cannot update Time Period&apos;s name</source>
+        <translation>Невозможно обновить наименование Периода времени</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Изменить</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Добавить</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Удалить</translation>
+    </message>
+    <message>
+        <source>Time Periods</source>
+        <translation>Периоды времени</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected time period?</source>
+        <translation>Удалить выбранный период времени?</translation>
+    </message>
+</context>
+<context>
+    <name>TrafListModel</name>
+    <message>
+        <source>Date</source>
+        <translation>Дата</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>Загрузка</translation>
+    </message>
+    <message>
+        <source>Upload</source>
+        <translation>Отдача</translation>
+    </message>
+    <message>
+        <source>Sum</source>
+        <translation>Сумма</translation>
+    </message>
+</context>
+<context>
+    <name>TrafficWindow</name>
+    <message>
+        <source>Refresh</source>
+        <translation>Обновить</translation>
+    </message>
+    <message>
+        <source>Reset Total</source>
+        <translation>Сбросить общую</translation>
+    </message>
+    <message>
+        <source>Clear All</source>
+        <translation>Очистить всё</translation>
+    </message>
+    <message>
+        <source>Units:</source>
+        <translation>Единицы:</translation>
+    </message>
+    <message>
+        <source>Adaptive</source>
+        <translation>Адаптивный</translation>
+    </message>
+    <message>
+        <source>Bytes</source>
+        <translation>Байты</translation>
+    </message>
+    <message>
+        <source>Hourly</source>
+        <translation>Почасовая</translation>
+    </message>
+    <message>
+        <source>Daily</source>
+        <translation>Ежедневная</translation>
+    </message>
+    <message>
+        <source>Monthly</source>
+        <translation>Ежемесячная</translation>
+    </message>
+    <message>
+        <source>Total</source>
+        <translation>Общая</translation>
+    </message>
+    <message>
+        <source>Are you sure to reset total statistics?</source>
+        <translation>Обнулить общую статистику?</translation>
+    </message>
+    <message>
+        <source>Are you sure to clear all statistics?</source>
+        <translation>Очистить всю статистику?</translation>
+    </message>
+    <message>
+        <source>Make Active When Window Opens</source>
+        <translation>Делать активной при открытии окна</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>Изменить</translation>
+    </message>
+    <message>
+        <source>Add Program</source>
+        <translation>Добавить программу</translation>
+    </message>
+    <message>
+        <source>Remove Program</source>
+        <translation>Удалить программу</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>Найти</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Поиск</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove statistics for selected program?</source>
+        <translation>Удалить статистику для выбранной программы?</translation>
+    </message>
+    <message>
+        <source>Traffic</source>
+        <translation>Трафик</translation>
+    </message>
+</context>
+<context>
+    <name>TranslationManager</name>
+    <message>
+        <source>System Language</source>
+        <translation>Системный язык</translation>
+    </message>
+</context>
+<context>
+    <name>TrayIcon</name>
+    <message>
+        <source>Programs</source>
+        <translation>Программы</translation>
+    </message>
+    <message>
+        <source>Options</source>
+        <translation>Опции</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>Зоны</translation>
+    </message>
+    <message>
+        <source>Speed Limits</source>
+        <translation>Ограничения скорости</translation>
+    </message>
+    <message>
+        <source>Time Periods</source>
+        <translation>Периоды времени</translation>
+    </message>
+    <message>
+        <source>Activity</source>
+        <translation>Активность</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>Симулятор фильтра</translation>
+    </message>
+    <message>
+        <source>Traffic Graph</source>
+        <translation>График трафика</translation>
+    </message>
+    <message>
+        <source>Filter Enabled</source>
+        <translation>Фильтр включён</translation>
+    </message>
+    <message>
+        <source>Group Modifier</source>
+        <translation>Модификатор групп</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Выйти</translation>
+    </message>
+    <message>
+        <source>Statistics</source>
+        <translation>Статистика</translation>
+    </message>
+    <message>
+        <source>Graphs</source>
+        <translation>Графики</translation>
+    </message>
+    <message>
+        <source>New program(s) request network access</source>
+        <translation>Новые программы запрашивают доступ к сети</translation>
+    </message>
+    <message>
+        <source>Are you sure to switch the &quot;%1&quot;?</source>
+        <translation>Переключить &quot;%1&quot;?</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>Режим фильтра</translation>
+    </message>
+    <message>
+        <source>Are you sure to select the &quot;%1&quot;?</source>
+        <translation>Установить &quot;%1&quot;?</translation>
+    </message>
+    <message>
+        <source>ZeroWall</source>
+        <translation>Мой Форт</translation>
+    </message>
+    <message>
+        <source>Rules</source>
+        <translation>Правила</translation>
+    </message>
+    <message>
+        <source>Block Traffic</source>
+        <translation>Блокировка трафика</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>Группы</translation>
+    </message>
+    <message>
+        <source>Services</source>
+        <translation>Службы</translation>
+    </message>
+    <message>
+        <source>Snooze Alerts</source>
+        <translation>Отложить оповещения</translation>
+    </message>
+    <message>
+        <source>Rule Modifier</source>
+        <translation>Модификатор правил</translation>
+    </message>
+    <message>
+        <source>Traffic</source>
+        <translation>Трафик</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>Соединения</translation>
+    </message>
+</context>
+<context>
+    <name>UpdatesWindow</name>
+    <message>
+        <source>New Version</source>
+        <translation>Новая версия</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>Загрузка</translation>
+    </message>
+    <message>
+        <source>Updates</source>
+        <translation>Обновления</translation>
+    </message>
+    <message>
+        <source>No Update</source>
+        <translation>Нет обновления</translation>
+    </message>
+    <message>
+        <source>Install</source>
+        <translation>Установить</translation>
+    </message>
+    <message>
+        <source>Check for Updates</source>
+        <translation>Проверить обновления</translation>
+    </message>
+    <message>
+        <source>Current Version</source>
+        <translation>Текущая версия</translation>
+    </message>
+</context>
+<context>
+    <name>UsagesModel</name>
+    <message>
+        <source>IP Addresses</source>
+        <translation>IP-адреса</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>Программы</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>Группы</translation>
+    </message>
+</context>
+<context>
+    <name>ValueRange</name>
+    <message>
+        <source>Error at line %1: %2 (%3)</source>
+        <translation>Ошибка в строке %1: %2 (%3)</translation>
+    </message>
+</context>
+<context>
+    <name>WeekDaysSelector</name>
+    <message>
+        <source>All</source>
+        <translation>Все</translation>
+    </message>
+    <message>
+        <source>Week Days</source>
+        <translation>Дни недели</translation>
+    </message>
+    <message>
+        <source>No Days</source>
+        <translation>Без дней</translation>
+    </message>
+</context>
+<context>
+    <name>WindowManager</name>
+    <message>
+        <source>About</source>
+        <translation>О программе</translation>
+    </message>
+    <message>
+        <source>Restart Now?</source>
+        <translation>Перезапустить сейчас?</translation>
+    </message>
+    <message>
+        <source>Restart Required</source>
+        <translation>Требуется перезапуск</translation>
+    </message>
+</context>
+<context>
+    <name>WindowMenuButton</name>
+    <message>
+        <source>Window Menu</source>
+        <translation>Меню окна</translation>
+    </message>
+    <message>
+        <source>Undock from ZeroWall</source>
+        <translation>Вынести из Моего Форта</translation>
+    </message>
+    <message>
+        <source>Dock to ZeroWall</source>
+        <translation>Встроить в Мой Форт</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Справка</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Закрыть</translation>
+    </message>
+</context>
+<context>
+    <name>ZoneEditDialog</name>
+    <message>
+        <source>General</source>
+        <translation>Общий</translation>
+    </message>
+    <message>
+        <source>Usages</source>
+        <translation>Использование</translation>
+    </message>
+    <message>
+        <source>Source:</source>
+        <translation>Источник:</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>Включено</translation>
+    </message>
+    <message>
+        <source>Custom URL</source>
+        <translation>Другая ссылка</translation>
+    </message>
+    <message>
+        <source>Use own URL and Form Data instead of the Source&apos;s ones</source>
+        <translation>Использовать свою ссылку и данные формы вместо источника</translation>
+    </message>
+    <message>
+        <source>URL:</source>
+        <translation>Ссылка:</translation>
+    </message>
+    <message>
+        <source>Form Data:</source>
+        <translation>Данные формы:</translation>
+    </message>
+    <message>
+        <source>The data sent with the download request</source>
+        <translation>Данные, отправляемые с запросом загрузки</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>ОК</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Отмена</translation>
+    </message>
+    <message>
+        <source>Edit Zone</source>
+        <translation>Редактирование зоны</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>Наименование:</translation>
+    </message>
+</context>
+<context>
+    <name>ZoneListModel</name>
+    <message>
+        <source>Zone</source>
+        <translation>Зона</translation>
+    </message>
+    <message>
+        <source>Source</source>
+        <translation>Источник</translation>
+    </message>
+    <message>
+        <source>Last Success</source>
+        <translation>Успешная загрузка</translation>
+    </message>
+    <message>
+        <source>Addresses</source>
+        <translation>Адреса</translation>
+    </message>
+    <message>
+        <source>Last Download</source>
+        <translation>Последняя загрузка</translation>
+    </message>
+    <message>
+        <source>Addresses from Inline Text</source>
+        <translation>Адреса из встроенного текста</translation>
+    </message>
+    <message>
+        <source>Addresses from Local File</source>
+        <translation>Адреса из локального файла</translation>
+    </message>
+    <message>
+        <source>Hosts from Inline Text</source>
+        <translation>Хосты из встроенного текста</translation>
+    </message>
+    <message>
+        <source>Hosts from Local File</source>
+        <translation>Хосты из локального файла</translation>
+    </message>
+    <message>
+        <source>Hosts with Subdomains from Local File</source>
+        <translation>Хосты с поддоменами из локального файла</translation>
+    </message>
+    <message>
+        <source>Hosts with Subdomains from Hosts File</source>
+        <translation>Хосты с поддоменами из файла hosts</translation>
+    </message>
+    <message>
+        <source>WindowsSpyBlocker</source>
+        <translation>WindowsSpyBlocker</translation>
+    </message>
+    <message>
+        <source>FireHOL Level-1</source>
+        <translation>FireHOL Уровень-1</translation>
+    </message>
+    <message>
+        <source>TAS-IX Addresses</source>
+        <translation>Адреса TAS-IX</translation>
+    </message>
+    <message>
+        <source>NetAPI Honeypot Attackers</source>
+        <translation>Атаковавшие ханипоты NetAPI</translation>
+    </message>
+    <message>
+        <source>OISD Big</source>
+        <translation>OISD Big</translation>
+    </message>
+    <message>
+        <source>StevenBlack Hosts</source>
+        <translation>StevenBlack Hosts</translation>
+    </message>
+</context>
+<context>
+    <name>ZonesController</name>
+    <message>
+        <source>Cannot edit Zone</source>
+        <translation>Невозможно изменить Зону</translation>
+    </message>
+    <message>
+        <source>Cannot delete Zone</source>
+        <translation>Невозможно удалить Зону</translation>
+    </message>
+    <message>
+        <source>Cannot update Zone&apos;s name</source>
+        <translation>Невозможно обновить наименование Зоны</translation>
+    </message>
+    <message>
+        <source>Zone Configuration Error</source>
+        <translation>Ошибка конфигурации Зоны</translation>
+    </message>
+</context>
+<context>
+    <name>ZonesSelector</name>
+    <message>
+        <source>Select Zones</source>
+        <translation>Выбрать Зоны</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>Зоны</translation>
+    </message>
+</context>
+<context>
+    <name>ZonesWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Изменить</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Добавить</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Удалить</translation>
+    </message>
+    <message>
+        <source>Save As Text</source>
+        <translation>Сохранить как текст</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>Зоны</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected zone?</source>
+        <translation>Удалить выбранную зону?</translation>
+    </message>
+    <message>
+        <source>Text files (*.txt);;All files (*.*)</source>
+        <translation>Текстовые файлы (*.txt);;Все файлы (*.*)</translation>
+    </message>
+    <message>
+        <source>Cannot save Zone addresses as text file</source>
+        <translation>Не удалось сохранить адреса Зоны в текстовый файл</translation>
+    </message>
+    <message>
+        <source>Download the Zone?</source>
+        <translation>Загрузить Зону?</translation>
+    </message>
+    <message>
+        <source>Update Zones</source>
+        <translation>Обновить Зоны</translation>
+    </message>
+</context>
+</TS>

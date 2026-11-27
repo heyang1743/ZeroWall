@@ -1,0 +1,97 @@
+import { Theme, Card, PillBadge, SoftButton } from "../theme.slint";
+
+export component RiskAlertDialog inherits Rectangle {
+    in property <int> app-id: 0;
+    in property <string> app-name: "";
+    in property <string> app-path: "";
+    in property <string> risk-notes: "";
+
+    callback block-app(int);
+    callback allow-app(int);
+    callback dismiss();
+
+    background: #00000099;
+    TouchArea {}
+
+    Card {
+        width: min(520px, parent.width - 40px);
+        height: 290px;
+        x: (parent.width - self.width) / 2;
+        y: (parent.height - self.height) / 2;
+        border-color: Theme.danger;
+        border-width: 2px;
+
+        VerticalLayout {
+            padding: 20px;
+            spacing: 12px;
+
+            HorizontalLayout {
+                spacing: 10px;
+                alignment: start;
+                PillBadge {
+                    text: "SMART RISK GUARD ALERT";
+                    fg: Theme.danger;
+                    bg: Theme.danger-soft;
+                }
+            }
+
+            Text {
+                text: "Suspicious Network Activity Detected";
+                color: Theme.text-primary;
+                font-size: 18px;
+                font-weight: 700;
+            }
+
+            Rectangle {
+                vertical-stretch: 1;
+                border-radius: 8px;
+                background: Theme.bg-elevated;
+                border-width: 1px;
+                border-color: Theme.border;
+
+                VerticalLayout {
+                    padding: 12px;
+                    spacing: 6px;
+                    Text {
+                        text: root.app-name;
+                        color: Theme.text-primary;
+                        font-size: 14px;
+                        font-weight: 700;
+                    }
+                    Text {
+                        text: root.app-path;
+                        color: Theme.text-muted;
+                        font-size: 11px;
+                        wrap: word-wrap;
+                    }
+                    Text {
+                        text: root.risk-notes;
+                        color: Theme.warning;
+                        font-size: 12px;
+                        wrap: word-wrap;
+                    }
+                }
+            }
+
+            HorizontalLayout {
+                spacing: 10px;
+                alignment: end;
+
+                SoftButton {
+                    text: "Dismiss";
+                    clicked => { root.dismiss(); }
+                }
+                SoftButton {
+                    text: "Trust & Allow";
+                    success: true;
+                    clicked => { root.allow-app(root.app-id); }
+                }
+                SoftButton {
+                    text: "Block Process";
+                    danger: true;
+                    clicked => { root.block-app(root.app-id); }
+                }
+            }
+        }
+    }
+}

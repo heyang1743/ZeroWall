@@ -1,0 +1,157 @@
+#ifndef PROGGENERALPAGE_H
+#define PROGGENERALPAGE_H
+
+#include <conf/app.h>
+
+#include "progbasepage.h"
+
+QT_FORWARD_DECLARE_CLASS(QAbstractButton)
+
+class GroupsSelector;
+class LineEdit;
+class PlainTextEdit;
+class SpinCombo;
+
+class ProgGeneralPage : public ProgBasePage
+{
+    Q_OBJECT
+
+public:
+    explicit ProgGeneralPage(ProgramEditController *ctrl = nullptr, QWidget *parent = nullptr);
+
+    QString helpSection() const override { return "general-tab"; }
+
+    void selectAction(App::Action action);
+
+public slots:
+    bool validateFields() const override;
+    void fillApp(App &app) const override;
+
+protected slots:
+    void onPageInitialize(const App &app) override;
+
+    void onRetranslateUi() override;
+
+private:
+    enum class ApplyChildType : qint8 {
+        Invalid = -1,
+        ToChild = 0,
+        ToSpecChild,
+        FromParent,
+    };
+
+    enum ScheduleType : qint8 {
+        ScheduleTimeIn = 0,
+        ScheduleTimeAt,
+    };
+
+    void initializePathNameNotesFields(bool isSingleSelection = true);
+    void initializePathField(bool isSingleSelection);
+    void initializeNameField(bool isSingleSelection);
+    void initializeNotesField(bool isSingleSelection);
+    void initializeFocus();
+
+    void retranslatePathPlaceholderText();
+    void retranslateComboApplyChild();
+    void retranslateScheduleAction();
+    void retranslateScheduleType();
+    void retranslateScheduleIn();
+    void retranslateTimedMenuActions();
+    void retranslateTimedAction(QToolButton *bt);
+
+    void setupController();
+
+    void setupUi();
+    QLayout *setupFormLayout();
+    QLayout *setupPathLayout();
+    QLayout *setupNameLayout();
+    QLayout *setupNotesLayout();
+    QLayout *setupApplyChildGroupLayout();
+    void setupCbApplyChild();
+    QLayout *setupActionsLayout();
+    void setupActionsGroup();
+    QLayout *setupScheduleLayout();
+    void setupCbSchedule();
+    void setupComboScheduleType();
+    void setupQuickActions();
+    QToolButton *createQuickActionButton(App::Action action);
+    void setupTimedMenu();
+    void setupTimedMenuActions();
+    void setupTimedAction();
+    void setupTimedRemove();
+    QToolButton *createTimedButton(const QString &iniKey);
+
+    void updateWildcard();
+    void updateApplyChild();
+    void updateAppIcon();
+    void updateTimedAction();
+    void updateQuickActionsVisible();
+    void updateScheduleVisible(bool checked);
+
+    QAbstractButton *actionButton(App::Action action) const;
+    App::Action checkedAction() const;
+    App::Action timedActionType() const;
+
+    void selectTimedMenuAction(int index);
+
+    int timedActionMinutes(QToolButton *bt);
+    void setTimedActionMinutes(QToolButton *bt, int minutes);
+
+    void fillEditName();
+
+    QString appFilePath() const;
+
+    bool isPathEditable() const;
+    bool isPathValid() const;
+
+    void onWildcardSwitched();
+    void onActionToggled(int id, bool checked);
+
+    void setIconPath(const QString &iconPath);
+
+    QIcon appIcon(bool isSingleSelection) const;
+
+    void saveScheduleAction(App::Action actionType, int minutes);
+
+    void fillAppPath(App &app) const;
+    void fillAppApplyChild(App &app) const;
+    void fillAppEndTime(App &app) const;
+
+private:
+    QLabel *m_labelEditPath = nullptr;
+    PlainTextEdit *m_editPath = nullptr;
+    QToolButton *m_btSelectFile = nullptr;
+    QToolButton *m_btSwitchWildcard = nullptr;
+    QLabel *m_labelEditName = nullptr;
+    LineEdit *m_editName = nullptr;
+    QToolButton *m_btGetName = nullptr;
+    QLabel *m_labelEditNotes = nullptr;
+    QString m_iconPath;
+    PlainTextEdit *m_editNotes = nullptr;
+    QToolButton *m_btSetIcon = nullptr;
+    QToolButton *m_btDeleteIcon = nullptr;
+    QCheckBox *m_cbApplyChild = nullptr;
+    QComboBox *m_comboApplyChild = nullptr;
+    GroupsSelector *m_btGroups = nullptr;
+    QRadioButton *m_rbAllow = nullptr;
+    QRadioButton *m_rbBlock = nullptr;
+    QRadioButton *m_rbAsk = nullptr;
+    QRadioButton *m_rbKillProcess = nullptr;
+    QButtonGroup *m_btgActions = nullptr;
+
+    QCheckBox *m_cbSchedule = nullptr;
+    QComboBox *m_comboScheduleAction = nullptr;
+    QComboBox *m_comboScheduleType = nullptr;
+    SpinCombo *m_scScheduleIn = nullptr;
+    QDateTimeEdit *m_dteScheduleAt = nullptr;
+
+    QToolButton *m_btQuickAllow = nullptr;
+    QToolButton *m_btQuickBlock = nullptr;
+    QToolButton *m_btTimedAction = nullptr;
+    QToolButton *m_btTimedRemove = nullptr;
+    QToolButton *m_timedMenuOwner = nullptr; // transient
+    QActionGroup *m_timedMenuActions = nullptr;
+    QMenu *m_timedMenu = nullptr;
+};
+
+#endif // PROGGENERALPAGE_H

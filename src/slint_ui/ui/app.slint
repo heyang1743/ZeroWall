@@ -1,0 +1,446 @@
+import { Theme, NavItem, SoftButton, PillBadge } from "theme.slint";
+import {
+    AppItem,
+    PresetCategoryItem,
+    ScanEntryItem,
+    ActivityProcItem,
+    ZoneConfiguredItem,
+    ZoneCatalogItem,
+    TrafficSample,
+} from "types.slint";
+import { DashboardPage } from "pages/dashboard.slint";
+import { ProgramsPage } from "pages/programs.slint";
+import { ActivityPage } from "pages/activity.slint";
+import { ZonesPage } from "pages/zones.slint";
+import { SettingsPage } from "pages/settings.slint";
+import { WhitelistDialog } from "dialogs/whitelist_dialog.slint";
+import { RiskAlertDialog } from "dialogs/risk_alert.slint";
+
+export { Theme }
+
+export component AppWindow inherits Window {
+    title: "ZeroWall — Smart Firewall";
+    icon: @image-url("../../ui/icons/zerowall-96.png");
+    preferred-width: 1060px;
+    preferred-height: 680px;
+    min-width: 820px;
+    min-height: 540px;
+    background: Theme.bg-canvas;
+
+    // Navigation & Connection
+    in-out property <int> active-page: 0;
+    in property <string> app-version: "1.0.0";
+    in property <bool> connected: false;
+    in property <bool> service-installed: false;
+    in property <bool> service-running: false;
+    in property <string> toast-message: "";
+
+    // Dashboard status
+    in property <bool> filter-enabled: true;
+    in property <int> filter-mode: 3;
+    in property <bool> wfp-active: false;
+    in property <bool> smart-risk-guard: true;
+    in property <bool> trust-all-valid-signed: true;
+    in property <bool> trust-microsoft-signed: true;
+    in property <bool> trust-signed-publishers: false;
+    in property <bool> winfw-enabled: false;
+    in property <bool> boot-filter: false;
+    in property <bool> stealth-mode: false;
+    in property <bool> filter-local-net: false;
+    in property <bool> auto-run: false;
+
+    in property <int> total-apps: 0;
+    in property <int> allowed-apps: 0;
+    in property <int> blocked-apps: 0;
+    in property <int> alerted-apps: 0;
+
+    in property <string> in-speed-text: "0 B/s";
+    in property <string> out-speed-text: "0 B/s";
+    in property <int> active-flows: 0;
+    in property <int> active-procs: 0;
+    in property <[TrafficSample]> traffic-history: [];
+
+    // Models
+    in property <[AppItem]> apps: [];
+    in-out property <string> app-search-text: "";
+    in-out property <string> app-filter: "all";
+
+    in property <[ActivityProcItem]> activity-procs: [];
+    in property <[ZoneConfiguredItem]> zones-configured: [];
+    in property <[ZoneCatalogItem]> zones-catalog: [];
+
+    // Modals
+    in-out property <bool> show-whitelist-dialog: false;
+    in property <[PresetCategoryItem]> whitelist-presets: [];
+    in property <[ScanEntryItem]> whitelist-scanned: [];
+    in property <bool> whitelist-scanning: false;
+
+    in-out property <bool> show-risk-alert: false;
+    in property <int> alert-app-id: 0;
+    in property <string> alert-app-name: "";
+    in property <string> alert-app-path: "";
+    in property <string> alert-app-notes: "";
+
+    // Callbacks wired to C++ ApiClient
+    callback page-selected(int);
+    callback set-filter-enabled(bool);
+    callback set-filter-mode(int);
+    callback refresh-apps(string, string);
+    callback set-app-action(int, string);
+    callback delete-app(int);
+    callback clear-alerts();
+    callback open-whitelist-dialog();
+    callback toggle-preset(int, bool);
+    callback import-selected-presets();
+    callback scan-local-apps();
+    callback toggle-scanned(int, bool);
+    callback select-all-valid-signed();
+    callback import-selected-scanned();
+    callback refresh-activity();
+    callback block-process-path(string);
+    callback refresh-zones();
+    callback subscribe-zone(string);
+    callback toggle-zone(int, bool);
+    callback delete-zone(int);
+    callback update-all-zones();
+    callback update-bool-setting(string, bool);
+    callback set-auto-run(bool);
+    callback start-service();
+    callback install-service();
+    callback theme-changed(bool);
+
+    HorizontalLayout {
+        // Sidebar
+        Rectangle {
+            width: 224px;
+            background: Theme.bg-sidebar;
+
+            Rectangle {
+                x: parent.width - 1px;
+                width: 1px;
+                height: parent.height;
+                background: Theme.border;
+            }
+
+            VerticalLayout {
+                padding: 14px;
+                spacing: 6px;
+
+                // Brand header
+                HorizontalLayout {
+                    padding-left: 4px;
+                    padding-top: 4px;
+                    padding-bottom: 14px;
+                    spacing: 10px;
+                    alignment: start;
+
+                    Image {
+                        source: @image-url("../../ui/icons/zerowall-96.png");
+                        width: 34px;
+                        height: 34px;
+                        image-fit: contain;
+                    }
+
+                    VerticalLayout {
+                        alignment: center;
+                        spacing: 1px;
+                        Text {
+                            text: "ZeroWall";
+                            color: Theme.text-primary;
+                            font-size: 16px;
+                            font-weight: 800;
+                        }
+                        Text {
+                            text: "v" + root.app-version + " · User-Mode WFP";
+                            color: Theme.text-muted;
+                            font-size: 10px;
+                        }
+                    }
+                }
+
+                NavItem {
+                    label: "Dashboard";
+                    icon-text: "◈";
+                    active: root.active-page == 0;
+                    clicked => {
+                        root.active-page = 0;
+                        root.page-selected(0);
+                    }
+                }
+                NavItem {
+                    label: "Programs";
+                    icon-text: "▤";
+                    active: root.active-page == 1;
+                    badge-count: root.alerted-apps;
+                    clicked => {
+                        root.active-page = 1;
+                        root.page-selected(1);
+                    }
+                }
+                NavItem {
+                    label: "Live Activity";
+                    icon-text: "⚡";
+                    active: root.active-page == 2;
+                    clicked => {
+                        root.active-page = 2;
+                        root.page-selected(2);
+                    }
+                }
+                NavItem {
+                    label: "Threat Feeds";
+                    icon-text: "◉";
+                    active: root.active-page == 3;
+                    clicked => {
+                        root.active-page = 3;
+                        root.page-selected(3);
+                    }
+                }
+                NavItem {
+                    label: "Settings";
+                    icon-text: "⚙";
+                    active: root.active-page == 4;
+                    clicked => {
+                        root.active-page = 4;
+                        root.page-selected(4);
+                    }
+                }
+
+                Rectangle { vertical-stretch: 1; }
+
+                // Theme quick toggle + connection status pill
+                Rectangle {
+                    height: 62px;
+                    border-radius: 8px;
+                    background: Theme.bg-elevated;
+                    border-width: 1px;
+                    border-color: Theme.border;
+
+                    VerticalLayout {
+                        padding: 10px;
+                        spacing: 4px;
+                        alignment: center;
+
+                        HorizontalLayout {
+                            spacing: 6px;
+                            alignment: start;
+                            Rectangle {
+                                width: 8px;
+                                height: 8px;
+                                y: 4px;
+                                border-radius: 4px;
+                                background: root.connected ? Theme.success : Theme.warning;
+                            }
+                            Text {
+                                text: root.connected ? "ZeroWallSvc Connected" : "Service Disconnected";
+                                color: Theme.text-primary;
+                                font-size: 11px;
+                                font-weight: 600;
+                            }
+                        }
+
+                        Text {
+                            text: root.connected ? ("↓ " + root.in-speed-text + "  ↑ " + root.out-speed-text)
+                                : "Click Start Service to protect";
+                            color: Theme.text-muted;
+                            font-size: 10px;
+                            overflow: elide;
+                        }
+                    }
+                }
+            }
+        }
+
+        // Main Content Column
+        VerticalLayout {
+            horizontal-stretch: 1;
+
+            // Disconnected warning banner
+            if !root.connected : Rectangle {
+                height: 48px;
+                background: Theme.warning-soft;
+                HorizontalLayout {
+                    padding-left: 20px;
+                    padding-right: 20px;
+                    spacing: 12px;
+                    alignment: space-between;
+
+                    Text {
+                        text: root.service-installed
+                            ? "ZeroWall background service (ZeroWallSvc) is not running."
+                            : "ZeroWall backend service is not connected. Start or install ZeroWallSvc to enable WFP filtering.";
+                        color: Theme.text-primary;
+                        font-size: 12px;
+                        font-weight: 600;
+                        vertical-alignment: center;
+                        horizontal-stretch: 1;
+                        overflow: elide;
+                    }
+
+                    HorizontalLayout {
+                        spacing: 8px;
+                        if root.service-installed : Rectangle {
+                            height: 32px;
+                            y: (parent.height - self.height) / 2;
+                            SoftButton {
+                                text: "Start Service (UAC)";
+                                primary: true;
+                                clicked => { root.start-service(); }
+                            }
+                        }
+                        if !root.service-installed : Rectangle {
+                            height: 32px;
+                            y: (parent.height - self.height) / 2;
+                            SoftButton {
+                                text: "Install & Start Service (UAC)";
+                                primary: true;
+                                clicked => { root.install-service(); }
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Active page container
+            if root.active-page == 0 : DashboardPage {
+                vertical-stretch: 1;
+                connected: root.connected;
+                filter-enabled: root.filter-enabled;
+                filter-mode: root.filter-mode;
+                wfp-active: root.wfp-active;
+                smart-risk-guard: root.smart-risk-guard;
+                trust-all-signed: root.trust-all-valid-signed;
+                winfw-enabled: root.winfw-enabled;
+                total-apps: root.total-apps;
+                allowed-apps: root.allowed-apps;
+                blocked-apps: root.blocked-apps;
+                alerted-apps: root.alerted-apps;
+                in-speed-text: root.in-speed-text;
+                out-speed-text: root.out-speed-text;
+                active-flows: root.active-flows;
+                active-procs: root.active-procs;
+                traffic-history: root.traffic-history;
+
+                set-filter-enabled(v) => { root.set-filter-enabled(v); }
+                set-filter-mode(m) => { root.set-filter-mode(m); }
+                open-whitelist-dialog => { root.open-whitelist-dialog(); }
+                open-programs-alerts => {
+                    root.app-filter = "alerted";
+                    root.active-page = 1;
+                    root.refresh-apps(root.app-search-text, "alerted");
+                }
+                update-threat-zones => { root.update-all-zones(); }
+            }
+
+            if root.active-page == 1 : ProgramsPage {
+                vertical-stretch: 1;
+                apps: root.apps;
+                search-text <=> root.app-search-text;
+                active-filter <=> root.app-filter;
+                alerted-count: root.alerted-apps;
+
+                refresh-apps(s, f) => { root.refresh-apps(s, f); }
+                set-app-action(id, act) => { root.set-app-action(id, act); }
+                delete-app(id) => { root.delete-app(id); }
+                clear-alerts => { root.clear-alerts(); }
+                open-whitelist-dialog => { root.open-whitelist-dialog(); }
+            }
+
+            if root.active-page == 2 : ActivityPage {
+                vertical-stretch: 1;
+                procs: root.activity-procs;
+                total-in-text: root.in-speed-text;
+                total-out-text: root.out-speed-text;
+
+                refresh-activity => { root.refresh-activity(); }
+                block-process-path(p) => { root.block-process-path(p); }
+            }
+
+            if root.active-page == 3 : ZonesPage {
+                vertical-stretch: 1;
+                configured: root.zones-configured;
+                catalog: root.zones-catalog;
+
+                refresh-zones => { root.refresh-zones(); }
+                subscribe-zone(c) => { root.subscribe-zone(c); }
+                toggle-zone(id, en) => { root.toggle-zone(id, en); }
+                delete-zone(id) => { root.delete-zone(id); }
+                update-all-zones => { root.update-all-zones(); }
+            }
+
+            if root.active-page == 4 : SettingsPage {
+                vertical-stretch: 1;
+                connected: root.connected;
+                smart-risk-guard: root.smart-risk-guard;
+                trust-all-valid-signed: root.trust-all-valid-signed;
+                trust-microsoft-signed: root.trust-microsoft-signed;
+                trust-signed-publishers: root.trust-signed-publishers;
+                winfw-enabled: root.winfw-enabled;
+                boot-filter: root.boot-filter;
+                stealth-mode: root.stealth-mode;
+                filter-local-net: root.filter-local-net;
+                auto-run: root.auto-run;
+                service-installed: root.service-installed;
+                service-running: root.service-running;
+
+                update-bool-setting(k, v) => { root.update-bool-setting(k, v); }
+                set-auto-run(v) => { root.set-auto-run(v); }
+                start-service => { root.start-service(); }
+                install-service => { root.install-service(); }
+            }
+
+            // Bottom toast feedback bar
+            if root.toast-message != "" : Rectangle {
+                height: 34px;
+                background: Theme.accent-soft;
+                HorizontalLayout {
+                    padding-left: 20px;
+                    padding-right: 20px;
+                    Text {
+                        text: root.toast-message;
+                        color: Theme.accent;
+                        font-size: 12px;
+                        font-weight: 600;
+                        vertical-alignment: center;
+                    }
+                }
+            }
+        }
+    }
+
+    // Whitelist Import Modal Overlay
+    if root.show-whitelist-dialog : WhitelistDialog {
+        width: 100%;
+        height: 100%;
+        presets: root.whitelist-presets;
+        scanned: root.whitelist-scanned;
+        scanning: root.whitelist-scanning;
+
+        close-dialog => { root.show-whitelist-dialog = false; }
+        toggle-preset(idx, val) => { root.toggle-preset(idx, val); }
+        import-selected-presets => { root.import-selected-presets(); }
+        scan-local-apps => { root.scan-local-apps(); }
+        toggle-scanned(idx, val) => { root.toggle-scanned(idx, val); }
+        select-all-valid-signed => { root.select-all-valid-signed(); }
+        import-selected-scanned => { root.import-selected-scanned(); }
+    }
+
+    // Smart Risk Alert Modal Overlay
+    if root.show-risk-alert : RiskAlertDialog {
+        width: 100%;
+        height: 100%;
+        app-id: root.alert-app-id;
+        app-name: root.alert-app-name;
+        app-path: root.alert-app-path;
+        risk-notes: root.alert-app-notes;
+
+        block-app(id) => {
+            root.set-app-action(id, "block");
+            root.show-risk-alert = false;
+        }
+        allow-app(id) => {
+            root.set-app-action(id, "allow");
+            root.show-risk-alert = false;
+        }
+        dismiss => { root.show-risk-alert = false; }
+    }
+}

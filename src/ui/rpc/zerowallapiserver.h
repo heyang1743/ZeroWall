@@ -1,0 +1,89 @@
+#ifndef ZEROWALLAPISERVER_H
+#define ZEROWALLAPISERVER_H
+
+#include <QHash>
+#include <QJsonObject>
+#include <QObject>
+#include <QTimer>
+
+#include <util/classhelpers.h>
+#include <util/ioc/iocservice.h>
+
+class QLocalServer;
+class QLocalSocket;
+
+// Lightweight local Named-Pipe JSON-RPC server (\\.\pipe\ZeroWallApi) that decouples the
+// headless ZeroWallSvc backend from native UI frontends (Slint C++ ZeroWallUI.exe, CLI tools).
+class ZeroWallApiServer : public QObject, public IocService
+{
+    Q_OBJECT
+
+public:
+    explicit ZeroWallApiServer(QObject *parent = nullptr);
+    ~ZeroWallApiServer() override;
+    CLASS_DELETE_COPY_MOVE(ZeroWallApiServer)
+
+    static QString defaultServerName();
+
+    void setUp() override;
+    void tearDown() override;
+
+    bool listen(const QString &serverName = QString());
+    void close();
+
+    bool isListening() const;
+    int clientCount() const { return m_clients.size(); }
+
+    // Pure request dispatcher exposed for direct unit testing.
+    QJsonObject dispatchRequest(const QJsonObject &request);
+
+    void broadcastEvent(const QString &eventName, const QJsonObject &data);
+
+private slots:
+    void onNewConnection();
+    void onClientReadyRead();
+    void onClientDisconnected();
+    void onTrafficTick();
+    void onStatusChanged();
+    void onAppAlerted(bool alerted);
+
+private:
+    void setupBackendSignals();
+    void sendJson(QLocalSocket *socket, const QJsonObject &obj);
+    void processLine(QLocalSocket *socket, const QByteArray &line);
+
+    QJsonObject dispatchMethod(const QString &method, const QJsonObject &params, QString &errorOut);
+
+    QJsonObject handleStatusGet() const;
+    QJsonObject handleFilterSetEnabled(const QJsonObject &params, QString &errorOut);
+    QJsonObject handleFilterSetMode(const QJsonObject &params, QString &errorOut);
+    QJsonObject handleFilterSetBlockTraffic(const QJsonObject &params, QString &errorOut);
+
+    QJsonObject handleAppsList(const QJsonObject &params) const;
+    QJsonObject handleAppsSetAction(const QJsonObject &params, QString &errorOut);
+    QJsonObject handleAppsAddPath(const QJsonObject &params, QString &errorOut);
+    QJsonObject handleAppsDelete(const QJsonObject &params, QString &errorOut);
+    QJsonObject handleAppsClearAlerts();
+
+    QJsonObject handleWhitelistPresets() const;
+    QJsonObject handleWhitelistScanLocal() const;
+    QJsonObject handleWhitelistImport(const QJsonObject &params, QString &errorOut);
+
+    QJsonObject handleActivitySnapshot() const;
+
+    QJsonObject handleZonesList() const;
+    QJsonObject handleZonesSubscribe(const QJsonObject &params, QString &errorOut);
+    QJsonObject handleZonesToggle(const QJsonObject &params, QString &errorOut);
+    QJsonObject handleZonesDelete(const QJsonObject &params, QString &errorOut);
+    QJsonObject handleZonesUpdateAll();
+
+    QJsonObject handleSettingsGet() const;
+    QJsonObject handleSettingsSet(const QJsonObject &params, QString &errorOut);
+
+private:
+    QLocalServer *m_server = nullptr;
+    QHash<QLocalSocket *, QByteArray> m_clients;
+    QTimer m_trafficTimer;
+};
+
+#endif // ZEROWALLAPISERVER_H

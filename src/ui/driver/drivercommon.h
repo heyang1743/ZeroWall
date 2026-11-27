@@ -1,0 +1,149 @@
+#ifndef DRIVERCOMMON_H
+#define DRIVERCOMMON_H
+
+#include <QObject>
+#include <QVector>
+
+#include <common/fortcmnutl.h>
+#include <common/fortconf.h>
+#include <common/fortlog.h>
+
+#include <conf/speedlimit.h>
+
+namespace DriverCommon {
+
+enum ConnFilterResult : qint8 {
+    ConnFilterAllowed = 0,
+    ConnFilterBlocked,
+    ConnFilterAsk, // Ask to Connect: the driver pends the connection
+    ConnFilterIgnored, // Ignore: the other WFP filters decide
+};
+
+struct ConnFilterConf
+{
+    const void *drvConfIo = nullptr; // required
+    const void *drvZones = nullptr;
+    const void *drvRules = nullptr;
+    const void *drvGroups = nullptr;
+
+    // The ids of the host() filters' names whose addresses include the remote IP; null: no names'
+    // addresses
+    const QVector<quint64> *hostNameIds = nullptr;
+};
+
+struct LogAppHeader
+{
+    bool blocked = false;
+    bool alerted = false;
+    quint16 pathLen = 0;
+    quint32 pid = 0;
+};
+
+quint32 userErrorCode();
+
+qint64 systemToUnixTime(qint64 systemTime);
+
+int bufferSize();
+
+int speedLimitsStatusSize();
+SpeedLimitStatus speedLimitStatus(const QByteArray &data, quint8 limitId);
+
+quint32 confIoConfOff();
+
+quint32 logAppHeaderSize();
+quint32 logAppSize(quint16 pathLen);
+
+quint32 logConnHeaderSize(bool isIPv6 = false);
+quint32 logConnInheritPathOffset(quint16 pathLen, bool isIPv6 = false);
+quint32 logConnSize(quint16 pathLen, quint16 inheritPathLen, bool isIPv6 = false);
+
+quint32 logProcStartHeaderSize();
+quint32 logProcStartSize(quint16 pathLen);
+
+quint32 logProcNewHeaderSize();
+quint32 logProcNewInheritPathOffset(quint16 pathLen);
+quint32 logProcNewSize(quint16 pathLen, quint16 inheritPathLen);
+
+quint32 logStatHeaderSize();
+quint32 logStatTrafSize(quint16 procCount);
+quint32 logStatSize(quint16 procCount);
+
+quint32 logTimeSize();
+
+quint32 logProcPidSize();
+
+quint32 logFlowStatSize();
+quint32 logFlowTrafHeaderSize();
+quint32 logFlowTrafSize(quint16 flowCount);
+
+quint32 logFlowClosedSize();
+
+quint8 logType(const char *input);
+
+void logAppHeaderWrite(char *output, const LogAppHeader &header);
+LogAppHeader logAppHeaderRead(const char *input);
+
+void logConnHeaderWrite(
+        char *output, PCFORT_CONF_META_CONN conn, quint16 pathLen, quint16 inheritPathLen);
+void logConnHeaderRead(
+        const char *input, PFORT_CONF_META_CONN conn, quint16 *pathLen, quint16 *inheritPathLen);
+
+void logProcStartHeaderWrite(char *output, const FORT_LOG_PROC_START_HEADER &header);
+FORT_LOG_PROC_START_HEADER logProcStartHeaderRead(const char *input);
+
+void logProcNewHeaderWrite(char *output, const FORT_LOG_PROC_NEW_HEADER &header);
+FORT_LOG_PROC_NEW_HEADER logProcNewHeaderRead(const char *input);
+
+void logStatTrafHeaderRead(const char *input, quint16 *procCount);
+
+void logTimeWrite(char *output, qint64 unixTime, int systemTimeChanged);
+void logTimeRead(const char *input, qint64 *unixTime, int *systemTimeChanged);
+
+void logProcPidWrite(char *output, FortLogType type, quint32 pid);
+void logProcPidRead(const char *input, quint32 *pid);
+
+void logFlowTrafHeaderWrite(char *output, quint16 flowCount);
+void logFlowTrafHeaderRead(const char *input, quint16 *flowCount);
+
+char *logFlowStatWrite(char *output, const FORT_FLOW_STAT &flowStat);
+FORT_FLOW_STAT logFlowStatRead(const char *input);
+
+void logFlowClosedWrite(char *output, const FORT_FLOW_STAT &flowStat);
+FORT_FLOW_STAT logFlowClosedRead(const char *input);
+
+bool confIp4InRange(const void *drvConf, quint32 ip, bool included = false, int addrGroupIndex = 0);
+bool confIp6InRange(
+        const void *drvConf, const ip6_addr_t ip, bool included = false, int addrGroupIndex = 0);
+
+FORT_CONF_APP_FIND_RESULT confAppFind(const void *drvConf, const QString &appPath);
+
+bool wildMatch(const QString &pattern, const QString &text);
+bool wildMatchPath(const QString &pattern, const QString &path);
+
+bool confGroupsMaskBlocked(const void *drvGroups, quint32 groupsMask);
+quint16 confGroupsRulesConnFiltered(
+        const ConnFilterConf &cf, PFORT_CONF_META_CONN conn, quint32 groupsMask);
+
+bool confRulesConnFiltered(const void *drvRules, PFORT_CONF_META_CONN conn, quint16 ruleId,
+        const void *drvZones = nullptr);
+bool confRulesConnBlocked(const void *drvRules, PFORT_CONF_META_CONN conn, quint16 ruleId);
+
+// The conn's input: direction, IP version, profile, loopback, protocol, addresses and ports; the
+// remote IP's Hosts Zones
+ConnFilterResult confConnFilter(
+        const ConnFilterConf &cf, PFORT_CONF_META_CONN conn, const FORT_CONF_APP_FIND_RESULT &app);
+
+// The App is asked as an unknown one by the "Ask to Connect" Filter Mode
+bool confAppAsked(const FORT_CONF_FLAGS &confFlags, const FORT_APP_DATA &appData);
+
+bool confIoValid(const void *drvConfIo, quint32 len);
+bool confAppEntryValid(const void *drvAppEntry, quint32 len);
+bool confZonesValid(const void *drvZones, quint32 len);
+bool confRulesValid(const void *drvRules, quint32 len);
+
+bool provRegister(bool bootFilter);
+void provUnregister();
+
+}
+
+#endif // DRIVERCOMMON_H

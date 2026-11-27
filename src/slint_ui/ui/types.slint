@@ -1,0 +1,63 @@
+export struct AppItem {
+    app-id: int,
+    name: string,
+    path: string,
+    notes: string,
+    blocked: bool,
+    alerted: bool,
+    is-wildcard: bool,
+    is-signed: bool,
+    is-signature-valid: bool,
+    publisher: string,
+}
+
+export struct PresetCategoryItem {
+    id: string,
+    name: string,
+    description: string,
+    entry-count: int,
+    selected: bool,
+}
+
+export struct ScanEntryItem {
+    name: string,
+    path: string,
+    source: string,
+    publisher: string,
+    is-signed: bool,
+    is-signature-valid: bool,
+    selected: bool,
+}
+
+export struct ActivityProcItem {
+    pid: int,
+    app-id: int,
+    name: string,
+    path: string,
+    speed-in-text: string,
+    speed-out-text: string,
+    total-text: string,
+    flow-count: int,
+    top-remote: string,
+}
+
+export struct ZoneConfiguredItem {
+    zone-id: int,
+    name: string,
+    source-code: string,
+    enabled: bool,
+    address-count: int,
+    global-block: bool,
+}
+
+export struct ZoneCatalogItem {
+    code: string,
+    title: string,
+    zone-type: string,
+    subscribed: bool,
+}
+
+export struct TrafficSample {
+    in-ratio: float,
+    out-ratio: float,
+}

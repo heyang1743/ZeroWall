@@ -1,0 +1,4933 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="vi_VN">
+<context>
+    <name>ActionRange</name>
+    <message>
+        <source>Allow</source>
+        <translation>Cho phép</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>Chặn</translation>
+    </message>
+    <message>
+        <source>Ask</source>
+        <translation>Hỏi</translation>
+    </message>
+    <message>
+        <source>Drop</source>
+        <translation>Hủy (Drop)</translation>
+    </message>
+</context>
+<context>
+    <name>ActivityTreeModel</name>
+    <message>
+        <source>Process %1</source>
+        <translation>Tiến trình %1</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Chương trình</translation>
+    </message>
+    <message>
+        <source>PID</source>
+        <translation>PID</translation>
+    </message>
+    <message>
+        <source>Parent</source>
+        <translation>Tiến trình cha</translation>
+    </message>
+    <message>
+        <source>Protocol</source>
+        <translation>Giao thức</translation>
+    </message>
+    <message>
+        <source>Local Address</source>
+        <translation>Địa chỉ cục bộ</translation>
+    </message>
+    <message>
+        <source>Local Port</source>
+        <translation>Cổng cục bộ</translation>
+    </message>
+    <message>
+        <source>Remote Address</source>
+        <translation>Địa chỉ từ xa</translation>
+    </message>
+    <message>
+        <source>Remote Port</source>
+        <translation>Cổng từ xa</translation>
+    </message>
+    <message>
+        <source>Host Name</source>
+        <translation>Tên máy</translation>
+    </message>
+    <message>
+        <source>Direction</source>
+        <translation>Hướng</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>Lý do</translation>
+    </message>
+    <message>
+        <source>DL Speed</source>
+        <translation>Tốc độ tải xuống</translation>
+    </message>
+    <message>
+        <source>UL Speed</source>
+        <translation>Tốc độ tải lên</translation>
+    </message>
+    <message>
+        <source>DL Total</source>
+        <translation>Tổng tải xuống</translation>
+    </message>
+    <message>
+        <source>UL Total</source>
+        <translation>Tổng tải lên</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>Kết nối</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Thời gian</translation>
+    </message>
+</context>
+<context>
+    <name>ActivityWindow</name>
+    <message>
+        <source>Search</source>
+        <translation>Tìm kiếm</translation>
+    </message>
+    <message>
+        <source>Copy as Filter</source>
+        <translation>Sao chép thành bộ lọc</translation>
+    </message>
+    <message>
+        <source>Lookup IP</source>
+        <translation>Tra cứu IP</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>Trình mô phỏng bộ lọc</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>Tìm</translation>
+    </message>
+    <message>
+        <source>Activity</source>
+        <translation>Hoạt động</translation>
+    </message>
+    <message>
+        <source>Stretch last column</source>
+        <translation>Kéo giãn cột cuối cùng</translation>
+    </message>
+</context>
+<context>
+    <name>AddressesPage</name>
+    <message>
+        <source>Add Local Networks</source>
+        <translation>Thêm mạng nội bộ</translation>
+    </message>
+    <message>
+        <source># Examples:</source>
+        <translation># Ví dụ:</translation>
+    </message>
+    <message>
+        <source>Local Area Network</source>
+        <translation>Mạng cục bộ (LAN)</translation>
+    </message>
+    <message>
+        <source>Internet</source>
+        <translation>Internet</translation>
+    </message>
+    <message>
+        <source>Filter Local Addresses</source>
+        <translation>Lọc địa chỉ nội bộ</translation>
+    </message>
+    <message>
+        <source>Filter Local Loopback (127.0.0.0/8) and Broadcast (255.255.255.255) Addresses</source>
+        <translation>Lọc địa chỉ Loopback cục bộ (127.0.0.0/8) và Broadcast (255.255.255.255)</translation>
+    </message>
+    <message>
+        <source>Filter Local Network</source>
+        <translation>Lọc mạng nội bộ</translation>
+    </message>
+</context>
+<context>
+    <name>AppConnsWindow</name>
+    <message>
+        <source>Program Connections</source>
+        <translation>Kết nối chương trình</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove all connections of the program?</source>
+        <translation>Bạn có chắc muốn gỡ bỏ tất cả kết nối của chương trình?</translation>
+    </message>
+</context>
+<context>
+    <name>AppInfoRow</name>
+    <message>
+        <source>Copy Path</source>
+        <translation>Sao chép đường dẫn</translation>
+    </message>
+    <message>
+        <source>Open Folder</source>
+        <translation>Mở thư mục</translation>
+    </message>
+</context>
+<context>
+    <name>AppLinks</name>
+    <message>
+        <source>Profile</source>
+        <translation>Hồ sơ</translation>
+    </message>
+    <message>
+        <source>Logs</source>
+        <translation>Nhật ký</translation>
+    </message>
+    <message>
+        <source>Service Logs</source>
+        <translation>Nhật ký dịch vụ</translation>
+    </message>
+    <message>
+        <source>Releases</source>
+        <translation>Phát hành</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Trợ giúp</translation>
+    </message>
+</context>
+<context>
+    <name>AppListModel</name>
+    <message>
+        <source>Creation Time</source>
+        <translation>Thời gian tạo</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Tên</translation>
+    </message>
+    <message>
+        <source>Filters</source>
+        <translation>Bộ lọc</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>Nhóm</translation>
+    </message>
+    <message>
+        <source>Group</source>
+        <translation>Nhóm</translation>
+    </message>
+    <message>
+        <source>Speed Limits</source>
+        <translation>Giới hạn tốc độ</translation>
+    </message>
+    <message>
+        <source>File Path</source>
+        <translation>Đường dẫn tệp</translation>
+    </message>
+    <message>
+        <source>Kill Process</source>
+        <translation>Buộc dừng tiến trình</translation>
+    </message>
+    <message>
+        <source>Action</source>
+        <translation>Hành động</translation>
+    </message>
+    <message>
+        <source>Scheduled</source>
+        <translation>Đã lên lịch</translation>
+    </message>
+    <message>
+        <source>Rule</source>
+        <translation>Quy tắc</translation>
+    </message>
+    <message>
+        <source>Block Internet Traffic</source>
+        <translation>Chặn lưu lượng Internet</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>Vùng</translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation>Ghi chú</translation>
+    </message>
+    <message>
+        <source>Allowed Zones:</source>
+        <translation>Vùng cho phép:</translation>
+    </message>
+    <message>
+        <source>Blocked Zones:</source>
+        <translation>Vùng bị chặn:</translation>
+    </message>
+    <message>
+        <source>Time left: %1</source>
+        <translation>Thời gian còn lại: %1</translation>
+    </message>
+</context>
+<context>
+    <name>AppPendingConnSearchModel</name>
+    <message>
+        <source>No longer paused</source>
+        <translation>Không còn tạm dừng</translation>
+    </message>
+    <message>
+        <source>Blocked in %1 s</source>
+        <translation>Bị chặn sau %1 giây</translation>
+    </message>
+</context>
+<context>
+    <name>AppPendingConnsWindow</name>
+    <message>
+        <source>Paused Connections</source>
+        <translation>Các kết nối đang tạm dừng</translation>
+    </message>
+    <message>
+        <source>Allow the process till its exit or for the time by the menu</source>
+        <translation>Cho phép tiến trình cho đến khi thoát hoặc theo thời gian từ menu</translation>
+    </message>
+    <message>
+        <source>Continue by the current rules: the still paused ones are blocked</source>
+        <translation>Tiếp tục theo các quy tắc hiện tại: các kết nối vẫn đang tạm dừng sẽ bị chặn</translation>
+    </message>
+    <message>
+        <source>Allow once</source>
+        <translation>Cho phép một lần</translation>
+    </message>
+    <message>
+        <source>Allow Process</source>
+        <translation>Cho phép tiến trình</translation>
+    </message>
+    <message>
+        <source>Block once</source>
+        <translation>Chặn một lần</translation>
+    </message>
+    <message>
+        <source>Continue</source>
+        <translation>Tiếp tục</translation>
+    </message>
+    <message>
+        <source>10 seconds</source>
+        <translation>10 giây</translation>
+    </message>
+    <message>
+        <source>30 seconds</source>
+        <translation>30 giây</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 phút</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 phút</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 phút</translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation>30 phút</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 giờ</translation>
+    </message>
+    <message>
+        <source>3 hours</source>
+        <translation>3 giờ</translation>
+    </message>
+    <message>
+        <source>6 hours</source>
+        <translation>6 giờ</translation>
+    </message>
+</context>
+<context>
+    <name>AppStatModel</name>
+    <message>
+        <source>All</source>
+        <translation>Tất cả</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Chương trình</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>Tải xuống</translation>
+    </message>
+    <message>
+        <source>Upload</source>
+        <translation>Tải lên</translation>
+    </message>
+</context>
+<context>
+    <name>BackupController</name>
+    <message>
+        <source>Export Backup</source>
+        <translation>Xuất bản sao lưu</translation>
+    </message>
+    <message>
+        <source>Backup Exported Successfully</source>
+        <translation>Xuất bản sao lưu thành công</translation>
+    </message>
+    <message>
+        <source>Cannot Export Backup</source>
+        <translation>Không thể xuất bản sao lưu</translation>
+    </message>
+    <message>
+        <source>Import Backup</source>
+        <translation>Nhập bản sao lưu</translation>
+    </message>
+    <message>
+        <source>Backup Imported Successfully</source>
+        <translation>Nhập bản sao lưu thành công</translation>
+    </message>
+    <message>
+        <source>Cannot Import Backup</source>
+        <translation>Không thể nhập bản sao lưu</translation>
+    </message>
+    <message>
+        <source>All Options and Programs will be replaced after successful import. Continue?
+
+Make sure that you have a fresh backup.</source>
+        <translation>Tất cả Tùy chọn và Chương trình sẽ bị thay thế sau khi nhập thành công. Tiếp tục?
+
+Hãy đảm bảo rằng bạn đã có một bản sao lưu mới.</translation>
+    </message>
+    <message>
+        <source>Only new Programs will be added after successful import. Continue?</source>
+        <translation>Chỉ các Chương trình mới sẽ được thêm vào sau khi nhập thành công. Tiếp tục?</translation>
+    </message>
+</context>
+<context>
+    <name>ConfBuffer</name>
+    <message>
+        <source>Too many application paths</source>
+        <translation>Quá nhiều đường dẫn ứng dụng</translation>
+    </message>
+    <message>
+        <source>Too many IP addresses</source>
+        <translation>Quá nhiều địa chỉ IP</translation>
+    </message>
+    <message>
+        <source>Length of Application&apos;s Path must be &lt; %1</source>
+        <translation>Độ dài đường dẫn của ứng dụng phải nhỏ hơn &lt; %1</translation>
+    </message>
+    <message>
+        <source>Too many values</source>
+        <translation>Quá nhiều giá trị</translation>
+    </message>
+</context>
+<context>
+    <name>ConfManager</name>
+    <message>
+        <source>Configuration Error</source>
+        <translation>Lỗi cấu hình</translation>
+    </message>
+    <message>
+        <source>Please first install ZeroWall v%1 and save Options from it.</source>
+        <translation>Vui lòng cài đặt ZeroWall phiên bản v%1 trước và lưu Tùy chọn từ đó.</translation>
+    </message>
+    <message>
+        <source>Cannot load Settings</source>
+        <translation>Không thể tải Cài đặt</translation>
+    </message>
+</context>
+<context>
+    <name>ConnListModel</name>
+    <message>
+        <source>In</source>
+        <translation>Đến</translation>
+    </message>
+    <message>
+        <source>Out</source>
+        <translation>Đi</translation>
+    </message>
+    <message>
+        <source>Blocked</source>
+        <translation>Đã chặn</translation>
+    </message>
+    <message>
+        <source>Allowed</source>
+        <translation>Đã cho phép</translation>
+    </message>
+    <message>
+        <source>Blocked Internet address</source>
+        <translation>Địa chỉ Internet bị chặn</translation>
+    </message>
+    <message>
+        <source>Paused by &quot;Ask to Connect&quot;</source>
+        <translation>Đã tạm dừng bởi &quot;Hỏi khi kết nối&quot;</translation>
+    </message>
+    <message>
+        <source>Allowed once by &quot;Ask to Connect&quot;</source>
+        <translation>Được cho phép một lần bởi &quot;Hỏi khi kết nối&quot;</translation>
+    </message>
+    <message>
+        <source>Blocked by &quot;Ask to Connect&quot;</source>
+        <translation>Bị chặn bởi &quot;Hỏi khi kết nối&quot;</translation>
+    </message>
+    <message>
+        <source>Process allowed by &quot;Ask to Connect&quot;</source>
+        <translation>Tiến trình được cho phép bởi &quot;Hỏi khi kết nối&quot;</translation>
+    </message>
+    <message>
+        <source>DNS Forwarder</source>
+        <translation>Bộ chuyển tiếp DNS</translation>
+    </message>
+    <message>
+        <source>Inherited</source>
+        <translation>Kế thừa</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Chương trình</translation>
+    </message>
+    <message>
+        <source>Protocol</source>
+        <translation>Giao thức</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Thời gian</translation>
+    </message>
+    <message>
+        <source>Process ID</source>
+        <translation>ID tiến trình</translation>
+    </message>
+    <message>
+        <source>Existing connection</source>
+        <translation>Kết nối hiện có</translation>
+    </message>
+    <message>
+        <source>Disabled Group</source>
+        <translation>Nhóm bị tắt</translation>
+    </message>
+    <message>
+        <source>Block Internet</source>
+        <translation>Chặn Internet</translation>
+    </message>
+    <message>
+        <source>Direction</source>
+        <translation>Hướng</translation>
+    </message>
+    <message>
+        <source>Action</source>
+        <translation>Hành động</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>Lý do</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>Chế độ lọc</translation>
+    </message>
+    <message>
+        <source>Zone</source>
+        <translation>Vùng</translation>
+    </message>
+    <message>
+        <source>Rule</source>
+        <translation>Quy tắc</translation>
+    </message>
+    <message>
+        <source>Global Rule before App Rules</source>
+        <translation>Quy tắc chung trước quy tắc ứng dụng</translation>
+    </message>
+    <message>
+        <source>Global Rule after App Rules</source>
+        <translation>Quy tắc chung sau quy tắc ứng dụng</translation>
+    </message>
+    <message>
+        <source>&quot;Ask to Connect&quot; limit reached</source>
+        <translation>Đã đạt giới hạn của &quot;Hỏi khi kết nối&quot;</translation>
+    </message>
+    <message>
+        <source>Block Inbound</source>
+        <translation>Chặn kết nối đến</translation>
+    </message>
+    <message>
+        <source>Program&apos;s Network Filter</source>
+        <translation>Bộ lọc mạng của chương trình</translation>
+    </message>
+    <message>
+        <source>Block Outbound</source>
+        <translation>Chặn kết nối đi</translation>
+    </message>
+    <message>
+        <source>Allowed Internet address</source>
+        <translation>Địa chỉ Internet được cho phép</translation>
+    </message>
+    <message>
+        <source>Block DNS port</source>
+        <translation>Chặn cổng DNS</translation>
+    </message>
+    <message>
+        <source>Block DNS over TLS port</source>
+        <translation>Chặn cổng DNS over TLS</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Không rõ</translation>
+    </message>
+    <message>
+        <source>Rule: %1</source>
+        <translation>Quy tắc: %1</translation>
+    </message>
+    <message>
+        <source>Zone: %1</source>
+        <translation>Vùng: %1</translation>
+    </message>
+    <message>
+        <source>Loopback</source>
+        <translation>Loopback</translation>
+    </message>
+    <message>
+        <source>Terminating Rule</source>
+        <translation>Quy tắc kết thúc</translation>
+    </message>
+    <message>
+        <source>Inherited from: %1</source>
+        <translation>Kế thừa từ: %1</translation>
+    </message>
+    <message>
+        <source>Dropped</source>
+        <translation>Đã loại bỏ</translation>
+    </message>
+    <message>
+        <source>Local Host Name</source>
+        <translation>Tên máy cục bộ</translation>
+    </message>
+    <message>
+        <source>Local IP</source>
+        <translation>IP cục bộ</translation>
+    </message>
+    <message>
+        <source>Local Port</source>
+        <translation>Cổng cục bộ</translation>
+    </message>
+    <message>
+        <source>Remote Host Name</source>
+        <translation>Tên máy từ xa</translation>
+    </message>
+    <message>
+        <source>Remote IP</source>
+        <translation>IP từ xa</translation>
+    </message>
+    <message>
+        <source>Remote Port</source>
+        <translation>Cổng từ xa</translation>
+    </message>
+</context>
+<context>
+    <name>ConnectionsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Chỉnh sửa</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Sao chép</translation>
+    </message>
+    <message>
+        <source>Add Program</source>
+        <translation>Thêm chương trình</translation>
+    </message>
+    <message>
+        <source>Allowed connections are collected</source>
+        <translation>Các kết nối được cho phép đang được thu thập</translation>
+    </message>
+    <message>
+        <source>Allowed connections are not collected</source>
+        <translation>Các kết nối được cho phép không được thu thập</translation>
+    </message>
+    <message>
+        <source>Blocked connections are collected</source>
+        <translation>Các kết nối bị chặn đang được thu thập</translation>
+    </message>
+    <message>
+        <source>Blocked connections are not collected</source>
+        <translation>Các kết nối bị chặn không được thu thập</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>Thêm bộ lọc</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>Trình mô phỏng bộ lọc</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Gỡ bỏ</translation>
+    </message>
+    <message>
+        <source>Clear All</source>
+        <translation>Xóa tất cả</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>Tìm</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Tìm kiếm</translation>
+    </message>
+    <message>
+        <source>List Options</source>
+        <translation>Tùy chọn danh sách</translation>
+    </message>
+    <message>
+        <source>Auto scroll</source>
+        <translation>Tự động cuộn</translation>
+    </message>
+    <message>
+        <source>Only the connections of alerted programs or marked by the Alert action are collected</source>
+        <translation>Chỉ các kết nối của chương trình bị cảnh báo hoặc được đánh dấu bằng hành động Cảnh báo được thu thập</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove connections till this row?</source>
+        <translation>Bạn có chắc chắn muốn xóa các kết nối cho đến dòng này không?</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove all connections?</source>
+        <translation>Bạn có chắc chắn muốn xóa tất cả các kết nối không?</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the found connections?</source>
+        <translation>Bạn có chắc chắn muốn xóa các kết nối đã tìm thấy không?</translation>
+    </message>
+    <message>
+        <source>Only the last connections are searched: older ones may be found after that.</source>
+        <translation>Chỉ các kết nối gần nhất được tìm kiếm: các kết nối cũ hơn có thể được tìm thấy sau đó.</translation>
+    </message>
+    <message>
+        <source>Copy as Filter</source>
+        <translation>Sao chép thành bộ lọc</translation>
+    </message>
+    <message>
+        <source>Stretch last column</source>
+        <translation>Kéo giãn cột cuối cùng</translation>
+    </message>
+    <message>
+        <source>Lookup IP</source>
+        <translation>Tra cứu IP</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>Kết nối</translation>
+    </message>
+</context>
+<context>
+    <name>DateUtil</name>
+    <message>
+        <source>&gt;%1h</source>
+        <translation>&gt;%1 giờ</translation>
+    </message>
+    <message>
+        <source>%1h</source>
+        <translation>%1 giờ</translation>
+    </message>
+    <message>
+        <source>%1m</source>
+        <translation>%1 phút</translation>
+    </message>
+    <message>
+        <source>%1s</source>
+        <translation>%1 giây</translation>
+    </message>
+    <message>
+        <source>%1d</source>
+        <translation>%1 ngày</translation>
+    </message>
+</context>
+<context>
+    <name>DbErrorManager</name>
+    <message>
+        <source>Profile&apos;s drive mounted</source>
+        <translation>Ổ đĩa của hồ sơ đã được gắn kết</translation>
+    </message>
+</context>
+<context>
+    <name>DnsPage</name>
+    <message>
+        <source>Without the Service, the DNS options don&apos;t work</source>
+        <translation>Khi không có Dịch vụ, các tùy chọn DNS không hoạt động</translation>
+    </message>
+    <message>
+        <source>DNS Forwarder</source>
+        <translation>Bộ chuyển tiếp DNS</translation>
+    </message>
+    <message>
+        <source>Filter DNS</source>
+        <translation>Lọc DNS</translation>
+    </message>
+    <message>
+        <source>Resolve the host names by the upstream DNS servers, adding the addresses of the Hosts Zones used by the IP Addresses, Programs and Rules and of the host() filters before answering; the names of the Block Zones are not found (only with the Service). The programs resolving the names by DNS over HTTPS themselves, e.g. the browsers with Secure DNS, bypass the DNS Forwarder</source>
+        <translation>Phân giải tên máy qua các máy chủ DNS thượng nguồn, thêm địa chỉ của các Vùng tên máy được dùng bởi Địa chỉ IP, Chương trình và Quy tắc và của các bộ lọc host() trước khi trả lời; tên của các Vùng chặn không được tìm thấy (chỉ khi có Dịch vụ). Các chương trình tự phân giải tên bằng DNS over HTTPS, ví dụ trình duyệt có DNS bảo mật, sẽ bỏ qua Bộ chuyển tiếp DNS</translation>
+    </message>
+    <message>
+        <source>Ask each server for &quot;example.com&quot; and check that the system&apos;s DNS queries are sent to the DNS Forwarder (only with the Service)</source>
+        <translation>Hỏi từng máy chủ về &quot;example.com&quot; và kiểm tra các truy vấn DNS của hệ thống có được gửi đến Bộ chuyển tiếp DNS không (chỉ khi có Dịch vụ)</translation>
+    </message>
+    <message>
+        <source>Block Zones:</source>
+        <translation>Vùng chặn:</translation>
+    </message>
+    <message>
+        <source>The names of the enabled Hosts Zones are not found, even if a host() filter lists them</source>
+        <translation>Tên của các Vùng tên máy đã bật không được tìm thấy, ngay cả khi một bộ lọc host() liệt kê chúng</translation>
+    </message>
+    <message>
+        <source>Block ports 53 and 853 for other programs</source>
+        <translation>Chặn cổng 53 và 853 cho các chương trình khác</translation>
+    </message>
+    <message>
+        <source>Upstream DNS servers:</source>
+        <translation>Máy chủ DNS thượng nguồn:</translation>
+    </message>
+    <message>
+        <source>the rule of the Name Resolution Policy Table is overridden, e.g. by the Group Policy&apos;s rules, or the connections to the port 53 of the loopback are blocked, e.g. by a VPN&apos;s DNS leak protection</source>
+        <translation>quy tắc của bảng chính sách phân giải tên bị ghi đè, ví dụ bởi các quy tắc của Chính sách nhóm, hoặc các kết nối đến cổng 53 của loopback bị chặn, ví dụ bởi tính năng chống rò rỉ DNS của VPN</translation>
+    </message>
+    <message>
+        <source>The system&apos;s DNS queries aren&apos;t sent to the DNS Forwarder: %1</source>
+        <translation>Các truy vấn DNS của hệ thống không được gửi tới Bộ chuyển tiếp DNS: %1</translation>
+    </message>
+    <message>
+        <source>Adapters&apos; DNS servers</source>
+        <translation>Máy chủ DNS của bộ điều hợp</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Tùy chỉnh</translation>
+    </message>
+    <message>
+        <source>Block the connections of the programs other than ZeroWall&apos;s Service to the DNS servers&apos; port 53 and to the DNS over TLS and over QUIC servers&apos; port 853, while DNS is filtered: they can&apos;t resolve the names past the DNS Forwarder by these protocols. The programs using their own DNS resolver instead of the system&apos;s one can&apos;t resolve the names at all. Turn it on after checking that the names are resolved with DNS filtered: while the DNS Forwarder fails, e.g. its port is blocked by a VPN, no name is resolved. DNS over HTTPS goes to the port 443 of the web sites, which isn&apos;t blocked</source>
+        <translation>Chặn các kết nối của các chương trình không phải Dịch vụ ZeroWall đến cổng 53 của các máy chủ DNS và cổng 853 của các máy chủ DNS over TLS và over QUIC khi DNS đang được lọc: chúng không thể phân giải tên qua các giao thức này mà bỏ qua Bộ chuyển tiếp DNS. Các chương trình dùng trình phân giải DNS riêng thay vì của hệ thống hoàn toàn không thể phân giải tên. Hãy bật tùy chọn này sau khi kiểm tra rằng các tên được phân giải khi DNS được lọc: khi Bộ chuyển tiếp DNS gặp lỗi, ví dụ cổng của nó bị VPN chặn, không tên nào được phân giải. DNS over HTTPS đi đến cổng 443 của các trang web, cổng này không bị chặn</translation>
+    </message>
+    <message>
+        <source>Test</source>
+        <translation>Kiểm tra</translation>
+    </message>
+    <message>
+        <source>A server per line: addresses, e.g. &quot;1.1.1.1&quot;, or DNS over HTTPS URLs with the server&apos;s address, e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</source>
+        <translation>Mỗi dòng một máy chủ: địa chỉ, ví dụ &quot;1.1.1.1&quot;, hoặc URL DNS over HTTPS kèm địa chỉ máy chủ, ví dụ &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</translation>
+    </message>
+    <message>
+        <source>System&apos;s DNS queries</source>
+        <translation>Truy vấn DNS của hệ thống</translation>
+    </message>
+    <message>
+        <source>Sent to the DNS Forwarder</source>
+        <translation>Được gửi đến Bộ chuyển tiếp DNS</translation>
+    </message>
+    <message>
+        <source>Not sent to the DNS Forwarder</source>
+        <translation>Không được gửi đến Bộ chuyển tiếp DNS</translation>
+    </message>
+    <message>
+        <source>%1; the names aren&apos;t resolved while the ports 53 and 853 are blocked for other programs</source>
+        <translation>%1; các tên không được phân giải khi các cổng 53 và 853 bị chặn đối với các chương trình khác</translation>
+    </message>
+    <message>
+        <source>the rule of the Name Resolution Policy Table can&apos;t be added</source>
+        <translation>không thể thêm quy tắc của bảng chính sách phân giải tên</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers mix plain and DNS over HTTPS ones</source>
+        <translation>Bộ chuyển tiếp DNS chưa được khởi động: các máy chủ DNS thượng nguồn đã lưu trộn lẫn máy chủ thường và máy chủ DNS over HTTPS</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers are invalid</source>
+        <translation>Bộ chuyển tiếp DNS chưa được khởi động: các máy chủ DNS thượng nguồn đã lưu không hợp lệ</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder isn&apos;t started: can&apos;t listen on the port 53: %1</source>
+        <translation>Bộ chuyển tiếp DNS chưa được khởi động: không thể lắng nghe trên cổng 53: %1</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder doesn&apos;t match the Hosts Zones&apos; names or matches the outdated ones: their database can&apos;t be opened or written: %1</source>
+        <translation>Bộ chuyển tiếp DNS không so khớp tên với các Vùng tên máy hoặc so khớp với tên đã lỗi thời: không thể mở hoặc ghi cơ sở dữ liệu của chúng: %1</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder doesn&apos;t block the names of the enabled Block Zones not updated yet: update them in the Zones window</source>
+        <translation>Bộ chuyển tiếp DNS không chặn tên của các Vùng chặn đã bật nhưng chưa được cập nhật: hãy cập nhật chúng trong cửa sổ Vùng</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder doesn&apos;t resolve the names: the names of the enabled Block Zones aren&apos;t loaded</source>
+        <translation>Bộ chuyển tiếp DNS không phân giải tên: tên của các Vùng chặn đã bật chưa được tải</translation>
+    </message>
+    <message>
+        <source>Error: %1</source>
+        <translation>Lỗi: %1</translation>
+    </message>
+    <message>
+        <source>Testing...</source>
+        <translation>Đang kiểm tra...</translation>
+    </message>
+    <message>
+        <source>Timeout</source>
+        <translation>Hết thời gian chờ</translation>
+    </message>
+    <message>
+        <source>Loop: the server is the DNS Forwarder itself</source>
+        <translation>Vòng lặp: máy chủ chính là Bộ chuyển tiếp DNS</translation>
+    </message>
+    <message>
+        <source>Invalid server</source>
+        <translation>Máy chủ không hợp lệ</translation>
+    </message>
+    <message>
+        <source>%1 ms</source>
+        <translation>%1 ms</translation>
+    </message>
+    <message>
+        <source>Plain and DNS over HTTPS servers can&apos;t be mixed</source>
+        <translation>Không thể trộn máy chủ DNS thường và DNS over HTTPS</translation>
+    </message>
+</context>
+<context>
+    <name>FilterEditDialog</name>
+    <message>
+        <source>Action:</source>
+        <translation>Hành động:</translation>
+    </message>
+    <message>
+        <source>The Rule&apos;s action is applied</source>
+        <translation>Hành động của quy tắc được áp dụng</translation>
+    </message>
+    <message>
+        <source>Block silently, without a response</source>
+        <translation>Chặn âm thầm, không có phản hồi</translation>
+    </message>
+    <message>
+        <source>Direction:</source>
+        <translation>Hướng:</translation>
+    </message>
+    <message>
+        <source>Any</source>
+        <translation>Bất kỳ</translation>
+    </message>
+    <message>
+        <source>Inbound</source>
+        <translation>Kết nối đến</translation>
+    </message>
+    <message>
+        <source>Filter Configuration Error</source>
+        <translation>Lỗi cấu hình bộ lọc</translation>
+    </message>
+    <message>
+        <source>By Rule</source>
+        <translation>Theo quy tắc</translation>
+    </message>
+    <message>
+        <source>Ask to Connect: pause the connection till the user&apos;s decision</source>
+        <translation>Hỏi khi kết nối: tạm dừng kết nối cho đến khi người dùng quyết định</translation>
+    </message>
+    <message>
+        <source>Outbound</source>
+        <translation>Kết nối đi</translation>
+    </message>
+    <message>
+        <source>Protocol:</source>
+        <translation>Giao thức:</translation>
+    </message>
+    <message>
+        <source>Area:</source>
+        <translation>Vùng:</translation>
+    </message>
+    <message>
+        <source>Localhost</source>
+        <translation>Localhost</translation>
+    </message>
+    <message>
+        <source>LAN</source>
+        <translation>LAN</translation>
+    </message>
+    <message>
+        <source>LAN: by the &quot;Local Area Network&quot; addresses in Options</source>
+        <translation>LAN: theo các địa chỉ &quot;Mạng cục bộ&quot; trong phần Tùy chọn</translation>
+    </message>
+    <message>
+        <source>Internet</source>
+        <translation>Internet</translation>
+    </message>
+    <message>
+        <source>Host:</source>
+        <translation>Tên máy:</translation>
+    </message>
+    <message>
+        <source>The name only</source>
+        <translation>Chỉ tên</translation>
+    </message>
+    <message>
+        <source>Its subdomains</source>
+        <translation>Các tên miền con của nó</translation>
+    </message>
+    <message>
+        <source>The name and its subdomains</source>
+        <translation>Tên và các tên miền con của nó</translation>
+    </message>
+    <message>
+        <source>A mask in the name</source>
+        <translation>Mặt nạ trong tên</translation>
+    </message>
+    <message>
+        <source>Remote IP:</source>
+        <translation>IP từ xa:</translation>
+    </message>
+    <message>
+        <source>Remote Port:</source>
+        <translation>Cổng từ xa:</translation>
+    </message>
+    <message>
+        <source>Local IP:</source>
+        <translation>IP cục bộ:</translation>
+    </message>
+    <message>
+        <source>Equal to the Remote IP</source>
+        <translation>Bằng với IP từ xa</translation>
+    </message>
+    <message>
+        <source>Local Port:</source>
+        <translation>Cổng cục bộ:</translation>
+    </message>
+    <message>
+        <source>Equal to the Remote Port</source>
+        <translation>Bằng với cổng từ xa</translation>
+    </message>
+    <message>
+        <source>ICMP Type:</source>
+        <translation>Loại ICMP:</translation>
+    </message>
+    <message>
+        <source>ICMP Code:</source>
+        <translation>Mã ICMP:</translation>
+    </message>
+    <message>
+        <source>Options:</source>
+        <translation>Tùy chọn:</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Ghi nhật ký</translation>
+    </message>
+    <message>
+        <source>Collect the connection, even if the Rule doesn&apos;t</source>
+        <translation>Thu thập kết nối, ngay cả khi quy tắc không làm vậy</translation>
+    </message>
+    <message>
+        <source>No Log</source>
+        <translation>Không ghi nhật ký</translation>
+    </message>
+    <message>
+        <source>Don&apos;t collect the connection</source>
+        <translation>Không thu thập kết nối</translation>
+    </message>
+    <message>
+        <source>Alert</source>
+        <translation>Cảnh báo</translation>
+    </message>
+    <message>
+        <source>Collect the connection as alerted, also with &quot;Alerted only&quot;</source>
+        <translation>Thu thập kết nối dạng cảnh báo, kể cả với &quot;Chỉ cảnh báo&quot;</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Văn bản</translation>
+    </message>
+    <message>
+        <source>Copy Text</source>
+        <translation>Sao chép văn bản</translation>
+    </message>
+    <message>
+        <source>Paste Text</source>
+        <translation>Dán văn bản</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Hủy</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>Thêm bộ lọc</translation>
+    </message>
+    <message>
+        <source>Edit Filter</source>
+        <translation>Chỉnh sửa bộ lọc</translation>
+    </message>
+    <message>
+        <source>All, except these</source>
+        <translation>Tất cả, ngoại trừ các mục này</translation>
+    </message>
+    <message>
+        <source>The text must be one line of filters</source>
+        <translation>Văn bản phải là một dòng bộ lọc</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Xóa</translation>
+    </message>
+</context>
+<context>
+    <name>FilterSimController</name>
+    <message>
+        <source>Cannot simulate the connection</source>
+        <translation>Không thể mô phỏng kết nối</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>Trình mô phỏng bộ lọc</translation>
+    </message>
+</context>
+<context>
+    <name>FilterSimWindow</name>
+    <message>
+        <source>Ask to Connect</source>
+        <translation>Hỏi khi kết nối</translation>
+    </message>
+    <message>
+        <source>Ignored: other firewalls decide</source>
+        <translation>Đã bỏ qua: tường lửa khác quyết định</translation>
+    </message>
+    <message>
+        <source>Block Zone of the DNS Forwarder</source>
+        <translation>Vùng chặn của Bộ chuyển tiếp DNS</translation>
+    </message>
+    <message>
+        <source>The IP is of the names, which the DNS Forwarder matches the host name by now. The canonical names and the HTTPS records&apos; targets of its answer aren&apos;t known here.</source>
+        <translation>IP được coi là thuộc các tên mà Bộ chuyển tiếp DNS hiện so khớp tên máy với chúng. Các tên chuẩn và mục tiêu của các bản ghi HTTPS trong câu trả lời của nó không được biết ở đây.</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder doesn&apos;t resolve the host name.</source>
+        <translation>Bộ chuyển tiếp DNS không phân giải tên máy này.</translation>
+    </message>
+    <message>
+        <source>The system&apos;s DNS queries aren&apos;t sent to the DNS Forwarder: the driver doesn&apos;t get the names&apos; addresses.</source>
+        <translation>Các truy vấn DNS của hệ thống không được gửi tới Bộ chuyển tiếp DNS: trình điều khiển không nhận được địa chỉ của các tên.</translation>
+    </message>
+    <message>
+        <source>The driver&apos;s result may differ: it depends on the host names of the remote IP (the host() filters and the Hosts Zones). Enter the Host Name to simulate them.</source>
+        <translation>Kết quả của trình điều khiển có thể khác: nó phụ thuộc vào tên máy của IP từ xa (các bộ lọc host() và các Vùng tên máy). Nhập tên máy để mô phỏng chúng.</translation>
+    </message>
+    <message>
+        <source>Not found</source>
+        <translation>Không tìm thấy</translation>
+    </message>
+    <message>
+        <source>Connection</source>
+        <translation>Kết nối</translation>
+    </message>
+    <message>
+        <source>Program Path:</source>
+        <translation>Đường dẫn chương trình:</translation>
+    </message>
+    <message>
+        <source>Select File</source>
+        <translation>Chọn tệp</translation>
+    </message>
+    <message>
+        <source>Direction:</source>
+        <translation>Hướng:</translation>
+    </message>
+    <message>
+        <source>Protocol:</source>
+        <translation>Giao thức:</translation>
+    </message>
+    <message>
+        <source>Remote IP:</source>
+        <translation>IP từ xa:</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Cổng:</translation>
+    </message>
+    <message>
+        <source>Host Name:</source>
+        <translation>Tên máy:</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Không rõ</translation>
+    </message>
+    <message>
+        <source>The name, which the program resolved to the remote IP: the IP is of the host() filters&apos; and the Hosts Zones&apos; names, which the DNS Forwarder matches the name by.</source>
+        <translation>Tên mà chương trình đã phân giải thành IP từ xa: IP được coi là thuộc các tên của bộ lọc host() và các Vùng tên máy mà Bộ chuyển tiếp DNS so khớp tên này với chúng.</translation>
+    </message>
+    <message>
+        <source>Local IP:</source>
+        <translation>IP cục bộ:</translation>
+    </message>
+    <message>
+        <source>Any</source>
+        <translation>Bất kỳ</translation>
+    </message>
+    <message>
+        <source>Loopback</source>
+        <translation>Loopback</translation>
+    </message>
+    <message>
+        <source>The connection to an address of this computer. The addresses 127.0.0.0/8 and ::1 are always loopback.</source>
+        <translation>Kết nối đến địa chỉ của máy tính này. Các địa chỉ 127.0.0.0/8 và ::1 luôn là loopback.</translation>
+    </message>
+    <message>
+        <source>DNS Forwarder</source>
+        <translation>Bộ chuyển tiếp DNS</translation>
+    </message>
+    <message>
+        <source>The connection of ZeroWall&apos;s Service, allowed while DNS is filtered. Without the Service it&apos;s filtered as the other programs&apos; ones.</source>
+        <translation>Kết nối của Dịch vụ ZeroWall, được cho phép khi DNS đang được lọc. Khi không có Dịch vụ, nó được lọc như kết nối của các chương trình khác.</translation>
+    </message>
+    <message>
+        <source>Network Profile:</source>
+        <translation>Hồ sơ mạng:</translation>
+    </message>
+    <message>
+        <source>Simulate</source>
+        <translation>Mô phỏng</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Kết quả</translation>
+    </message>
+    <message>
+        <source>Action:</source>
+        <translation>Hành động:</translation>
+    </message>
+    <message>
+        <source>Reason:</source>
+        <translation>Lý do:</translation>
+    </message>
+    <message>
+        <source>Rule:</source>
+        <translation>Quy tắc:</translation>
+    </message>
+    <message>
+        <source>Zone:</source>
+        <translation>Vùng:</translation>
+    </message>
+    <message>
+        <source>Program:</source>
+        <translation>Chương trình:</translation>
+    </message>
+    <message>
+        <source>The program is checked by its path: the settings propagated from a parent process aren&apos;t taken into account.</source>
+        <translation>Chương trình được kiểm tra theo đường dẫn của nó: các cài đặt lan truyền từ tiến trình cha không được tính đến.</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>Trình mô phỏng bộ lọc</translation>
+    </message>
+    <message>
+        <source>Inbound</source>
+        <translation>Kết nối đến</translation>
+    </message>
+    <message>
+        <source>Outbound</source>
+        <translation>Kết nối đi</translation>
+    </message>
+    <message>
+        <source>Programs (*.exe);;All files (*.*)</source>
+        <translation>Chương trình (*.exe);;Tất cả tệp (*.*)</translation>
+    </message>
+    <message>
+        <source>Invalid remote IP address</source>
+        <translation>Địa chỉ IP từ xa không hợp lệ</translation>
+    </message>
+    <message>
+        <source>Invalid host name</source>
+        <translation>Tên máy không hợp lệ</translation>
+    </message>
+    <message>
+        <source>Invalid local IP address</source>
+        <translation>Địa chỉ IP cục bộ không hợp lệ</translation>
+    </message>
+</context>
+<context>
+    <name>FirewallConf</name>
+    <message>
+        <source>Block All Traffic (incl. Localhost)</source>
+        <translation>Chặn tất cả lưu lượng (bao gồm Localhost)</translation>
+    </message>
+    <message>
+        <source>Auto-Learn</source>
+        <translation>Tự học</translation>
+    </message>
+    <message>
+        <source>Block, if not allowed</source>
+        <translation>Chặn, nếu không cho phép</translation>
+    </message>
+    <message>
+        <source>Allow, if not blocked</source>
+        <translation>Cho phép, nếu không chặn</translation>
+    </message>
+    <message>
+        <source>Ignore, if not blocked or allowed</source>
+        <translation>Bỏ qua, nếu không lựa chọn</translation>
+    </message>
+    <message>
+        <source>Internet Addresses</source>
+        <translation>Địa chỉ Internet</translation>
+    </message>
+    <message>
+        <source>Local Network Addresses</source>
+        <translation>Địa chỉ mạng nội bộ</translation>
+    </message>
+    <message>
+        <source>Allow Addresses</source>
+        <translation>Cho phép địa chỉ</translation>
+    </message>
+    <message>
+        <source>Block Addresses</source>
+        <translation>Chặn địa chỉ</translation>
+    </message>
+    <message>
+        <source>Ask to Connect</source>
+        <translation>Hỏi khi kết nối</translation>
+    </message>
+    <message>
+        <source>Block Internet Traffic</source>
+        <translation>Chặn lưu lượng Internet</translation>
+    </message>
+    <message>
+        <source>No Block</source>
+        <translation>Không chặn</translation>
+    </message>
+    <message>
+        <source>Block Internet and LAN Traffic</source>
+        <translation>Chặn lưu lượng Internet và LAN</translation>
+    </message>
+    <message>
+        <source>Block LAN Traffic</source>
+        <translation>Chặn lưu lượng LAN</translation>
+    </message>
+</context>
+<context>
+    <name>FontSelector</name>
+    <message>
+        <source>Select Font</source>
+        <translation>Chọn phông chữ</translation>
+    </message>
+</context>
+<context>
+    <name>FortManager</name>
+    <message>
+        <source>Application is already running!</source>
+        <translation>Ứng dụng đang chạy!</translation>
+    </message>
+    <message>
+        <source>The Driver isn&apos;t started: Memory Integrity (HVCI) is enabled!</source>
+        <translation>Trình điều khiển chưa được khởi động: Tính toàn vẹn bộ nhớ (HVCI) đang bật!</translation>
+    </message>
+    <message>
+        <source>Turn off the Memory Integrity in Windows Security: Device Security &gt; Core Isolation, then restart the computer.</source>
+        <translation>Hãy tắt Tính toàn vẹn bộ nhớ trong Bảo mật Windows: Bảo mật thiết bị &gt; Cách ly lõi, rồi khởi động lại máy tính.</translation>
+    </message>
+    <message>
+        <source>Install the Windows Service now?</source>
+        <translation>Cài đặt Dịch vụ Windows ngay bây giờ?</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to quit the program?</source>
+        <translation>Bạn có chắc chắn muốn thoát chương trình không?</translation>
+    </message>
+    <message>
+        <source>Remove the Windows Service and the Driver before quitting?</source>
+        <translation>Gỡ bỏ Dịch vụ Windows và Trình điều khiển trước khi thoát?</translation>
+    </message>
+    <message>
+        <source>Quota Alert</source>
+        <translation>Cảnh báo hạn mức</translation>
+    </message>
+    <message>
+        <source>New version v%1 available!</source>
+        <translation>Đã có phiên bản mới v%1!</translation>
+    </message>
+    <message>
+        <source>Zone Addresses Updated: %1.</source>
+        <translation>Đã cập nhật địa chỉ vùng: %1.</translation>
+    </message>
+    <message>
+        <source>Run ZeroWall as Administrator or install its Windows Service to access the Driver!</source>
+        <translation>Chạy ZeroWall với quyền Quản trị viên hoặc cài đặt Dịch vụ Windows để truy cập Trình điều khiển!</translation>
+    </message>
+</context>
+<context>
+    <name>FortSettings</name>
+    <message>
+        <source>Window closed</source>
+        <translation>Cửa sổ đã đóng</translation>
+    </message>
+    <message>
+        <source>Session lockout</source>
+        <translation>Khóa phiên làm việc</translation>
+    </message>
+    <message>
+        <source>Program exit</source>
+        <translation>Thoát chương trình</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 phút</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 phút</translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation>30 phút</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 giờ</translation>
+    </message>
+</context>
+<context>
+    <name>GraphEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>Tên:</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Mặc định</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Áp dụng</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Hủy</translation>
+    </message>
+    <message>
+        <source>Edit Graph</source>
+        <translation>Chỉnh sửa biểu đồ</translation>
+    </message>
+</context>
+<context>
+    <name>GraphListModel</name>
+    <message>
+        <source>Graph</source>
+        <translation>Biểu đồ</translation>
+    </message>
+    <message>
+        <source>Graph type</source>
+        <translation>Loại biểu đồ</translation>
+    </message>
+</context>
+<context>
+    <name>GraphOptionsArea</name>
+    <message>
+        <source>Window</source>
+        <translation>Cửa sổ</translation>
+    </message>
+    <message>
+        <source>Window Geometry</source>
+        <translation>Hình học cửa sổ</translation>
+    </message>
+    <message>
+        <source>Taskbar</source>
+        <translation>Thanh tác vụ</translation>
+    </message>
+    <message>
+        <source>Graph</source>
+        <translation>Biểu đồ</translation>
+    </message>
+    <message>
+        <source>Speed</source>
+        <translation>Tốc độ</translation>
+    </message>
+    <message>
+        <source>Colors (Light | Dark)</source>
+        <translation>Màu sắc (Sáng | Tối)</translation>
+    </message>
+    <message>
+        <source>Hide on close</source>
+        <translation>Ẩn khi đóng</translation>
+    </message>
+    <message>
+        <source>Always on top</source>
+        <translation>Luôn ở trên cùng</translation>
+    </message>
+    <message>
+        <source>Frameless</source>
+        <translation>Không viền</translation>
+    </message>
+    <message>
+        <source>Click through</source>
+        <translation>Xuyên qua khi nhấp chuột</translation>
+    </message>
+    <message>
+        <source>Hide on hover</source>
+        <translation>Ẩn khi di chuột qua</translation>
+    </message>
+    <message>
+        <source>Opacity:</source>
+        <translation>Độ mờ:</translation>
+    </message>
+    <message>
+        <source>Hover opacity:</source>
+        <translation>Độ mờ khi di chuột:</translation>
+    </message>
+    <message>
+        <source>Border width:</source>
+        <translation>Độ rộng viền:</translation>
+    </message>
+    <message>
+        <source>Maximized</source>
+        <translation>Phóng to tối đa</translation>
+    </message>
+    <message>
+        <source>X:</source>
+        <translation>X:</translation>
+    </message>
+    <message>
+        <source>Y:</source>
+        <translation>Y:</translation>
+    </message>
+    <message>
+        <source>Width:</source>
+        <translation>Chiều rộng:</translation>
+    </message>
+    <message>
+        <source>Height:</source>
+        <translation>Chiều cao:</translation>
+    </message>
+    <message>
+        <source>Show in taskbar</source>
+        <translation>Hiển thị trên thanh tác vụ</translation>
+    </message>
+    <message>
+        <source>Show graph</source>
+        <translation>Hiển thị biểu đồ</translation>
+    </message>
+    <message>
+        <source>Graph type:</source>
+        <translation>Loại biểu đồ:</translation>
+    </message>
+    <message>
+        <source>Show:</source>
+        <translation>Hiển thị:</translation>
+    </message>
+    <message>
+        <source>Total</source>
+        <translation>Tổng số</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>Tải xuống</translation>
+    </message>
+    <message>
+        <source>Upload</source>
+        <translation>Tải lên</translation>
+    </message>
+    <message>
+        <source>Bar width:</source>
+        <translation>Chiều rộng thanh:</translation>
+    </message>
+    <message>
+        <source>History length:</source>
+        <translation>Độ dài lịch sử:</translation>
+    </message>
+    <message>
+        <source>How many seconds of the traffic the graph shows</source>
+        <translation>Số giây lưu lượng mà biểu đồ hiển thị</translation>
+    </message>
+    <message>
+        <source>Fixed speed:</source>
+        <translation>Tốc độ cố định:</translation>
+    </message>
+    <message>
+        <source>The constant top of the speed scale instead of the automatic one</source>
+        <translation>Mức trên cố định của thang tốc độ thay cho tự động</translation>
+    </message>
+    <message>
+        <source>Animation</source>
+        <translation>Hiệu ứng động</translation>
+    </message>
+    <message>
+        <source>Axis lines:</source>
+        <translation>Đường trục:</translation>
+    </message>
+    <message>
+        <source>Axis ticks</source>
+        <translation>Vạch chia trục</translation>
+    </message>
+    <message>
+        <source>Grid lines</source>
+        <translation>Đường lưới</translation>
+    </message>
+    <message>
+        <source>Y axis scale labels</source>
+        <translation>Nhãn thang đo trục Y</translation>
+    </message>
+    <message>
+        <source>Tick label font:</source>
+        <translation>Phông chữ nhãn đánh dấu:</translation>
+    </message>
+    <message>
+        <source>Show speed</source>
+        <translation>Hiển thị tốc độ</translation>
+    </message>
+    <message>
+        <source>Speed label font:</source>
+        <translation>Phông chữ nhãn tốc độ:</translation>
+    </message>
+    <message>
+        <source>Position:</source>
+        <translation>Vị trí:</translation>
+    </message>
+    <message>
+        <source>Inside the graph</source>
+        <translation>Bên trong biểu đồ</translation>
+    </message>
+    <message>
+        <source>Units:</source>
+        <translation>Đơn vị:</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Tùy chỉnh</translation>
+    </message>
+    <message>
+        <source>Auto-scale</source>
+        <translation>Tỉ lệ tự động</translation>
+    </message>
+    <message>
+        <source>Background:</source>
+        <translation>Hình nền:</translation>
+    </message>
+    <message>
+        <source>Border:</source>
+        <translation>Viền:</translation>
+    </message>
+    <message>
+        <source>Download:</source>
+        <translation>Tải xuống:</translation>
+    </message>
+    <message>
+        <source>Upload:</source>
+        <translation>Tải lên:</translation>
+    </message>
+    <message>
+        <source>Total:</source>
+        <translation>Tổng số:</translation>
+    </message>
+    <message>
+        <source>Axis:</source>
+        <translation>Trục:</translation>
+    </message>
+    <message>
+        <source>Tick label:</source>
+        <translation>Nhãn đánh dấu:</translation>
+    </message>
+    <message>
+        <source>Speed label:</source>
+        <translation>Nhãn tốc độ:</translation>
+    </message>
+    <message>
+        <source>Grid:</source>
+        <translation>Lưới:</translation>
+    </message>
+</context>
+<context>
+    <name>GraphTypes</name>
+    <message>
+        <source>Traffic Graph</source>
+        <translation>Biểu đồ lưu lượng</translation>
+    </message>
+    <message>
+        <source>Column</source>
+        <translation>Cột</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Đường</translation>
+    </message>
+    <message>
+        <source>Top</source>
+        <translation>Trên</translation>
+    </message>
+    <message>
+        <source>Bottom</source>
+        <translation>Dưới</translation>
+    </message>
+    <message>
+        <source>Left</source>
+        <translation>Trái</translation>
+    </message>
+    <message>
+        <source>Right</source>
+        <translation>Phải</translation>
+    </message>
+</context>
+<context>
+    <name>GraphsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Chỉnh sửa</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Thêm</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Gỡ bỏ</translation>
+    </message>
+    <message>
+        <source>Graphs</source>
+        <translation>Các biểu đồ</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected graph?</source>
+        <translation>Bạn có chắc muốn gỡ bỏ biểu đồ đã chọn?</translation>
+    </message>
+</context>
+<context>
+    <name>GroupEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>Tên:</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>Ghi chú:</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>Đã bật</translation>
+    </message>
+    <message>
+        <source>Exclusive</source>
+        <translation>Loại trừ</translation>
+    </message>
+    <message>
+        <source>A program is enabled only if ANY of its exclusive groups is enabled, or, without exclusive groups, ANY of its groups is enabled.</source>
+        <translation>Một chương trình chỉ được bật nếu BẤT KỲ nhóm loại trừ nào của nó được bật, hoặc nếu không có nhóm loại trừ, BẤT KỲ nhóm nào của nó được bật.</translation>
+    </message>
+    <message>
+        <source>Rule:</source>
+        <translation>Quy tắc:</translation>
+    </message>
+    <message>
+        <source>The Rule is applied to the Group&apos;s programs before their own Rule, while the Group is active.</source>
+        <translation>Quy tắc được áp dụng cho các chương trình của nhóm trước quy tắc riêng của chúng, trong khi nhóm đang hoạt động.</translation>
+    </message>
+    <message>
+        <source>The Group is active only in this Time Period.</source>
+        <translation>Nhóm chỉ hoạt động trong Khoảng thời gian này.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Hủy</translation>
+    </message>
+    <message>
+        <source>Edit Group</source>
+        <translation>Chỉnh sửa nhóm</translation>
+    </message>
+</context>
+<context>
+    <name>GroupListModel</name>
+    <message>
+        <source>Group</source>
+        <translation>Nhóm</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>Thời gian thay đổi</translation>
+    </message>
+</context>
+<context>
+    <name>GroupsController</name>
+    <message>
+        <source>Group Configuration Error</source>
+        <translation>Lỗi cấu hình nhóm</translation>
+    </message>
+    <message>
+        <source>Cannot edit Group</source>
+        <translation>Không thể chỉnh sửa nhóm</translation>
+    </message>
+    <message>
+        <source>Cannot delete Group</source>
+        <translation>Không thể xóa nhóm</translation>
+    </message>
+    <message>
+        <source>Cannot update Group&apos;s name</source>
+        <translation>Không thể cập nhật tên nhóm</translation>
+    </message>
+</context>
+<context>
+    <name>GroupsSelector</name>
+    <message>
+        <source>Select Groups.
+A program is enabled only if ANY of its exclusive groups is enabled, or, without exclusive groups, ANY of its groups is enabled.</source>
+        <translation>Chọn các nhóm.
+Một chương trình chỉ được bật nếu BẤT KỲ nhóm độc quyền nào của nó được bật, hoặc nếu không có nhóm độc quyền, BẤT KỲ nhóm nào của nó được bật.</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>Nhóm</translation>
+    </message>
+    <message>
+        <source>(exclusive)</source>
+        <translation>(độc quyền)</translation>
+    </message>
+</context>
+<context>
+    <name>GroupsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Chỉnh sửa</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Thêm</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Gỡ bỏ</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>Nhóm</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected group?</source>
+        <translation>Bạn có chắc chắn muốn gỡ bỏ nhóm đã chọn không?</translation>
+    </message>
+</context>
+<context>
+    <name>HostRange</name>
+    <message>
+        <source>Bad host name</source>
+        <translation>Tên máy sai</translation>
+    </message>
+    <message>
+        <source>Too many host name masks</source>
+        <translation>Quá nhiều mặt nạ tên máy</translation>
+    </message>
+</context>
+<context>
+    <name>HostZonesSelector</name>
+    <message>
+        <source>Select Hosts Zones</source>
+        <translation>Chọn các vùng tên máy</translation>
+    </message>
+</context>
+<context>
+    <name>IcmpSelector</name>
+    <message>
+        <source>Echo Reply</source>
+        <translation>Phản hồi echo</translation>
+    </message>
+    <message>
+        <source>Destination Unreachable</source>
+        <translation>Không thể truy cập đích</translation>
+    </message>
+    <message>
+        <source>Network Unreachable</source>
+        <translation>Không thể truy cập mạng</translation>
+    </message>
+    <message>
+        <source>Host Unreachable</source>
+        <translation>Không thể truy cập máy chủ</translation>
+    </message>
+    <message>
+        <source>Protocol Unreachable</source>
+        <translation>Không thể truy cập giao thức</translation>
+    </message>
+    <message>
+        <source>Port Unreachable</source>
+        <translation>Không thể truy cập cổng</translation>
+    </message>
+    <message>
+        <source>Fragmentation Needed</source>
+        <translation>Cần phân mảnh</translation>
+    </message>
+    <message>
+        <source>Source Route Failed</source>
+        <translation>Tuyến nguồn thất bại</translation>
+    </message>
+    <message>
+        <source>Administratively Prohibited</source>
+        <translation>Bị cấm bởi quản trị</translation>
+    </message>
+    <message>
+        <source>Redirect</source>
+        <translation>Chuyển hướng</translation>
+    </message>
+    <message>
+        <source>Redirect for Network</source>
+        <translation>Chuyển hướng cho mạng</translation>
+    </message>
+    <message>
+        <source>Redirect for Host</source>
+        <translation>Chuyển hướng cho máy chủ</translation>
+    </message>
+    <message>
+        <source>Echo Request</source>
+        <translation>Yêu cầu echo</translation>
+    </message>
+    <message>
+        <source>Router Advertisement</source>
+        <translation>Thông báo bộ định tuyến</translation>
+    </message>
+    <message>
+        <source>Router Solicitation</source>
+        <translation>Yêu cầu bộ định tuyến</translation>
+    </message>
+    <message>
+        <source>Time Exceeded</source>
+        <translation>Vượt quá thời gian</translation>
+    </message>
+    <message>
+        <source>TTL Exceeded in Transit</source>
+        <translation>Vượt quá TTL khi truyền</translation>
+    </message>
+    <message>
+        <source>Fragment Reassembly Time Exceeded</source>
+        <translation>Vượt quá thời gian ghép lại các mảnh</translation>
+    </message>
+    <message>
+        <source>Parameter Problem</source>
+        <translation>Sự cố tham số</translation>
+    </message>
+    <message>
+        <source>Pointer Indicates the Error</source>
+        <translation>Con trỏ chỉ ra lỗi</translation>
+    </message>
+    <message>
+        <source>Missing a Required Option</source>
+        <translation>Thiếu tùy chọn bắt buộc</translation>
+    </message>
+    <message>
+        <source>Bad Length</source>
+        <translation>Độ dài sai</translation>
+    </message>
+    <message>
+        <source>Timestamp Request</source>
+        <translation>Yêu cầu dấu thời gian</translation>
+    </message>
+    <message>
+        <source>Timestamp Reply</source>
+        <translation>Phản hồi dấu thời gian</translation>
+    </message>
+    <message>
+        <source>No Route</source>
+        <translation>Không có tuyến</translation>
+    </message>
+    <message>
+        <source>Address Unreachable</source>
+        <translation>Không thể truy cập địa chỉ</translation>
+    </message>
+    <message>
+        <source>Packet Too Big</source>
+        <translation>Gói quá lớn</translation>
+    </message>
+    <message>
+        <source>Hop Limit Exceeded in Transit</source>
+        <translation>Vượt quá giới hạn bước nhảy khi truyền</translation>
+    </message>
+    <message>
+        <source>Erroneous Header Field</source>
+        <translation>Trường tiêu đề sai</translation>
+    </message>
+    <message>
+        <source>Unrecognized Next Header</source>
+        <translation>Tiêu đề kế tiếp không được nhận dạng</translation>
+    </message>
+    <message>
+        <source>Unrecognized IPv6 Option</source>
+        <translation>Tùy chọn IPv6 không được nhận dạng</translation>
+    </message>
+    <message>
+        <source>Multicast Listener Query</source>
+        <translation>Truy vấn trình nghe multicast</translation>
+    </message>
+    <message>
+        <source>Multicast Listener Report</source>
+        <translation>Báo cáo trình nghe multicast</translation>
+    </message>
+    <message>
+        <source>Multicast Listener Done</source>
+        <translation>Trình nghe multicast kết thúc</translation>
+    </message>
+    <message>
+        <source>Neighbor Solicitation</source>
+        <translation>Yêu cầu hàng xóm</translation>
+    </message>
+    <message>
+        <source>Neighbor Advertisement</source>
+        <translation>Thông báo hàng xóm</translation>
+    </message>
+    <message>
+        <source>Multicast Listener Report v2</source>
+        <translation>Báo cáo trình nghe multicast v2</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Tùy chỉnh</translation>
+    </message>
+</context>
+<context>
+    <name>IfacePage</name>
+    <message>
+        <source>Global</source>
+        <translation>Chung</translation>
+    </message>
+    <message>
+        <source>Hot Keys</source>
+        <translation>Phím tắt</translation>
+    </message>
+    <message>
+        <source>ZeroWall</source>
+        <translation>Fort của tôi</translation>
+    </message>
+    <message>
+        <source>Tray</source>
+        <translation>Khay hệ thống</translation>
+    </message>
+    <message>
+        <source>Action Confirmations</source>
+        <translation>Xác nhận hành động</translation>
+    </message>
+    <message>
+        <source>Use System Regional Settings</source>
+        <translation>Sử dụng cài đặt vùng của hệ thống</translation>
+    </message>
+    <message>
+        <source>Language:</source>
+        <translation>Ngôn ngữ:</translation>
+    </message>
+    <message>
+        <source>Theme:</source>
+        <translation>Giao diện:</translation>
+    </message>
+    <message>
+        <source>Style Sheet:</source>
+        <translation>Bảng kiểu:</translation>
+    </message>
+    <message>
+        <source>Select File</source>
+        <translation>Chọn tệp</translation>
+    </message>
+    <message>
+        <source>Font:</source>
+        <translation>Phông chữ:</translation>
+    </message>
+    <message>
+        <source>Icon Size in Lists:</source>
+        <translation>Kích thước biểu tượng trong danh sách:</translation>
+    </message>
+    <message>
+        <source>Hide the windows from screenshots and screen recordings</source>
+        <translation>Ẩn các cửa sổ khỏi ảnh chụp và bản ghi màn hình</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>Đã bật</translation>
+    </message>
+    <message>
+        <source>Hot Key:</source>
+        <translation>Phím tắt:</translation>
+    </message>
+    <message>
+        <source>Shortcut:</source>
+        <translation>Lối tắt:</translation>
+    </message>
+    <message>
+        <source>Show Splash screen on startup</source>
+        <translation>Hiển thị màn hình chờ khi khởi động</translation>
+    </message>
+    <message>
+        <source>Auto-focus Alert Window</source>
+        <translation>Tự động focus cửa sổ cảnh báo</translation>
+    </message>
+    <message>
+        <source>Clear the alert marks, when the Programs window is closed</source>
+        <translation>Xóa các dấu cảnh báo khi đóng cửa sổ Chương trình</translation>
+    </message>
+    <message>
+        <source>Like turning off Auto-Show Alert Window for New Programs, but quick to switch back</source>
+        <translation>Giống như tắt tự động hiện cửa sổ cảnh báo cho chương trình mới, nhưng bật lại nhanh</translation>
+    </message>
+    <message>
+        <source>Show Icon</source>
+        <translation>Hiển thị biểu tượng</translation>
+    </message>
+    <message>
+        <source>Animate Alert Icon</source>
+        <translation>Hiệu ứng động cho biểu tượng cảnh báo</translation>
+    </message>
+    <message>
+        <source>Maximum count of Groups in menu:</source>
+        <translation>Số lượng nhóm tối đa trong menu:</translation>
+    </message>
+    <message>
+        <source>Event:</source>
+        <translation>Sự kiện:</translation>
+    </message>
+    <message>
+        <source>Action:</source>
+        <translation>Hành động:</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Thoát</translation>
+    </message>
+    <message>
+        <source>System</source>
+        <translation>Hệ thống</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Sáng</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Tối</translation>
+    </message>
+    <message>
+        <source>Block Traffic:</source>
+        <translation>Chặn lưu lượng:</translation>
+    </message>
+    <message>
+        <source>Filter Mode:</source>
+        <translation>Chế độ lọc:</translation>
+    </message>
+    <message>
+        <source>Single Click</source>
+        <translation>Nhấp đơn</translation>
+    </message>
+    <message>
+        <source>Ctrl + Single Click</source>
+        <translation>Ctrl + Nhấp đơn</translation>
+    </message>
+    <message>
+        <source>Alt + Single Click</source>
+        <translation>Alt + Nhấp đơn</translation>
+    </message>
+    <message>
+        <source>Double Click</source>
+        <translation>Nhấp kép</translation>
+    </message>
+    <message>
+        <source>Middle Click</source>
+        <translation>Nhấp chuột giữa</translation>
+    </message>
+    <message>
+        <source>Right Click</source>
+        <translation>Nhấp chuột phải</translation>
+    </message>
+    <message>
+        <source>Show ZeroWall</source>
+        <translation>Hiển thị Fort của tôi</translation>
+    </message>
+    <message>
+        <source>Show Programs</source>
+        <translation>Hiển thị chương trình</translation>
+    </message>
+    <message>
+        <source>Show Programs Or Alert Window</source>
+        <translation>Hiển thị chương trình hoặc cửa sổ cảnh báo</translation>
+    </message>
+    <message>
+        <source>Show Options</source>
+        <translation>Hiển thị tùy chọn</translation>
+    </message>
+    <message>
+        <source>Show/Hide Traffic Graph</source>
+        <translation>Ẩn/Hiện biểu đồ lưu lượng</translation>
+    </message>
+    <message>
+        <source>Show Activity</source>
+        <translation>Hiển thị hoạt động</translation>
+    </message>
+    <message>
+        <source>Switch Filter Enabled</source>
+        <translation>Bật/Tắt bộ lọc</translation>
+    </message>
+    <message>
+        <source>Show Block Traffic Menu</source>
+        <translation>Hiển thị menu chặn lưu lượng</translation>
+    </message>
+    <message>
+        <source>Show Filter Mode Menu</source>
+        <translation>Hiển thị menu chế độ lọc</translation>
+    </message>
+    <message>
+        <source>Show Tray Menu</source>
+        <translation>Hiển thị menu khay hệ thống</translation>
+    </message>
+    <message>
+        <source>Ignore</source>
+        <translation>Bỏ qua</translation>
+    </message>
+    <message>
+        <source>Style Sheets (*.qss);;All files (*.*)</source>
+        <translation>Bảng kiểu (*.qss);;Tất cả tệp (*.*)</translation>
+    </message>
+    <message>
+        <source>Exclude from screen capture</source>
+        <translation>Loại trừ khỏi chụp ảnh màn hình</translation>
+    </message>
+    <message>
+        <source>Show Alert Icon</source>
+        <translation>Hiển thị biểu tượng cảnh báo</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>Chương trình</translation>
+    </message>
+    <message>
+        <source>Show the current state in the windows&apos; icons</source>
+        <translation>Hiển thị trạng thái hiện tại trên biểu tượng của các cửa sổ</translation>
+    </message>
+    <message>
+        <source>Fort&apos;s windows&apos; icons follow the tray icon&apos;s state (Filter Mode, alerts)</source>
+        <translation>Biểu tượng của các cửa sổ Fort theo trạng thái biểu tượng khay (chế độ lọc, cảnh báo)</translation>
+    </message>
+    <message>
+        <source>Use System Notifications for New Programs</source>
+        <translation>Sử dụng thông báo hệ thống cho chương trình mới</translation>
+    </message>
+    <message>
+        <source>Auto-Show Alert Window for New Programs</source>
+        <translation>Tự động hiển thị cửa sổ cảnh báo cho chương trình mới</translation>
+    </message>
+    <message>
+        <source>Alert Modes</source>
+        <translation>Chế độ cảnh báo</translation>
+    </message>
+    <message>
+        <source>Alert Window is Always on top</source>
+        <translation>Cửa sổ cảnh báo luôn ở trên cùng</translation>
+    </message>
+    <message>
+        <source>Operations from Tray Menu</source>
+        <translation>Thao tác từ menu khay hệ thống</translation>
+    </message>
+    <message>
+        <source>Sound Alert</source>
+        <translation>Cảnh báo âm thanh</translation>
+    </message>
+    <message>
+        <source>Style:</source>
+        <translation>Kiểu:</translation>
+    </message>
+    <message>
+        <source>Auto-Clear alerts on window close</source>
+        <translation>Tự động xóa cảnh báo khi đóng cửa sổ</translation>
+    </message>
+    <message>
+        <source>Snooze Alerts</source>
+        <translation>Tạm hoãn cảnh báo</translation>
+    </message>
+    <message>
+        <source>Show Traffic</source>
+        <translation>Hiển thị lưu lượng</translation>
+    </message>
+    <message>
+        <source>Show Connections</source>
+        <translation>Hiển thị kết nối</translation>
+    </message>
+    <message>
+        <source>Switch Snooze Alerts</source>
+        <translation>Bật/Tắt tạm hoãn cảnh báo</translation>
+    </message>
+    <message>
+        <source>Auto-Show Window</source>
+        <translation>Tự động hiển thị cửa sổ</translation>
+    </message>
+    <message>
+        <source>Auto-Show Window, when Tray Icon is hidden</source>
+        <translation>Tự động hiển thị cửa sổ khi biểu tượng khay bị ẩn</translation>
+    </message>
+    <message>
+        <source>Auto-focus the alert window, when it&apos;s shown</source>
+        <translation>Tự động lấy tiêu điểm cửa sổ cảnh báo khi nó được hiển thị</translation>
+    </message>
+    <message>
+        <source>Switch Window visibility</source>
+        <translation>Bật/Tắt khả năng hiển thị của cửa sổ</translation>
+    </message>
+</context>
+<context>
+    <name>InstallationButton</name>
+    <message>
+        <source>Installation</source>
+        <translation>Cài đặt</translation>
+    </message>
+</context>
+<context>
+    <name>InstallationWindow</name>
+    <message>
+        <source>Driver</source>
+        <translation>Trình điều khiển</translation>
+    </message>
+    <message>
+        <source>Reinstall</source>
+        <translation>Cài đặt lại</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Gỡ bỏ</translation>
+    </message>
+    <message>
+        <source>Are you sure to reinstall the Driver?</source>
+        <translation>Bạn có chắc chắn muốn cài đặt lại Trình điều khiển không?</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the Driver?</source>
+        <translation>Bạn có chắc chắn muốn gỡ bỏ Trình điều khiển không?</translation>
+    </message>
+    <message>
+        <source>Portable</source>
+        <translation>Di động (Portable)</translation>
+    </message>
+    <message>
+        <source>Uninstall</source>
+        <translation>Gỡ cài đặt</translation>
+    </message>
+    <message>
+        <source>Are you sure to uninstall the ZeroWall?</source>
+        <translation>Bạn có chắc chắn muốn gỡ cài đặt ZeroWall không?</translation>
+    </message>
+    <message>
+        <source>Windows Service</source>
+        <translation>Dịch vụ Windows</translation>
+    </message>
+    <message>
+        <source>Install</source>
+        <translation>Cài đặt</translation>
+    </message>
+    <message>
+        <source>Run ZeroWall as a Service in background</source>
+        <translation>Chạy ZeroWall như một Dịch vụ chạy ngầm</translation>
+    </message>
+    <message>
+        <source>Installation</source>
+        <translation>Cài đặt</translation>
+    </message>
+    <message>
+        <source>Driver Installed</source>
+        <translation>Đã cài đặt Trình điều khiển</translation>
+    </message>
+    <message>
+        <source>Driver Not Installed</source>
+        <translation>Chưa cài đặt Trình điều khiển</translation>
+    </message>
+    <message>
+        <source>Service Installed</source>
+        <translation>Đã cài đặt Dịch vụ</translation>
+    </message>
+    <message>
+        <source>Service Not Installed</source>
+        <translation>Chưa cài đặt Dịch vụ</translation>
+    </message>
+    <message>
+        <source>Are you sure to install the Service?</source>
+        <translation>Bạn có chắc chắn muốn cài đặt Dịch vụ không?</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the Service?</source>
+        <translation>Bạn có chắc chắn muốn gỡ bỏ Dịch vụ không?</translation>
+    </message>
+    <message>
+        <source>Windows Service installation changed.</source>
+        <translation>Cài đặt Dịch vụ Windows đã thay đổi.</translation>
+    </message>
+    <message>
+        <source>Integration</source>
+        <translation>Tích hợp</translation>
+    </message>
+    <message>
+        <source>Windows Explorer integration</source>
+        <translation>Tích hợp Windows Explorer</translation>
+    </message>
+    <message>
+        <source>Control Panel: Sounds integration</source>
+        <translation>Control Panel: Tích hợp âm thanh</translation>
+    </message>
+    <message>
+        <source>Auto-run:</source>
+        <translation>Tự động chạy:</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>Đã tắt</translation>
+    </message>
+    <message>
+        <source>For current user</source>
+        <translation>Cho người dùng hiện tại</translation>
+    </message>
+    <message>
+        <source>For all users</source>
+        <translation>Cho tất cả người dùng</translation>
+    </message>
+    <message>
+        <source>Portable Installed</source>
+        <translation>Đã cài đặt bản di động (Portable)</translation>
+    </message>
+</context>
+<context>
+    <name>IpRange</name>
+    <message>
+        <source>Bad format</source>
+        <translation>Định dạng sai</translation>
+    </message>
+    <message>
+        <source>Bad mask</source>
+        <translation>Mặt nạ mạng sai</translation>
+    </message>
+    <message>
+        <source>Bad IP address</source>
+        <translation>Địa chỉ IP sai</translation>
+    </message>
+    <message>
+        <source>Bad second IP address</source>
+        <translation>Địa chỉ IP thứ hai sai</translation>
+    </message>
+    <message>
+        <source>Bad range</source>
+        <translation>Dải địa chỉ sai</translation>
+    </message>
+</context>
+<context>
+    <name>LabelColor</name>
+    <message>
+        <source>Select color for %1</source>
+        <translation>Chọn màu cho %1</translation>
+    </message>
+    <message>
+        <source>Select dark color for %1</source>
+        <translation>Chọn màu tối cho %1</translation>
+    </message>
+</context>
+<context>
+    <name>MainMenuBar</name>
+    <message>
+        <source>File</source>
+        <translation>Tệp</translation>
+    </message>
+    <message>
+        <source>Tools</source>
+        <translation>Công cụ</translation>
+    </message>
+    <message>
+        <source>Review Alerts</source>
+        <translation>Xem lại cảnh báo</translation>
+    </message>
+    <message>
+        <source>Installation</source>
+        <translation>Cài đặt</translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation>Cửa sổ</translation>
+    </message>
+    <message>
+        <source>Backup</source>
+        <translation>Sao lưu</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Xuất</translation>
+    </message>
+    <message>
+        <source>Import</source>
+        <translation>Nhập</translation>
+    </message>
+    <message>
+        <source>Import new programs</source>
+        <translation>Nhập các chương trình mới</translation>
+    </message>
+    <message>
+        <source>Reset Layout</source>
+        <translation>Đặt lại bố cục</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Trợ giúp</translation>
+    </message>
+    <message>
+        <source>Check for Updates</source>
+        <translation>Kiểm tra bản cập nhật</translation>
+    </message>
+    <message>
+        <source>About</source>
+        <translation>Giới thiệu</translation>
+    </message>
+</context>
+<context>
+    <name>MainWindow</name>
+    <message>
+        <source>No Password</source>
+        <translation>Không có mật khẩu</translation>
+    </message>
+    <message>
+        <source>Open a panel from the tool bar&apos;s menus.
+Or move a window here by its menu&apos;s &quot;Dock to ZeroWall&quot; item.</source>
+        <translation>Mở một bảng từ các menu của thanh công cụ.
+Hoặc chuyển một cửa sổ vào đây bằng mục &quot;Gắn vào Fort của tôi&quot; trong menu của nó.</translation>
+    </message>
+    <message>
+        <source>Lock</source>
+        <translation>Khóa</translation>
+    </message>
+    <message>
+        <source>Unlock</source>
+        <translation>Mở khóa</translation>
+    </message>
+</context>
+<context>
+    <name>MenuButton</name>
+    <message>
+        <source>Menu</source>
+        <translation>Menu</translation>
+    </message>
+</context>
+<context>
+    <name>OptMainPage</name>
+    <message>
+        <source>Options</source>
+        <translation>Tùy chọn</translation>
+    </message>
+    <message>
+        <source>IP Addresses</source>
+        <translation>Địa chỉ IP</translation>
+    </message>
+    <message>
+        <source>DNS</source>
+        <translation>DNS</translation>
+    </message>
+    <message>
+        <source>Statistics</source>
+        <translation>Thống kê</translation>
+    </message>
+    <message>
+        <source>Schedule</source>
+        <translation>Lịch trình</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Áp dụng</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Hủy</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Mặc định</translation>
+    </message>
+    <message>
+        <source>Reset to default all options</source>
+        <translation>Đặt lại tất cả tùy chọn về mặc định</translation>
+    </message>
+    <message>
+        <source>Reset to default current tab</source>
+        <translation>Đặt lại tab hiện tại về mặc định</translation>
+    </message>
+    <message>
+        <source>Interface</source>
+        <translation>Giao diện</translation>
+    </message>
+</context>
+<context>
+    <name>OptionsButton</name>
+    <message>
+        <source>Options</source>
+        <translation>Tùy chọn</translation>
+    </message>
+</context>
+<context>
+    <name>OptionsController</name>
+    <message>
+        <source>Cannot save the options</source>
+        <translation>Không thể lưu các tùy chọn</translation>
+    </message>
+</context>
+<context>
+    <name>OptionsPage</name>
+    <message>
+        <source>Traffic</source>
+        <translation>Lưu lượng</translation>
+    </message>
+    <message>
+        <source>Filter Enabled</source>
+        <translation>Đã bật bộ lọc</translation>
+    </message>
+    <message>
+        <source>Block the traffic of programs in a disabled Group</source>
+        <translation>Chặn lưu lượng của các chương trình trong nhóm đã tắt</translation>
+    </message>
+    <message>
+        <source>Filter Off duration:</source>
+        <translation>Thời lượng tắt bộ lọc:</translation>
+    </message>
+    <message>
+        <source>How long the filter stays disabled, then it is enabled again (Disabled: no limit)</source>
+        <translation>Bộ lọc bị tắt trong bao lâu, sau đó được bật lại (Đã tắt: không giới hạn)</translation>
+    </message>
+    <message>
+        <source>Auto-learn duration:</source>
+        <translation>Thời lượng tự học:</translation>
+    </message>
+    <message>
+        <source>How long the Auto-Learn Filter Mode lasts, then it switches to &quot;Ask to Connect&quot; (Disabled: no limit)</source>
+        <translation>Chế độ lọc Tự học kéo dài bao lâu, sau đó chuyển sang &quot;Hỏi khi kết nối&quot; (Đã tắt: không giới hạn)</translation>
+    </message>
+    <message>
+        <source>Ask to Connect timeout:</source>
+        <translation>Thời gian chờ hỏi khi kết nối:</translation>
+    </message>
+    <message>
+        <source>How long a connection waits for your decision, then it is blocked</source>
+        <translation>Một kết nối chờ quyết định của bạn trong bao lâu, sau đó bị chặn</translation>
+    </message>
+    <message>
+        <source>Keep the boot-time filter, so the traffic is blocked before the firewall starts and while it is stopped</source>
+        <translation>Giữ bộ lọc lúc khởi động để lưu lượng bị chặn trước khi tường lửa khởi động và khi nó đã dừng</translation>
+    </message>
+    <message>
+        <source>Don&apos;t answer the incoming connection attempts to the closed ports</source>
+        <translation>Không phản hồi các nỗ lực kết nối đến các cổng đóng</translation>
+    </message>
+    <message>
+        <source>Don&apos;t allow to stop or pause the Service</source>
+        <translation>Không cho phép dừng hoặc tạm dừng dịch vụ</translation>
+    </message>
+    <message>
+        <source>Reject the control commands from the command line</source>
+        <translation>Từ chối các lệnh điều khiển từ dòng lệnh</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>Mật khẩu:</translation>
+    </message>
+    <message>
+        <source>Add unknown programs which try to connect to the alerted ones</source>
+        <translation>Thêm các chương trình không xác định cố kết nối vào danh sách bị cảnh báo</translation>
+    </message>
+    <message>
+        <source>Remove learnt programs on Auto-Learn Off</source>
+        <translation>Xóa các chương trình đã học khi tắt tự học</translation>
+    </message>
+    <message>
+        <source>Delete the alerted programs, when the Auto-Learn Filter Mode is left</source>
+        <translation>Xóa các chương trình bị cảnh báo khi thoát chế độ lọc Tự học</translation>
+    </message>
+    <message>
+        <source>Don&apos;t delete the programs of the drives which are not mounted now</source>
+        <translation>Không xóa các chương trình của ổ đĩa hiện không được gắn</translation>
+    </message>
+    <message>
+        <source>Write the driver&apos;s configuration changes to the System event log</source>
+        <translation>Ghi các thay đổi cấu hình của trình điều khiển vào nhật ký sự kiện hệ thống</translation>
+    </message>
+    <message>
+        <source>10 seconds</source>
+        <translation>10 giây</translation>
+    </message>
+    <message>
+        <source>30 seconds</source>
+        <translation>30 giây</translation>
+    </message>
+    <message>
+        <source>Lock the password (unlocked till &quot;%1&quot;)</source>
+        <translation>Khóa mật khẩu (đã mở khóa cho đến &quot;%1&quot;)</translation>
+    </message>
+    <message>
+        <source>Installed</source>
+        <translation>Đã cài đặt</translation>
+    </message>
+    <message>
+        <source>Not Installed</source>
+        <translation>Chưa cài đặt</translation>
+    </message>
+    <message>
+        <source>Logs</source>
+        <translation>Nhật ký</translation>
+    </message>
+    <message>
+        <source>Log debug messages</source>
+        <translation>Ghi nhật ký thông báo gỡ lỗi</translation>
+    </message>
+    <message>
+        <source>Show log messages in console</source>
+        <translation>Hiển thị các tin nhắn nhật ký trên bảng điều khiển</translation>
+    </message>
+    <message>
+        <source>Filter Mode:</source>
+        <translation>Chế độ lọc:</translation>
+    </message>
+    <message>
+        <source>Self Protection</source>
+        <translation>Tự bảo vệ</translation>
+    </message>
+    <message>
+        <source>Disable Service controls</source>
+        <translation>Vô hiệu hóa điều khiển dịch vụ</translation>
+    </message>
+    <message>
+        <source>Check password on Uninstall</source>
+        <translation>Kiểm tra mật khẩu khi gỡ cài đặt</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>Chương trình</translation>
+    </message>
+    <message>
+        <source>Block traffic when ZeroWall is not running</source>
+        <translation>Chặn lưu lượng khi ZeroWall không chạy</translation>
+    </message>
+    <message>
+        <source>Collect New Programs</source>
+        <translation>Thu thập chương trình mới</translation>
+    </message>
+    <message>
+        <source>Purge Obsolete only on mounted drives</source>
+        <translation>Dọn dẹp mục cũ chỉ trên ổ đĩa đã gắn kết</translation>
+    </message>
+    <message>
+        <source>Block Traffic:</source>
+        <translation>Chặn lưu lượng:</translation>
+    </message>
+    <message>
+        <source>Auto Update</source>
+        <translation>Tự động cập nhật</translation>
+    </message>
+    <message>
+        <source>Keep current version</source>
+        <translation>Giữ nguyên phiên bản hiện tại</translation>
+    </message>
+    <message>
+        <source>Auto-download new version</source>
+        <translation>Tự động tải xuống phiên bản mới</translation>
+    </message>
+    <message>
+        <source>Auto-install after download</source>
+        <translation>Tự động cài đặt sau khi tải xuống</translation>
+    </message>
+    <message>
+        <source>Stealth mode (Prevent port scanning)</source>
+        <translation>Chế độ ẩn (Ngăn chặn quét cổng)</translation>
+    </message>
+    <message>
+        <source>Block traffic for disabled Groups</source>
+        <translation>Chặn lưu lượng đối với các nhóm đã tắt</translation>
+    </message>
+    <message>
+        <source>Speed Limiter Enabled</source>
+        <translation>Đã bật bộ giới hạn tốc độ</translation>
+    </message>
+    <message>
+        <source>Disable command line management</source>
+        <translation>Vô hiệu hóa quản lý bằng dòng lệnh</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Tùy chỉnh</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>Đã tắt</translation>
+    </message>
+    <message>
+        <source>20 seconds</source>
+        <translation>20 giây</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 phút</translation>
+    </message>
+    <message>
+        <source>2 minutes</source>
+        <translation>2 phút</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 phút</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 phút</translation>
+    </message>
+    <message>
+        <source> second(s)</source>
+        <translation> giây</translation>
+    </message>
+    <message>
+        <source>Trace Driver Events</source>
+        <translation>Theo dõi Sự kiện Trình điều khiển</translation>
+    </message>
+    <message>
+        <source>Don&apos;t delete the last downloaded installer after installation</source>
+        <translation>Không xóa trình cài đặt vừa tải xuống sau khi cài đặt xong</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 giờ</translation>
+    </message>
+    <message>
+        <source>1 day</source>
+        <translation>1 ngày</translation>
+    </message>
+</context>
+<context>
+    <name>OptionsWindow</name>
+    <message>
+        <source>Options</source>
+        <translation>Tùy chọn</translation>
+    </message>
+</context>
+<context>
+    <name>PanelDock</name>
+    <message>
+        <source>Close</source>
+        <translation>Đóng</translation>
+    </message>
+</context>
+<context>
+    <name>PasswordDialog</name>
+    <message>
+        <source>Please enter the password:</source>
+        <translation>Vui lòng nhập mật khẩu:</translation>
+    </message>
+    <message>
+        <source>Unlock till:</source>
+        <translation>Mở khóa cho đến:</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Hủy</translation>
+    </message>
+    <message>
+        <source>Password input</source>
+        <translation>Nhập mật khẩu</translation>
+    </message>
+</context>
+<context>
+    <name>PortRange</name>
+    <message>
+        <source>Bad format</source>
+        <translation>Định dạng sai</translation>
+    </message>
+    <message>
+        <source>Bad range</source>
+        <translation>Dải sai</translation>
+    </message>
+    <message>
+        <source>Bad Port</source>
+        <translation>Cổng sai</translation>
+    </message>
+</context>
+<context>
+    <name>ProfileRange</name>
+    <message>
+        <source>Public</source>
+        <translation>Công khai (Public)</translation>
+    </message>
+    <message>
+        <source>Private</source>
+        <translation>Riêng tư (Private)</translation>
+    </message>
+    <message>
+        <source>Domain</source>
+        <translation>Miền (Domain)</translation>
+    </message>
+</context>
+<context>
+    <name>ProgGeneralPage</name>
+    <message>
+        <source>Wildcard Paths:</source>
+        <translation>Đường dẫn đại diện:</translation>
+    </message>
+    <message>
+        <source>File Path:</source>
+        <translation>Đường dẫn tệp:</translation>
+    </message>
+    <message>
+        <source>Select File</source>
+        <translation>Chọn tệp</translation>
+    </message>
+    <message>
+        <source>Switch Wildcard</source>
+        <translation>Bật/Tắt ký tự đại diện</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>Tên:</translation>
+    </message>
+    <message>
+        <source>Get Program Name</source>
+        <translation>Lấy tên chương trình</translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation>Ghi chú</translation>
+    </message>
+    <message>
+        <source>Set Icon</source>
+        <translation>Đặt biểu tượng</translation>
+    </message>
+    <message>
+        <source>Delete Icon</source>
+        <translation>Xóa biểu tượng</translation>
+    </message>
+    <message>
+        <source>Rules inheritance:</source>
+        <translation>Kế thừa quy tắc:</translation>
+    </message>
+    <message>
+        <source>Ask to Connect: pause the connection till the user&apos;s decision</source>
+        <translation>Hỏi khi kết nối: tạm dừng kết nối cho đến khi người dùng quyết định</translation>
+    </message>
+    <message>
+        <source>Kill Process</source>
+        <translation>Kết thúc tiến trình</translation>
+    </message>
+    <message>
+        <source>Schedule</source>
+        <translation>Lịch trình</translation>
+    </message>
+    <message>
+        <source>Allow and Save</source>
+        <translation>Cho phép và lưu</translation>
+    </message>
+    <message>
+        <source>Block and Save</source>
+        <translation>Chặn và lưu</translation>
+    </message>
+    <message>
+        <source>Remove Later</source>
+        <translation>Gỡ bỏ sau</translation>
+    </message>
+    <message>
+        <source># Examples:</source>
+        <translation># Ví dụ:</translation>
+    </message>
+    <message>
+        <source># All programs in the sub-path:</source>
+        <translation># Tất cả chương trình trong đường dẫn con:</translation>
+    </message>
+    <message>
+        <source># Name wildcard:</source>
+        <translation># Ký tự đại diện cho tên:</translation>
+    </message>
+    <message>
+        <source># Environment Variable:</source>
+        <translation># Biến môi trường:</translation>
+    </message>
+    <message>
+        <source>Propagate to all child processes</source>
+        <translation>Áp dụng cho tất cả tiến trình con</translation>
+    </message>
+    <message>
+        <source>Propagate to designated child processes</source>
+        <translation>Áp dụng cho các tiến trình con được chỉ định</translation>
+    </message>
+    <message>
+        <source>Receive from the parent process</source>
+        <translation>Nhận từ tiến trình cha</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Gỡ bỏ</translation>
+    </message>
+    <message>
+        <source>In:</source>
+        <translation>Trong:</translation>
+    </message>
+    <message>
+        <source>At:</source>
+        <translation>Tại:</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Tùy chỉnh</translation>
+    </message>
+    <message>
+        <source>1 second</source>
+        <translation>1 giây</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 phút</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 phút</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 phút</translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation>30 phút</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 giờ</translation>
+    </message>
+    <message>
+        <source>3 hours</source>
+        <translation>3 giờ</translation>
+    </message>
+    <message>
+        <source>6 hours</source>
+        <translation>6 giờ</translation>
+    </message>
+    <message>
+        <source>12 hours</source>
+        <translation>12 giờ</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>Ngày</translation>
+    </message>
+    <message>
+        <source>Week</source>
+        <translation>Tuần</translation>
+    </message>
+    <message>
+        <source>Month</source>
+        <translation>Tháng</translation>
+    </message>
+    <message>
+        <source> minute(s)</source>
+        <translation> phút</translation>
+    </message>
+    <message>
+        <source>%1 minute(s)</source>
+        <translation>%1 phút</translation>
+    </message>
+    <message>
+        <source>Programs (*.exe);;All files (*.*)</source>
+        <translation>Chương trình (*.exe);;Tất cả tệp (*.*)</translation>
+    </message>
+    <message>
+        <source>Icon for program</source>
+        <translation>Biểu tượng cho chương trình</translation>
+    </message>
+    <message>
+        <source>Icons (*.ico; *.png; *.exe)</source>
+        <translation>Biểu tượng (*.ico; *.png; *.exe)</translation>
+    </message>
+    <message>
+        <source>Allow Temporarily</source>
+        <translation>Cho phép tạm thời</translation>
+    </message>
+    <message>
+        <source>Block Temporarily</source>
+        <translation>Chặn tạm thời</translation>
+    </message>
+</context>
+<context>
+    <name>ProgMainPage</name>
+    <message>
+        <source>General</source>
+        <translation>Chung</translation>
+    </message>
+    <message>
+        <source>Network Filters</source>
+        <translation>Bộ lọc mạng</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <translation>Thêm</translation>
+    </message>
+    <message>
+        <source>Paused Connections</source>
+        <translation>Các kết nối đang tạm dừng</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>Kết nối</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Dịch vụ</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Hủy</translation>
+    </message>
+    <message>
+        <source>Rules</source>
+        <translation>Quy tắc</translation>
+    </message>
+</context>
+<context>
+    <name>ProgMorePage</name>
+    <message>
+        <source>Kill child processes</source>
+        <translation>Kết thúc các tiến trình con</translation>
+    </message>
+    <message>
+        <source>Stop the program from starting new child processes (restart the program after changing this option)</source>
+        <translation>Ngăn chương trình khởi chạy các tiến trình con mới (hãy khởi động lại chương trình sau khi đổi tùy chọn này)</translation>
+    </message>
+    <message>
+        <source>Parked</source>
+        <translation>Bảo lưu thông tin</translation>
+    </message>
+    <message>
+        <source>Don&apos;t purge as obsolete</source>
+        <translation>Không xóa các mục đã cũ</translation>
+    </message>
+    <message>
+        <source>Collect allowed connections</source>
+        <translation>Thu thập các kết nối được cho phép</translation>
+    </message>
+    <message>
+        <source>Collect blocked connections</source>
+        <translation>Thu thập các kết nối bị chặn</translation>
+    </message>
+    <message>
+        <source>Collect Traffic Statistics</source>
+        <translation>Thu thập thống kê lưu lượng</translation>
+    </message>
+</context>
+<context>
+    <name>ProgNetworkPage</name>
+    <message>
+        <source>Block:</source>
+        <translation>Chặn:</translation>
+    </message>
+    <message>
+        <source>In</source>
+        <translation>Đến</translation>
+    </message>
+    <message>
+        <source>Block Inbound Connections</source>
+        <translation>Chặn kết nối đến</translation>
+    </message>
+    <message>
+        <source>Out</source>
+        <translation>Đi</translation>
+    </message>
+    <message>
+        <source>Block Outbound Connections</source>
+        <translation>Chặn kết nối đi</translation>
+    </message>
+    <message>
+        <source>Internet</source>
+        <translation>Internet</translation>
+    </message>
+    <message>
+        <source>Block Internet Traffic</source>
+        <translation>Chặn lưu lượng Internet</translation>
+    </message>
+    <message>
+        <source>Download:</source>
+        <translation>Tải xuống:</translation>
+    </message>
+    <message>
+        <source>Upload:</source>
+        <translation>Tải lên:</translation>
+    </message>
+    <message>
+        <source>No Limit</source>
+        <translation>Không giới hạn</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>Thêm bộ lọc</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Gỡ bỏ</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>Chỉnh sửa</translation>
+    </message>
+    <message>
+        <source>Move Up</source>
+        <translation>Di chuyển lên</translation>
+    </message>
+    <message>
+        <source>Move Down</source>
+        <translation>Di chuyển xuống</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramAlertWindow</name>
+    <message>
+        <source>Alert Program</source>
+        <translation>Chương trình cảnh báo</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramEditController</name>
+    <message>
+        <source>Attention: This option is very dangerous!!!
+
+Be careful when killing a system services or other important programs!
+It can cause a Windows malfunction or totally unusable.</source>
+        <translation>Chú ý: Tùy chọn này rất nguy hiểm!!!
+
+Hãy cẩn thận khi kết thúc (kill) các dịch vụ hệ thống hoặc các chương trình quan trọng khác!
+Điều đó có thể gây ra lỗi Windows hoặc làm cho hệ thống hoàn toàn không thể sử dụng được.</translation>
+    </message>
+    <message>
+        <source>Attention: This option only affects new processes!
+
+Please restart the running program to take effect of this option.</source>
+        <translation>Chú ý: Tùy chọn này chỉ ảnh hưởng đến các tiến trình mới!
+
+Vui lòng khởi động lại chương trình đang chạy để áp dụng tùy chọn này.</translation>
+    </message>
+    <message>
+        <source>Failed to save the program!
+Please check other program with the same path.</source>
+        <translation>Không thể lưu chương trình!
+Vui lòng kiểm tra chương trình khác có cùng đường dẫn.</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramEditDialog</name>
+    <message>
+        <source>Edit Wildcard</source>
+        <translation>Chỉnh sửa ký tự đại diện</translation>
+    </message>
+    <message>
+        <source>Edit Program</source>
+        <translation>Chỉnh sửa chương trình</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramsController</name>
+    <message>
+        <source>App Configuration Error</source>
+        <translation>Lỗi cấu hình ứng dụng</translation>
+    </message>
+    <message>
+        <source>Cannot update program&apos;s state</source>
+        <translation>Không thể cập nhật trạng thái của chương trình</translation>
+    </message>
+    <message>
+        <source>Cannot delete program</source>
+        <translation>Không thể xóa chương trình</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Chỉnh sửa</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Thêm</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Gỡ bỏ</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>Chương trình</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected program(s)?</source>
+        <translation>Bạn có chắc chắn muốn gỡ bỏ (các) chương trình đã chọn không?</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove all non-existent programs?</source>
+        <translation>Bạn có chắc chắn muốn gỡ bỏ tất cả các chương trình không tồn tại không?</translation>
+    </message>
+    <message>
+        <source>Purge Obsolete</source>
+        <translation>Dọn dẹp mục cũ</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Tìm kiếm</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>Tìm</translation>
+    </message>
+    <message>
+        <source>Kill Process</source>
+        <translation>Kết thúc tiến trình</translation>
+    </message>
+    <message>
+        <source>Add Wildcard</source>
+        <translation>Thêm ký tự đại diện</translation>
+    </message>
+    <message>
+        <source>Review Alerts</source>
+        <translation>Xem lại cảnh báo</translation>
+    </message>
+    <message>
+        <source>Filters</source>
+        <translation>Bộ lọc</translation>
+    </message>
+    <message>
+        <source>Clear Filters</source>
+        <translation>Xóa bộ lọc</translation>
+    </message>
+    <message>
+        <source>Wildcard Paths</source>
+        <translation>Đường dẫn đại diện</translation>
+    </message>
+    <message>
+        <source>Parked</source>
+        <translation>Đã đỗ</translation>
+    </message>
+    <message>
+        <source>Clear Alerts</source>
+        <translation>Xóa cảnh báo</translation>
+    </message>
+    <message>
+        <source>Are you sure to clear alerts?</source>
+        <translation>Bạn có chắc chắn muốn xóa các cảnh báo không?</translation>
+    </message>
+    <message>
+        <source>Alerts</source>
+        <translation>Cảnh báo</translation>
+    </message>
+    <message>
+        <source>Stretch last column</source>
+        <translation>Kéo giãn cột cuối cùng</translation>
+    </message>
+    <message>
+        <source>Remove Alerted Programs</source>
+        <translation>Gỡ bỏ các chương trình bị cảnh báo</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove alerted programs?</source>
+        <translation>Bạn có chắc chắn muốn gỡ bỏ các chương trình bị cảnh báo không?</translation>
+    </message>
+    <message>
+        <source>Copy Path</source>
+        <translation>Sao chép đường dẫn</translation>
+    </message>
+    <message>
+        <source>Open Folder</source>
+        <translation>Mở thư mục</translation>
+    </message>
+    <message>
+        <source>Timer</source>
+        <translation>Bộ hẹn giờ</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>Kết nối</translation>
+    </message>
+    <message>
+        <source>Obsolete</source>
+        <translation>Mục cũ</translation>
+    </message>
+    <message>
+        <source>Filter by Groups</source>
+        <translation>Lọc theo nhóm</translation>
+    </message>
+    <message>
+        <source>Disable</source>
+        <translation>Tắt</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 phút</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 phút</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 phút</translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation>30 phút</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 giờ</translation>
+    </message>
+    <message>
+        <source>3 hours</source>
+        <translation>3 giờ</translation>
+    </message>
+    <message>
+        <source>6 hours</source>
+        <translation>6 giờ</translation>
+    </message>
+</context>
+<context>
+    <name>ProtoRange</name>
+    <message>
+        <source>Bad format</source>
+        <translation>Định dạng sai</translation>
+    </message>
+    <message>
+        <source>Bad range</source>
+        <translation>Dải sai</translation>
+    </message>
+    <message>
+        <source>Bad Protocol</source>
+        <translation>Giao thức sai</translation>
+    </message>
+</context>
+<context>
+    <name>ProtocolSelector</name>
+    <message>
+        <source>Custom</source>
+        <translation>Tùy chỉnh</translation>
+    </message>
+</context>
+<context>
+    <name>QuotaManager</name>
+    <message>
+        <source>Day traffic quota exceeded!</source>
+        <translation>Đã vượt quá hạn mức lưu lượng trong ngày!</translation>
+    </message>
+    <message>
+        <source>Month traffic quota exceeded!</source>
+        <translation>Đã vượt quá hạn mức lưu lượng trong tháng!</translation>
+    </message>
+</context>
+<context>
+    <name>RpcManager</name>
+    <message>
+        <source>Service isn&apos;t available.</source>
+        <translation>Dịch vụ không khả dụng.</translation>
+    </message>
+    <message>
+        <source>Service isn&apos;t responding.</source>
+        <translation>Dịch vụ không phản hồi.</translation>
+    </message>
+</context>
+<context>
+    <name>RuleEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>Tên:</translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation>Ghi chú</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>Đã bật</translation>
+    </message>
+    <message>
+        <source>Show the Rule in the tray menu to switch it on and off</source>
+        <translation>Hiện quy tắc trong menu khay để bật và tắt nó</translation>
+    </message>
+    <message>
+        <source>Ask to Connect: pause the connection till the user&apos;s decision</source>
+        <translation>Hỏi khi kết nối: tạm dừng kết nối cho đến khi người dùng quyết định</translation>
+    </message>
+    <message>
+        <source>Exclusive</source>
+        <translation>Độc quyền</translation>
+    </message>
+    <message>
+        <source>Allow Rule: its Preset Rules are checked only when its own zones and text match</source>
+        <translation>Quy tắc cho phép: các quy tắc cấu hình mẫu của nó chỉ được kiểm tra khi vùng và văn bản của chính nó khớp</translation>
+    </message>
+    <message>
+        <source>Test the zones only by the &quot;zones&quot; filter of the Rule&apos;s text, not as the Rule&apos;s own condition</source>
+        <translation>Chỉ kiểm tra các vùng bằng bộ lọc &quot;zones&quot; trong văn bản của quy tắc, không phải như điều kiện riêng của quy tắc</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>Thêm bộ lọc</translation>
+    </message>
+    <message>
+        <source>The Rule is active only in this Time Period.</source>
+        <translation>Quy tắc chỉ hoạt động trong Khoảng thời gian này.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Hủy</translation>
+    </message>
+    <message>
+        <source>Edit Rule</source>
+        <translation>Chỉnh sửa quy tắc</translation>
+    </message>
+    <message>
+        <source>Type:</source>
+        <translation>Loại:</translation>
+    </message>
+    <message>
+        <source># Examples:</source>
+        <translation># Ví dụ:</translation>
+    </message>
+    <message>
+        <source># IP address and port:</source>
+        <translation># Địa chỉ IP và cổng:</translation>
+    </message>
+    <message>
+        <source>General</source>
+        <translation>Chung</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Cấu hình mẫu (Presets)</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <translation>Thêm</translation>
+    </message>
+    <message>
+        <source>The default Preset Rule is updated by the program&apos;s new versions: your changes will be lost, except the Enabled and Tray Menu flags. Duplicate it to keep them.
+
+Save the changes?</source>
+        <translation>Quy tắc cấu hình mẫu (Preset) mặc định được cập nhật theo các phiên bản mới của chương trình: các thay đổi của bạn sẽ bị mất, trừ các cờ Đã bật và Menu khay hệ thống. Hãy nhân bản nó để giữ lại.
+
+Lưu các thay đổi?</translation>
+    </message>
+    <message>
+        <source>Global rules count exceeded!</source>
+        <translation>Đã vượt quá số lượng quy tắc chung!</translation>
+    </message>
+    <message>
+        <source>Tray Menu</source>
+        <translation>Menu khay hệ thống</translation>
+    </message>
+    <message>
+        <source>Usages</source>
+        <translation>Nơi sử dụng</translation>
+    </message>
+    <message>
+        <source>Inline Zones</source>
+        <translation>Vùng nội tuyến</translation>
+    </message>
+    <message>
+        <source>Collect allowed connections</source>
+        <translation>Thu thập các kết nối được cho phép</translation>
+    </message>
+    <message>
+        <source>Collect blocked connections</source>
+        <translation>Thu thập các kết nối bị chặn</translation>
+    </message>
+</context>
+<context>
+    <name>RuleListModel</name>
+    <message>
+        <source>Terminating Rule:</source>
+        <translation>Quy tắc kết thúc:</translation>
+    </message>
+    <message>
+        <source>Rule</source>
+        <translation>Quy tắc</translation>
+    </message>
+    <message>
+        <source>Terminating Rule</source>
+        <translation>Quy tắc kết thúc</translation>
+    </message>
+    <message>
+        <source>Time Period</source>
+        <translation>Khoảng thời gian</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>Thời gian thay đổi</translation>
+    </message>
+    <message>
+        <source>Application Rules</source>
+        <translation>Quy tắc ứng dụng</translation>
+    </message>
+    <message>
+        <source>Global Rules, applied before App Rules</source>
+        <translation>Quy tắc chung, được áp dụng trước quy tắc ứng dụng</translation>
+    </message>
+    <message>
+        <source>Global Rules, applied after App Rules</source>
+        <translation>Quy tắc chung, được áp dụng sau quy tắc ứng dụng</translation>
+    </message>
+    <message>
+        <source>Preset Rules</source>
+        <translation>Quy tắc cấu hình mẫu (Preset)</translation>
+    </message>
+</context>
+<context>
+    <name>RuleSelector</name>
+    <message>
+        <source>Rule</source>
+        <translation>Quy tắc</translation>
+    </message>
+    <message>
+        <source>Select Rule</source>
+        <translation>Chọn quy tắc</translation>
+    </message>
+</context>
+<context>
+    <name>RuleSetArea</name>
+    <message>
+        <source>Add Preset Rule</source>
+        <translation>Thêm quy tắc cấu hình mẫu (Preset)</translation>
+    </message>
+    <message>
+        <source>Add Rule</source>
+        <translation>Thêm quy tắc</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Gỡ bỏ</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>Chỉnh sửa</translation>
+    </message>
+    <message>
+        <source>Move Up</source>
+        <translation>Di chuyển lên</translation>
+    </message>
+    <message>
+        <source>Move Down</source>
+        <translation>Di chuyển xuống</translation>
+    </message>
+</context>
+<context>
+    <name>RuleTextParser</name>
+    <message>
+        <source>Bad symbol: %1</source>
+        <translation>Ký hiệu sai: %1</translation>
+    </message>
+    <message>
+        <source>Unexpected start of line</source>
+        <translation>Bắt đầu dòng không mong đợi</translation>
+    </message>
+    <message>
+        <source>Unexpected end of list</source>
+        <translation>Kết thúc danh sách không mong đợi</translation>
+    </message>
+    <message>
+        <source>Max list depth exceeded: %1</source>
+        <translation>Đã vượt quá độ sâu tối đa của danh sách: %1</translation>
+    </message>
+    <message>
+        <source>Unexpected symbol of list end</source>
+        <translation>Ký hiệu kết thúc danh sách không mong đợi</translation>
+    </message>
+    <message>
+        <source>Extra filter name: %1</source>
+        <translation>Tên bộ lọc thừa: %1</translation>
+    </message>
+    <message>
+        <source>Bad filter name: %1</source>
+        <translation>Tên bộ lọc sai: %1</translation>
+    </message>
+    <message>
+        <source>Unexpected end of values list</source>
+        <translation>Kết thúc danh sách giá trị không mong đợi</translation>
+    </message>
+    <message>
+        <source>Unexpected end of value</source>
+        <translation>Kết thúc giá trị không mong đợi</translation>
+    </message>
+    <message>
+        <source>No filter name</source>
+        <translation>Không có tên bộ lọc</translation>
+    </message>
+</context>
+<context>
+    <name>RulesController</name>
+    <message>
+        <source>Rule Configuration Error</source>
+        <translation>Lỗi cấu hình quy tắc</translation>
+    </message>
+    <message>
+        <source>Cannot edit Rule</source>
+        <translation>Không thể chỉnh sửa quy tắc</translation>
+    </message>
+    <message>
+        <source>Cannot delete Rule</source>
+        <translation>Không thể xóa quy tắc</translation>
+    </message>
+    <message>
+        <source>Cannot update Rule&apos;s name</source>
+        <translation>Không thể cập nhật tên quy tắc</translation>
+    </message>
+    <message>
+        <source>Cannot add the default Preset Rules</source>
+        <translation>Không thể thêm các quy tắc cấu hình mẫu (Preset) mặc định</translation>
+    </message>
+</context>
+<context>
+    <name>RulesWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Chỉnh sửa</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Thêm</translation>
+    </message>
+    <message>
+        <source>Duplicate</source>
+        <translation>Nhân bản</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Gỡ bỏ</translation>
+    </message>
+    <message>
+        <source>Add Default Preset Rules</source>
+        <translation>Thêm các quy tắc cấu hình mẫu (Preset) mặc định</translation>
+    </message>
+    <message>
+        <source>Rules</source>
+        <translation>Quy tắc</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected rule?</source>
+        <translation>Bạn có chắc chắn muốn gỡ bỏ quy tắc đã chọn không?</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Tìm kiếm</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Hủy</translation>
+    </message>
+    <message>
+        <source>Select Rule</source>
+        <translation>Chọn quy tắc</translation>
+    </message>
+</context>
+<context>
+    <name>SchedulePage</name>
+    <message>
+        <source>Run</source>
+        <translation>Chạy</translation>
+    </message>
+    <message>
+        <source>Abort</source>
+        <translation>Hủy bỏ</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Tùy chỉnh</translation>
+    </message>
+    <message>
+        <source>Hourly</source>
+        <translation>Hàng giờ</translation>
+    </message>
+    <message>
+        <source>Each 6 hours</source>
+        <translation>Mỗi 6 giờ</translation>
+    </message>
+    <message>
+        <source>Each 12 hours</source>
+        <translation>Mỗi 12 giờ</translation>
+    </message>
+    <message>
+        <source>Daily</source>
+        <translation>Hàng ngày</translation>
+    </message>
+    <message>
+        <source>Weekly</source>
+        <translation>Hàng tuần</translation>
+    </message>
+    <message>
+        <source>Monthly</source>
+        <translation>Hàng tháng</translation>
+    </message>
+    <message>
+        <source>Run On Startup</source>
+        <translation>Chạy khi khởi động</translation>
+    </message>
+    <message>
+        <source>Options</source>
+        <translation>Tùy chọn</translation>
+    </message>
+    <message>
+        <source>Maximum retries count:</source>
+        <translation>Số lần thử lại tối đa:</translation>
+    </message>
+    <message>
+        <source>Delay startup by the retry delay</source>
+        <translation>Trì hoãn khởi động theo độ trễ thử lại</translation>
+    </message>
+    <message>
+        <source>Run the task on startup after the delay to retry, not at once</source>
+        <translation>Chạy tác vụ khi khởi động sau độ trễ thử lại, không chạy ngay</translation>
+    </message>
+    <message>
+        <source>Retry delay:</source>
+        <translation>Độ trễ thử lại:</translation>
+    </message>
+    <message>
+        <source>Each 5 minutes</source>
+        <translation>Mỗi 5 phút</translation>
+    </message>
+    <message>
+        <source>Each 15 minutes</source>
+        <translation>Mỗi 15 phút</translation>
+    </message>
+    <message>
+        <source>Each 30 minutes</source>
+        <translation>Mỗi 30 phút</translation>
+    </message>
+    <message>
+        <source> minute(s)</source>
+        <translation> phút</translation>
+    </message>
+    <message>
+        <source>20 seconds</source>
+        <translation>20 giây</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 phút</translation>
+    </message>
+    <message>
+        <source>2 minutes</source>
+        <translation>2 phút</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 phút</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 phút</translation>
+    </message>
+    <message>
+        <source> second(s)</source>
+        <translation> giây</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>Đã tắt</translation>
+    </message>
+</context>
+<context>
+    <name>ServiceListModel</name>
+    <message>
+        <source>Service Name</source>
+        <translation>Tên dịch vụ</translation>
+    </message>
+    <message>
+        <source>Display Name</source>
+        <translation>Tên hiển thị</translation>
+    </message>
+    <message>
+        <source>Command Line</source>
+        <translation>Dòng lệnh</translation>
+    </message>
+    <message>
+        <source>The changes were reset by the system. Make the service trackable again.</source>
+        <translation>Các thay đổi đã bị hệ thống đặt lại. Hãy làm cho dịch vụ có thể theo dõi lại được.</translation>
+    </message>
+    <message>
+        <source>Please restart the service to apply the changes.</source>
+        <translation>Vui lòng khởi động lại dịch vụ để áp dụng các thay đổi.</translation>
+    </message>
+    <message>
+        <source>Please restart the computer to apply the changes.</source>
+        <translation>Vui lòng khởi động lại máy tính để áp dụng các thay đổi.</translation>
+    </message>
+</context>
+<context>
+    <name>ServicesWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Chỉnh sửa</translation>
+    </message>
+    <message>
+        <source>Make Trackable</source>
+        <translation>Làm cho có thể theo dõi</translation>
+    </message>
+    <message>
+        <source>Revert Changes</source>
+        <translation>Hoàn tác thay đổi</translation>
+    </message>
+    <message>
+        <source>Restart Service</source>
+        <translation>Khởi động lại dịch vụ</translation>
+    </message>
+    <message>
+        <source>Add Program</source>
+        <translation>Thêm chương trình</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>Tìm</translation>
+    </message>
+    <message>
+        <source>Run the service in its own process, so Fort can see it separately from the other services</source>
+        <translation>Chạy dịch vụ trong tiến trình riêng để Fort thấy nó tách biệt với các dịch vụ khác</translation>
+    </message>
+    <message>
+        <source>Restore the original configuration of the service</source>
+        <translation>Khôi phục cấu hình gốc của dịch vụ</translation>
+    </message>
+    <message>
+        <source>Restart the service to apply the changes</source>
+        <translation>Khởi động lại dịch vụ để áp dụng các thay đổi</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Làm mới</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Tìm kiếm</translation>
+    </message>
+    <message>
+        <source>Services</source>
+        <translation>Dịch vụ</translation>
+    </message>
+    <message>
+        <source>Restart the service &quot;%1&quot;?</source>
+        <translation>Khởi động lại dịch vụ &quot;%1&quot;?</translation>
+    </message>
+    <message>
+        <source>Restart the service &quot;%1&quot; to apply the changes?</source>
+        <translation>Khởi động lại dịch vụ &quot;%1&quot; để áp dụng các thay đổi?</translation>
+    </message>
+    <message>
+        <source>Please restart the computer to apply the changes.</source>
+        <translation>Vui lòng khởi động lại máy tính để áp dụng các thay đổi.</translation>
+    </message>
+    <message>
+        <source>Cannot restart the service &quot;%1&quot;.</source>
+        <translation>Không thể khởi động lại dịch vụ &quot;%1&quot;.</translation>
+    </message>
+</context>
+<context>
+    <name>SpeedLimitEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>Tên:</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>Ghi chú:</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>Đã bật</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>Tải xuống</translation>
+    </message>
+    <message>
+        <source>Upload</source>
+        <translation>Tải lên</translation>
+    </message>
+    <message>
+        <source>Speed:</source>
+        <translation>Tốc độ:</translation>
+    </message>
+    <message>
+        <source>Latency:</source>
+        <translation>Độ trễ:</translation>
+    </message>
+    <message>
+        <source>Optional delay of the packets</source>
+        <translation>Độ trễ tùy chọn của các gói tin</translation>
+    </message>
+    <message>
+        <source>Packet Loss:</source>
+        <translation>Mất gói tin:</translation>
+    </message>
+    <message>
+        <source>Optional share of the packets to drop (simulated)</source>
+        <translation>Tỷ lệ tùy chọn các gói tin bị loại bỏ (mô phỏng)</translation>
+    </message>
+    <message>
+        <source>Buffer Size:</source>
+        <translation>Kích thước bộ đệm:</translation>
+    </message>
+    <message>
+        <source>Size of the packets&apos; queue; the overflowing packets are dropped (0: unlimited)</source>
+        <translation>Kích thước hàng đợi gói tin; các gói tin tràn bị loại bỏ (0: không giới hạn)</translation>
+    </message>
+    <message>
+        <source>The Speed Limit is active only in this Time Period.</source>
+        <translation>Giới hạn tốc độ chỉ hoạt động trong Khoảng thời gian này.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Hủy</translation>
+    </message>
+    <message>
+        <source>Edit Speed Limit</source>
+        <translation>Chỉnh sửa giới hạn tốc độ</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Tùy chỉnh</translation>
+    </message>
+</context>
+<context>
+    <name>SpeedLimitListModel</name>
+    <message>
+        <source>Buffer overflow: %1
+Packet loss: %2</source>
+        <translation>Tràn bộ đệm: %1
+Mất gói tin: %2</translation>
+    </message>
+    <message>
+        <source>Speed Limit</source>
+        <translation>Giới hạn tốc độ</translation>
+    </message>
+    <message>
+        <source>Queue</source>
+        <translation>Hàng đợi</translation>
+    </message>
+    <message>
+        <source>Dropped</source>
+        <translation>Đã hủy</translation>
+    </message>
+    <message>
+        <source>Direction</source>
+        <translation>Hướng</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>Thời gian thay đổi</translation>
+    </message>
+</context>
+<context>
+    <name>SpeedLimitsController</name>
+    <message>
+        <source>Speed Limit Configuration Error</source>
+        <translation>Lỗi cấu hình giới hạn tốc độ</translation>
+    </message>
+    <message>
+        <source>Cannot edit Speed Limit</source>
+        <translation>Không thể chỉnh sửa giới hạn tốc độ</translation>
+    </message>
+    <message>
+        <source>Cannot delete Speed Limit</source>
+        <translation>Không thể xóa giới hạn tốc độ</translation>
+    </message>
+    <message>
+        <source>Cannot update Speed Limit&apos;s name</source>
+        <translation>Không thể cập nhật tên giới hạn tốc độ</translation>
+    </message>
+</context>
+<context>
+    <name>SpeedLimitsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Chỉnh sửa</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Thêm</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Gỡ bỏ</translation>
+    </message>
+    <message>
+        <source>Speed Limits</source>
+        <translation>Giới hạn tốc độ</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected speed limit?</source>
+        <translation>Bạn có chắc chắn muốn gỡ bỏ giới hạn tốc độ đã chọn không?</translation>
+    </message>
+</context>
+<context>
+    <name>StatisticsButton</name>
+    <message>
+        <source>Statistics</source>
+        <translation>Thống kê</translation>
+    </message>
+</context>
+<context>
+    <name>StatisticsPage</name>
+    <message>
+        <source>Collect Traffic Statistics</source>
+        <translation>Thu thập thống kê lưu lượng</translation>
+    </message>
+    <message>
+        <source>Collect Traffic, when Filter Disabled</source>
+        <translation>Thu thập lưu lượng khi bộ lọc bị tắt</translation>
+    </message>
+    <message>
+        <source>Keep counting the traffic while the filter is off</source>
+        <translation>Tiếp tục đếm lưu lượng khi bộ lọc tắt</translation>
+    </message>
+    <message>
+        <source>Count the packets which other drivers send again through the firewall</source>
+        <translation>Đếm các gói tin mà trình điều khiển khác gửi lại qua tường lửa</translation>
+    </message>
+    <message>
+        <source>Month starts on:</source>
+        <translation>Tháng bắt đầu vào:</translation>
+    </message>
+    <message>
+        <source>Keep data for &apos;Hourly&apos;:</source>
+        <translation>Giữ dữ liệu cho mục &apos;Hàng giờ&apos;:</translation>
+    </message>
+    <message>
+        <source> day(s)</source>
+        <translation> ngày</translation>
+    </message>
+    <message>
+        <source>Keep data for &apos;Daily&apos;:</source>
+        <translation>Giữ dữ liệu cho mục &apos;Hàng ngày&apos;:</translation>
+    </message>
+    <message>
+        <source>Keep data for &apos;Monthly&apos;:</source>
+        <translation>Giữ dữ liệu cho mục &apos;Hàng tháng&apos;:</translation>
+    </message>
+    <message>
+        <source> month(s)</source>
+        <translation> tháng</translation>
+    </message>
+    <message>
+        <source>Day&apos;s Quota:</source>
+        <translation>Hạn mức trong ngày:</translation>
+    </message>
+    <message>
+        <source>Month&apos;s Quota:</source>
+        <translation>Hạn mức trong tháng:</translation>
+    </message>
+    <message>
+        <source>Collect only the connections of alerted programs or marked by the Alert action</source>
+        <translation>Chỉ thu thập các kết nối của chương trình bị cảnh báo hoặc được đánh dấu bằng hành động Cảnh báo</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Tùy chỉnh</translation>
+    </message>
+    <message>
+        <source>Forever</source>
+        <translation>Vĩnh viễn</translation>
+    </message>
+    <message>
+        <source>3 months</source>
+        <translation>3 tháng</translation>
+    </message>
+    <message>
+        <source>6 months</source>
+        <translation>6 tháng</translation>
+    </message>
+    <message>
+        <source>1 year</source>
+        <translation>1 năm</translation>
+    </message>
+    <message>
+        <source>3 years</source>
+        <translation>3 năm</translation>
+    </message>
+    <message>
+        <source>5 years</source>
+        <translation>5 năm</translation>
+    </message>
+    <message>
+        <source>10 years</source>
+        <translation>10 năm</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>Đã tắt</translation>
+    </message>
+    <message>
+        <source>Traffic</source>
+        <translation>Lưu lượng</translation>
+    </message>
+    <message>
+        <source>Collect Traffic re-injected by other drivers</source>
+        <translation>Thu thập lưu lượng được tiêm lại bởi các trình điều khiển khác</translation>
+    </message>
+    <message>
+        <source>The Traffic is collected only in this Time Period.</source>
+        <translation>Lưu lượng chỉ được thu thập trong Khoảng thời gian này.</translation>
+    </message>
+    <message>
+        <source>Collect allowed connections</source>
+        <translation>Thu thập các kết nối được cho phép</translation>
+    </message>
+    <message>
+        <source>Collect blocked connections</source>
+        <translation>Thu thập các kết nối bị chặn</translation>
+    </message>
+    <message>
+        <source>Alerted only</source>
+        <translation>Chỉ cảnh báo</translation>
+    </message>
+    <message>
+        <source>Block Internet traffic when quota exceeds</source>
+        <translation>Chặn lưu lượng Internet khi vượt quá hạn mức</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>Kết nối</translation>
+    </message>
+    <message>
+        <source>Keep count for connections:</source>
+        <translation>Giữ số lượng cho kết nối:</translation>
+    </message>
+    <message>
+        <source>Clear connections on exit (reduce disk writes)</source>
+        <translation>Xóa kết nối khi thoát (giảm việc ghi đĩa)</translation>
+    </message>
+</context>
+<context>
+    <name>TaskInfo</name>
+    <message>
+        <source>ZeroWall Update Checker</source>
+        <translation>Trình kiểm tra cập nhật ZeroWall</translation>
+    </message>
+    <message>
+        <source>Zones Downloader</source>
+        <translation>Trình tải xuống vùng mạng</translation>
+    </message>
+    <message>
+        <source>Purge Obsolete Programs</source>
+        <translation>Dọn dẹp các chương trình cũ</translation>
+    </message>
+</context>
+<context>
+    <name>TaskListModel</name>
+    <message>
+        <source>Name</source>
+        <translation>Tên</translation>
+    </message>
+    <message>
+        <source>Last Run</source>
+        <translation>Lần chạy trước</translation>
+    </message>
+    <message>
+        <source>Last Success</source>
+        <translation>Thành công lần cuối</translation>
+    </message>
+    <message>
+        <source>Run On Startup</source>
+        <translation>Chạy khi khởi động</translation>
+    </message>
+    <message>
+        <source>Interval, minutes</source>
+        <translation>Khoảng thời gian, phút</translation>
+    </message>
+    <message>
+        <source>Maximum retries count</source>
+        <translation>Số lần thử lại tối đa</translation>
+    </message>
+</context>
+<context>
+    <name>TerminatingRuleSelector</name>
+    <message>
+        <source>Terminating Rule:</source>
+        <translation>Quy tắc kết thúc:</translation>
+    </message>
+    <message>
+        <source>Alert</source>
+        <translation>Cảnh báo</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>Tên:</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>Ghi chú:</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>Đã bật</translation>
+    </message>
+    <message>
+        <source>The disabled Time Period doesn&apos;t restrict its Groups and Speed Limits.</source>
+        <translation>Khoảng thời gian bị tắt sẽ không hạn chế các Nhóm và Giới hạn tốc độ của nó.</translation>
+    </message>
+    <message>
+        <source>Intervals:</source>
+        <translation>Khoảng thời gian:</translation>
+    </message>
+    <message>
+        <source>The Time Period is active in ANY of its intervals.</source>
+        <translation>Khoảng thời gian hoạt động trong BẤT KỲ khoảng nào của nó.</translation>
+    </message>
+    <message>
+        <source>Add Interval</source>
+        <translation>Thêm khoảng thời gian</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Hủy</translation>
+    </message>
+    <message>
+        <source>Edit Time Period</source>
+        <translation>Chỉnh sửa khoảng thời gian</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodIntervalEdit</name>
+    <message>
+        <source>From</source>
+        <translation>Từ</translation>
+    </message>
+    <message>
+        <source>To (the same time means the whole 24 hours)</source>
+        <translation>Đến (trùng thời gian nghĩa là toàn bộ 24 giờ)</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Gỡ bỏ</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodListModel</name>
+    <message>
+        <source>Time Period</source>
+        <translation>Khoảng thời gian</translation>
+    </message>
+    <message>
+        <source>Intervals</source>
+        <translation>Khoảng thời gian</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>Thời gian thay đổi</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodSelector</name>
+    <message>
+        <source>Time Period:</source>
+        <translation>Khoảng thời gian:</translation>
+    </message>
+    <message>
+        <source>No Period</source>
+        <translation>Không có khoảng thời gian</translation>
+    </message>
+    <message>
+        <source>Time Periods</source>
+        <translation>Khoảng thời gian</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodsController</name>
+    <message>
+        <source>Time Period Configuration Error</source>
+        <translation>Lỗi cấu hình khoảng thời gian</translation>
+    </message>
+    <message>
+        <source>Cannot edit Time Period</source>
+        <translation>Không thể chỉnh sửa khoảng thời gian</translation>
+    </message>
+    <message>
+        <source>Cannot delete Time Period</source>
+        <translation>Không thể xóa khoảng thời gian</translation>
+    </message>
+    <message>
+        <source>Cannot update Time Period&apos;s name</source>
+        <translation>Không thể cập nhật tên khoảng thời gian</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Chỉnh sửa</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Thêm</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Gỡ bỏ</translation>
+    </message>
+    <message>
+        <source>Time Periods</source>
+        <translation>Khoảng thời gian</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected time period?</source>
+        <translation>Bạn có chắc chắn muốn gỡ bỏ khoảng thời gian đã chọn không?</translation>
+    </message>
+</context>
+<context>
+    <name>TrafListModel</name>
+    <message>
+        <source>Date</source>
+        <translation>Ngày</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>Tải xuống</translation>
+    </message>
+    <message>
+        <source>Upload</source>
+        <translation>Tải lên</translation>
+    </message>
+    <message>
+        <source>Sum</source>
+        <translation>Tổng</translation>
+    </message>
+</context>
+<context>
+    <name>TrafficWindow</name>
+    <message>
+        <source>Refresh</source>
+        <translation>Làm mới</translation>
+    </message>
+    <message>
+        <source>Reset Total</source>
+        <translation>Đặt lại tổng số</translation>
+    </message>
+    <message>
+        <source>Clear All</source>
+        <translation>Xóa tất cả</translation>
+    </message>
+    <message>
+        <source>Units:</source>
+        <translation>Đơn vị:</translation>
+    </message>
+    <message>
+        <source>Adaptive</source>
+        <translation>Thích ứng</translation>
+    </message>
+    <message>
+        <source>Bytes</source>
+        <translation>Byte</translation>
+    </message>
+    <message>
+        <source>Hourly</source>
+        <translation>Hàng giờ</translation>
+    </message>
+    <message>
+        <source>Daily</source>
+        <translation>Hàng ngày</translation>
+    </message>
+    <message>
+        <source>Monthly</source>
+        <translation>Hàng tháng</translation>
+    </message>
+    <message>
+        <source>Total</source>
+        <translation>Tổng số</translation>
+    </message>
+    <message>
+        <source>Are you sure to reset total statistics?</source>
+        <translation>Bạn có chắc chắn muốn đặt lại tổng số thống kê không?</translation>
+    </message>
+    <message>
+        <source>Are you sure to clear all statistics?</source>
+        <translation>Bạn có chắc chắn muốn xóa tất cả thống kê không?</translation>
+    </message>
+    <message>
+        <source>Make Active When Window Opens</source>
+        <translation>Kích hoạt khi cửa sổ mở</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>Chỉnh sửa</translation>
+    </message>
+    <message>
+        <source>Add Program</source>
+        <translation>Thêm chương trình</translation>
+    </message>
+    <message>
+        <source>Remove Program</source>
+        <translation>Gỡ bỏ chương trình</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>Tìm</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Tìm kiếm</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove statistics for selected program?</source>
+        <translation>Bạn có chắc chắn muốn gỡ bỏ thống kê cho chương trình đã chọn không?</translation>
+    </message>
+    <message>
+        <source>Traffic</source>
+        <translation>Lưu lượng</translation>
+    </message>
+</context>
+<context>
+    <name>TranslationManager</name>
+    <message>
+        <source>System Language</source>
+        <translation>Ngôn ngữ hệ thống</translation>
+    </message>
+</context>
+<context>
+    <name>TrayIcon</name>
+    <message>
+        <source>Programs</source>
+        <translation>Chương trình</translation>
+    </message>
+    <message>
+        <source>Options</source>
+        <translation>Tùy chọn</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>Vùng</translation>
+    </message>
+    <message>
+        <source>Speed Limits</source>
+        <translation>Giới hạn tốc độ</translation>
+    </message>
+    <message>
+        <source>Time Periods</source>
+        <translation>Khoảng thời gian</translation>
+    </message>
+    <message>
+        <source>Activity</source>
+        <translation>Hoạt động</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>Trình mô phỏng bộ lọc</translation>
+    </message>
+    <message>
+        <source>Traffic Graph</source>
+        <translation>Biểu đồ lưu lượng</translation>
+    </message>
+    <message>
+        <source>Filter Enabled</source>
+        <translation>Đã bật bộ lọc</translation>
+    </message>
+    <message>
+        <source>Group Modifier</source>
+        <translation>Trình sửa đổi nhóm</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Thoát</translation>
+    </message>
+    <message>
+        <source>Statistics</source>
+        <translation>Thống kê</translation>
+    </message>
+    <message>
+        <source>Graphs</source>
+        <translation>Các biểu đồ</translation>
+    </message>
+    <message>
+        <source>New program(s) request network access</source>
+        <translation>Chương trình mới yêu cầu truy cập mạng</translation>
+    </message>
+    <message>
+        <source>Are you sure to switch the &quot;%1&quot;?</source>
+        <translation>Bạn có chắc chắn muốn chuyển đổi &quot;%1&quot; không?</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>Chế độ lọc</translation>
+    </message>
+    <message>
+        <source>Are you sure to select the &quot;%1&quot;?</source>
+        <translation>Bạn có chắc chắn muốn chọn &quot;%1&quot; không?</translation>
+    </message>
+    <message>
+        <source>ZeroWall</source>
+        <translation>Fort của tôi</translation>
+    </message>
+    <message>
+        <source>Rules</source>
+        <translation>Quy tắc</translation>
+    </message>
+    <message>
+        <source>Block Traffic</source>
+        <translation>Chặn lưu lượng</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>Nhóm</translation>
+    </message>
+    <message>
+        <source>Services</source>
+        <translation>Dịch vụ</translation>
+    </message>
+    <message>
+        <source>Snooze Alerts</source>
+        <translation>Tạm hoãn cảnh báo</translation>
+    </message>
+    <message>
+        <source>Rule Modifier</source>
+        <translation>Trình sửa đổi quy tắc</translation>
+    </message>
+    <message>
+        <source>Traffic</source>
+        <translation>Lưu lượng</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>Kết nối</translation>
+    </message>
+</context>
+<context>
+    <name>UpdatesWindow</name>
+    <message>
+        <source>New Version</source>
+        <translation>Phiên bản mới</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>Tải xuống</translation>
+    </message>
+    <message>
+        <source>Updates</source>
+        <translation>Cập nhật</translation>
+    </message>
+    <message>
+        <source>No Update</source>
+        <translation>Không có bản cập nhật</translation>
+    </message>
+    <message>
+        <source>Install</source>
+        <translation>Cài đặt</translation>
+    </message>
+    <message>
+        <source>Check for Updates</source>
+        <translation>Kiểm tra bản cập nhật</translation>
+    </message>
+    <message>
+        <source>Current Version</source>
+        <translation>Phiên bản hiện tại</translation>
+    </message>
+</context>
+<context>
+    <name>UsagesModel</name>
+    <message>
+        <source>IP Addresses</source>
+        <translation>Địa chỉ IP</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>Chương trình</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>Nhóm</translation>
+    </message>
+</context>
+<context>
+    <name>ValueRange</name>
+    <message>
+        <source>Error at line %1: %2 (%3)</source>
+        <translation>Lỗi tại dòng %1: %2 (%3)</translation>
+    </message>
+</context>
+<context>
+    <name>WeekDaysSelector</name>
+    <message>
+        <source>All</source>
+        <translation>Tất cả</translation>
+    </message>
+    <message>
+        <source>Week Days</source>
+        <translation>Ngày trong tuần</translation>
+    </message>
+    <message>
+        <source>No Days</source>
+        <translation>Không có ngày nào</translation>
+    </message>
+</context>
+<context>
+    <name>WindowManager</name>
+    <message>
+        <source>About</source>
+        <translation>Giới thiệu</translation>
+    </message>
+    <message>
+        <source>Restart Now?</source>
+        <translation>Khởi động lại ngay bây giờ?</translation>
+    </message>
+    <message>
+        <source>Restart Required</source>
+        <translation>Yêu cầu khởi động lại</translation>
+    </message>
+</context>
+<context>
+    <name>WindowMenuButton</name>
+    <message>
+        <source>Window Menu</source>
+        <translation>Menu cửa sổ</translation>
+    </message>
+    <message>
+        <source>Undock from ZeroWall</source>
+        <translation>Tách khỏi Fort của tôi</translation>
+    </message>
+    <message>
+        <source>Dock to ZeroWall</source>
+        <translation>Gắn vào Fort của tôi</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Trợ giúp</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Đóng</translation>
+    </message>
+</context>
+<context>
+    <name>ZoneEditDialog</name>
+    <message>
+        <source>General</source>
+        <translation>Chung</translation>
+    </message>
+    <message>
+        <source>Usages</source>
+        <translation>Nơi sử dụng</translation>
+    </message>
+    <message>
+        <source>Source:</source>
+        <translation>Nguồn:</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>Đã bật</translation>
+    </message>
+    <message>
+        <source>Custom URL</source>
+        <translation>URL tùy chỉnh</translation>
+    </message>
+    <message>
+        <source>Use own URL and Form Data instead of the Source&apos;s ones</source>
+        <translation>Dùng URL và dữ liệu biểu mẫu riêng thay cho của nguồn</translation>
+    </message>
+    <message>
+        <source>URL:</source>
+        <translation>URL:</translation>
+    </message>
+    <message>
+        <source>Form Data:</source>
+        <translation>Dữ liệu biểu mẫu:</translation>
+    </message>
+    <message>
+        <source>The data sent with the download request</source>
+        <translation>Dữ liệu được gửi cùng yêu cầu tải xuống</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Hủy</translation>
+    </message>
+    <message>
+        <source>Edit Zone</source>
+        <translation>Chỉnh sửa vùng</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>Tên:</translation>
+    </message>
+</context>
+<context>
+    <name>ZoneListModel</name>
+    <message>
+        <source>Zone</source>
+        <translation>Vùng</translation>
+    </message>
+    <message>
+        <source>Source</source>
+        <translation>Nguồn</translation>
+    </message>
+    <message>
+        <source>Last Success</source>
+        <translation>Thành công lần cuối</translation>
+    </message>
+    <message>
+        <source>Addresses</source>
+        <translation>Địa chỉ</translation>
+    </message>
+    <message>
+        <source>Last Download</source>
+        <translation>Tải xuống lần cuối</translation>
+    </message>
+    <message>
+        <source>Addresses from Inline Text</source>
+        <translation>Địa chỉ từ văn bản nội tuyến</translation>
+    </message>
+    <message>
+        <source>Addresses from Local File</source>
+        <translation>Địa chỉ từ tệp cục bộ</translation>
+    </message>
+    <message>
+        <source>Hosts from Inline Text</source>
+        <translation>Tên máy từ văn bản nội tuyến</translation>
+    </message>
+    <message>
+        <source>Hosts from Local File</source>
+        <translation>Tên máy từ tệp cục bộ</translation>
+    </message>
+    <message>
+        <source>Hosts with Subdomains from Local File</source>
+        <translation>Tên máy kèm tên miền con từ tệp cục bộ</translation>
+    </message>
+    <message>
+        <source>Hosts with Subdomains from Hosts File</source>
+        <translation>Tên máy kèm tên miền con từ tệp hosts</translation>
+    </message>
+    <message>
+        <source>WindowsSpyBlocker</source>
+        <translation>WindowsSpyBlocker</translation>
+    </message>
+    <message>
+        <source>FireHOL Level-1</source>
+        <translation>FireHOL Level-1</translation>
+    </message>
+    <message>
+        <source>TAS-IX Addresses</source>
+        <translation>Địa chỉ TAS-IX</translation>
+    </message>
+    <message>
+        <source>NetAPI Honeypot Attackers</source>
+        <translation>Kẻ tấn công honeypot NetAPI</translation>
+    </message>
+    <message>
+        <source>OISD Big</source>
+        <translation>OISD Big</translation>
+    </message>
+    <message>
+        <source>StevenBlack Hosts</source>
+        <translation>StevenBlack Hosts</translation>
+    </message>
+</context>
+<context>
+    <name>ZonesController</name>
+    <message>
+        <source>Cannot edit Zone</source>
+        <translation>Không thể chỉnh sửa vùng</translation>
+    </message>
+    <message>
+        <source>Cannot delete Zone</source>
+        <translation>Không thể xóa vùng</translation>
+    </message>
+    <message>
+        <source>Cannot update Zone&apos;s name</source>
+        <translation>Không thể cập nhật tên vùng</translation>
+    </message>
+    <message>
+        <source>Zone Configuration Error</source>
+        <translation>Lỗi cấu hình vùng</translation>
+    </message>
+</context>
+<context>
+    <name>ZonesSelector</name>
+    <message>
+        <source>Select Zones</source>
+        <translation>Chọn các vùng</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>Vùng</translation>
+    </message>
+</context>
+<context>
+    <name>ZonesWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Chỉnh sửa</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Thêm</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Gỡ bỏ</translation>
+    </message>
+    <message>
+        <source>Save As Text</source>
+        <translation>Lưu dưới dạng văn bản</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>Vùng</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected zone?</source>
+        <translation>Bạn có chắc chắn muốn gỡ bỏ vùng đã chọn không?</translation>
+    </message>
+    <message>
+        <source>Text files (*.txt);;All files (*.*)</source>
+        <translation>Tệp văn bản (*.txt);;Tất cả các tệp (*.*)</translation>
+    </message>
+    <message>
+        <source>Cannot save Zone addresses as text file</source>
+        <translation>Không thể lưu các địa chỉ vùng dưới dạng tệp văn bản</translation>
+    </message>
+    <message>
+        <source>Download the Zone?</source>
+        <translation>Tải xuống Vùng?</translation>
+    </message>
+    <message>
+        <source>Update Zones</source>
+        <translation>Cập nhật vùng</translation>
+    </message>
+</context>
+</TS>

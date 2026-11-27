@@ -1,0 +1,4933 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="ja_JP">
+<context>
+    <name>ActionRange</name>
+    <message>
+        <source>Allow</source>
+        <translation>許可</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>ブロック</translation>
+    </message>
+    <message>
+        <source>Ask</source>
+        <translation>確認</translation>
+    </message>
+    <message>
+        <source>Drop</source>
+        <translation>破棄</translation>
+    </message>
+</context>
+<context>
+    <name>ActivityTreeModel</name>
+    <message>
+        <source>Process %1</source>
+        <translation>プロセス %1</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>プログラム</translation>
+    </message>
+    <message>
+        <source>PID</source>
+        <translation>PID</translation>
+    </message>
+    <message>
+        <source>Parent</source>
+        <translation>親プロセス</translation>
+    </message>
+    <message>
+        <source>Protocol</source>
+        <translation>プロトコル</translation>
+    </message>
+    <message>
+        <source>Local Address</source>
+        <translation>ローカルアドレス</translation>
+    </message>
+    <message>
+        <source>Local Port</source>
+        <translation>ローカル ポート</translation>
+    </message>
+    <message>
+        <source>Remote Address</source>
+        <translation>リモートアドレス</translation>
+    </message>
+    <message>
+        <source>Remote Port</source>
+        <translation>リモート ポート</translation>
+    </message>
+    <message>
+        <source>Host Name</source>
+        <translation>ホスト名</translation>
+    </message>
+    <message>
+        <source>Direction</source>
+        <translation>方向</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>理由</translation>
+    </message>
+    <message>
+        <source>DL Speed</source>
+        <translation>ダウンロード速度</translation>
+    </message>
+    <message>
+        <source>UL Speed</source>
+        <translation>アップロード速度</translation>
+    </message>
+    <message>
+        <source>DL Total</source>
+        <translation>ダウンロード合計</translation>
+    </message>
+    <message>
+        <source>UL Total</source>
+        <translation>アップロード合計</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>接続</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>時間</translation>
+    </message>
+</context>
+<context>
+    <name>ActivityWindow</name>
+    <message>
+        <source>Search</source>
+        <translation>検索</translation>
+    </message>
+    <message>
+        <source>Copy as Filter</source>
+        <translation>フィルターとしてコピー</translation>
+    </message>
+    <message>
+        <source>Lookup IP</source>
+        <translation>IP 検索</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>フィルターシミュレーター</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>検索</translation>
+    </message>
+    <message>
+        <source>Activity</source>
+        <translation>アクティビティ</translation>
+    </message>
+    <message>
+        <source>Stretch last column</source>
+        <translation>最後の列を伸ばす</translation>
+    </message>
+</context>
+<context>
+    <name>AddressesPage</name>
+    <message>
+        <source>Add Local Networks</source>
+        <translation>ローカルネットワークの追加</translation>
+    </message>
+    <message>
+        <source># Examples:</source>
+        <translation># 例 :</translation>
+    </message>
+    <message>
+        <source>Local Area Network</source>
+        <translation>ローカルエリアネットワーク</translation>
+    </message>
+    <message>
+        <source>Internet</source>
+        <translation>インターネット</translation>
+    </message>
+    <message>
+        <source>Filter Local Addresses</source>
+        <translation>ローカルアドレスのフィルタリング</translation>
+    </message>
+    <message>
+        <source>Filter Local Loopback (127.0.0.0/8) and Broadcast (255.255.255.255) Addresses</source>
+        <translation>ローカルループバック（127.0.0.0/8）とブロードキャスト（255.255.255.255）アドレスをフィルタリング</translation>
+    </message>
+    <message>
+        <source>Filter Local Network</source>
+        <translation>ローカルネットワークのフィルタリング</translation>
+    </message>
+</context>
+<context>
+    <name>AppConnsWindow</name>
+    <message>
+        <source>Program Connections</source>
+        <translation>プログラムの接続</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove all connections of the program?</source>
+        <translation>プログラムのすべての接続を削除してもよろしいですか？</translation>
+    </message>
+</context>
+<context>
+    <name>AppInfoRow</name>
+    <message>
+        <source>Copy Path</source>
+        <translation>パスをコピー</translation>
+    </message>
+    <message>
+        <source>Open Folder</source>
+        <translation>フォルダーを開く</translation>
+    </message>
+</context>
+<context>
+    <name>AppLinks</name>
+    <message>
+        <source>Profile</source>
+        <translation>プロファイル</translation>
+    </message>
+    <message>
+        <source>Logs</source>
+        <translation>ログ</translation>
+    </message>
+    <message>
+        <source>Service Logs</source>
+        <translation>サービス ログ</translation>
+    </message>
+    <message>
+        <source>Releases</source>
+        <translation>リリース</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>ヘルプ</translation>
+    </message>
+</context>
+<context>
+    <name>AppListModel</name>
+    <message>
+        <source>Creation Time</source>
+        <translation>作成日時</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>名前</translation>
+    </message>
+    <message>
+        <source>Filters</source>
+        <translation>フィルター</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>グループ</translation>
+    </message>
+    <message>
+        <source>Group</source>
+        <translation>グループ</translation>
+    </message>
+    <message>
+        <source>Speed Limits</source>
+        <translation>速度制限</translation>
+    </message>
+    <message>
+        <source>File Path</source>
+        <translation>ファイルのパス</translation>
+    </message>
+    <message>
+        <source>Kill Process</source>
+        <translation>プロセスの強制終了</translation>
+    </message>
+    <message>
+        <source>Action</source>
+        <translation>操作</translation>
+    </message>
+    <message>
+        <source>Scheduled</source>
+        <translation>スケジュール</translation>
+    </message>
+    <message>
+        <source>Rule</source>
+        <translation>ルール</translation>
+    </message>
+    <message>
+        <source>Block Internet Traffic</source>
+        <translation>インターネットトラフィックをブロック</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>ゾーン</translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation>備考</translation>
+    </message>
+    <message>
+        <source>Allowed Zones:</source>
+        <translation>許可されたゾーン :</translation>
+    </message>
+    <message>
+        <source>Blocked Zones:</source>
+        <translation>ブロックされたゾーン :</translation>
+    </message>
+    <message>
+        <source>Time left: %1</source>
+        <translation>残り時間 : %1</translation>
+    </message>
+</context>
+<context>
+    <name>AppPendingConnSearchModel</name>
+    <message>
+        <source>No longer paused</source>
+        <translation>一時停止は解除されました</translation>
+    </message>
+    <message>
+        <source>Blocked in %1 s</source>
+        <translation>%1 秒後にブロック</translation>
+    </message>
+</context>
+<context>
+    <name>AppPendingConnsWindow</name>
+    <message>
+        <source>Paused Connections</source>
+        <translation>一時停止中の接続</translation>
+    </message>
+    <message>
+        <source>Allow the process till its exit or for the time by the menu</source>
+        <translation>プロセスの終了まで、またはメニューで指定した時間までプロセスを許可する</translation>
+    </message>
+    <message>
+        <source>Continue by the current rules: the still paused ones are blocked</source>
+        <translation>現在のルールで続行する : まだ一時停止中のものはブロックされます</translation>
+    </message>
+    <message>
+        <source>Allow once</source>
+        <translation>今回のみ許可</translation>
+    </message>
+    <message>
+        <source>Allow Process</source>
+        <translation>プロセスを許可</translation>
+    </message>
+    <message>
+        <source>Block once</source>
+        <translation>今回のみブロック</translation>
+    </message>
+    <message>
+        <source>Continue</source>
+        <translation>続行</translation>
+    </message>
+    <message>
+        <source>10 seconds</source>
+        <translation>10 秒</translation>
+    </message>
+    <message>
+        <source>30 seconds</source>
+        <translation>30 秒</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 分</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 分</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 分</translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation>30 分</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 時間</translation>
+    </message>
+    <message>
+        <source>3 hours</source>
+        <translation>3 時間</translation>
+    </message>
+    <message>
+        <source>6 hours</source>
+        <translation>6 時間</translation>
+    </message>
+</context>
+<context>
+    <name>AppStatModel</name>
+    <message>
+        <source>All</source>
+        <translation>すべて</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>プログラム</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>ダウンロード</translation>
+    </message>
+    <message>
+        <source>Upload</source>
+        <translation>アップロード</translation>
+    </message>
+</context>
+<context>
+    <name>BackupController</name>
+    <message>
+        <source>Export Backup</source>
+        <translation>バックアップのエクスポート</translation>
+    </message>
+    <message>
+        <source>Backup Exported Successfully</source>
+        <translation>バックアップのエクスポートに成功</translation>
+    </message>
+    <message>
+        <source>Cannot Export Backup</source>
+        <translation>バックアップをエクスポートできません</translation>
+    </message>
+    <message>
+        <source>Import Backup</source>
+        <translation>バックアップのインポート</translation>
+    </message>
+    <message>
+        <source>Backup Imported Successfully</source>
+        <translation>バックアップのインポートに成功</translation>
+    </message>
+    <message>
+        <source>Cannot Import Backup</source>
+        <translation>バックアップをインポートできません</translation>
+    </message>
+    <message>
+        <source>All Options and Programs will be replaced after successful import. Continue?
+
+Make sure that you have a fresh backup.</source>
+        <translation>インポートが成功すると、すべてのオプションとプログラムが置き換えられます。続行しますか?
+
+最新のバックアップがあることを確認してください。</translation>
+    </message>
+    <message>
+        <source>Only new Programs will be added after successful import. Continue?</source>
+        <translation>インポートが成功すると、新しいプログラムのみが追加されます。続行しますか?</translation>
+    </message>
+</context>
+<context>
+    <name>ConfBuffer</name>
+    <message>
+        <source>Too many application paths</source>
+        <translation>アプリケーションパスが多すぎます</translation>
+    </message>
+    <message>
+        <source>Too many IP addresses</source>
+        <translation>IPアドレスが多すぎます</translation>
+    </message>
+    <message>
+        <source>Length of Application&apos;s Path must be &lt; %1</source>
+        <translation>アプリケーションのパスの長さは %1 未満でなければなりません</translation>
+    </message>
+    <message>
+        <source>Too many values</source>
+        <translation>値が多すぎます</translation>
+    </message>
+</context>
+<context>
+    <name>ConfManager</name>
+    <message>
+        <source>Configuration Error</source>
+        <translation>設定エラー</translation>
+    </message>
+    <message>
+        <source>Please first install ZeroWall v%1 and save Options from it.</source>
+        <translation>まず ZeroWall v%1 をインストールし、そこからオプションを保存してください。</translation>
+    </message>
+    <message>
+        <source>Cannot load Settings</source>
+        <translation>設定を読み込めません</translation>
+    </message>
+</context>
+<context>
+    <name>ConnListModel</name>
+    <message>
+        <source>In</source>
+        <translation>受信</translation>
+    </message>
+    <message>
+        <source>Out</source>
+        <translation>送信</translation>
+    </message>
+    <message>
+        <source>Blocked</source>
+        <translation>ブロック</translation>
+    </message>
+    <message>
+        <source>Allowed</source>
+        <translation>許可</translation>
+    </message>
+    <message>
+        <source>Blocked Internet address</source>
+        <translation>ブロックされたインターネットアドレス</translation>
+    </message>
+    <message>
+        <source>Paused by &quot;Ask to Connect&quot;</source>
+        <translation>「接続を確認する」により一時停止</translation>
+    </message>
+    <message>
+        <source>Allowed once by &quot;Ask to Connect&quot;</source>
+        <translation>「接続を確認する」により今回のみ許可</translation>
+    </message>
+    <message>
+        <source>Blocked by &quot;Ask to Connect&quot;</source>
+        <translation>「接続を確認する」によりブロック</translation>
+    </message>
+    <message>
+        <source>Process allowed by &quot;Ask to Connect&quot;</source>
+        <translation>「接続を確認する」によりプロセスを許可</translation>
+    </message>
+    <message>
+        <source>DNS Forwarder</source>
+        <translation>DNS フォワーダー</translation>
+    </message>
+    <message>
+        <source>Inherited</source>
+        <translation>継承</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>プログラム</translation>
+    </message>
+    <message>
+        <source>Protocol</source>
+        <translation>プロトコル</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>時間</translation>
+    </message>
+    <message>
+        <source>Process ID</source>
+        <translation>プロセス ID</translation>
+    </message>
+    <message>
+        <source>Existing connection</source>
+        <translation>既存の接続</translation>
+    </message>
+    <message>
+        <source>Disabled Group</source>
+        <translation>無効なグループ</translation>
+    </message>
+    <message>
+        <source>Block Internet</source>
+        <translation>インターネットをブロック</translation>
+    </message>
+    <message>
+        <source>Direction</source>
+        <translation>方向</translation>
+    </message>
+    <message>
+        <source>Action</source>
+        <translation>操作</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>理由</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>フィルター モード</translation>
+    </message>
+    <message>
+        <source>Zone</source>
+        <translation>ゾーン</translation>
+    </message>
+    <message>
+        <source>Rule</source>
+        <translation>ルール</translation>
+    </message>
+    <message>
+        <source>Global Rule before App Rules</source>
+        <translation>アプリケーションルールの前のグローバルルール</translation>
+    </message>
+    <message>
+        <source>Global Rule after App Rules</source>
+        <translation>アプリケーションルールの後のグローバルルール</translation>
+    </message>
+    <message>
+        <source>&quot;Ask to Connect&quot; limit reached</source>
+        <translation>「接続を確認する」の制限に達しました</translation>
+    </message>
+    <message>
+        <source>Block Inbound</source>
+        <translation>受信をブロック</translation>
+    </message>
+    <message>
+        <source>Program&apos;s Network Filter</source>
+        <translation>プログラムのネットワークフィルター</translation>
+    </message>
+    <message>
+        <source>Block Outbound</source>
+        <translation>送信をブロック</translation>
+    </message>
+    <message>
+        <source>Allowed Internet address</source>
+        <translation>許可されたインターネットアドレス</translation>
+    </message>
+    <message>
+        <source>Block DNS port</source>
+        <translation>DNS ポートをブロック</translation>
+    </message>
+    <message>
+        <source>Block DNS over TLS port</source>
+        <translation>DNS over TLS ポートをブロック</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>不明</translation>
+    </message>
+    <message>
+        <source>Rule: %1</source>
+        <translation>ルール : %1</translation>
+    </message>
+    <message>
+        <source>Zone: %1</source>
+        <translation>ゾーン : %1</translation>
+    </message>
+    <message>
+        <source>Loopback</source>
+        <translation>ループバック</translation>
+    </message>
+    <message>
+        <source>Terminating Rule</source>
+        <translation>終了ルール</translation>
+    </message>
+    <message>
+        <source>Inherited from: %1</source>
+        <translation>継承元 : %1</translation>
+    </message>
+    <message>
+        <source>Dropped</source>
+        <translation>破棄済み</translation>
+    </message>
+    <message>
+        <source>Local Host Name</source>
+        <translation>ローカル ホスト名</translation>
+    </message>
+    <message>
+        <source>Local IP</source>
+        <translation>ローカル IP</translation>
+    </message>
+    <message>
+        <source>Local Port</source>
+        <translation>ローカル ポート</translation>
+    </message>
+    <message>
+        <source>Remote Host Name</source>
+        <translation>リモート ホスト名</translation>
+    </message>
+    <message>
+        <source>Remote IP</source>
+        <translation>リモート IP</translation>
+    </message>
+    <message>
+        <source>Remote Port</source>
+        <translation>リモート ポート</translation>
+    </message>
+</context>
+<context>
+    <name>ConnectionsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>編集</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>コピー</translation>
+    </message>
+    <message>
+        <source>Add Program</source>
+        <translation>プログラムの追加</translation>
+    </message>
+    <message>
+        <source>Allowed connections are collected</source>
+        <translation>許可された接続を収集しています</translation>
+    </message>
+    <message>
+        <source>Allowed connections are not collected</source>
+        <translation>許可された接続を収集していません</translation>
+    </message>
+    <message>
+        <source>Blocked connections are collected</source>
+        <translation>ブロックされた接続を収集しています</translation>
+    </message>
+    <message>
+        <source>Blocked connections are not collected</source>
+        <translation>ブロックされた接続を収集していません</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>フィルターを追加</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>フィルターシミュレーター</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>削除</translation>
+    </message>
+    <message>
+        <source>Clear All</source>
+        <translation>すべて消去</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>検索</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>検索</translation>
+    </message>
+    <message>
+        <source>List Options</source>
+        <translation>リストのオプション</translation>
+    </message>
+    <message>
+        <source>Auto scroll</source>
+        <translation>自動スクロール</translation>
+    </message>
+    <message>
+        <source>Only the connections of alerted programs or marked by the Alert action are collected</source>
+        <translation>警告されたプログラム、または警告アクションでマークされた接続のみを収集しています</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove connections till this row?</source>
+        <translation>この行までの接続を削除しますか?</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove all connections?</source>
+        <translation>すべての接続を削除しますか?</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the found connections?</source>
+        <translation>見つかった接続を削除しますか?</translation>
+    </message>
+    <message>
+        <source>Only the last connections are searched: older ones may be found after that.</source>
+        <translation>最新の接続のみが検索されます: 古い接続はその後に見つかる場合があります。</translation>
+    </message>
+    <message>
+        <source>Copy as Filter</source>
+        <translation>フィルターとしてコピー</translation>
+    </message>
+    <message>
+        <source>Stretch last column</source>
+        <translation>最後の列を伸ばす</translation>
+    </message>
+    <message>
+        <source>Lookup IP</source>
+        <translation>IP 検索</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>接続</translation>
+    </message>
+</context>
+<context>
+    <name>DateUtil</name>
+    <message>
+        <source>&gt;%1h</source>
+        <translation>&gt;%1 時間</translation>
+    </message>
+    <message>
+        <source>%1h</source>
+        <translation>%1 時間</translation>
+    </message>
+    <message>
+        <source>%1m</source>
+        <translation>%1 分</translation>
+    </message>
+    <message>
+        <source>%1s</source>
+        <translation>%1 秒</translation>
+    </message>
+    <message>
+        <source>%1d</source>
+        <translation>%1 日</translation>
+    </message>
+</context>
+<context>
+    <name>DbErrorManager</name>
+    <message>
+        <source>Profile&apos;s drive mounted</source>
+        <translation>プロファイルのドライブがマウントされました</translation>
+    </message>
+</context>
+<context>
+    <name>DnsPage</name>
+    <message>
+        <source>Without the Service, the DNS options don&apos;t work</source>
+        <translation>サービスがない場合、DNS オプションは機能しません</translation>
+    </message>
+    <message>
+        <source>DNS Forwarder</source>
+        <translation>DNS フォワーダー</translation>
+    </message>
+    <message>
+        <source>Filter DNS</source>
+        <translation>DNS をフィルター</translation>
+    </message>
+    <message>
+        <source>Resolve the host names by the upstream DNS servers, adding the addresses of the Hosts Zones used by the IP Addresses, Programs and Rules and of the host() filters before answering; the names of the Block Zones are not found (only with the Service). The programs resolving the names by DNS over HTTPS themselves, e.g. the browsers with Secure DNS, bypass the DNS Forwarder</source>
+        <translation>上位 DNS サーバーでホスト名を解決し、応答する前に IPアドレス、プログラム、ルールで使用されているホストゾーンと host() フィルターのアドレスを追加します。ブロックゾーンの名前は見つかりません (サービスがある場合のみ)。DNS over HTTPS で自ら名前を解決するプログラム (セキュア DNS を使用するブラウザーなど) は DNS フォワーダーを迂回します</translation>
+    </message>
+    <message>
+        <source>Ask each server for &quot;example.com&quot; and check that the system&apos;s DNS queries are sent to the DNS Forwarder (only with the Service)</source>
+        <translation>各サーバーに「example.com」を問い合わせ、システムの DNS クエリが DNS フォワーダーに送られていることを確認します (サービス使用時のみ)</translation>
+    </message>
+    <message>
+        <source>Block Zones:</source>
+        <translation>ブロックゾーン:</translation>
+    </message>
+    <message>
+        <source>The names of the enabled Hosts Zones are not found, even if a host() filter lists them</source>
+        <translation>有効なホストゾーンの名前は、host() フィルターに記載されていても見つかりません</translation>
+    </message>
+    <message>
+        <source>Block ports 53 and 853 for other programs</source>
+        <translation>他のプログラムのポート 53 と 853 をブロック</translation>
+    </message>
+    <message>
+        <source>Upstream DNS servers:</source>
+        <translation>上位 DNS サーバー:</translation>
+    </message>
+    <message>
+        <source>the rule of the Name Resolution Policy Table is overridden, e.g. by the Group Policy&apos;s rules, or the connections to the port 53 of the loopback are blocked, e.g. by a VPN&apos;s DNS leak protection</source>
+        <translation>名前解決ポリシーテーブルのルールが、グループポリシーのルールなどによって上書きされているか、ループバックのポート 53 への接続が VPN の DNS リーク保護などによってブロックされています</translation>
+    </message>
+    <message>
+        <source>The system&apos;s DNS queries aren&apos;t sent to the DNS Forwarder: %1</source>
+        <translation>システムの DNS クエリは DNS フォワーダーに送信されません: %1</translation>
+    </message>
+    <message>
+        <source>Adapters&apos; DNS servers</source>
+        <translation>アダプターの DNS サーバー</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>カスタム</translation>
+    </message>
+    <message>
+        <source>Block the connections of the programs other than ZeroWall&apos;s Service to the DNS servers&apos; port 53 and to the DNS over TLS and over QUIC servers&apos; port 853, while DNS is filtered: they can&apos;t resolve the names past the DNS Forwarder by these protocols. The programs using their own DNS resolver instead of the system&apos;s one can&apos;t resolve the names at all. Turn it on after checking that the names are resolved with DNS filtered: while the DNS Forwarder fails, e.g. its port is blocked by a VPN, no name is resolved. DNS over HTTPS goes to the port 443 of the web sites, which isn&apos;t blocked</source>
+        <translation>DNS のフィルター中、ZeroWall のサービス以外のプログラムから DNS サーバーのポート 53 および DNS over TLS と DNS over QUIC サーバーのポート 853 への接続をブロックします。これらのプログラムはこれらのプロトコルで DNS フォワーダーを迂回して名前を解決できません。システムのリゾルバーではなく独自の DNS リゾルバーを使うプログラムは、名前をまったく解決できません。DNS のフィルター中に名前が解決されることを確認してからオンにしてください。DNS フォワーダーが失敗している間 (VPN によってそのポートがブロックされている場合など)、名前は解決されません。DNS over HTTPS はウェブサイトのポート 443 を使用し、これはブロックされません</translation>
+    </message>
+    <message>
+        <source>Test</source>
+        <translation>テスト</translation>
+    </message>
+    <message>
+        <source>A server per line: addresses, e.g. &quot;1.1.1.1&quot;, or DNS over HTTPS URLs with the server&apos;s address, e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</source>
+        <translation>1 行に 1 サーバー: アドレス (例:「1.1.1.1」) またはサーバーのアドレス付きの DNS over HTTPS の URL (例:「https://dns.example/dns-query?ip=192.0.2.1」)</translation>
+    </message>
+    <message>
+        <source>System&apos;s DNS queries</source>
+        <translation>システムの DNS クエリ</translation>
+    </message>
+    <message>
+        <source>Sent to the DNS Forwarder</source>
+        <translation>DNS フォワーダーに送信</translation>
+    </message>
+    <message>
+        <source>Not sent to the DNS Forwarder</source>
+        <translation>DNS フォワーダーに未送信</translation>
+    </message>
+    <message>
+        <source>%1; the names aren&apos;t resolved while the ports 53 and 853 are blocked for other programs</source>
+        <translation>%1; 他のプログラムに対してポート 53 と 853 がブロックされている間、名前は解決されません</translation>
+    </message>
+    <message>
+        <source>the rule of the Name Resolution Policy Table can&apos;t be added</source>
+        <translation>名前解決ポリシーテーブルのルールを追加できません</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers mix plain and DNS over HTTPS ones</source>
+        <translation>DNS フォワーダーは開始されていません: 保存された上位 DNS サーバーに通常のサーバーと DNS over HTTPS のサーバーが混在しています</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers are invalid</source>
+        <translation>DNS フォワーダーは開始されていません: 保存された上位 DNS サーバーが無効です</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder isn&apos;t started: can&apos;t listen on the port 53: %1</source>
+        <translation>DNS フォワーダーは開始されていません: ポート 53 で待ち受けできません: %1</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder doesn&apos;t match the Hosts Zones&apos; names or matches the outdated ones: their database can&apos;t be opened or written: %1</source>
+        <translation>DNS フォワーダーはホストゾーンの名前と照合しないか、古い名前と照合しています: そのデータベースを開くことも書き込むこともできません: %1</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder doesn&apos;t block the names of the enabled Block Zones not updated yet: update them in the Zones window</source>
+        <translation>DNS フォワーダーは、まだ更新されていない有効なブロックゾーンの名前をブロックしません: ゾーン ウィンドウで更新してください</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder doesn&apos;t resolve the names: the names of the enabled Block Zones aren&apos;t loaded</source>
+        <translation>DNS フォワーダーは名前を解決しません: 有効なブロックゾーンの名前が読み込まれていません</translation>
+    </message>
+    <message>
+        <source>Error: %1</source>
+        <translation>エラー: %1</translation>
+    </message>
+    <message>
+        <source>Testing...</source>
+        <translation>テスト中...</translation>
+    </message>
+    <message>
+        <source>Timeout</source>
+        <translation>タイムアウト</translation>
+    </message>
+    <message>
+        <source>Loop: the server is the DNS Forwarder itself</source>
+        <translation>ループ: サーバーは DNS フォワーダー自身です</translation>
+    </message>
+    <message>
+        <source>Invalid server</source>
+        <translation>無効なサーバー</translation>
+    </message>
+    <message>
+        <source>%1 ms</source>
+        <translation>%1 ms</translation>
+    </message>
+    <message>
+        <source>Plain and DNS over HTTPS servers can&apos;t be mixed</source>
+        <translation>通常の DNS サーバーと DNS over HTTPS サーバーは混在できません</translation>
+    </message>
+</context>
+<context>
+    <name>FilterEditDialog</name>
+    <message>
+        <source>Action:</source>
+        <translation>操作 :</translation>
+    </message>
+    <message>
+        <source>The Rule&apos;s action is applied</source>
+        <translation>ルールのアクションが適用されます</translation>
+    </message>
+    <message>
+        <source>Block silently, without a response</source>
+        <translation>応答なしでサイレントにブロックする</translation>
+    </message>
+    <message>
+        <source>Direction:</source>
+        <translation>方向 :</translation>
+    </message>
+    <message>
+        <source>Any</source>
+        <translation>すべて</translation>
+    </message>
+    <message>
+        <source>Inbound</source>
+        <translation>受信</translation>
+    </message>
+    <message>
+        <source>Filter Configuration Error</source>
+        <translation>フィルター設定エラー</translation>
+    </message>
+    <message>
+        <source>By Rule</source>
+        <translation>ルールによる</translation>
+    </message>
+    <message>
+        <source>Ask to Connect: pause the connection till the user&apos;s decision</source>
+        <translation>接続を確認する : ユーザーの決定まで接続を一時停止します</translation>
+    </message>
+    <message>
+        <source>Outbound</source>
+        <translation>送信</translation>
+    </message>
+    <message>
+        <source>Protocol:</source>
+        <translation>プロトコル :</translation>
+    </message>
+    <message>
+        <source>Area:</source>
+        <translation>エリア :</translation>
+    </message>
+    <message>
+        <source>Localhost</source>
+        <translation>Localhost</translation>
+    </message>
+    <message>
+        <source>LAN</source>
+        <translation>LAN</translation>
+    </message>
+    <message>
+        <source>LAN: by the &quot;Local Area Network&quot; addresses in Options</source>
+        <translation>LAN : オプションの「ローカルエリアネットワーク」アドレスによる</translation>
+    </message>
+    <message>
+        <source>Internet</source>
+        <translation>インターネット</translation>
+    </message>
+    <message>
+        <source>Host:</source>
+        <translation>ホスト:</translation>
+    </message>
+    <message>
+        <source>The name only</source>
+        <translation>名前のみ</translation>
+    </message>
+    <message>
+        <source>Its subdomains</source>
+        <translation>そのサブドメイン</translation>
+    </message>
+    <message>
+        <source>The name and its subdomains</source>
+        <translation>名前とそのサブドメイン</translation>
+    </message>
+    <message>
+        <source>A mask in the name</source>
+        <translation>名前内のマスク</translation>
+    </message>
+    <message>
+        <source>Remote IP:</source>
+        <translation>リモート IP :</translation>
+    </message>
+    <message>
+        <source>Remote Port:</source>
+        <translation>リモートポート :</translation>
+    </message>
+    <message>
+        <source>Local IP:</source>
+        <translation>ローカル IP :</translation>
+    </message>
+    <message>
+        <source>Equal to the Remote IP</source>
+        <translation>リモート IP と同じ</translation>
+    </message>
+    <message>
+        <source>Local Port:</source>
+        <translation>ローカルポート :</translation>
+    </message>
+    <message>
+        <source>Equal to the Remote Port</source>
+        <translation>リモートポートと同じ</translation>
+    </message>
+    <message>
+        <source>ICMP Type:</source>
+        <translation>ICMP タイプ :</translation>
+    </message>
+    <message>
+        <source>ICMP Code:</source>
+        <translation>ICMP コード :</translation>
+    </message>
+    <message>
+        <source>Options:</source>
+        <translation>オプション :</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>ログ</translation>
+    </message>
+    <message>
+        <source>Collect the connection, even if the Rule doesn&apos;t</source>
+        <translation>ルールが収集しない場合でも接続を収集する</translation>
+    </message>
+    <message>
+        <source>No Log</source>
+        <translation>ログなし</translation>
+    </message>
+    <message>
+        <source>Don&apos;t collect the connection</source>
+        <translation>接続を収集しない</translation>
+    </message>
+    <message>
+        <source>Alert</source>
+        <translation>警告</translation>
+    </message>
+    <message>
+        <source>Collect the connection as alerted, also with &quot;Alerted only&quot;</source>
+        <translation>接続を警告として収集する (「警告のみ」の場合も)</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>テキスト</translation>
+    </message>
+    <message>
+        <source>Copy Text</source>
+        <translation>テキストをコピー</translation>
+    </message>
+    <message>
+        <source>Paste Text</source>
+        <translation>テキストを貼り付け</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>フィルターを追加</translation>
+    </message>
+    <message>
+        <source>Edit Filter</source>
+        <translation>フィルターの編集</translation>
+    </message>
+    <message>
+        <source>All, except these</source>
+        <translation>これら以外のすべて</translation>
+    </message>
+    <message>
+        <source>The text must be one line of filters</source>
+        <translation>テキストは 1 行のフィルターである必要があります</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>消去</translation>
+    </message>
+</context>
+<context>
+    <name>FilterSimController</name>
+    <message>
+        <source>Cannot simulate the connection</source>
+        <translation>接続をシミュレートできません</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>フィルターシミュレーター</translation>
+    </message>
+</context>
+<context>
+    <name>FilterSimWindow</name>
+    <message>
+        <source>Ask to Connect</source>
+        <translation>接続を確認する</translation>
+    </message>
+    <message>
+        <source>Ignored: other firewalls decide</source>
+        <translation>無視 : 他のファイアウォールが決定します</translation>
+    </message>
+    <message>
+        <source>Block Zone of the DNS Forwarder</source>
+        <translation>DNS フォワーダーのブロックゾーン</translation>
+    </message>
+    <message>
+        <source>The IP is of the names, which the DNS Forwarder matches the host name by now. The canonical names and the HTTPS records&apos; targets of its answer aren&apos;t known here.</source>
+        <translation>この IP は、DNS フォワーダーが現在ホスト名を照合する名前のアドレスとみなされます。その応答の正規名と HTTPS レコードのターゲットはここでは不明です。</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder doesn&apos;t resolve the host name.</source>
+        <translation>DNS フォワーダーはこのホスト名を解決しません。</translation>
+    </message>
+    <message>
+        <source>The system&apos;s DNS queries aren&apos;t sent to the DNS Forwarder: the driver doesn&apos;t get the names&apos; addresses.</source>
+        <translation>システムの DNS クエリは DNS フォワーダーに送信されません: ドライバーは名前のアドレスを取得しません。</translation>
+    </message>
+    <message>
+        <source>The driver&apos;s result may differ: it depends on the host names of the remote IP (the host() filters and the Hosts Zones). Enter the Host Name to simulate them.</source>
+        <translation>ドライバーの結果は異なる場合があります: リモート IP のホスト名 (host() フィルターとホストゾーン) に依存します。それらをシミュレートするにはホスト名を入力してください。</translation>
+    </message>
+    <message>
+        <source>Not found</source>
+        <translation>見つかりません</translation>
+    </message>
+    <message>
+        <source>Connection</source>
+        <translation>接続</translation>
+    </message>
+    <message>
+        <source>Program Path:</source>
+        <translation>プログラムのパス :</translation>
+    </message>
+    <message>
+        <source>Select File</source>
+        <translation>ファイルの選択</translation>
+    </message>
+    <message>
+        <source>Direction:</source>
+        <translation>方向 :</translation>
+    </message>
+    <message>
+        <source>Protocol:</source>
+        <translation>プロトコル :</translation>
+    </message>
+    <message>
+        <source>Remote IP:</source>
+        <translation>リモート IP :</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>ポート :</translation>
+    </message>
+    <message>
+        <source>Host Name:</source>
+        <translation>ホスト名 :</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>不明</translation>
+    </message>
+    <message>
+        <source>The name, which the program resolved to the remote IP: the IP is of the host() filters&apos; and the Hosts Zones&apos; names, which the DNS Forwarder matches the name by.</source>
+        <translation>プログラムがリモート IP に解決した名前です: この IP は、DNS フォワーダーがこの名前を照合する host() フィルターとホストゾーンの名前のアドレスとみなされます。</translation>
+    </message>
+    <message>
+        <source>Local IP:</source>
+        <translation>ローカル IP :</translation>
+    </message>
+    <message>
+        <source>Any</source>
+        <translation>すべて</translation>
+    </message>
+    <message>
+        <source>Loopback</source>
+        <translation>ループバック</translation>
+    </message>
+    <message>
+        <source>The connection to an address of this computer. The addresses 127.0.0.0/8 and ::1 are always loopback.</source>
+        <translation>このコンピューターのアドレスへの接続。アドレス 127.0.0.0/8 と ::1 は常にループバックです。</translation>
+    </message>
+    <message>
+        <source>DNS Forwarder</source>
+        <translation>DNS フォワーダー</translation>
+    </message>
+    <message>
+        <source>The connection of ZeroWall&apos;s Service, allowed while DNS is filtered. Without the Service it&apos;s filtered as the other programs&apos; ones.</source>
+        <translation>ZeroWall のサービスの接続で、DNS のフィルター中は許可されます。サービスがない場合、他のプログラムの接続と同様にフィルターされます。</translation>
+    </message>
+    <message>
+        <source>Network Profile:</source>
+        <translation>ネットワークプロファイル :</translation>
+    </message>
+    <message>
+        <source>Simulate</source>
+        <translation>シミュレート</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>結果</translation>
+    </message>
+    <message>
+        <source>Action:</source>
+        <translation>操作 :</translation>
+    </message>
+    <message>
+        <source>Reason:</source>
+        <translation>理由 :</translation>
+    </message>
+    <message>
+        <source>Rule:</source>
+        <translation>ルール :</translation>
+    </message>
+    <message>
+        <source>Zone:</source>
+        <translation>ゾーン :</translation>
+    </message>
+    <message>
+        <source>Program:</source>
+        <translation>プログラム :</translation>
+    </message>
+    <message>
+        <source>The program is checked by its path: the settings propagated from a parent process aren&apos;t taken into account.</source>
+        <translation>プログラムはそのパスで確認されます。親プロセスから継承された設定は考慮されません。</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>フィルターシミュレーター</translation>
+    </message>
+    <message>
+        <source>Inbound</source>
+        <translation>受信</translation>
+    </message>
+    <message>
+        <source>Outbound</source>
+        <translation>送信</translation>
+    </message>
+    <message>
+        <source>Programs (*.exe);;All files (*.*)</source>
+        <translation>プログラム (*.exe);;すべてのファイル (*.*)</translation>
+    </message>
+    <message>
+        <source>Invalid remote IP address</source>
+        <translation>無効なリモート IP アドレス</translation>
+    </message>
+    <message>
+        <source>Invalid host name</source>
+        <translation>無効なホスト名</translation>
+    </message>
+    <message>
+        <source>Invalid local IP address</source>
+        <translation>無効なローカル IP アドレス</translation>
+    </message>
+</context>
+<context>
+    <name>FirewallConf</name>
+    <message>
+        <source>Block All Traffic (incl. Localhost)</source>
+        <translation>すべてのトラフィックをブロック (Localhost を含む)</translation>
+    </message>
+    <message>
+        <source>Auto-Learn</source>
+        <translation>自動学習</translation>
+    </message>
+    <message>
+        <source>Block, if not allowed</source>
+        <translation>許可されていない場合はブロックする</translation>
+    </message>
+    <message>
+        <source>Allow, if not blocked</source>
+        <translation>ブロックされていない場合は許可する</translation>
+    </message>
+    <message>
+        <source>Ignore, if not blocked or allowed</source>
+        <translation>ブロックまたは許可されていない場合は無視する</translation>
+    </message>
+    <message>
+        <source>Internet Addresses</source>
+        <translation>インターネットアドレス</translation>
+    </message>
+    <message>
+        <source>Local Network Addresses</source>
+        <translation>ローカルネットワークアドレス</translation>
+    </message>
+    <message>
+        <source>Allow Addresses</source>
+        <translation>許可アドレス</translation>
+    </message>
+    <message>
+        <source>Block Addresses</source>
+        <translation>ブロックアドレス</translation>
+    </message>
+    <message>
+        <source>Ask to Connect</source>
+        <translation>接続を確認する</translation>
+    </message>
+    <message>
+        <source>Block Internet Traffic</source>
+        <translation>インターネットトラフィックをブロック</translation>
+    </message>
+    <message>
+        <source>No Block</source>
+        <translation>ブロックしない</translation>
+    </message>
+    <message>
+        <source>Block Internet and LAN Traffic</source>
+        <translation>インターネットとLANトラフィックをブロックする</translation>
+    </message>
+    <message>
+        <source>Block LAN Traffic</source>
+        <translation>LANトラフィックをブロックする</translation>
+    </message>
+</context>
+<context>
+    <name>FontSelector</name>
+    <message>
+        <source>Select Font</source>
+        <translation>フォントの選択</translation>
+    </message>
+</context>
+<context>
+    <name>FortManager</name>
+    <message>
+        <source>Application is already running!</source>
+        <translation>アプリケーションはすでに実行されています!</translation>
+    </message>
+    <message>
+        <source>The Driver isn&apos;t started: Memory Integrity (HVCI) is enabled!</source>
+        <translation>ドライバーが起動していません: メモリ整合性 (HVCI) が有効です!</translation>
+    </message>
+    <message>
+        <source>Turn off the Memory Integrity in Windows Security: Device Security &gt; Core Isolation, then restart the computer.</source>
+        <translation>Windows セキュリティでメモリ整合性をオフにしてください: デバイス セキュリティ &gt; コア分離。その後、コンピューターを再起動してください。</translation>
+    </message>
+    <message>
+        <source>Install the Windows Service now?</source>
+        <translation>今すぐ Windows サービスをインストールしますか?</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to quit the program?</source>
+        <translation>本当にプログラムを終了しますか?</translation>
+    </message>
+    <message>
+        <source>Remove the Windows Service and the Driver before quitting?</source>
+        <translation>終了する前に、Windows サービスとドライバーを削除しますか?</translation>
+    </message>
+    <message>
+        <source>Quota Alert</source>
+        <translation>制限警告</translation>
+    </message>
+    <message>
+        <source>New version v%1 available!</source>
+        <translation>新しいバージョン v%1 が利用可能です!</translation>
+    </message>
+    <message>
+        <source>Zone Addresses Updated: %1.</source>
+        <translation>更新されたゾーン アドレス : %1。</translation>
+    </message>
+    <message>
+        <source>Run ZeroWall as Administrator or install its Windows Service to access the Driver!</source>
+        <translation>ドライバーにアクセスするには、ZeroWall を管理者として実行するか、Windows サービスをインストールしてください!</translation>
+    </message>
+</context>
+<context>
+    <name>FortSettings</name>
+    <message>
+        <source>Window closed</source>
+        <translation>ウィンドウを閉じる</translation>
+    </message>
+    <message>
+        <source>Session lockout</source>
+        <translation>セッションの強制終了</translation>
+    </message>
+    <message>
+        <source>Program exit</source>
+        <translation>プログラムの終了</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 分</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 分</translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation>30 分</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 時間</translation>
+    </message>
+</context>
+<context>
+    <name>GraphEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>名前 :</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>デフォルト</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>適用</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>Edit Graph</source>
+        <translation>グラフの編集</translation>
+    </message>
+</context>
+<context>
+    <name>GraphListModel</name>
+    <message>
+        <source>Graph</source>
+        <translation>グラフ</translation>
+    </message>
+    <message>
+        <source>Graph type</source>
+        <translation>グラフの種類</translation>
+    </message>
+</context>
+<context>
+    <name>GraphOptionsArea</name>
+    <message>
+        <source>Window</source>
+        <translation>ウィンドウ</translation>
+    </message>
+    <message>
+        <source>Window Geometry</source>
+        <translation>ウィンドウの形状</translation>
+    </message>
+    <message>
+        <source>Taskbar</source>
+        <translation>タスクバー</translation>
+    </message>
+    <message>
+        <source>Graph</source>
+        <translation>グラフ</translation>
+    </message>
+    <message>
+        <source>Speed</source>
+        <translation>速度</translation>
+    </message>
+    <message>
+        <source>Colors (Light | Dark)</source>
+        <translation>色 (明 | 暗)</translation>
+    </message>
+    <message>
+        <source>Hide on close</source>
+        <translation>閉じるで非表示</translation>
+    </message>
+    <message>
+        <source>Always on top</source>
+        <translation>常に手前に表示</translation>
+    </message>
+    <message>
+        <source>Frameless</source>
+        <translation>フレームなし</translation>
+    </message>
+    <message>
+        <source>Click through</source>
+        <translation>クリックスルー</translation>
+    </message>
+    <message>
+        <source>Hide on hover</source>
+        <translation>ホバー時に非表示</translation>
+    </message>
+    <message>
+        <source>Opacity:</source>
+        <translation>不透明度 :</translation>
+    </message>
+    <message>
+        <source>Hover opacity:</source>
+        <translation>ホバー時の不透明度 :</translation>
+    </message>
+    <message>
+        <source>Border width:</source>
+        <translation>枠線の幅 :</translation>
+    </message>
+    <message>
+        <source>Maximized</source>
+        <translation>最大化</translation>
+    </message>
+    <message>
+        <source>X:</source>
+        <translation>X :</translation>
+    </message>
+    <message>
+        <source>Y:</source>
+        <translation>Y :</translation>
+    </message>
+    <message>
+        <source>Width:</source>
+        <translation>幅 :</translation>
+    </message>
+    <message>
+        <source>Height:</source>
+        <translation>高さ :</translation>
+    </message>
+    <message>
+        <source>Show in taskbar</source>
+        <translation>タスクバーに表示</translation>
+    </message>
+    <message>
+        <source>Show graph</source>
+        <translation>グラフを表示</translation>
+    </message>
+    <message>
+        <source>Graph type:</source>
+        <translation>グラフの種類 :</translation>
+    </message>
+    <message>
+        <source>Show:</source>
+        <translation>表示 :</translation>
+    </message>
+    <message>
+        <source>Total</source>
+        <translation>合計</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>ダウンロード</translation>
+    </message>
+    <message>
+        <source>Upload</source>
+        <translation>アップロード</translation>
+    </message>
+    <message>
+        <source>Bar width:</source>
+        <translation>バー幅 :</translation>
+    </message>
+    <message>
+        <source>History length:</source>
+        <translation>履歴の長さ :</translation>
+    </message>
+    <message>
+        <source>How many seconds of the traffic the graph shows</source>
+        <translation>グラフに表示するトラフィックの秒数</translation>
+    </message>
+    <message>
+        <source>Fixed speed:</source>
+        <translation>固定速度 :</translation>
+    </message>
+    <message>
+        <source>The constant top of the speed scale instead of the automatic one</source>
+        <translation>自動の代わりに固定された速度目盛りの上限</translation>
+    </message>
+    <message>
+        <source>Animation</source>
+        <translation>アニメーション</translation>
+    </message>
+    <message>
+        <source>Axis lines:</source>
+        <translation>軸線 :</translation>
+    </message>
+    <message>
+        <source>Axis ticks</source>
+        <translation>軸目盛り</translation>
+    </message>
+    <message>
+        <source>Grid lines</source>
+        <translation>グリッド線</translation>
+    </message>
+    <message>
+        <source>Y axis scale labels</source>
+        <translation>Y 軸の目盛りラベル</translation>
+    </message>
+    <message>
+        <source>Tick label font:</source>
+        <translation>ティックラベルのフォント :</translation>
+    </message>
+    <message>
+        <source>Show speed</source>
+        <translation>速度を表示</translation>
+    </message>
+    <message>
+        <source>Speed label font:</source>
+        <translation>速度ラベルのフォント :</translation>
+    </message>
+    <message>
+        <source>Position:</source>
+        <translation>位置 :</translation>
+    </message>
+    <message>
+        <source>Inside the graph</source>
+        <translation>グラフの内側</translation>
+    </message>
+    <message>
+        <source>Units:</source>
+        <translation>単位 :</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>カスタム</translation>
+    </message>
+    <message>
+        <source>Auto-scale</source>
+        <translation>自動スケール</translation>
+    </message>
+    <message>
+        <source>Background:</source>
+        <translation>背景 :</translation>
+    </message>
+    <message>
+        <source>Border:</source>
+        <translation>境界線 :</translation>
+    </message>
+    <message>
+        <source>Download:</source>
+        <translation>ダウンロード :</translation>
+    </message>
+    <message>
+        <source>Upload:</source>
+        <translation>アップロード :</translation>
+    </message>
+    <message>
+        <source>Total:</source>
+        <translation>合計 :</translation>
+    </message>
+    <message>
+        <source>Axis:</source>
+        <translation>軸 :</translation>
+    </message>
+    <message>
+        <source>Tick label:</source>
+        <translation>ティックラベル :</translation>
+    </message>
+    <message>
+        <source>Speed label:</source>
+        <translation>速度ラベル :</translation>
+    </message>
+    <message>
+        <source>Grid:</source>
+        <translation>グリッド :</translation>
+    </message>
+</context>
+<context>
+    <name>GraphTypes</name>
+    <message>
+        <source>Traffic Graph</source>
+        <translation>トラフィック グラフ</translation>
+    </message>
+    <message>
+        <source>Column</source>
+        <translation>縦棒</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>折れ線</translation>
+    </message>
+    <message>
+        <source>Top</source>
+        <translation>上</translation>
+    </message>
+    <message>
+        <source>Bottom</source>
+        <translation>下</translation>
+    </message>
+    <message>
+        <source>Left</source>
+        <translation>左</translation>
+    </message>
+    <message>
+        <source>Right</source>
+        <translation>右</translation>
+    </message>
+</context>
+<context>
+    <name>GraphsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>編集</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>追加</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>削除</translation>
+    </message>
+    <message>
+        <source>Graphs</source>
+        <translation>グラフ一覧</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected graph?</source>
+        <translation>選択したグラフを削除してもよろしいですか？</translation>
+    </message>
+</context>
+<context>
+    <name>GroupEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>名前 :</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>備考 :</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>有効</translation>
+    </message>
+    <message>
+        <source>Exclusive</source>
+        <translation>排他的</translation>
+    </message>
+    <message>
+        <source>A program is enabled only if ANY of its exclusive groups is enabled, or, without exclusive groups, ANY of its groups is enabled.</source>
+        <translation>プログラムは、排他的グループのいずれかが有効な場合にのみ有効になります。排他的グループがない場合は、いずれかのグループが有効であれば有効になります。</translation>
+    </message>
+    <message>
+        <source>Rule:</source>
+        <translation>ルール :</translation>
+    </message>
+    <message>
+        <source>The Rule is applied to the Group&apos;s programs before their own Rule, while the Group is active.</source>
+        <translation>グループがアクティブな間、グループのプログラムに対して独自のルールより先にこのルールが適用されます。</translation>
+    </message>
+    <message>
+        <source>The Group is active only in this Time Period.</source>
+        <translation>グループはこの時間帯でのみアクティブになります。</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>Edit Group</source>
+        <translation>グループの編集</translation>
+    </message>
+</context>
+<context>
+    <name>GroupListModel</name>
+    <message>
+        <source>Group</source>
+        <translation>グループ</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>時間の変更</translation>
+    </message>
+</context>
+<context>
+    <name>GroupsController</name>
+    <message>
+        <source>Group Configuration Error</source>
+        <translation>グループの設定エラー</translation>
+    </message>
+    <message>
+        <source>Cannot edit Group</source>
+        <translation>グループを編集できません</translation>
+    </message>
+    <message>
+        <source>Cannot delete Group</source>
+        <translation>グループを削除できません</translation>
+    </message>
+    <message>
+        <source>Cannot update Group&apos;s name</source>
+        <translation>グループの名前を更新できません</translation>
+    </message>
+</context>
+<context>
+    <name>GroupsSelector</name>
+    <message>
+        <source>Select Groups.
+A program is enabled only if ANY of its exclusive groups is enabled, or, without exclusive groups, ANY of its groups is enabled.</source>
+        <translation>グループを選択してください。
+プログラムは、排他的グループのいずれかが有効な場合にのみ有効になります。排他的グループがない場合は、いずれかのグループが有効であれば有効になります。</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>グループ</translation>
+    </message>
+    <message>
+        <source>(exclusive)</source>
+        <translation>(排他的)</translation>
+    </message>
+</context>
+<context>
+    <name>GroupsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>編集</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>追加</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>削除</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>グループ</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected group?</source>
+        <translation>選択したグループを削除してもよろしいですか?</translation>
+    </message>
+</context>
+<context>
+    <name>HostRange</name>
+    <message>
+        <source>Bad host name</source>
+        <translation>不正なホスト名</translation>
+    </message>
+    <message>
+        <source>Too many host name masks</source>
+        <translation>ホスト名のマスクが多すぎます</translation>
+    </message>
+</context>
+<context>
+    <name>HostZonesSelector</name>
+    <message>
+        <source>Select Hosts Zones</source>
+        <translation>ホストゾーンの選択</translation>
+    </message>
+</context>
+<context>
+    <name>IcmpSelector</name>
+    <message>
+        <source>Echo Reply</source>
+        <translation>エコー応答</translation>
+    </message>
+    <message>
+        <source>Destination Unreachable</source>
+        <translation>宛先に到達できません</translation>
+    </message>
+    <message>
+        <source>Network Unreachable</source>
+        <translation>ネットワークに到達できません</translation>
+    </message>
+    <message>
+        <source>Host Unreachable</source>
+        <translation>ホストに到達できません</translation>
+    </message>
+    <message>
+        <source>Protocol Unreachable</source>
+        <translation>プロトコルに到達できません</translation>
+    </message>
+    <message>
+        <source>Port Unreachable</source>
+        <translation>ポートに到達できません</translation>
+    </message>
+    <message>
+        <source>Fragmentation Needed</source>
+        <translation>フラグメント化が必要です</translation>
+    </message>
+    <message>
+        <source>Source Route Failed</source>
+        <translation>ソースルートの失敗</translation>
+    </message>
+    <message>
+        <source>Administratively Prohibited</source>
+        <translation>管理上禁止されています</translation>
+    </message>
+    <message>
+        <source>Redirect</source>
+        <translation>リダイレクト</translation>
+    </message>
+    <message>
+        <source>Redirect for Network</source>
+        <translation>ネットワーク向けリダイレクト</translation>
+    </message>
+    <message>
+        <source>Redirect for Host</source>
+        <translation>ホスト向けリダイレクト</translation>
+    </message>
+    <message>
+        <source>Echo Request</source>
+        <translation>エコー要求</translation>
+    </message>
+    <message>
+        <source>Router Advertisement</source>
+        <translation>ルーターアドバタイズ</translation>
+    </message>
+    <message>
+        <source>Router Solicitation</source>
+        <translation>ルーター要請</translation>
+    </message>
+    <message>
+        <source>Time Exceeded</source>
+        <translation>時間超過</translation>
+    </message>
+    <message>
+        <source>TTL Exceeded in Transit</source>
+        <translation>転送中の TTL 超過</translation>
+    </message>
+    <message>
+        <source>Fragment Reassembly Time Exceeded</source>
+        <translation>フラグメント再構築の時間超過</translation>
+    </message>
+    <message>
+        <source>Parameter Problem</source>
+        <translation>パラメーターの問題</translation>
+    </message>
+    <message>
+        <source>Pointer Indicates the Error</source>
+        <translation>ポインターがエラーを示しています</translation>
+    </message>
+    <message>
+        <source>Missing a Required Option</source>
+        <translation>必須オプションがありません</translation>
+    </message>
+    <message>
+        <source>Bad Length</source>
+        <translation>長さが不正です</translation>
+    </message>
+    <message>
+        <source>Timestamp Request</source>
+        <translation>タイムスタンプ要求</translation>
+    </message>
+    <message>
+        <source>Timestamp Reply</source>
+        <translation>タイムスタンプ応答</translation>
+    </message>
+    <message>
+        <source>No Route</source>
+        <translation>経路なし</translation>
+    </message>
+    <message>
+        <source>Address Unreachable</source>
+        <translation>アドレスに到達できません</translation>
+    </message>
+    <message>
+        <source>Packet Too Big</source>
+        <translation>パケットが大きすぎます</translation>
+    </message>
+    <message>
+        <source>Hop Limit Exceeded in Transit</source>
+        <translation>転送中のホップ制限超過</translation>
+    </message>
+    <message>
+        <source>Erroneous Header Field</source>
+        <translation>ヘッダーフィールドが不正です</translation>
+    </message>
+    <message>
+        <source>Unrecognized Next Header</source>
+        <translation>認識できない次のヘッダー</translation>
+    </message>
+    <message>
+        <source>Unrecognized IPv6 Option</source>
+        <translation>認識できない IPv6 オプション</translation>
+    </message>
+    <message>
+        <source>Multicast Listener Query</source>
+        <translation>マルチキャストリスナークエリ</translation>
+    </message>
+    <message>
+        <source>Multicast Listener Report</source>
+        <translation>マルチキャストリスナーレポート</translation>
+    </message>
+    <message>
+        <source>Multicast Listener Done</source>
+        <translation>マルチキャストリスナー終了</translation>
+    </message>
+    <message>
+        <source>Neighbor Solicitation</source>
+        <translation>近隣要請</translation>
+    </message>
+    <message>
+        <source>Neighbor Advertisement</source>
+        <translation>近隣アドバタイズ</translation>
+    </message>
+    <message>
+        <source>Multicast Listener Report v2</source>
+        <translation>マルチキャストリスナーレポート v2</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>カスタム</translation>
+    </message>
+</context>
+<context>
+    <name>IfacePage</name>
+    <message>
+        <source>Global</source>
+        <translation>全般</translation>
+    </message>
+    <message>
+        <source>Hot Keys</source>
+        <translation>ホットキー</translation>
+    </message>
+    <message>
+        <source>ZeroWall</source>
+        <translation>ZeroWall</translation>
+    </message>
+    <message>
+        <source>Tray</source>
+        <translation>トレイ</translation>
+    </message>
+    <message>
+        <source>Action Confirmations</source>
+        <translation>操作の確認</translation>
+    </message>
+    <message>
+        <source>Use System Regional Settings</source>
+        <translation>システムの地域設定を使用する</translation>
+    </message>
+    <message>
+        <source>Language:</source>
+        <translation>言語 :</translation>
+    </message>
+    <message>
+        <source>Theme:</source>
+        <translation>テーマ :</translation>
+    </message>
+    <message>
+        <source>Style Sheet:</source>
+        <translation>スタイルシート :</translation>
+    </message>
+    <message>
+        <source>Select File</source>
+        <translation>ファイルの選択</translation>
+    </message>
+    <message>
+        <source>Font:</source>
+        <translation>フォント :</translation>
+    </message>
+    <message>
+        <source>Icon Size in Lists:</source>
+        <translation>リスト内のアイコンサイズ :</translation>
+    </message>
+    <message>
+        <source>Hide the windows from screenshots and screen recordings</source>
+        <translation>ウィンドウをスクリーンショットや画面録画から隠す</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>有効</translation>
+    </message>
+    <message>
+        <source>Hot Key:</source>
+        <translation>ホットキー :</translation>
+    </message>
+    <message>
+        <source>Shortcut:</source>
+        <translation>ショートカット :</translation>
+    </message>
+    <message>
+        <source>Show Splash screen on startup</source>
+        <translation>起動時にスプラッシュ画面を表示する</translation>
+    </message>
+    <message>
+        <source>Auto-focus Alert Window</source>
+        <translation>警告ウィンドウを自動でフォーカス</translation>
+    </message>
+    <message>
+        <source>Clear the alert marks, when the Programs window is closed</source>
+        <translation>プログラム ウィンドウを閉じたときに警告マークを消去</translation>
+    </message>
+    <message>
+        <source>Like turning off Auto-Show Alert Window for New Programs, but quick to switch back</source>
+        <translation>新しいプログラムで警告ウィンドウを自動表示しない設定に似ていますが、すぐに戻せます</translation>
+    </message>
+    <message>
+        <source>Show Icon</source>
+        <translation>アイコンを表示</translation>
+    </message>
+    <message>
+        <source>Animate Alert Icon</source>
+        <translation>アニメーション警告アイコン</translation>
+    </message>
+    <message>
+        <source>Maximum count of Groups in menu:</source>
+        <translation>メニュー内のグループの最大数 :</translation>
+    </message>
+    <message>
+        <source>Event:</source>
+        <translation>イベント :</translation>
+    </message>
+    <message>
+        <source>Action:</source>
+        <translation>操作 :</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>終了</translation>
+    </message>
+    <message>
+        <source>System</source>
+        <translation>システム</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>ライト</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>ダーク</translation>
+    </message>
+    <message>
+        <source>Block Traffic:</source>
+        <translation>トラフィックのブロック :</translation>
+    </message>
+    <message>
+        <source>Filter Mode:</source>
+        <translation>フィルターモード :</translation>
+    </message>
+    <message>
+        <source>Single Click</source>
+        <translation>シングルクリック</translation>
+    </message>
+    <message>
+        <source>Ctrl + Single Click</source>
+        <translation>Ctrl + シングルクリック</translation>
+    </message>
+    <message>
+        <source>Alt + Single Click</source>
+        <translation>Alt + シングルクリック</translation>
+    </message>
+    <message>
+        <source>Double Click</source>
+        <translation>ダブルクリック</translation>
+    </message>
+    <message>
+        <source>Middle Click</source>
+        <translation>中クリック</translation>
+    </message>
+    <message>
+        <source>Right Click</source>
+        <translation>右クリック</translation>
+    </message>
+    <message>
+        <source>Show ZeroWall</source>
+        <translation>ZeroWall を表示</translation>
+    </message>
+    <message>
+        <source>Show Programs</source>
+        <translation>プログラムを表示</translation>
+    </message>
+    <message>
+        <source>Show Programs Or Alert Window</source>
+        <translation>プログラムまたは警告ウィンドウを表示</translation>
+    </message>
+    <message>
+        <source>Show Options</source>
+        <translation>オプションを表示</translation>
+    </message>
+    <message>
+        <source>Show/Hide Traffic Graph</source>
+        <translation>トラフィックグラフの表示/非表示</translation>
+    </message>
+    <message>
+        <source>Show Activity</source>
+        <translation>アクティビティを表示</translation>
+    </message>
+    <message>
+        <source>Switch Filter Enabled</source>
+        <translation>フィルターの有効/無効</translation>
+    </message>
+    <message>
+        <source>Show Block Traffic Menu</source>
+        <translation>ブロックトラフィックメニューを表示</translation>
+    </message>
+    <message>
+        <source>Show Filter Mode Menu</source>
+        <translation>フィルターモードメニューを表示</translation>
+    </message>
+    <message>
+        <source>Show Tray Menu</source>
+        <translation>トレイメニューを表示</translation>
+    </message>
+    <message>
+        <source>Ignore</source>
+        <translation>無視</translation>
+    </message>
+    <message>
+        <source>Style Sheets (*.qss);;All files (*.*)</source>
+        <translation>スタイルシート (*.qss);;すべてのファイル (*.*)</translation>
+    </message>
+    <message>
+        <source>Exclude from screen capture</source>
+        <translation>スクリーンキャプチャから除外</translation>
+    </message>
+    <message>
+        <source>Show Alert Icon</source>
+        <translation>アラートアイコンを表示</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>プログラム</translation>
+    </message>
+    <message>
+        <source>Show the current state in the windows&apos; icons</source>
+        <translation>ウィンドウのアイコンに現在の状態を表示する</translation>
+    </message>
+    <message>
+        <source>Fort&apos;s windows&apos; icons follow the tray icon&apos;s state (Filter Mode, alerts)</source>
+        <translation>Fort のウィンドウのアイコンはトレイ アイコンの状態 (フィルター モード、警告) に従う</translation>
+    </message>
+    <message>
+        <source>Use System Notifications for New Programs</source>
+        <translation>新しいプログラムにシステム通知を使用する</translation>
+    </message>
+    <message>
+        <source>Auto-Show Alert Window for New Programs</source>
+        <translation>新しいプログラムの警告ウィンドウを自動表示</translation>
+    </message>
+    <message>
+        <source>Alert Modes</source>
+        <translation>警告モード</translation>
+    </message>
+    <message>
+        <source>Alert Window is Always on top</source>
+        <translation>警告ウィンドウを常に最前面に表示</translation>
+    </message>
+    <message>
+        <source>Operations from Tray Menu</source>
+        <translation>トレイメニューからの操作</translation>
+    </message>
+    <message>
+        <source>Sound Alert</source>
+        <translation>警告音</translation>
+    </message>
+    <message>
+        <source>Style:</source>
+        <translation>スタイル :</translation>
+    </message>
+    <message>
+        <source>Auto-Clear alerts on window close</source>
+        <translation>ウィンドウを閉じたときに警告を自動消去する</translation>
+    </message>
+    <message>
+        <source>Snooze Alerts</source>
+        <translation>スヌーズ通知</translation>
+    </message>
+    <message>
+        <source>Show Traffic</source>
+        <translation>トラフィックを表示</translation>
+    </message>
+    <message>
+        <source>Show Connections</source>
+        <translation>接続を表示</translation>
+    </message>
+    <message>
+        <source>Switch Snooze Alerts</source>
+        <translation>スヌーズ通知の切り替え</translation>
+    </message>
+    <message>
+        <source>Auto-Show Window</source>
+        <translation>ウィンドウの自動表示</translation>
+    </message>
+    <message>
+        <source>Auto-Show Window, when Tray Icon is hidden</source>
+        <translation>ウィンドウの自動表示 (トレイアイコンが非表示のとき)</translation>
+    </message>
+    <message>
+        <source>Auto-focus the alert window, when it&apos;s shown</source>
+        <translation>警告ウィンドウが表示されたら自動的にフォーカスする</translation>
+    </message>
+    <message>
+        <source>Switch Window visibility</source>
+        <translation>ウィンドウの表示を切り替える</translation>
+    </message>
+</context>
+<context>
+    <name>InstallationButton</name>
+    <message>
+        <source>Installation</source>
+        <translation>インストール</translation>
+    </message>
+</context>
+<context>
+    <name>InstallationWindow</name>
+    <message>
+        <source>Driver</source>
+        <translation>ドライバー</translation>
+    </message>
+    <message>
+        <source>Reinstall</source>
+        <translation>再インストール</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>削除</translation>
+    </message>
+    <message>
+        <source>Are you sure to reinstall the Driver?</source>
+        <translation>ドライバーを再インストールしますか?</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the Driver?</source>
+        <translation>ドライバーを削除しますか?</translation>
+    </message>
+    <message>
+        <source>Portable</source>
+        <translation>ポータブル</translation>
+    </message>
+    <message>
+        <source>Uninstall</source>
+        <translation>アンインストール</translation>
+    </message>
+    <message>
+        <source>Are you sure to uninstall the ZeroWall?</source>
+        <translation>ZeroWall をアンインストールしますか?</translation>
+    </message>
+    <message>
+        <source>Windows Service</source>
+        <translation>Windows サービス</translation>
+    </message>
+    <message>
+        <source>Install</source>
+        <translation>インストール</translation>
+    </message>
+    <message>
+        <source>Run ZeroWall as a Service in background</source>
+        <translation>ZeroWallをサービスとしてバックグラウンドで実行する</translation>
+    </message>
+    <message>
+        <source>Installation</source>
+        <translation>インストール</translation>
+    </message>
+    <message>
+        <source>Driver Installed</source>
+        <translation>ドライバーがインストールされました</translation>
+    </message>
+    <message>
+        <source>Driver Not Installed</source>
+        <translation>ドライバーがインストールされていません</translation>
+    </message>
+    <message>
+        <source>Service Installed</source>
+        <translation>サービスがインストールされました</translation>
+    </message>
+    <message>
+        <source>Service Not Installed</source>
+        <translation>サービスがインストールされていません</translation>
+    </message>
+    <message>
+        <source>Are you sure to install the Service?</source>
+        <translation>サービスをインストールしますか?</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the Service?</source>
+        <translation>サービスを削除しますか?</translation>
+    </message>
+    <message>
+        <source>Windows Service installation changed.</source>
+        <translation>Windows サービスのインストールが変更されました。</translation>
+    </message>
+    <message>
+        <source>Integration</source>
+        <translation>統合</translation>
+    </message>
+    <message>
+        <source>Windows Explorer integration</source>
+        <translation>Windowsエクスプローラーへ統合</translation>
+    </message>
+    <message>
+        <source>Control Panel: Sounds integration</source>
+        <translation>コントロールパネル : サウンド統合</translation>
+    </message>
+    <message>
+        <source>Auto-run:</source>
+        <translation>自動実行 :</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>無効</translation>
+    </message>
+    <message>
+        <source>For current user</source>
+        <translation>現在のユーザー</translation>
+    </message>
+    <message>
+        <source>For all users</source>
+        <translation>すべてのユーザー</translation>
+    </message>
+    <message>
+        <source>Portable Installed</source>
+        <translation>ポータブル</translation>
+    </message>
+</context>
+<context>
+    <name>IpRange</name>
+    <message>
+        <source>Bad format</source>
+        <translation>不正な形式</translation>
+    </message>
+    <message>
+        <source>Bad mask</source>
+        <translation>不正なマスク</translation>
+    </message>
+    <message>
+        <source>Bad IP address</source>
+        <translation>不正な IP アドレス</translation>
+    </message>
+    <message>
+        <source>Bad second IP address</source>
+        <translation>不正な 第2 IP アドレス</translation>
+    </message>
+    <message>
+        <source>Bad range</source>
+        <translation>不正な範囲</translation>
+    </message>
+</context>
+<context>
+    <name>LabelColor</name>
+    <message>
+        <source>Select color for %1</source>
+        <translation>%1の色を選択</translation>
+    </message>
+    <message>
+        <source>Select dark color for %1</source>
+        <translation>%1 の暗い色を選択</translation>
+    </message>
+</context>
+<context>
+    <name>MainMenuBar</name>
+    <message>
+        <source>File</source>
+        <translation>ファイル</translation>
+    </message>
+    <message>
+        <source>Tools</source>
+        <translation>ツール</translation>
+    </message>
+    <message>
+        <source>Review Alerts</source>
+        <translation>警告の確認</translation>
+    </message>
+    <message>
+        <source>Installation</source>
+        <translation>インストール</translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation>ウィンドウ</translation>
+    </message>
+    <message>
+        <source>Backup</source>
+        <translation>バックアップ</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>エクスポート</translation>
+    </message>
+    <message>
+        <source>Import</source>
+        <translation>インポート</translation>
+    </message>
+    <message>
+        <source>Import new programs</source>
+        <translation>新しいプログラムをインポート</translation>
+    </message>
+    <message>
+        <source>Reset Layout</source>
+        <translation>レイアウトをリセット</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>ヘルプ</translation>
+    </message>
+    <message>
+        <source>Check for Updates</source>
+        <translation>更新の確認</translation>
+    </message>
+    <message>
+        <source>About</source>
+        <translation>バージョン情報</translation>
+    </message>
+</context>
+<context>
+    <name>MainWindow</name>
+    <message>
+        <source>No Password</source>
+        <translation>パスワードなし</translation>
+    </message>
+    <message>
+        <source>Open a panel from the tool bar&apos;s menus.
+Or move a window here by its menu&apos;s &quot;Dock to ZeroWall&quot; item.</source>
+        <translation>ツールバーのメニューからパネルを開きます。
+または、ウィンドウ自身のメニューの&quot;ZeroWall にドッキング&quot;項目でここに移動します。</translation>
+    </message>
+    <message>
+        <source>Lock</source>
+        <translation>ロック</translation>
+    </message>
+    <message>
+        <source>Unlock</source>
+        <translation>ロック解除</translation>
+    </message>
+</context>
+<context>
+    <name>MenuButton</name>
+    <message>
+        <source>Menu</source>
+        <translation>メニュー</translation>
+    </message>
+</context>
+<context>
+    <name>OptMainPage</name>
+    <message>
+        <source>Options</source>
+        <translation>オプション</translation>
+    </message>
+    <message>
+        <source>IP Addresses</source>
+        <translation>IP アドレス</translation>
+    </message>
+    <message>
+        <source>DNS</source>
+        <translation>DNS</translation>
+    </message>
+    <message>
+        <source>Statistics</source>
+        <translation>統計</translation>
+    </message>
+    <message>
+        <source>Schedule</source>
+        <translation>スケジュール</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>適用</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>デフォルト</translation>
+    </message>
+    <message>
+        <source>Reset to default all options</source>
+        <translation>すべてのオプションをデフォルトにリセット</translation>
+    </message>
+    <message>
+        <source>Reset to default current tab</source>
+        <translation>現在のタブをデフォルトにリセット</translation>
+    </message>
+    <message>
+        <source>Interface</source>
+        <translation>インターフェース</translation>
+    </message>
+</context>
+<context>
+    <name>OptionsButton</name>
+    <message>
+        <source>Options</source>
+        <translation>オプション</translation>
+    </message>
+</context>
+<context>
+    <name>OptionsController</name>
+    <message>
+        <source>Cannot save the options</source>
+        <translation>オプションを保存できません</translation>
+    </message>
+</context>
+<context>
+    <name>OptionsPage</name>
+    <message>
+        <source>Traffic</source>
+        <translation>トラフィック</translation>
+    </message>
+    <message>
+        <source>Filter Enabled</source>
+        <translation>フィルター有効</translation>
+    </message>
+    <message>
+        <source>Block the traffic of programs in a disabled Group</source>
+        <translation>無効なグループのプログラムのトラフィックをブロック</translation>
+    </message>
+    <message>
+        <source>Filter Off duration:</source>
+        <translation>フィルターオフの継続時間 :</translation>
+    </message>
+    <message>
+        <source>How long the filter stays disabled, then it is enabled again (Disabled: no limit)</source>
+        <translation>フィルターを無効にしておく時間。その後再び有効になります (無効: 無制限)</translation>
+    </message>
+    <message>
+        <source>Auto-learn duration:</source>
+        <translation>自動学習の継続時間 :</translation>
+    </message>
+    <message>
+        <source>How long the Auto-Learn Filter Mode lasts, then it switches to &quot;Ask to Connect&quot; (Disabled: no limit)</source>
+        <translation>自動学習のフィルター モードが続く時間。その後「接続を確認する」に切り替わります (無効: 無制限)</translation>
+    </message>
+    <message>
+        <source>Ask to Connect timeout:</source>
+        <translation>接続を確認するタイムアウト :</translation>
+    </message>
+    <message>
+        <source>How long a connection waits for your decision, then it is blocked</source>
+        <translation>接続があなたの判断を待つ時間。その後ブロックされます</translation>
+    </message>
+    <message>
+        <source>Keep the boot-time filter, so the traffic is blocked before the firewall starts and while it is stopped</source>
+        <translation>起動時のフィルターを維持し、ファイアウォールの起動前および停止中もトラフィックをブロック</translation>
+    </message>
+    <message>
+        <source>Don&apos;t answer the incoming connection attempts to the closed ports</source>
+        <translation>閉じたポートへの着信接続の試行に応答しない</translation>
+    </message>
+    <message>
+        <source>Don&apos;t allow to stop or pause the Service</source>
+        <translation>サービスの停止と一時停止を許可しない</translation>
+    </message>
+    <message>
+        <source>Reject the control commands from the command line</source>
+        <translation>コマンド ラインからの制御コマンドを拒否</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>パスワード :</translation>
+    </message>
+    <message>
+        <source>Add unknown programs which try to connect to the alerted ones</source>
+        <translation>接続を試みる不明なプログラムを警告対象に追加</translation>
+    </message>
+    <message>
+        <source>Remove learnt programs on Auto-Learn Off</source>
+        <translation>自動学習オフで学習したプログラムを削除</translation>
+    </message>
+    <message>
+        <source>Delete the alerted programs, when the Auto-Learn Filter Mode is left</source>
+        <translation>自動学習のフィルター モードを終了したときに警告されたプログラムを削除</translation>
+    </message>
+    <message>
+        <source>Don&apos;t delete the programs of the drives which are not mounted now</source>
+        <translation>現在マウントされていないドライブのプログラムを削除しない</translation>
+    </message>
+    <message>
+        <source>Write the driver&apos;s configuration changes to the System event log</source>
+        <translation>ドライバーの構成変更をシステム イベント ログに書き込む</translation>
+    </message>
+    <message>
+        <source>10 seconds</source>
+        <translation>10 秒</translation>
+    </message>
+    <message>
+        <source>30 seconds</source>
+        <translation>30 秒</translation>
+    </message>
+    <message>
+        <source>Lock the password (unlocked till &quot;%1&quot;)</source>
+        <translation>パスワードをロック (ロック解除までl &quot;%1&quot;)</translation>
+    </message>
+    <message>
+        <source>Installed</source>
+        <translation>インストール済み</translation>
+    </message>
+    <message>
+        <source>Not Installed</source>
+        <translation>インストールされていません</translation>
+    </message>
+    <message>
+        <source>Logs</source>
+        <translation>ログ</translation>
+    </message>
+    <message>
+        <source>Log debug messages</source>
+        <translation>デバッグメッセージをログに記録する</translation>
+    </message>
+    <message>
+        <source>Show log messages in console</source>
+        <translation>コンソールにログメッセージを表示する</translation>
+    </message>
+    <message>
+        <source>Filter Mode:</source>
+        <translation>フィルターモード :</translation>
+    </message>
+    <message>
+        <source>Self Protection</source>
+        <translation>セルフ プロテクション</translation>
+    </message>
+    <message>
+        <source>Disable Service controls</source>
+        <translation>サービスコントロールを無効にする</translation>
+    </message>
+    <message>
+        <source>Check password on Uninstall</source>
+        <translation>アンインストール時にパスワードを確認する</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>プログラム</translation>
+    </message>
+    <message>
+        <source>Block traffic when ZeroWall is not running</source>
+        <translation>ZeroWall が動作していないときにトラフィックをブロックする</translation>
+    </message>
+    <message>
+        <source>Collect New Programs</source>
+        <translation>新しいプログラムを収集する</translation>
+    </message>
+    <message>
+        <source>Purge Obsolete only on mounted drives</source>
+        <translation>マウントされたドライブのみで古いデータを消去する</translation>
+    </message>
+    <message>
+        <source>Block Traffic:</source>
+        <translation>トラフィックのブロック :</translation>
+    </message>
+    <message>
+        <source>Auto Update</source>
+        <translation>自動更新</translation>
+    </message>
+    <message>
+        <source>Keep current version</source>
+        <translation>現在のバージョンを維持する</translation>
+    </message>
+    <message>
+        <source>Auto-download new version</source>
+        <translation>新しいバージョンを自動ダウンロード</translation>
+    </message>
+    <message>
+        <source>Auto-install after download</source>
+        <translation>ダウンロード後に自動インストール</translation>
+    </message>
+    <message>
+        <source>Stealth mode (Prevent port scanning)</source>
+        <translation>ステルスモード (ポートスキャンを防止)</translation>
+    </message>
+    <message>
+        <source>Block traffic for disabled Groups</source>
+        <translation>無効なグループのトラフィックをブロックする</translation>
+    </message>
+    <message>
+        <source>Speed Limiter Enabled</source>
+        <translation>速度制限を有効にする</translation>
+    </message>
+    <message>
+        <source>Disable command line management</source>
+        <translation>コマンドライン管理を無効にする</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>カスタム</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>無効</translation>
+    </message>
+    <message>
+        <source>20 seconds</source>
+        <translation>20 秒</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 分</translation>
+    </message>
+    <message>
+        <source>2 minutes</source>
+        <translation>2 分</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 分</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 分</translation>
+    </message>
+    <message>
+        <source> second(s)</source>
+        <translation> 秒</translation>
+    </message>
+    <message>
+        <source>Trace Driver Events</source>
+        <translation>ドライバーイベントのトレース</translation>
+    </message>
+    <message>
+        <source>Don&apos;t delete the last downloaded installer after installation</source>
+        <translation>インストール後に最後にダウンロードしたインストーラを削除しない</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 時間</translation>
+    </message>
+    <message>
+        <source>1 day</source>
+        <translation>1 日</translation>
+    </message>
+</context>
+<context>
+    <name>OptionsWindow</name>
+    <message>
+        <source>Options</source>
+        <translation>オプション</translation>
+    </message>
+</context>
+<context>
+    <name>PanelDock</name>
+    <message>
+        <source>Close</source>
+        <translation>閉じる</translation>
+    </message>
+</context>
+<context>
+    <name>PasswordDialog</name>
+    <message>
+        <source>Please enter the password:</source>
+        <translation>パスワードを入力してください :</translation>
+    </message>
+    <message>
+        <source>Unlock till:</source>
+        <translation>ロック解除期限 :</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>Password input</source>
+        <translation>パスワード入力</translation>
+    </message>
+</context>
+<context>
+    <name>PortRange</name>
+    <message>
+        <source>Bad format</source>
+        <translation>不正な形式</translation>
+    </message>
+    <message>
+        <source>Bad range</source>
+        <translation>不正な範囲</translation>
+    </message>
+    <message>
+        <source>Bad Port</source>
+        <translation>不正なポート</translation>
+    </message>
+</context>
+<context>
+    <name>ProfileRange</name>
+    <message>
+        <source>Public</source>
+        <translation>パブリック</translation>
+    </message>
+    <message>
+        <source>Private</source>
+        <translation>プライベート</translation>
+    </message>
+    <message>
+        <source>Domain</source>
+        <translation>ドメイン</translation>
+    </message>
+</context>
+<context>
+    <name>ProgGeneralPage</name>
+    <message>
+        <source>Wildcard Paths:</source>
+        <translation>ワイルドカードのパス :</translation>
+    </message>
+    <message>
+        <source>File Path:</source>
+        <translation>ファイルのパス :</translation>
+    </message>
+    <message>
+        <source>Select File</source>
+        <translation>ファイルの選択</translation>
+    </message>
+    <message>
+        <source>Switch Wildcard</source>
+        <translation>ワイルドカードの切り替え</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>名前 :</translation>
+    </message>
+    <message>
+        <source>Get Program Name</source>
+        <translation>プログラム名の取得</translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation>備考</translation>
+    </message>
+    <message>
+        <source>Set Icon</source>
+        <translation>アイコンの設定</translation>
+    </message>
+    <message>
+        <source>Delete Icon</source>
+        <translation>アイコンを削除</translation>
+    </message>
+    <message>
+        <source>Rules inheritance:</source>
+        <translation>ルールの継承 :</translation>
+    </message>
+    <message>
+        <source>Ask to Connect: pause the connection till the user&apos;s decision</source>
+        <translation>接続を確認する : ユーザーの決定まで接続を一時停止します</translation>
+    </message>
+    <message>
+        <source>Kill Process</source>
+        <translation>プロセスの強制終了</translation>
+    </message>
+    <message>
+        <source>Schedule</source>
+        <translation>スケジュール</translation>
+    </message>
+    <message>
+        <source>Allow and Save</source>
+        <translation>許可して保存</translation>
+    </message>
+    <message>
+        <source>Block and Save</source>
+        <translation>ブロックして保存</translation>
+    </message>
+    <message>
+        <source>Remove Later</source>
+        <translation>後で削除</translation>
+    </message>
+    <message>
+        <source># Examples:</source>
+        <translation># 例 :</translation>
+    </message>
+    <message>
+        <source># All programs in the sub-path:</source>
+        <translation># サブパス内のすべてのプログラム :</translation>
+    </message>
+    <message>
+        <source># Name wildcard:</source>
+        <translation># 名前ワイルドカード :</translation>
+    </message>
+    <message>
+        <source># Environment Variable:</source>
+        <translation># 環境変数 :</translation>
+    </message>
+    <message>
+        <source>Propagate to all child processes</source>
+        <translation>すべての子プロセスに継承する</translation>
+    </message>
+    <message>
+        <source>Propagate to designated child processes</source>
+        <translation>指定された子プロセスに継承する</translation>
+    </message>
+    <message>
+        <source>Receive from the parent process</source>
+        <translation>親プロセスから受信</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>削除</translation>
+    </message>
+    <message>
+        <source>In:</source>
+        <translation>開始 :</translation>
+    </message>
+    <message>
+        <source>At:</source>
+        <translation>終了 :</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>カスタム</translation>
+    </message>
+    <message>
+        <source>1 second</source>
+        <translation>1 秒</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 分</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 分</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 分</translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation>30 分</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 時間</translation>
+    </message>
+    <message>
+        <source>3 hours</source>
+        <translation>3 時間</translation>
+    </message>
+    <message>
+        <source>6 hours</source>
+        <translation>6 時間</translation>
+    </message>
+    <message>
+        <source>12 hours</source>
+        <translation>12 時間</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>日</translation>
+    </message>
+    <message>
+        <source>Week</source>
+        <translation>週</translation>
+    </message>
+    <message>
+        <source>Month</source>
+        <translation>月</translation>
+    </message>
+    <message>
+        <source> minute(s)</source>
+        <translation> 分</translation>
+    </message>
+    <message>
+        <source>%1 minute(s)</source>
+        <translation>%1 分</translation>
+    </message>
+    <message>
+        <source>Programs (*.exe);;All files (*.*)</source>
+        <translation>プログラム (*.exe);;すべてのファイル (*.*)</translation>
+    </message>
+    <message>
+        <source>Icon for program</source>
+        <translation>プログラムのアイコン</translation>
+    </message>
+    <message>
+        <source>Icons (*.ico; *.png; *.exe)</source>
+        <translation>アイコン (*.ico; *.png; *.exe)</translation>
+    </message>
+    <message>
+        <source>Allow Temporarily</source>
+        <translation>一時的に許可</translation>
+    </message>
+    <message>
+        <source>Block Temporarily</source>
+        <translation>一時的にブロック</translation>
+    </message>
+</context>
+<context>
+    <name>ProgMainPage</name>
+    <message>
+        <source>General</source>
+        <translation>全般</translation>
+    </message>
+    <message>
+        <source>Network Filters</source>
+        <translation>ネットワーク フィルター</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <translation>その他</translation>
+    </message>
+    <message>
+        <source>Paused Connections</source>
+        <translation>一時停止中の接続</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>接続</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>サービス</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>Rules</source>
+        <translation>ルール</translation>
+    </message>
+</context>
+<context>
+    <name>ProgMorePage</name>
+    <message>
+        <source>Kill child processes</source>
+        <translation>子プロセスの強制終了</translation>
+    </message>
+    <message>
+        <source>Stop the program from starting new child processes (restart the program after changing this option)</source>
+        <translation>プログラムが新しい子プロセスを開始しないようにする (このオプションを変更したらプログラムを再起動してください)</translation>
+    </message>
+    <message>
+        <source>Parked</source>
+        <translation>停止済み</translation>
+    </message>
+    <message>
+        <source>Don&apos;t purge as obsolete</source>
+        <translation>不要になったとして削除しない</translation>
+    </message>
+    <message>
+        <source>Collect allowed connections</source>
+        <translation>許可された接続を収集する</translation>
+    </message>
+    <message>
+        <source>Collect blocked connections</source>
+        <translation>ブロックされた接続を収集する</translation>
+    </message>
+    <message>
+        <source>Collect Traffic Statistics</source>
+        <translation>トラフィック統計を収集する</translation>
+    </message>
+</context>
+<context>
+    <name>ProgNetworkPage</name>
+    <message>
+        <source>Block:</source>
+        <translation>ブロック :</translation>
+    </message>
+    <message>
+        <source>In</source>
+        <translation>受信</translation>
+    </message>
+    <message>
+        <source>Block Inbound Connections</source>
+        <translation>受信接続をブロック</translation>
+    </message>
+    <message>
+        <source>Out</source>
+        <translation>送信</translation>
+    </message>
+    <message>
+        <source>Block Outbound Connections</source>
+        <translation>送信接続をブロック</translation>
+    </message>
+    <message>
+        <source>Internet</source>
+        <translation>インターネット</translation>
+    </message>
+    <message>
+        <source>Block Internet Traffic</source>
+        <translation>インターネット トラフィックをブロック</translation>
+    </message>
+    <message>
+        <source>Download:</source>
+        <translation>ダウンロード :</translation>
+    </message>
+    <message>
+        <source>Upload:</source>
+        <translation>アップロード :</translation>
+    </message>
+    <message>
+        <source>No Limit</source>
+        <translation>制限なし</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>フィルターを追加</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>削除</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>編集</translation>
+    </message>
+    <message>
+        <source>Move Up</source>
+        <translation>上へ移動</translation>
+    </message>
+    <message>
+        <source>Move Down</source>
+        <translation>下へ移動</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramAlertWindow</name>
+    <message>
+        <source>Alert Program</source>
+        <translation>警告プログラム</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramEditController</name>
+    <message>
+        <source>Attention: This option is very dangerous!!!
+
+Be careful when killing a system services or other important programs!
+It can cause a Windows malfunction or totally unusable.</source>
+        <translation>注意 : このオプションは非常に危険です!!!
+
+システム サービスやその他の重要なプログラムを終了するときは注意してください!
+Windows が誤動作したり、完全に使用できなくなる可能性があります。</translation>
+    </message>
+    <message>
+        <source>Attention: This option only affects new processes!
+
+Please restart the running program to take effect of this option.</source>
+        <translation>注意 : このオプションは新しいプロセスにのみ影響します。
+
+このオプションを有効にするには、実行中のプログラムを再起動してください。</translation>
+    </message>
+    <message>
+        <source>Failed to save the program!
+Please check other program with the same path.</source>
+        <translation>プログラムの保存に失敗!
+同じパスにある他のプログラムを確認してください。</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramEditDialog</name>
+    <message>
+        <source>Edit Wildcard</source>
+        <translation>ワイルドカードの編集</translation>
+    </message>
+    <message>
+        <source>Edit Program</source>
+        <translation>プログラムの編集</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramsController</name>
+    <message>
+        <source>App Configuration Error</source>
+        <translation>アプリの設定エラー</translation>
+    </message>
+    <message>
+        <source>Cannot update program&apos;s state</source>
+        <translation>プログラムの状態を更新できません</translation>
+    </message>
+    <message>
+        <source>Cannot delete program</source>
+        <translation>プログラムを削除できません</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>編集</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>追加</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>削除</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>プログラム</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected program(s)?</source>
+        <translation>選択したプログラムを削除しますか?</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove all non-existent programs?</source>
+        <translation>存在しないプログラムをすべて削除しますか?</translation>
+    </message>
+    <message>
+        <source>Purge Obsolete</source>
+        <translation>廃止されたものを削除する</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>検索</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>検索</translation>
+    </message>
+    <message>
+        <source>Kill Process</source>
+        <translation>プロセスの強制終了</translation>
+    </message>
+    <message>
+        <source>Add Wildcard</source>
+        <translation>ワイルドカードの追加</translation>
+    </message>
+    <message>
+        <source>Review Alerts</source>
+        <translation>警告の確認</translation>
+    </message>
+    <message>
+        <source>Filters</source>
+        <translation>フィルター</translation>
+    </message>
+    <message>
+        <source>Clear Filters</source>
+        <translation>フィルターを消去</translation>
+    </message>
+    <message>
+        <source>Wildcard Paths</source>
+        <translation>ワイルドカードのパス</translation>
+    </message>
+    <message>
+        <source>Parked</source>
+        <translation>停止済み</translation>
+    </message>
+    <message>
+        <source>Clear Alerts</source>
+        <translation>警告を消去</translation>
+    </message>
+    <message>
+        <source>Are you sure to clear alerts?</source>
+        <translation>警告を消去しますか?</translation>
+    </message>
+    <message>
+        <source>Alerts</source>
+        <translation>警告</translation>
+    </message>
+    <message>
+        <source>Stretch last column</source>
+        <translation>最後の列を伸縮する</translation>
+    </message>
+    <message>
+        <source>Remove Alerted Programs</source>
+        <translation>警告されたプログラムを削除する</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove alerted programs?</source>
+        <translation>警告されたプログラムを本当に削除しますか?</translation>
+    </message>
+    <message>
+        <source>Copy Path</source>
+        <translation>パスをコピー</translation>
+    </message>
+    <message>
+        <source>Open Folder</source>
+        <translation>フォルダーを開く</translation>
+    </message>
+    <message>
+        <source>Timer</source>
+        <translation>タイマー</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>接続</translation>
+    </message>
+    <message>
+        <source>Obsolete</source>
+        <translation>廃止済み</translation>
+    </message>
+    <message>
+        <source>Filter by Groups</source>
+        <translation>グループでフィルタリング</translation>
+    </message>
+    <message>
+        <source>Disable</source>
+        <translation>無効</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 分</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 分</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 分</translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation>30 分</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 時間</translation>
+    </message>
+    <message>
+        <source>3 hours</source>
+        <translation>3 時間</translation>
+    </message>
+    <message>
+        <source>6 hours</source>
+        <translation>6 時間</translation>
+    </message>
+</context>
+<context>
+    <name>ProtoRange</name>
+    <message>
+        <source>Bad format</source>
+        <translation>不正な形式</translation>
+    </message>
+    <message>
+        <source>Bad range</source>
+        <translation>不正な範囲</translation>
+    </message>
+    <message>
+        <source>Bad Protocol</source>
+        <translation>不正なプロトコル</translation>
+    </message>
+</context>
+<context>
+    <name>ProtocolSelector</name>
+    <message>
+        <source>Custom</source>
+        <translation>カスタム</translation>
+    </message>
+</context>
+<context>
+    <name>QuotaManager</name>
+    <message>
+        <source>Day traffic quota exceeded!</source>
+        <translation>一日のトラフィックの割り当てを超えました!</translation>
+    </message>
+    <message>
+        <source>Month traffic quota exceeded!</source>
+        <translation>一ヶ月のトラフィックの割り当てを超えました!</translation>
+    </message>
+</context>
+<context>
+    <name>RpcManager</name>
+    <message>
+        <source>Service isn&apos;t available.</source>
+        <translation>サービスが利用できません。</translation>
+    </message>
+    <message>
+        <source>Service isn&apos;t responding.</source>
+        <translation>サービスが応答していません。</translation>
+    </message>
+</context>
+<context>
+    <name>RuleEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>名前 :</translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation>備考</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>有効</translation>
+    </message>
+    <message>
+        <source>Show the Rule in the tray menu to switch it on and off</source>
+        <translation>トレイ メニューにルールを表示してオン/オフを切り替える</translation>
+    </message>
+    <message>
+        <source>Ask to Connect: pause the connection till the user&apos;s decision</source>
+        <translation>接続を確認する : ユーザーの決定まで接続を一時停止します</translation>
+    </message>
+    <message>
+        <source>Exclusive</source>
+        <translation>排他的</translation>
+    </message>
+    <message>
+        <source>Allow Rule: its Preset Rules are checked only when its own zones and text match</source>
+        <translation>許可ルール: プリセット ルールは、そのルール自身のゾーンとテキストが一致した場合のみ確認されます</translation>
+    </message>
+    <message>
+        <source>Test the zones only by the &quot;zones&quot; filter of the Rule&apos;s text, not as the Rule&apos;s own condition</source>
+        <translation>ルールのテキストの &quot;zones&quot; フィルターのみでゾーンを判定し、ルール自身の条件としては使用しない</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>フィルターを追加</translation>
+    </message>
+    <message>
+        <source>The Rule is active only in this Time Period.</source>
+        <translation>ルールはこの時間帯でのみアクティブになります。</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>Edit Rule</source>
+        <translation>ルールの編集</translation>
+    </message>
+    <message>
+        <source>Type:</source>
+        <translation>種類 :</translation>
+    </message>
+    <message>
+        <source># Examples:</source>
+        <translation># 例 :</translation>
+    </message>
+    <message>
+        <source># IP address and port:</source>
+        <translation># IP アドレスとポート :</translation>
+    </message>
+    <message>
+        <source>General</source>
+        <translation>全般</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>プリセット</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <translation>その他</translation>
+    </message>
+    <message>
+        <source>The default Preset Rule is updated by the program&apos;s new versions: your changes will be lost, except the Enabled and Tray Menu flags. Duplicate it to keep them.
+
+Save the changes?</source>
+        <translation>デフォルトのプリセットルールはプログラムの新バージョンによって更新されます。有効フラグとトレイメニューフラグを除き、変更は失われます。変更を保持するには複製してください。
+
+変更を保存しますか?</translation>
+    </message>
+    <message>
+        <source>Global rules count exceeded!</source>
+        <translation>グローバルルールの数を超えました!</translation>
+    </message>
+    <message>
+        <source>Tray Menu</source>
+        <translation>トレイメニュー</translation>
+    </message>
+    <message>
+        <source>Usages</source>
+        <translation>使用箇所</translation>
+    </message>
+    <message>
+        <source>Inline Zones</source>
+        <translation>インライン ゾーン</translation>
+    </message>
+    <message>
+        <source>Collect allowed connections</source>
+        <translation>許可された接続を収集する</translation>
+    </message>
+    <message>
+        <source>Collect blocked connections</source>
+        <translation>ブロックされた接続を収集する</translation>
+    </message>
+</context>
+<context>
+    <name>RuleListModel</name>
+    <message>
+        <source>Terminating Rule:</source>
+        <translation>強制終了ルール :</translation>
+    </message>
+    <message>
+        <source>Rule</source>
+        <translation>ルール</translation>
+    </message>
+    <message>
+        <source>Terminating Rule</source>
+        <translation>終了ルール</translation>
+    </message>
+    <message>
+        <source>Time Period</source>
+        <translation>時間帯</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>時間の変更</translation>
+    </message>
+    <message>
+        <source>Application Rules</source>
+        <translation>アプリケーションのルール</translation>
+    </message>
+    <message>
+        <source>Global Rules, applied before App Rules</source>
+        <translation>グローバルルール、アプリルールの前に適用</translation>
+    </message>
+    <message>
+        <source>Global Rules, applied after App Rules</source>
+        <translation>グローバルルール、アプリルールの後に適用</translation>
+    </message>
+    <message>
+        <source>Preset Rules</source>
+        <translation>プリセット ルール</translation>
+    </message>
+</context>
+<context>
+    <name>RuleSelector</name>
+    <message>
+        <source>Rule</source>
+        <translation>ルール</translation>
+    </message>
+    <message>
+        <source>Select Rule</source>
+        <translation>ルールの選択</translation>
+    </message>
+</context>
+<context>
+    <name>RuleSetArea</name>
+    <message>
+        <source>Add Preset Rule</source>
+        <translation>プリセット ルールの追加</translation>
+    </message>
+    <message>
+        <source>Add Rule</source>
+        <translation>ルールの追加</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>削除</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>編集</translation>
+    </message>
+    <message>
+        <source>Move Up</source>
+        <translation>上へ移動</translation>
+    </message>
+    <message>
+        <source>Move Down</source>
+        <translation>下へ移動</translation>
+    </message>
+</context>
+<context>
+    <name>RuleTextParser</name>
+    <message>
+        <source>Bad symbol: %1</source>
+        <translation>不正なシンボル : %1</translation>
+    </message>
+    <message>
+        <source>Unexpected start of line</source>
+        <translation>予期しない行の開始</translation>
+    </message>
+    <message>
+        <source>Unexpected end of list</source>
+        <translation>リストの予期しない終了</translation>
+    </message>
+    <message>
+        <source>Max list depth exceeded: %1</source>
+        <translation>リストの最大深度を超えました : %1</translation>
+    </message>
+    <message>
+        <source>Unexpected symbol of list end</source>
+        <translation>リスト末尾の予期しないシンボル</translation>
+    </message>
+    <message>
+        <source>Extra filter name: %1</source>
+        <translation>拡張フィルター名 : %1</translation>
+    </message>
+    <message>
+        <source>Bad filter name: %1</source>
+        <translation>不正なフィルター名 : %1</translation>
+    </message>
+    <message>
+        <source>Unexpected end of values list</source>
+        <translation>予期しない値リストの末尾</translation>
+    </message>
+    <message>
+        <source>Unexpected end of value</source>
+        <translation>予期しない値の末尾</translation>
+    </message>
+    <message>
+        <source>No filter name</source>
+        <translation>フィルター名がありません</translation>
+    </message>
+</context>
+<context>
+    <name>RulesController</name>
+    <message>
+        <source>Rule Configuration Error</source>
+        <translation>ルールの設定エラー</translation>
+    </message>
+    <message>
+        <source>Cannot edit Rule</source>
+        <translation>ルールを編集できません</translation>
+    </message>
+    <message>
+        <source>Cannot delete Rule</source>
+        <translation>ルールを削除できません</translation>
+    </message>
+    <message>
+        <source>Cannot update Rule&apos;s name</source>
+        <translation>ルールの名前を更新できません</translation>
+    </message>
+    <message>
+        <source>Cannot add the default Preset Rules</source>
+        <translation>デフォルトのプリセットルールを追加できません</translation>
+    </message>
+</context>
+<context>
+    <name>RulesWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>編集</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>追加</translation>
+    </message>
+    <message>
+        <source>Duplicate</source>
+        <translation>複製</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>削除</translation>
+    </message>
+    <message>
+        <source>Add Default Preset Rules</source>
+        <translation>デフォルトのプリセットルールを追加</translation>
+    </message>
+    <message>
+        <source>Rules</source>
+        <translation>ルール</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected rule?</source>
+        <translation>選択したルールを削除してもよろしいですか?</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>検索</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>Select Rule</source>
+        <translation>ルールの選択</translation>
+    </message>
+</context>
+<context>
+    <name>SchedulePage</name>
+    <message>
+        <source>Run</source>
+        <translation>実行</translation>
+    </message>
+    <message>
+        <source>Abort</source>
+        <translation>中止</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>カスタム</translation>
+    </message>
+    <message>
+        <source>Hourly</source>
+        <translation>時間ごと</translation>
+    </message>
+    <message>
+        <source>Each 6 hours</source>
+        <translation>6時間ごと</translation>
+    </message>
+    <message>
+        <source>Each 12 hours</source>
+        <translation>12時間ごと</translation>
+    </message>
+    <message>
+        <source>Daily</source>
+        <translation>毎日</translation>
+    </message>
+    <message>
+        <source>Weekly</source>
+        <translation>毎週</translation>
+    </message>
+    <message>
+        <source>Monthly</source>
+        <translation>毎月</translation>
+    </message>
+    <message>
+        <source>Run On Startup</source>
+        <translation>起動時に実行</translation>
+    </message>
+    <message>
+        <source>Options</source>
+        <translation>オプション</translation>
+    </message>
+    <message>
+        <source>Maximum retries count:</source>
+        <translation>最大再試行回数 :</translation>
+    </message>
+    <message>
+        <source>Delay startup by the retry delay</source>
+        <translation>再試行の遅延時間だけ起動を遅らせる</translation>
+    </message>
+    <message>
+        <source>Run the task on startup after the delay to retry, not at once</source>
+        <translation>起動時のタスクをすぐにではなく、再試行の遅延後に実行</translation>
+    </message>
+    <message>
+        <source>Retry delay:</source>
+        <translation>再試行の遅延 :</translation>
+    </message>
+    <message>
+        <source>Each 5 minutes</source>
+        <translation>5分ごと</translation>
+    </message>
+    <message>
+        <source>Each 15 minutes</source>
+        <translation>15分ごと</translation>
+    </message>
+    <message>
+        <source>Each 30 minutes</source>
+        <translation>30分ごと</translation>
+    </message>
+    <message>
+        <source> minute(s)</source>
+        <translation> 分</translation>
+    </message>
+    <message>
+        <source>20 seconds</source>
+        <translation>20 秒</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 分</translation>
+    </message>
+    <message>
+        <source>2 minutes</source>
+        <translation>2 分</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 分</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 分</translation>
+    </message>
+    <message>
+        <source> second(s)</source>
+        <translation> 秒</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>無効</translation>
+    </message>
+</context>
+<context>
+    <name>ServiceListModel</name>
+    <message>
+        <source>Service Name</source>
+        <translation>サービス名</translation>
+    </message>
+    <message>
+        <source>Display Name</source>
+        <translation>表示名</translation>
+    </message>
+    <message>
+        <source>Command Line</source>
+        <translation>コマンドライン</translation>
+    </message>
+    <message>
+        <source>The changes were reset by the system. Make the service trackable again.</source>
+        <translation>変更はシステムによってリセットされました。サービスを再度追跡可能にしてください。</translation>
+    </message>
+    <message>
+        <source>Please restart the service to apply the changes.</source>
+        <translation>変更を適用するには、サービスを再起動してください。</translation>
+    </message>
+    <message>
+        <source>Please restart the computer to apply the changes.</source>
+        <translation>変更を適用するには、コンピューターを再起動してください。</translation>
+    </message>
+</context>
+<context>
+    <name>ServicesWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>編集</translation>
+    </message>
+    <message>
+        <source>Make Trackable</source>
+        <translation>追跡可能にする</translation>
+    </message>
+    <message>
+        <source>Revert Changes</source>
+        <translation>変更を元に戻す</translation>
+    </message>
+    <message>
+        <source>Restart Service</source>
+        <translation>サービスを再起動</translation>
+    </message>
+    <message>
+        <source>Add Program</source>
+        <translation>プログラムの追加</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>検索</translation>
+    </message>
+    <message>
+        <source>Run the service in its own process, so Fort can see it separately from the other services</source>
+        <translation>サービスを独自のプロセスで実行し、Fort が他のサービスと区別して認識できるようにする</translation>
+    </message>
+    <message>
+        <source>Restore the original configuration of the service</source>
+        <translation>サービスの元の構成を復元</translation>
+    </message>
+    <message>
+        <source>Restart the service to apply the changes</source>
+        <translation>変更を適用するためにサービスを再起動</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>更新</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>検索</translation>
+    </message>
+    <message>
+        <source>Services</source>
+        <translation>サービス</translation>
+    </message>
+    <message>
+        <source>Restart the service &quot;%1&quot;?</source>
+        <translation>サービス「%1」を再起動しますか?</translation>
+    </message>
+    <message>
+        <source>Restart the service &quot;%1&quot; to apply the changes?</source>
+        <translation>変更を適用するためにサービス「%1」を再起動しますか?</translation>
+    </message>
+    <message>
+        <source>Please restart the computer to apply the changes.</source>
+        <translation>変更を適用するには、コンピューターを再起動してください。</translation>
+    </message>
+    <message>
+        <source>Cannot restart the service &quot;%1&quot;.</source>
+        <translation>サービス「%1」を再起動できません。</translation>
+    </message>
+</context>
+<context>
+    <name>SpeedLimitEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>名前 :</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>備考 :</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>有効</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>ダウンロード</translation>
+    </message>
+    <message>
+        <source>Upload</source>
+        <translation>アップロード</translation>
+    </message>
+    <message>
+        <source>Speed:</source>
+        <translation>速度 :</translation>
+    </message>
+    <message>
+        <source>Latency:</source>
+        <translation>遅延 :</translation>
+    </message>
+    <message>
+        <source>Optional delay of the packets</source>
+        <translation>パケットの遅延 (省略可)</translation>
+    </message>
+    <message>
+        <source>Packet Loss:</source>
+        <translation>パケット損失 :</translation>
+    </message>
+    <message>
+        <source>Optional share of the packets to drop (simulated)</source>
+        <translation>破棄するパケットの割合 (省略可、シミュレーション)</translation>
+    </message>
+    <message>
+        <source>Buffer Size:</source>
+        <translation>バッファサイズ :</translation>
+    </message>
+    <message>
+        <source>Size of the packets&apos; queue; the overflowing packets are dropped (0: unlimited)</source>
+        <translation>パケット キューのサイズ。あふれたパケットは破棄されます (0: 無制限)</translation>
+    </message>
+    <message>
+        <source>The Speed Limit is active only in this Time Period.</source>
+        <translation>速度制限はこの時間帯でのみアクティブになります。</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>Edit Speed Limit</source>
+        <translation>速度制限の編集</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>カスタム</translation>
+    </message>
+</context>
+<context>
+    <name>SpeedLimitListModel</name>
+    <message>
+        <source>Buffer overflow: %1
+Packet loss: %2</source>
+        <translation>バッファオーバーフロー : %1
+パケット損失 : %2</translation>
+    </message>
+    <message>
+        <source>Speed Limit</source>
+        <translation>速度制限</translation>
+    </message>
+    <message>
+        <source>Queue</source>
+        <translation>キュー</translation>
+    </message>
+    <message>
+        <source>Dropped</source>
+        <translation>破棄済み</translation>
+    </message>
+    <message>
+        <source>Direction</source>
+        <translation>方向</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>時間の変更</translation>
+    </message>
+</context>
+<context>
+    <name>SpeedLimitsController</name>
+    <message>
+        <source>Speed Limit Configuration Error</source>
+        <translation>速度制限の設定エラー</translation>
+    </message>
+    <message>
+        <source>Cannot edit Speed Limit</source>
+        <translation>速度制限を編集できません</translation>
+    </message>
+    <message>
+        <source>Cannot delete Speed Limit</source>
+        <translation>速度制限を削除できません</translation>
+    </message>
+    <message>
+        <source>Cannot update Speed Limit&apos;s name</source>
+        <translation>速度制限の名前を更新できません</translation>
+    </message>
+</context>
+<context>
+    <name>SpeedLimitsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>編集</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>追加</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>削除</translation>
+    </message>
+    <message>
+        <source>Speed Limits</source>
+        <translation>速度制限</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected speed limit?</source>
+        <translation>選択した速度制限を削除してもよろしいですか?</translation>
+    </message>
+</context>
+<context>
+    <name>StatisticsButton</name>
+    <message>
+        <source>Statistics</source>
+        <translation>統計</translation>
+    </message>
+</context>
+<context>
+    <name>StatisticsPage</name>
+    <message>
+        <source>Collect Traffic Statistics</source>
+        <translation>トラフィック統計を収集する</translation>
+    </message>
+    <message>
+        <source>Collect Traffic, when Filter Disabled</source>
+        <translation>フィルターが無効の場合のトラフィックの収集</translation>
+    </message>
+    <message>
+        <source>Keep counting the traffic while the filter is off</source>
+        <translation>フィルターがオフの間もトラフィックのカウントを続ける</translation>
+    </message>
+    <message>
+        <source>Count the packets which other drivers send again through the firewall</source>
+        <translation>他のドライバーがファイアウォール経由で再送信したパケットをカウント</translation>
+    </message>
+    <message>
+        <source>Month starts on:</source>
+        <translation>月の開始日 :</translation>
+    </message>
+    <message>
+        <source>Keep data for &apos;Hourly&apos;:</source>
+        <translation>「時間ごと」のデータを保存する :</translation>
+    </message>
+    <message>
+        <source> day(s)</source>
+        <translation> 日</translation>
+    </message>
+    <message>
+        <source>Keep data for &apos;Daily&apos;:</source>
+        <translation>「毎日」のデータを保存する :</translation>
+    </message>
+    <message>
+        <source>Keep data for &apos;Monthly&apos;:</source>
+        <translation>「毎月」のデータを保存する :</translation>
+    </message>
+    <message>
+        <source> month(s)</source>
+        <translation> ヶ月</translation>
+    </message>
+    <message>
+        <source>Day&apos;s Quota:</source>
+        <translation>一日の割り当て :</translation>
+    </message>
+    <message>
+        <source>Month&apos;s Quota:</source>
+        <translation>一月の割り当て :</translation>
+    </message>
+    <message>
+        <source>Collect only the connections of alerted programs or marked by the Alert action</source>
+        <translation>警告されたプログラム、または警告アクションでマークされたプログラムの接続のみを収集</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>カスタム</translation>
+    </message>
+    <message>
+        <source>Forever</source>
+        <translation>永遠</translation>
+    </message>
+    <message>
+        <source>3 months</source>
+        <translation>3 ヶ月</translation>
+    </message>
+    <message>
+        <source>6 months</source>
+        <translation>6 ヶ月</translation>
+    </message>
+    <message>
+        <source>1 year</source>
+        <translation>1 年</translation>
+    </message>
+    <message>
+        <source>3 years</source>
+        <translation>3 年</translation>
+    </message>
+    <message>
+        <source>5 years</source>
+        <translation>5 年</translation>
+    </message>
+    <message>
+        <source>10 years</source>
+        <translation>10 年</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>無効</translation>
+    </message>
+    <message>
+        <source>Traffic</source>
+        <translation>トラフィック</translation>
+    </message>
+    <message>
+        <source>Collect Traffic re-injected by other drivers</source>
+        <translation>他のドライバーによって再挿入されたトラフィックの収集</translation>
+    </message>
+    <message>
+        <source>The Traffic is collected only in this Time Period.</source>
+        <translation>トラフィックは、この期間にのみ収集されます。</translation>
+    </message>
+    <message>
+        <source>Collect allowed connections</source>
+        <translation>許可された接続を収集する</translation>
+    </message>
+    <message>
+        <source>Collect blocked connections</source>
+        <translation>ブロックされた接続を収集する</translation>
+    </message>
+    <message>
+        <source>Alerted only</source>
+        <translation>警告のみ</translation>
+    </message>
+    <message>
+        <source>Block Internet traffic when quota exceeds</source>
+        <translation>割り当てを超えたらインターネットトラフィックをブロックする</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>接続</translation>
+    </message>
+    <message>
+        <source>Keep count for connections:</source>
+        <translation>接続数のカウント :</translation>
+    </message>
+    <message>
+        <source>Clear connections on exit (reduce disk writes)</source>
+        <translation>終了時に接続を削除する(ディスク書き込みを削減)</translation>
+    </message>
+</context>
+<context>
+    <name>TaskInfo</name>
+    <message>
+        <source>ZeroWall Update Checker</source>
+        <translation>ZeroWall アップデート チェッカー</translation>
+    </message>
+    <message>
+        <source>Zones Downloader</source>
+        <translation>ゾーン ダウンローダー</translation>
+    </message>
+    <message>
+        <source>Purge Obsolete Programs</source>
+        <translation>廃止されたプログラムの削除</translation>
+    </message>
+</context>
+<context>
+    <name>TaskListModel</name>
+    <message>
+        <source>Name</source>
+        <translation>名前</translation>
+    </message>
+    <message>
+        <source>Last Run</source>
+        <translation>最後の実行</translation>
+    </message>
+    <message>
+        <source>Last Success</source>
+        <translation>最後の成功</translation>
+    </message>
+    <message>
+        <source>Run On Startup</source>
+        <translation>起動時に実行</translation>
+    </message>
+    <message>
+        <source>Interval, minutes</source>
+        <translation>間隔、分</translation>
+    </message>
+    <message>
+        <source>Maximum retries count</source>
+        <translation>最大再試行回数</translation>
+    </message>
+</context>
+<context>
+    <name>TerminatingRuleSelector</name>
+    <message>
+        <source>Terminating Rule:</source>
+        <translation>強制終了ルール :</translation>
+    </message>
+    <message>
+        <source>Alert</source>
+        <translation>警告</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>名前 :</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>備考 :</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>有効</translation>
+    </message>
+    <message>
+        <source>The disabled Time Period doesn&apos;t restrict its Groups and Speed Limits.</source>
+        <translation>無効な時間帯は、そのグループと速度制限を制限しません。</translation>
+    </message>
+    <message>
+        <source>Intervals:</source>
+        <translation>間隔 :</translation>
+    </message>
+    <message>
+        <source>The Time Period is active in ANY of its intervals.</source>
+        <translation>時間帯はいずれかの間隔でアクティブになります。</translation>
+    </message>
+    <message>
+        <source>Add Interval</source>
+        <translation>間隔を追加</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>Edit Time Period</source>
+        <translation>時間帯の編集</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodIntervalEdit</name>
+    <message>
+        <source>From</source>
+        <translation>開始</translation>
+    </message>
+    <message>
+        <source>To (the same time means the whole 24 hours)</source>
+        <translation>終了 (同じ時刻は24時間全体を意味します)</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>削除</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodListModel</name>
+    <message>
+        <source>Time Period</source>
+        <translation>時間帯</translation>
+    </message>
+    <message>
+        <source>Intervals</source>
+        <translation>間隔</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>時間の変更</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodSelector</name>
+    <message>
+        <source>Time Period:</source>
+        <translation>時間帯 :</translation>
+    </message>
+    <message>
+        <source>No Period</source>
+        <translation>時間帯なし</translation>
+    </message>
+    <message>
+        <source>Time Periods</source>
+        <translation>時間帯</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodsController</name>
+    <message>
+        <source>Time Period Configuration Error</source>
+        <translation>時間帯の設定エラー</translation>
+    </message>
+    <message>
+        <source>Cannot edit Time Period</source>
+        <translation>時間帯を編集できません</translation>
+    </message>
+    <message>
+        <source>Cannot delete Time Period</source>
+        <translation>時間帯を削除できません</translation>
+    </message>
+    <message>
+        <source>Cannot update Time Period&apos;s name</source>
+        <translation>時間帯の名前を更新できません</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>編集</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>追加</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>削除</translation>
+    </message>
+    <message>
+        <source>Time Periods</source>
+        <translation>時間帯</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected time period?</source>
+        <translation>選択した時間帯を削除してもよろしいですか?</translation>
+    </message>
+</context>
+<context>
+    <name>TrafListModel</name>
+    <message>
+        <source>Date</source>
+        <translation>日付</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>ダウンロード</translation>
+    </message>
+    <message>
+        <source>Upload</source>
+        <translation>アップロード</translation>
+    </message>
+    <message>
+        <source>Sum</source>
+        <translation>合計</translation>
+    </message>
+</context>
+<context>
+    <name>TrafficWindow</name>
+    <message>
+        <source>Refresh</source>
+        <translation>更新</translation>
+    </message>
+    <message>
+        <source>Reset Total</source>
+        <translation>合計をリセット</translation>
+    </message>
+    <message>
+        <source>Clear All</source>
+        <translation>すべて消去</translation>
+    </message>
+    <message>
+        <source>Units:</source>
+        <translation>単位 :</translation>
+    </message>
+    <message>
+        <source>Adaptive</source>
+        <translation>適応型</translation>
+    </message>
+    <message>
+        <source>Bytes</source>
+        <translation>バイト</translation>
+    </message>
+    <message>
+        <source>Hourly</source>
+        <translation>時間ごと</translation>
+    </message>
+    <message>
+        <source>Daily</source>
+        <translation>毎日</translation>
+    </message>
+    <message>
+        <source>Monthly</source>
+        <translation>毎月</translation>
+    </message>
+    <message>
+        <source>Total</source>
+        <translation>合計</translation>
+    </message>
+    <message>
+        <source>Are you sure to reset total statistics?</source>
+        <translation>合計統計をリセットしますか?</translation>
+    </message>
+    <message>
+        <source>Are you sure to clear all statistics?</source>
+        <translation>すべての統計を消去しますか?</translation>
+    </message>
+    <message>
+        <source>Make Active When Window Opens</source>
+        <translation>ウィンドウを開いた時にアクティブにする</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>編集</translation>
+    </message>
+    <message>
+        <source>Add Program</source>
+        <translation>プログラムの追加</translation>
+    </message>
+    <message>
+        <source>Remove Program</source>
+        <translation>プログラムの削除</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>検索</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>検索</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove statistics for selected program?</source>
+        <translation>選択したプログラムの統計を削除しますか?</translation>
+    </message>
+    <message>
+        <source>Traffic</source>
+        <translation>トラフィック</translation>
+    </message>
+</context>
+<context>
+    <name>TranslationManager</name>
+    <message>
+        <source>System Language</source>
+        <translation>システム言語</translation>
+    </message>
+</context>
+<context>
+    <name>TrayIcon</name>
+    <message>
+        <source>Programs</source>
+        <translation>プログラム</translation>
+    </message>
+    <message>
+        <source>Options</source>
+        <translation>オプション</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>ゾーン</translation>
+    </message>
+    <message>
+        <source>Speed Limits</source>
+        <translation>速度制限</translation>
+    </message>
+    <message>
+        <source>Time Periods</source>
+        <translation>時間帯</translation>
+    </message>
+    <message>
+        <source>Activity</source>
+        <translation>アクティビティ</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>フィルターシミュレーター</translation>
+    </message>
+    <message>
+        <source>Traffic Graph</source>
+        <translation>トラフィック グラフ</translation>
+    </message>
+    <message>
+        <source>Filter Enabled</source>
+        <translation>フィルター有効</translation>
+    </message>
+    <message>
+        <source>Group Modifier</source>
+        <translation>グループ修飾子</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>終了</translation>
+    </message>
+    <message>
+        <source>Statistics</source>
+        <translation>統計</translation>
+    </message>
+    <message>
+        <source>Graphs</source>
+        <translation>グラフ一覧</translation>
+    </message>
+    <message>
+        <source>New program(s) request network access</source>
+        <translation>新しいプログラムがネットワーク アクセスを要求しています</translation>
+    </message>
+    <message>
+        <source>Are you sure to switch the &quot;%1&quot;?</source>
+        <translation>「%1」を切り替えますか?</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>フィルターモード</translation>
+    </message>
+    <message>
+        <source>Are you sure to select the &quot;%1&quot;?</source>
+        <translation>「%1」を選択しますか?</translation>
+    </message>
+    <message>
+        <source>ZeroWall</source>
+        <translation>ZeroWall</translation>
+    </message>
+    <message>
+        <source>Rules</source>
+        <translation>ルール</translation>
+    </message>
+    <message>
+        <source>Block Traffic</source>
+        <translation>トラフィックのブロック</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>グループ</translation>
+    </message>
+    <message>
+        <source>Services</source>
+        <translation>サービス</translation>
+    </message>
+    <message>
+        <source>Snooze Alerts</source>
+        <translation>スヌーズ通知</translation>
+    </message>
+    <message>
+        <source>Rule Modifier</source>
+        <translation>ルール編集ツール</translation>
+    </message>
+    <message>
+        <source>Traffic</source>
+        <translation>トラフィック</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>接続</translation>
+    </message>
+</context>
+<context>
+    <name>UpdatesWindow</name>
+    <message>
+        <source>New Version</source>
+        <translation>新バージョン</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>ダウンロード</translation>
+    </message>
+    <message>
+        <source>Updates</source>
+        <translation>更新</translation>
+    </message>
+    <message>
+        <source>No Update</source>
+        <translation>更新はありません</translation>
+    </message>
+    <message>
+        <source>Install</source>
+        <translation>インストール</translation>
+    </message>
+    <message>
+        <source>Check for Updates</source>
+        <translation>更新の確認</translation>
+    </message>
+    <message>
+        <source>Current Version</source>
+        <translation>使用中のバージョン</translation>
+    </message>
+</context>
+<context>
+    <name>UsagesModel</name>
+    <message>
+        <source>IP Addresses</source>
+        <translation>IPアドレス</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>プログラム</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>グループ</translation>
+    </message>
+</context>
+<context>
+    <name>ValueRange</name>
+    <message>
+        <source>Error at line %1: %2 (%3)</source>
+        <translation>行 %1 でエラー : %2 (%3)</translation>
+    </message>
+</context>
+<context>
+    <name>WeekDaysSelector</name>
+    <message>
+        <source>All</source>
+        <translation>すべて</translation>
+    </message>
+    <message>
+        <source>Week Days</source>
+        <translation>曜日</translation>
+    </message>
+    <message>
+        <source>No Days</source>
+        <translation>曜日なし</translation>
+    </message>
+</context>
+<context>
+    <name>WindowManager</name>
+    <message>
+        <source>About</source>
+        <translation>バージョン情報</translation>
+    </message>
+    <message>
+        <source>Restart Now?</source>
+        <translation>今すぐ再起動しますか?</translation>
+    </message>
+    <message>
+        <source>Restart Required</source>
+        <translation>再起動が必要です</translation>
+    </message>
+</context>
+<context>
+    <name>WindowMenuButton</name>
+    <message>
+        <source>Window Menu</source>
+        <translation>ウィンドウメニュー</translation>
+    </message>
+    <message>
+        <source>Undock from ZeroWall</source>
+        <translation>ZeroWall からドッキング解除</translation>
+    </message>
+    <message>
+        <source>Dock to ZeroWall</source>
+        <translation>ZeroWall にドッキング</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>ヘルプ</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>閉じる</translation>
+    </message>
+</context>
+<context>
+    <name>ZoneEditDialog</name>
+    <message>
+        <source>General</source>
+        <translation>全般</translation>
+    </message>
+    <message>
+        <source>Usages</source>
+        <translation>使用箇所</translation>
+    </message>
+    <message>
+        <source>Source:</source>
+        <translation>ソース :</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>有効</translation>
+    </message>
+    <message>
+        <source>Custom URL</source>
+        <translation>カスタム URL</translation>
+    </message>
+    <message>
+        <source>Use own URL and Form Data instead of the Source&apos;s ones</source>
+        <translation>ソースの URL とフォーム データではなく、独自のものを使用</translation>
+    </message>
+    <message>
+        <source>URL:</source>
+        <translation>URL :</translation>
+    </message>
+    <message>
+        <source>Form Data:</source>
+        <translation>データ形式 :</translation>
+    </message>
+    <message>
+        <source>The data sent with the download request</source>
+        <translation>ダウンロード要求と共に送信されるデータ</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>Edit Zone</source>
+        <translation>ゾーンの編集</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>名前 :</translation>
+    </message>
+</context>
+<context>
+    <name>ZoneListModel</name>
+    <message>
+        <source>Zone</source>
+        <translation>ゾーン</translation>
+    </message>
+    <message>
+        <source>Source</source>
+        <translation>ソース</translation>
+    </message>
+    <message>
+        <source>Last Success</source>
+        <translation>最後の成功</translation>
+    </message>
+    <message>
+        <source>Addresses</source>
+        <translation>アドレス</translation>
+    </message>
+    <message>
+        <source>Last Download</source>
+        <translation>最後のダウンロード</translation>
+    </message>
+    <message>
+        <source>Addresses from Inline Text</source>
+        <translation>インラインテキストからのアドレス</translation>
+    </message>
+    <message>
+        <source>Addresses from Local File</source>
+        <translation>ローカルファイルからのアドレス</translation>
+    </message>
+    <message>
+        <source>Hosts from Inline Text</source>
+        <translation>インラインテキストからのホスト</translation>
+    </message>
+    <message>
+        <source>Hosts from Local File</source>
+        <translation>ローカルファイルからのホスト</translation>
+    </message>
+    <message>
+        <source>Hosts with Subdomains from Local File</source>
+        <translation>ローカルファイルからのサブドメイン付きホスト</translation>
+    </message>
+    <message>
+        <source>Hosts with Subdomains from Hosts File</source>
+        <translation>hosts ファイルからのサブドメイン付きホスト</translation>
+    </message>
+    <message>
+        <source>WindowsSpyBlocker</source>
+        <translation>Windowsスパイブロッカー</translation>
+    </message>
+    <message>
+        <source>FireHOL Level-1</source>
+        <translation>FireHOL レベル-1</translation>
+    </message>
+    <message>
+        <source>TAS-IX Addresses</source>
+        <translation>TAS-IX アドレス</translation>
+    </message>
+    <message>
+        <source>NetAPI Honeypot Attackers</source>
+        <translation>NetAPI ハニーポットの攻撃者</translation>
+    </message>
+    <message>
+        <source>OISD Big</source>
+        <translation>OISD Big</translation>
+    </message>
+    <message>
+        <source>StevenBlack Hosts</source>
+        <translation>StevenBlack Hosts</translation>
+    </message>
+</context>
+<context>
+    <name>ZonesController</name>
+    <message>
+        <source>Cannot edit Zone</source>
+        <translation>ゾーンを編集できません</translation>
+    </message>
+    <message>
+        <source>Cannot delete Zone</source>
+        <translation>ゾーンを削除できません</translation>
+    </message>
+    <message>
+        <source>Cannot update Zone&apos;s name</source>
+        <translation>ゾーンの名前を更新できません</translation>
+    </message>
+    <message>
+        <source>Zone Configuration Error</source>
+        <translation>ゾーンの設定エラー</translation>
+    </message>
+</context>
+<context>
+    <name>ZonesSelector</name>
+    <message>
+        <source>Select Zones</source>
+        <translation>ゾーンの選択</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>ゾーン</translation>
+    </message>
+</context>
+<context>
+    <name>ZonesWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>編集</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>追加</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>削除</translation>
+    </message>
+    <message>
+        <source>Save As Text</source>
+        <translation>テキストとして保存</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>ゾーン</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected zone?</source>
+        <translation>選択したゾーンを削除しますか?</translation>
+    </message>
+    <message>
+        <source>Text files (*.txt);;All files (*.*)</source>
+        <translation>テキストファイル (*.txt);;すべてのファイル (*.*)</translation>
+    </message>
+    <message>
+        <source>Cannot save Zone addresses as text file</source>
+        <translation>ゾーンアドレスをテキストファイルとして保存できません</translation>
+    </message>
+    <message>
+        <source>Download the Zone?</source>
+        <translation>ゾーンをダウンロードしますか?</translation>
+    </message>
+    <message>
+        <source>Update Zones</source>
+        <translation>ゾーンの更新</translation>
+    </message>
+</context>
+</TS>

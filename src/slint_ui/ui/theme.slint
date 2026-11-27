@@ -1,0 +1,233 @@
+export global Theme {
+    in-out property <bool> dark-mode: true;
+
+    out property <color> bg-canvas: dark-mode ? #0b1220 : #f1f5f9;
+    out property <color> bg-sidebar: dark-mode ? #0f172a : #ffffff;
+    out property <color> bg-surface: dark-mode ? #152033 : #ffffff;
+    out property <color> bg-elevated: dark-mode ? #1e2d45 : #f8fafc;
+    out property <color> bg-hover: dark-mode ? #243652 : #e2e8f0;
+    out property <color> bg-input: dark-mode ? #0f172a : #f8fafc;
+
+    out property <color> border: dark-mode ? #24344d : #dbe4f0;
+    out property <color> border-strong: dark-mode ? #334866 : #cbd5e1;
+
+    out property <color> text-primary: dark-mode ? #f8fafc : #0f172a;
+    out property <color> text-secondary: dark-mode ? #94a3b8 : #475569;
+    out property <color> text-muted: dark-mode ? #64748b : #64748b;
+
+    out property <color> accent: #0ea5e9;
+    out property <color> accent-hover: #38bdf8;
+    out property <color> accent-soft: dark-mode ? #0c334a : #e0f2fe;
+
+    out property <color> success: #22c55e;
+    out property <color> success-soft: dark-mode ? #103324 : #dcfce7;
+
+    out property <color> danger: #ef4444;
+    out property <color> danger-soft: dark-mode ? #3b1720 : #fee2e2;
+
+    out property <color> warning: #f59e0b;
+    out property <color> warning-soft: dark-mode ? #3a2a12 : #fef3c7;
+
+    out property <color> upload-color: #a78bfa;
+}
+
+export component Card inherits Rectangle {
+    background: Theme.bg-surface;
+    border-radius: 10px;
+    border-width: 1px;
+    border-color: Theme.border;
+}
+
+export component PillBadge inherits Rectangle {
+    in property <string> text;
+    in property <color> fg: Theme.accent;
+    in property <color> bg: Theme.accent-soft;
+
+    height: 22px;
+    border-radius: 11px;
+    background: bg;
+
+    HorizontalLayout {
+        padding-left: 9px;
+        padding-right: 9px;
+        alignment: center;
+        Text {
+            text: root.text;
+            color: root.fg;
+            font-size: 11px;
+            font-weight: 600;
+            vertical-alignment: center;
+        }
+    }
+}
+
+export component SoftButton inherits Rectangle {
+    in property <string> text;
+    in property <bool> primary: false;
+    in property <bool> danger: false;
+    in property <bool> success: false;
+    in property <bool> enabled: true;
+    callback clicked;
+
+    height: 32px;
+    border-radius: 7px;
+    border-width: (primary || danger || success) ? 0px : 1px;
+    border-color: Theme.border-strong;
+    background: !enabled ? Theme.bg-elevated
+        : primary ? (ta.has-hover ? Theme.accent-hover : Theme.accent)
+        : danger ? (ta.has-hover ? #f87171 : Theme.danger)
+        : success ? (ta.has-hover ? #4ade80 : Theme.success)
+        : (ta.has-hover ? Theme.bg-hover : Theme.bg-elevated);
+
+    ta := TouchArea {
+        enabled: root.enabled;
+        mouse-cursor: root.enabled ? pointer : default;
+        clicked => { root.clicked(); }
+    }
+
+    HorizontalLayout {
+        padding-left: 12px;
+        padding-right: 12px;
+        alignment: center;
+        Text {
+            text: root.text;
+            color: !root.enabled ? Theme.text-muted
+                : (primary || danger || success) ? #ffffff : Theme.text-primary;
+            font-size: 12px;
+            font-weight: 600;
+            vertical-alignment: center;
+        }
+    }
+}
+
+export component ToggleSwitch inherits Rectangle {
+    in-out property <bool> checked: false;
+    in property <bool> enabled: true;
+    callback toggled(bool);
+
+    width: 44px;
+    height: 24px;
+    border-radius: 12px;
+    background: !enabled ? Theme.border
+        : checked ? Theme.accent : Theme.border-strong;
+    animate background { duration: 140ms; }
+
+    Rectangle {
+        x: root.checked ? parent.width - self.width - 3px : 3px;
+        y: 3px;
+        width: 18px;
+        height: 18px;
+        border-radius: 9px;
+        background: #ffffff;
+        animate x { duration: 140ms; easing: ease-out; }
+    }
+
+    TouchArea {
+        enabled: root.enabled;
+        mouse-cursor: root.enabled ? pointer : default;
+        clicked => {
+            root.checked = !root.checked;
+            root.toggled(root.checked);
+        }
+    }
+}
+
+export component FilterChip inherits Rectangle {
+    in property <string> text;
+    in property <bool> active: false;
+    callback clicked;
+
+    height: 28px;
+    border-radius: 14px;
+    border-width: 1px;
+    border-color: active ? Theme.accent : Theme.border;
+    background: active ? Theme.accent-soft : (ta.has-hover ? Theme.bg-hover : Theme.bg-surface);
+
+    ta := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.clicked(); }
+    }
+
+    HorizontalLayout {
+        padding-left: 12px;
+        padding-right: 12px;
+        alignment: center;
+        Text {
+            text: root.text;
+            color: active ? Theme.accent : Theme.text-secondary;
+            font-size: 12px;
+            font-weight: active ? 600 : 500;
+            vertical-alignment: center;
+        }
+    }
+}
+
+export component NavItem inherits Rectangle {
+    in property <string> label;
+    in property <string> icon-text;
+    in property <bool> active: false;
+    in property <int> badge-count: 0;
+    callback clicked;
+
+    height: 40px;
+    border-radius: 8px;
+    background: active ? Theme.accent-soft : (ta.has-hover ? Theme.bg-elevated : transparent);
+
+    ta := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.clicked(); }
+    }
+
+    HorizontalLayout {
+        padding-left: 12px;
+        padding-right: 10px;
+        spacing: 10px;
+        alignment: start;
+
+        Rectangle {
+            width: 3px;
+            height: 18px;
+            y: (parent.height - self.height) / 2;
+            border-radius: 2px;
+            background: root.active ? Theme.accent : transparent;
+        }
+
+        Text {
+            text: root.icon-text;
+            color: root.active ? Theme.accent : Theme.text-secondary;
+            font-size: 14px;
+            font-weight: 700;
+            vertical-alignment: center;
+            width: 20px;
+            horizontal-alignment: center;
+        }
+
+        Text {
+            text: root.label;
+            color: root.active ? Theme.text-primary : Theme.text-secondary;
+            font-size: 13px;
+            font-weight: root.active ? 600 : 500;
+            vertical-alignment: center;
+            horizontal-stretch: 1;
+        }
+
+        if root.badge-count > 0 : Rectangle {
+            min-width: 20px;
+            height: 20px;
+            y: (parent.height - self.height) / 2;
+            border-radius: 10px;
+            background: Theme.danger;
+            HorizontalLayout {
+                padding-left: 6px;
+                padding-right: 6px;
+                Text {
+                    text: root.badge-count;
+                    color: #ffffff;
+                    font-size: 11px;
+                    font-weight: 700;
+                    vertical-alignment: center;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,248 @@
+import { ScrollView } from "std-widgets.slint";
+import { Theme, Card, PillBadge, SoftButton, ToggleSwitch } from "../theme.slint";
+
+component SettingRow inherits Rectangle {
+    in property <string> title;
+    in property <string> subtitle;
+    in-out property <bool> checked: false;
+    in property <bool> enabled: true;
+    callback toggled(bool);
+
+    height: 60px;
+
+    Rectangle {
+        y: parent.height - 1px;
+        height: 1px;
+        width: parent.width;
+        background: Theme.border;
+    }
+
+    HorizontalLayout {
+        padding-left: 16px;
+        padding-right: 16px;
+        spacing: 12px;
+        alignment: space-between;
+
+        VerticalLayout {
+            alignment: center;
+            spacing: 2px;
+            horizontal-stretch: 1;
+            Text {
+                text: root.title;
+                color: Theme.text-primary;
+                font-size: 13px;
+                font-weight: 600;
+            }
+            Text {
+                text: root.subtitle;
+                color: Theme.text-secondary;
+                font-size: 11px;
+                overflow: elide;
+            }
+        }
+
+        Rectangle {
+            width: 44px;
+            height: 24px;
+            y: (parent.height - self.height) / 2;
+            ToggleSwitch {
+                checked <=> root.checked;
+                enabled: root.enabled;
+                toggled(v) => { root.toggled(v); }
+            }
+        }
+    }
+}
+
+export component SettingsPage inherits VerticalLayout {
+    in property <bool> connected: false;
+    in-out property <bool> smart-risk-guard: true;
+    in-out property <bool> trust-all-valid-signed: true;
+    in-out property <bool> trust-microsoft-signed: true;
+    in-out property <bool> trust-signed-publishers: false;
+    in-out property <bool> winfw-enabled: false;
+    in-out property <bool> boot-filter: false;
+    in-out property <bool> stealth-mode: false;
+    in-out property <bool> filter-local-net: false;
+    in-out property <bool> auto-run: false;
+    in property <bool> service-installed: false;
+    in property <bool> service-running: false;
+
+    callback update-bool-setting(string, bool);
+    callback set-auto-run(bool);
+    callback start-service();
+    callback install-service();
+
+    spacing: 14px;
+    padding: 20px;
+
+    VerticalLayout {
+        spacing: 2px;
+        Text {
+            text: "Settings & Engines";
+            color: Theme.text-primary;
+            font-size: 20px;
+            font-weight: 700;
+        }
+        Text {
+            text: "Configure Smart Risk Guard, Authenticode trust policies, WFP/WinFW engines, and appearance";
+            color: Theme.text-secondary;
+            font-size: 12px;
+        }
+    }
+
+    ScrollView {
+        vertical-stretch: 1;
+
+        VerticalLayout {
+            spacing: 14px;
+            padding-right: 6px;
+
+            // Smart Protection
+            Text {
+                text: "SMART RISK GUARD & AUTHENTICODE TRUST";
+                color: Theme.text-muted;
+                font-size: 11px;
+                font-weight: 700;
+            }
+            Card {
+                VerticalLayout {
+                    SettingRow {
+                        title: "Smart Risk Guard (Behavioral Engine)";
+                        subtitle: "Score suspicious unsigned binaries, Temp/Downloads launchers, LOLBins & C2 ports";
+                        checked <=> root.smart-risk-guard;
+                        enabled: root.connected;
+                        toggled(v) => { root.update-bool-setting("smartRiskGuard", v); }
+                    }
+                    SettingRow {
+                        title: "Silently trust all valid CA-signed software";
+                        subtitle: "Verify embedded & Windows catalog Authenticode signatures offline without prompts";
+                        checked <=> root.trust-all-valid-signed;
+                        enabled: root.connected;
+                        toggled(v) => { root.update-bool-setting("trustAllValidSigned", v); }
+                    }
+                    SettingRow {
+                        title: "Trust Microsoft-signed system binaries";
+                        subtitle: "Automatically allow executables signed by Microsoft Corporation";
+                        checked <=> root.trust-microsoft-signed;
+                        enabled: root.connected;
+                        toggled(v) => { root.update-bool-setting("trustMicrosoftSigned", v); }
+                    }
+                    SettingRow {
+                        title: "Trust built-in known publishers";
+                        subtitle: "Auto-allow 39 curated software vendors (Google, Mozilla, Valve, JetBrains, etc.)";
+                        checked <=> root.trust-signed-publishers;
+                        enabled: root.connected;
+                        toggled(v) => { root.update-bool-setting("trustSignedPublishers", v); }
+                    }
+                }
+            }
+
+            // Firewall Engines
+            Text {
+                text: "FIREWALL ENGINES (ZERO KERNEL DRIVER)";
+                color: Theme.text-muted;
+                font-size: 11px;
+                font-weight: 700;
+            }
+            Card {
+                VerticalLayout {
+                    SettingRow {
+                        title: "Sync rules to Windows Defender Firewall (Engine B / wf.msc)";
+                        subtitle: "Optional: mirrors rules under isolated 'ZeroWall' group (disabled by default)";
+                        checked <=> root.winfw-enabled;
+                        enabled: root.connected;
+                        toggled(v) => { root.update-bool-setting("winFirewallEnabled", v); }
+                    }
+                    SettingRow {
+                        title: "Boot-Time WFP Protection";
+                        subtitle: "Block unauthorized outbound traffic during Windows startup before service launch";
+                        checked <=> root.boot-filter;
+                        enabled: root.connected;
+                        toggled(v) => { root.update-bool-setting("bootFilter", v); }
+                    }
+                    SettingRow {
+                        title: "Stealth Mode";
+                        subtitle: "Drop unsolicited inbound probes silently without ICMP/RST responses";
+                        checked <=> root.stealth-mode;
+                        enabled: root.connected;
+                        toggled(v) => { root.update-bool-setting("stealthMode", v); }
+                    }
+                    SettingRow {
+                        title: "Filter Local Network (LAN) Traffic";
+                        subtitle: "Apply program rules to private RFC1918 LAN subnets in addition to Internet";
+                        checked <=> root.filter-local-net;
+                        enabled: root.connected;
+                        toggled(v) => { root.update-bool-setting("filterLocalNet", v); }
+                    }
+                }
+            }
+
+            // Appearance & Service
+            Text {
+                text: "APPEARANCE & SYSTEM SERVICE";
+                color: Theme.text-muted;
+                font-size: 11px;
+                font-weight: 700;
+            }
+            Card {
+                VerticalLayout {
+                    SettingRow {
+                        title: "Dark Theme";
+                        subtitle: "Switch between ZeroWall Navy Dark and Crisp Light UI themes";
+                        checked <=> Theme.dark-mode;
+                    }
+                    SettingRow {
+                        title: "Start ZeroWall automatically on Windows sign-in";
+                        subtitle: "Registers startup entry for the current user";
+                        checked <=> root.auto-run;
+                        enabled: root.connected;
+                        toggled(v) => { root.set-auto-run(v); }
+                    }
+
+                    HorizontalLayout {
+                        padding: 16px;
+                        spacing: 12px;
+                        alignment: space-between;
+
+                        VerticalLayout {
+                            spacing: 2px;
+                            Text {
+                                text: "ZeroWall Windows Service (ZeroWallSvc)";
+                                color: Theme.text-primary;
+                                font-size: 13px;
+                                font-weight: 600;
+                            }
+                            Text {
+                                text: root.service-running ? "Running with WFP & ETW privileges"
+                                    : root.service-installed ? "Installed, currently stopped"
+                                    : "Not installed — install service for non-admin UI control";
+                                color: Theme.text-secondary;
+                                font-size: 11px;
+                            }
+                        }
+
+                        HorizontalLayout {
+                            spacing: 8px;
+                            if !root.service-installed : SoftButton {
+                                text: "Install Service (UAC)";
+                                primary: true;
+                                clicked => { root.install-service(); }
+                            }
+                            if root.service-installed && !root.service-running : SoftButton {
+                                text: "Start Service (UAC)";
+                                primary: true;
+                                clicked => { root.start-service(); }
+                            }
+                            if root.service-running : PillBadge {
+                                text: "Service Running";
+                                fg: Theme.success;
+                                bg: Theme.success-soft;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

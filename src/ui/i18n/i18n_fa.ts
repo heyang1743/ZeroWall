@@ -1,0 +1,4933 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="fa_FA" sourcelanguage="en_US">
+<context>
+    <name>ActionRange</name>
+    <message>
+        <source>Allow</source>
+        <translation>اجازه</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>مسدود</translation>
+    </message>
+    <message>
+        <source>Ask</source>
+        <translation>پرسش</translation>
+    </message>
+    <message>
+        <source>Drop</source>
+        <translation>رها کردن</translation>
+    </message>
+</context>
+<context>
+    <name>ActivityTreeModel</name>
+    <message>
+        <source>Process %1</source>
+        <translation>فرایند %1</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>برنامه</translation>
+    </message>
+    <message>
+        <source>PID</source>
+        <translation>PID</translation>
+    </message>
+    <message>
+        <source>Parent</source>
+        <translation>والد</translation>
+    </message>
+    <message>
+        <source>Protocol</source>
+        <translation>پروتکل</translation>
+    </message>
+    <message>
+        <source>Local Address</source>
+        <translation>آدرس محلی</translation>
+    </message>
+    <message>
+        <source>Local Port</source>
+        <translation>پورت محلی</translation>
+    </message>
+    <message>
+        <source>Remote Address</source>
+        <translation>آدرس راه دور</translation>
+    </message>
+    <message>
+        <source>Remote Port</source>
+        <translation>پورت راه دور</translation>
+    </message>
+    <message>
+        <source>Host Name</source>
+        <translation>نام میزبان</translation>
+    </message>
+    <message>
+        <source>Direction</source>
+        <translation>جهت</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>دلیل</translation>
+    </message>
+    <message>
+        <source>DL Speed</source>
+        <translation>سرعت دریافت</translation>
+    </message>
+    <message>
+        <source>UL Speed</source>
+        <translation>سرعت ارسال</translation>
+    </message>
+    <message>
+        <source>DL Total</source>
+        <translation>کل دریافت</translation>
+    </message>
+    <message>
+        <source>UL Total</source>
+        <translation>کل ارسال</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>اتصال‌ها</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>زمان</translation>
+    </message>
+</context>
+<context>
+    <name>ActivityWindow</name>
+    <message>
+        <source>Search</source>
+        <translation>جستجو</translation>
+    </message>
+    <message>
+        <source>Copy as Filter</source>
+        <translation>کپی به‌عنوان فیلتر</translation>
+    </message>
+    <message>
+        <source>Lookup IP</source>
+        <translation>جستجوی IP</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>شبیه‌ساز فیلتر</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>یافتن</translation>
+    </message>
+    <message>
+        <source>Activity</source>
+        <translation>فعالیت</translation>
+    </message>
+    <message>
+        <source>Stretch last column</source>
+        <translation>گسترش ستون آخر</translation>
+    </message>
+</context>
+<context>
+    <name>AddressesPage</name>
+    <message>
+        <source>Add Local Networks</source>
+        <translation>افزودن شبکه‌های محلی</translation>
+    </message>
+    <message>
+        <source># Examples:</source>
+        <translation># مثال‌ها:</translation>
+    </message>
+    <message>
+        <source>Local Area Network</source>
+        <translation>شبکه محلی</translation>
+    </message>
+    <message>
+        <source>Internet</source>
+        <translation>اینترنت</translation>
+    </message>
+    <message>
+        <source>Filter Local Addresses</source>
+        <translation>فیلتر کردن آدرس‌های محلی</translation>
+    </message>
+    <message>
+        <source>Filter Local Loopback (127.0.0.0/8) and Broadcast (255.255.255.255) Addresses</source>
+        <translation>فیلتر کردن آدرس‌های حلقه‌بازگشت محلی (127.0.0.0/8) و همه‌پخشی (255.255.255.255)</translation>
+    </message>
+    <message>
+        <source>Filter Local Network</source>
+        <translation>فیلتر کردن شبکه محلی</translation>
+    </message>
+</context>
+<context>
+    <name>AppConnsWindow</name>
+    <message>
+        <source>Program Connections</source>
+        <translation>اتصال‌های برنامه</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove all connections of the program?</source>
+        <translation>آیا از حذف همه اتصال‌های برنامه اطمینان دارید؟</translation>
+    </message>
+</context>
+<context>
+    <name>AppInfoRow</name>
+    <message>
+        <source>Copy Path</source>
+        <translation>کپی مسیر</translation>
+    </message>
+    <message>
+        <source>Open Folder</source>
+        <translation>باز کردن پوشه</translation>
+    </message>
+</context>
+<context>
+    <name>AppLinks</name>
+    <message>
+        <source>Profile</source>
+        <translation>پروفایل</translation>
+    </message>
+    <message>
+        <source>Logs</source>
+        <translation>گزارش‌ها</translation>
+    </message>
+    <message>
+        <source>Service Logs</source>
+        <translation>گزارش‌های سرویس</translation>
+    </message>
+    <message>
+        <source>Releases</source>
+        <translation>انتشارها</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>راهنما</translation>
+    </message>
+</context>
+<context>
+    <name>AppListModel</name>
+    <message>
+        <source>Creation Time</source>
+        <translation>زمان ایجاد</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>نام</translation>
+    </message>
+    <message>
+        <source>Filters</source>
+        <translation>فیلترها</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>گروه‌ها</translation>
+    </message>
+    <message>
+        <source>Group</source>
+        <translation>گروه</translation>
+    </message>
+    <message>
+        <source>Speed Limits</source>
+        <translation>محدودیت‌های سرعت</translation>
+    </message>
+    <message>
+        <source>File Path</source>
+        <translation>مسیر فایل</translation>
+    </message>
+    <message>
+        <source>Kill Process</source>
+        <translation>خاتمه فرایند</translation>
+    </message>
+    <message>
+        <source>Action</source>
+        <translation>اقدام</translation>
+    </message>
+    <message>
+        <source>Scheduled</source>
+        <translation>زمان‌بندی‌شده</translation>
+    </message>
+    <message>
+        <source>Rule</source>
+        <translation>قانون</translation>
+    </message>
+    <message>
+        <source>Block Internet Traffic</source>
+        <translation>مسدود کردن ترافیک اینترنت</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>مناطق</translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation>یادداشت‌ها</translation>
+    </message>
+    <message>
+        <source>Allowed Zones:</source>
+        <translation>مناطق مجاز:</translation>
+    </message>
+    <message>
+        <source>Blocked Zones:</source>
+        <translation>مناطق مسدود:</translation>
+    </message>
+    <message>
+        <source>Time left: %1</source>
+        <translation>زمان باقی‌مانده: %1</translation>
+    </message>
+</context>
+<context>
+    <name>AppPendingConnSearchModel</name>
+    <message>
+        <source>No longer paused</source>
+        <translation>دیگر متوقف نیست</translation>
+    </message>
+    <message>
+        <source>Blocked in %1 s</source>
+        <translation>مسدود شدن در %1 ثانیه</translation>
+    </message>
+</context>
+<context>
+    <name>AppPendingConnsWindow</name>
+    <message>
+        <source>Paused Connections</source>
+        <translation>اتصال‌های متوقف‌شده</translation>
+    </message>
+    <message>
+        <source>Allow the process till its exit or for the time by the menu</source>
+        <translation>اجازه به فرایند تا پایان آن یا برای مدت انتخاب‌شده از منو</translation>
+    </message>
+    <message>
+        <source>Continue by the current rules: the still paused ones are blocked</source>
+        <translation>ادامه بر اساس قوانین فعلی: اتصال‌هایی که هنوز متوقف‌اند مسدود می‌شوند</translation>
+    </message>
+    <message>
+        <source>Allow once</source>
+        <translation>یک بار اجازه</translation>
+    </message>
+    <message>
+        <source>Allow Process</source>
+        <translation>اجازه به فرایند</translation>
+    </message>
+    <message>
+        <source>Block once</source>
+        <translation>یک بار مسدود</translation>
+    </message>
+    <message>
+        <source>Continue</source>
+        <translation>ادامه</translation>
+    </message>
+    <message>
+        <source>10 seconds</source>
+        <translation>10 ثانیه</translation>
+    </message>
+    <message>
+        <source>30 seconds</source>
+        <translation>30 ثانیه</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 دقیقه</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 دقیقه</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 دقیقه</translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation>30 دقیقه</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 ساعت</translation>
+    </message>
+    <message>
+        <source>3 hours</source>
+        <translation>3 ساعت</translation>
+    </message>
+    <message>
+        <source>6 hours</source>
+        <translation>6 ساعت</translation>
+    </message>
+</context>
+<context>
+    <name>AppStatModel</name>
+    <message>
+        <source>All</source>
+        <translation>همه</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>برنامه</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>دریافت</translation>
+    </message>
+    <message>
+        <source>Upload</source>
+        <translation>ارسال</translation>
+    </message>
+</context>
+<context>
+    <name>BackupController</name>
+    <message>
+        <source>Export Backup</source>
+        <translation>صدور نسخه پشتیبان</translation>
+    </message>
+    <message>
+        <source>Backup Exported Successfully</source>
+        <translation>نسخه پشتیبان با موفقیت صادر شد</translation>
+    </message>
+    <message>
+        <source>Cannot Export Backup</source>
+        <translation>صدور نسخه پشتیبان ممکن نیست</translation>
+    </message>
+    <message>
+        <source>Import Backup</source>
+        <translation>وارد کردن نسخه پشتیبان</translation>
+    </message>
+    <message>
+        <source>Backup Imported Successfully</source>
+        <translation>نسخه پشتیبان با موفقیت وارد شد</translation>
+    </message>
+    <message>
+        <source>Cannot Import Backup</source>
+        <translation>وارد کردن نسخه پشتیبان ممکن نیست</translation>
+    </message>
+    <message>
+        <source>All Options and Programs will be replaced after successful import. Continue?
+
+Make sure that you have a fresh backup.</source>
+        <translation>پس از وارد کردن موفق، همه گزینه‌ها و برنامه‌ها جایگزین خواهند شد. ادامه می‌دهید؟
+
+مطمئن شوید که یک نسخه پشتیبان تازه دارید.</translation>
+    </message>
+    <message>
+        <source>Only new Programs will be added after successful import. Continue?</source>
+        <translation>پس از وارد کردن موفق، فقط برنامه‌های جدید افزوده خواهند شد. ادامه می‌دهید؟</translation>
+    </message>
+</context>
+<context>
+    <name>ConfBuffer</name>
+    <message>
+        <source>Too many application paths</source>
+        <translation>تعداد مسیرهای برنامه بیش از حد است</translation>
+    </message>
+    <message>
+        <source>Too many IP addresses</source>
+        <translation>تعداد آدرس‌های IP بیش از حد است</translation>
+    </message>
+    <message>
+        <source>Length of Application&apos;s Path must be &lt; %1</source>
+        <translation>طول مسیر برنامه باید کمتر از %1 باشد</translation>
+    </message>
+    <message>
+        <source>Too many values</source>
+        <translation>تعداد مقادیر بیش از حد است</translation>
+    </message>
+</context>
+<context>
+    <name>ConfManager</name>
+    <message>
+        <source>Configuration Error</source>
+        <translation>خطای پیکربندی</translation>
+    </message>
+    <message>
+        <source>Please first install ZeroWall v%1 and save Options from it.</source>
+        <translation>لطفاً ابتدا ZeroWall نسخه %1 را نصب کرده و تنظیمات را از آن ذخیره کنید.</translation>
+    </message>
+    <message>
+        <source>Cannot load Settings</source>
+        <translation>بارگذاری تنظیمات ممکن نیست</translation>
+    </message>
+</context>
+<context>
+    <name>ConnListModel</name>
+    <message>
+        <source>In</source>
+        <translation>ورودی</translation>
+    </message>
+    <message>
+        <source>Out</source>
+        <translation>خروجی</translation>
+    </message>
+    <message>
+        <source>Blocked</source>
+        <translation>مسدود</translation>
+    </message>
+    <message>
+        <source>Allowed</source>
+        <translation>مجاز</translation>
+    </message>
+    <message>
+        <source>Blocked Internet address</source>
+        <translation>آدرس اینترنتی مسدود</translation>
+    </message>
+    <message>
+        <source>Paused by &quot;Ask to Connect&quot;</source>
+        <translation>متوقف‌شده توسط «پرسش برای اتصال»</translation>
+    </message>
+    <message>
+        <source>Allowed once by &quot;Ask to Connect&quot;</source>
+        <translation>یک بار مجازشده توسط «پرسش برای اتصال»</translation>
+    </message>
+    <message>
+        <source>Blocked by &quot;Ask to Connect&quot;</source>
+        <translation>مسدودشده توسط «پرسش برای اتصال»</translation>
+    </message>
+    <message>
+        <source>Process allowed by &quot;Ask to Connect&quot;</source>
+        <translation>فرایند مجازشده توسط «پرسش برای اتصال»</translation>
+    </message>
+    <message>
+        <source>DNS Forwarder</source>
+        <translation>بازارسال‌کننده DNS</translation>
+    </message>
+    <message>
+        <source>Inherited</source>
+        <translation>به ارث رسیده</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>برنامه</translation>
+    </message>
+    <message>
+        <source>Protocol</source>
+        <translation>پروتکل</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>زمان</translation>
+    </message>
+    <message>
+        <source>Process ID</source>
+        <translation>شناسه فرایند</translation>
+    </message>
+    <message>
+        <source>Existing connection</source>
+        <translation>اتصال موجود</translation>
+    </message>
+    <message>
+        <source>Disabled Group</source>
+        <translation>گروه غیرفعال</translation>
+    </message>
+    <message>
+        <source>Block Internet</source>
+        <translation>مسدود کردن اینترنت</translation>
+    </message>
+    <message>
+        <source>Direction</source>
+        <translation>جهت</translation>
+    </message>
+    <message>
+        <source>Action</source>
+        <translation>اقدام</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>دلیل</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>حالت فیلتر</translation>
+    </message>
+    <message>
+        <source>Zone</source>
+        <translation>منطقه</translation>
+    </message>
+    <message>
+        <source>Rule</source>
+        <translation>قانون</translation>
+    </message>
+    <message>
+        <source>Global Rule before App Rules</source>
+        <translation>قانون سراسری پیش از قوانین برنامه</translation>
+    </message>
+    <message>
+        <source>Global Rule after App Rules</source>
+        <translation>قانون سراسری پس از قوانین برنامه</translation>
+    </message>
+    <message>
+        <source>&quot;Ask to Connect&quot; limit reached</source>
+        <translation>به محدودیت «پرسش برای اتصال» رسیده است</translation>
+    </message>
+    <message>
+        <source>Block Inbound</source>
+        <translation>مسدود کردن ورودی</translation>
+    </message>
+    <message>
+        <source>Program&apos;s Network Filter</source>
+        <translation>فیلتر شبکه برنامه</translation>
+    </message>
+    <message>
+        <source>Block Outbound</source>
+        <translation>مسدود کردن خروجی</translation>
+    </message>
+    <message>
+        <source>Allowed Internet address</source>
+        <translation>آدرس اینترنتی مجاز</translation>
+    </message>
+    <message>
+        <source>Block DNS port</source>
+        <translation>مسدود کردن پورت DNS</translation>
+    </message>
+    <message>
+        <source>Block DNS over TLS port</source>
+        <translation>مسدود کردن پورت DNS over TLS</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>ناشناخته</translation>
+    </message>
+    <message>
+        <source>Rule: %1</source>
+        <translation>قانون: %1</translation>
+    </message>
+    <message>
+        <source>Zone: %1</source>
+        <translation>منطقه: %1</translation>
+    </message>
+    <message>
+        <source>Loopback</source>
+        <translation>حلقه‌بازگشت</translation>
+    </message>
+    <message>
+        <source>Terminating Rule</source>
+        <translation>قانون پایانی</translation>
+    </message>
+    <message>
+        <source>Inherited from: %1</source>
+        <translation>به ارث رسیده از: %1</translation>
+    </message>
+    <message>
+        <source>Dropped</source>
+        <translation>رهاشده</translation>
+    </message>
+    <message>
+        <source>Local Host Name</source>
+        <translation>نام میزبان محلی</translation>
+    </message>
+    <message>
+        <source>Local IP</source>
+        <translation>IP محلی</translation>
+    </message>
+    <message>
+        <source>Local Port</source>
+        <translation>پورت محلی</translation>
+    </message>
+    <message>
+        <source>Remote Host Name</source>
+        <translation>نام میزبان راه دور</translation>
+    </message>
+    <message>
+        <source>Remote IP</source>
+        <translation>IP راه دور</translation>
+    </message>
+    <message>
+        <source>Remote Port</source>
+        <translation>پورت راه دور</translation>
+    </message>
+</context>
+<context>
+    <name>ConnectionsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>ویرایش</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>کپی</translation>
+    </message>
+    <message>
+        <source>Add Program</source>
+        <translation>افزودن برنامه</translation>
+    </message>
+    <message>
+        <source>Allowed connections are collected</source>
+        <translation>اتصال‌های مجاز ثبت می‌شوند</translation>
+    </message>
+    <message>
+        <source>Allowed connections are not collected</source>
+        <translation>اتصال‌های مجاز ثبت نمی‌شوند</translation>
+    </message>
+    <message>
+        <source>Blocked connections are collected</source>
+        <translation>اتصال‌های مسدود ثبت می‌شوند</translation>
+    </message>
+    <message>
+        <source>Blocked connections are not collected</source>
+        <translation>اتصال‌های مسدود ثبت نمی‌شوند</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>افزودن فیلتر</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>شبیه‌ساز فیلتر</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>حذف</translation>
+    </message>
+    <message>
+        <source>Clear All</source>
+        <translation>پاک کردن همه</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>یافتن</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>جستجو</translation>
+    </message>
+    <message>
+        <source>List Options</source>
+        <translation>گزینه‌های فهرست</translation>
+    </message>
+    <message>
+        <source>Auto scroll</source>
+        <translation>پیمایش خودکار</translation>
+    </message>
+    <message>
+        <source>Only the connections of alerted programs or marked by the Alert action are collected</source>
+        <translation>فقط اتصال‌های برنامه‌های دارای هشدار یا علامت‌گذاری‌شده با عمل هشدار جمع‌آوری می‌شوند</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove connections till this row?</source>
+        <translation>آیا از حذف اتصال‌ها تا این ردیف اطمینان دارید؟</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove all connections?</source>
+        <translation>آیا از حذف همه اتصال‌ها اطمینان دارید؟</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the found connections?</source>
+        <translation>آیا از حذف اتصال‌های یافت‌شده اطمینان دارید؟</translation>
+    </message>
+    <message>
+        <source>Only the last connections are searched: older ones may be found after that.</source>
+        <translation>فقط آخرین اتصال‌ها جستجو می‌شوند: اتصال‌های قدیمی‌تر ممکن است پس از آن یافت شوند.</translation>
+    </message>
+    <message>
+        <source>Copy as Filter</source>
+        <translation>کپی به‌عنوان فیلتر</translation>
+    </message>
+    <message>
+        <source>Stretch last column</source>
+        <translation>گسترش ستون آخر</translation>
+    </message>
+    <message>
+        <source>Lookup IP</source>
+        <translation>جستجوی IP</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>اتصال‌ها</translation>
+    </message>
+</context>
+<context>
+    <name>DateUtil</name>
+    <message>
+        <source>&gt;%1h</source>
+        <translation>&gt;%1 ساعت</translation>
+    </message>
+    <message>
+        <source>%1h</source>
+        <translation>%1 ساعت</translation>
+    </message>
+    <message>
+        <source>%1m</source>
+        <translation>%1 دقیقه</translation>
+    </message>
+    <message>
+        <source>%1s</source>
+        <translation>%1 ثانیه</translation>
+    </message>
+    <message>
+        <source>%1d</source>
+        <translation>%1 روز</translation>
+    </message>
+</context>
+<context>
+    <name>DbErrorManager</name>
+    <message>
+        <source>Profile&apos;s drive mounted</source>
+        <translation>درایو پروفایل متصل شد</translation>
+    </message>
+</context>
+<context>
+    <name>DnsPage</name>
+    <message>
+        <source>Without the Service, the DNS options don&apos;t work</source>
+        <translation>بدون سرویس، گزینه‌های DNS کار نمی‌کنند</translation>
+    </message>
+    <message>
+        <source>DNS Forwarder</source>
+        <translation>بازارسال‌کننده DNS</translation>
+    </message>
+    <message>
+        <source>Filter DNS</source>
+        <translation>فیلتر کردن DNS</translation>
+    </message>
+    <message>
+        <source>Resolve the host names by the upstream DNS servers, adding the addresses of the Hosts Zones used by the IP Addresses, Programs and Rules and of the host() filters before answering; the names of the Block Zones are not found (only with the Service). The programs resolving the names by DNS over HTTPS themselves, e.g. the browsers with Secure DNS, bypass the DNS Forwarder</source>
+        <translation>نام میزبان‌ها را از طریق سرورهای DNS بالادستی تفکیک می‌کند و پیش از پاسخ، آدرس‌های مناطق میزبان‌ها که در آدرس‌های IP، برنامه‌ها و قوانین استفاده شده‌اند و آدرس‌های فیلترهای host() را اضافه می‌کند؛ نام‌های مناطق مسدودسازی پیدا نمی‌شوند (فقط با سرویس). برنامه‌هایی که خودشان نام‌ها را با DNS over HTTPS تفکیک می‌کنند، مثلاً مرورگرهایی با DNS امن، بازارسال‌کننده DNS را دور می‌زنند</translation>
+    </message>
+    <message>
+        <source>Ask each server for &quot;example.com&quot; and check that the system&apos;s DNS queries are sent to the DNS Forwarder (only with the Service)</source>
+        <translation>پرسیدن «example.com» از هر سرور و بررسی ارسال پرس‌وجوهای DNS سیستم به بازارسال‌کننده DNS (فقط با سرویس)</translation>
+    </message>
+    <message>
+        <source>Block Zones:</source>
+        <translation>مناطق مسدودسازی:</translation>
+    </message>
+    <message>
+        <source>The names of the enabled Hosts Zones are not found, even if a host() filter lists them</source>
+        <translation>نام‌های مناطق میزبان‌های فعال پیدا نمی‌شوند، حتی اگر یک فیلتر host() آن‌ها را فهرست کند</translation>
+    </message>
+    <message>
+        <source>Block ports 53 and 853 for other programs</source>
+        <translation>مسدود کردن پورت‌های 53 و 853 برای برنامه‌های دیگر</translation>
+    </message>
+    <message>
+        <source>Upstream DNS servers:</source>
+        <translation>سرورهای DNS بالادستی:</translation>
+    </message>
+    <message>
+        <source>the rule of the Name Resolution Policy Table is overridden, e.g. by the Group Policy&apos;s rules, or the connections to the port 53 of the loopback are blocked, e.g. by a VPN&apos;s DNS leak protection</source>
+        <translation>قانون جدول خط‌مشی تفکیک نام بازنویسی شده است، مثلاً با قوانین خط‌مشی گروه، یا اتصال‌ها به پورت 53 حلقه‌بازگشت مسدود می‌شوند، مثلاً با محافظت VPN در برابر نشت DNS</translation>
+    </message>
+    <message>
+        <source>The system&apos;s DNS queries aren&apos;t sent to the DNS Forwarder: %1</source>
+        <translation>پرس‌وجوهای DNS سیستم به بازارسال‌کننده DNS فرستاده نمی‌شوند: %1</translation>
+    </message>
+    <message>
+        <source>Adapters&apos; DNS servers</source>
+        <translation>سرورهای DNS آداپتورها</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>سفارشی</translation>
+    </message>
+    <message>
+        <source>Block the connections of the programs other than ZeroWall&apos;s Service to the DNS servers&apos; port 53 and to the DNS over TLS and over QUIC servers&apos; port 853, while DNS is filtered: they can&apos;t resolve the names past the DNS Forwarder by these protocols. The programs using their own DNS resolver instead of the system&apos;s one can&apos;t resolve the names at all. Turn it on after checking that the names are resolved with DNS filtered: while the DNS Forwarder fails, e.g. its port is blocked by a VPN, no name is resolved. DNS over HTTPS goes to the port 443 of the web sites, which isn&apos;t blocked</source>
+        <translation>مسدود کردن اتصال‌های برنامه‌های غیر از سرویس ZeroWall به پورت 53 سرورهای DNS و پورت 853 سرورهای DNS over TLS و over QUIC، هنگامی که DNS فیلتر می‌شود: آن‌ها نمی‌توانند نام‌ها را با این پروتکل‌ها و با دور زدن بازارسال‌کننده DNS تفکیک کنند. برنامه‌هایی که به جای تفکیک‌کننده سیستم از تفکیک‌کننده DNS خودشان استفاده می‌کنند، اصلاً نمی‌توانند نام‌ها را تفکیک کنند. آن را پس از بررسی اینکه نام‌ها با فیلتر شدن DNS تفکیک می‌شوند روشن کنید: تا زمانی که بازارسال‌کننده DNS از کار افتاده است، مثلاً پورت آن با یک VPN مسدود شده است، هیچ نامی تفکیک نمی‌شود. DNS over HTTPS به پورت 443 وب‌سایت‌ها می‌رود که مسدود نمی‌شود</translation>
+    </message>
+    <message>
+        <source>Test</source>
+        <translation>آزمایش</translation>
+    </message>
+    <message>
+        <source>A server per line: addresses, e.g. &quot;1.1.1.1&quot;, or DNS over HTTPS URLs with the server&apos;s address, e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</source>
+        <translation>یک سرور در هر خط: آدرس‌ها، مثلاً «1.1.1.1»، یا URLهای DNS over HTTPS با آدرس سرور، مثلاً «https://dns.example/dns-query?ip=192.0.2.1»</translation>
+    </message>
+    <message>
+        <source>System&apos;s DNS queries</source>
+        <translation>پرس‌وجوهای DNS سیستم</translation>
+    </message>
+    <message>
+        <source>Sent to the DNS Forwarder</source>
+        <translation>ارسال‌شده به بازارسال‌کننده DNS</translation>
+    </message>
+    <message>
+        <source>Not sent to the DNS Forwarder</source>
+        <translation>ارسال‌نشده به بازارسال‌کننده DNS</translation>
+    </message>
+    <message>
+        <source>%1; the names aren&apos;t resolved while the ports 53 and 853 are blocked for other programs</source>
+        <translation>%1؛ تا زمانی که پورت‌های 53 و 853 برای برنامه‌های دیگر مسدود می‌شوند، نام‌ها تفکیک نمی‌شوند</translation>
+    </message>
+    <message>
+        <source>the rule of the Name Resolution Policy Table can&apos;t be added</source>
+        <translation>قانون جدول خط‌مشی تفکیک نام را نمی‌توان افزود</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers mix plain and DNS over HTTPS ones</source>
+        <translation>بازارسال‌کننده DNS آغاز نشده است: سرورهای DNS بالادستی ذخیره‌شده، سرورهای معمولی و DNS over HTTPS را با هم دارند</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers are invalid</source>
+        <translation>بازارسال‌کننده DNS آغاز نشده است: سرورهای DNS بالادستی ذخیره‌شده نامعتبرند</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder isn&apos;t started: can&apos;t listen on the port 53: %1</source>
+        <translation>بازارسال‌کننده DNS آغاز نشده است: نمی‌توان روی پورت 53 گوش داد: %1</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder doesn&apos;t match the Hosts Zones&apos; names or matches the outdated ones: their database can&apos;t be opened or written: %1</source>
+        <translation>بازارسال‌کننده DNS نام‌ها را با مناطق میزبان‌ها تطبیق نمی‌دهد یا با نام‌های قدیمی تطبیق می‌دهد: پایگاه داده آن‌ها را نمی‌توان باز کرد یا در آن نوشت: %1</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder doesn&apos;t block the names of the enabled Block Zones not updated yet: update them in the Zones window</source>
+        <translation>بازارسال‌کننده DNS نام‌های مناطق مسدودسازی فعال را که هنوز به‌روزرسانی نشده‌اند مسدود نمی‌کند: آن‌ها را در پنجره مناطق به‌روزرسانی کنید</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder doesn&apos;t resolve the names: the names of the enabled Block Zones aren&apos;t loaded</source>
+        <translation>بازارسال‌کننده DNS نام‌ها را تفکیک نمی‌کند: نام‌های مناطق مسدودسازی فعال بارگذاری نشده‌اند</translation>
+    </message>
+    <message>
+        <source>Error: %1</source>
+        <translation>خطا: %1</translation>
+    </message>
+    <message>
+        <source>Testing...</source>
+        <translation>در حال آزمایش...</translation>
+    </message>
+    <message>
+        <source>Timeout</source>
+        <translation>پایان مهلت</translation>
+    </message>
+    <message>
+        <source>Loop: the server is the DNS Forwarder itself</source>
+        <translation>حلقه: سرور خود بازارسال‌کننده DNS است</translation>
+    </message>
+    <message>
+        <source>Invalid server</source>
+        <translation>سرور نامعتبر</translation>
+    </message>
+    <message>
+        <source>%1 ms</source>
+        <translation>%1 میلی‌ثانیه</translation>
+    </message>
+    <message>
+        <source>Plain and DNS over HTTPS servers can&apos;t be mixed</source>
+        <translation>سرورهای DNS ساده و DNS over HTTPS را نمی‌توان با هم ترکیب کرد</translation>
+    </message>
+</context>
+<context>
+    <name>FilterEditDialog</name>
+    <message>
+        <source>Action:</source>
+        <translation>اقدام:</translation>
+    </message>
+    <message>
+        <source>The Rule&apos;s action is applied</source>
+        <translation>اقدام قانون اعمال می‌شود</translation>
+    </message>
+    <message>
+        <source>Block silently, without a response</source>
+        <translation>مسدود کردن بی‌صدا، بدون پاسخ</translation>
+    </message>
+    <message>
+        <source>Direction:</source>
+        <translation>جهت:</translation>
+    </message>
+    <message>
+        <source>Any</source>
+        <translation>هر</translation>
+    </message>
+    <message>
+        <source>Inbound</source>
+        <translation>ورودی</translation>
+    </message>
+    <message>
+        <source>Filter Configuration Error</source>
+        <translation>خطای پیکربندی فیلتر</translation>
+    </message>
+    <message>
+        <source>By Rule</source>
+        <translation>بر اساس قانون</translation>
+    </message>
+    <message>
+        <source>Ask to Connect: pause the connection till the user&apos;s decision</source>
+        <translation>پرسش برای اتصال: توقف اتصال تا تصمیم کاربر</translation>
+    </message>
+    <message>
+        <source>Outbound</source>
+        <translation>خروجی</translation>
+    </message>
+    <message>
+        <source>Protocol:</source>
+        <translation>پروتکل:</translation>
+    </message>
+    <message>
+        <source>Area:</source>
+        <translation>ناحیه:</translation>
+    </message>
+    <message>
+        <source>Localhost</source>
+        <translation>میزبان محلی</translation>
+    </message>
+    <message>
+        <source>LAN</source>
+        <translation>شبکه محلی</translation>
+    </message>
+    <message>
+        <source>LAN: by the &quot;Local Area Network&quot; addresses in Options</source>
+        <translation>شبکه محلی: بر اساس آدرس‌های «شبکه محلی» در تنظیمات</translation>
+    </message>
+    <message>
+        <source>Internet</source>
+        <translation>اینترنت</translation>
+    </message>
+    <message>
+        <source>Host:</source>
+        <translation>میزبان:</translation>
+    </message>
+    <message>
+        <source>The name only</source>
+        <translation>فقط نام</translation>
+    </message>
+    <message>
+        <source>Its subdomains</source>
+        <translation>زیردامنه‌های آن</translation>
+    </message>
+    <message>
+        <source>The name and its subdomains</source>
+        <translation>نام و زیردامنه‌های آن</translation>
+    </message>
+    <message>
+        <source>A mask in the name</source>
+        <translation>یک ماسک در نام</translation>
+    </message>
+    <message>
+        <source>Remote IP:</source>
+        <translation>IP راه دور:</translation>
+    </message>
+    <message>
+        <source>Remote Port:</source>
+        <translation>پورت راه دور:</translation>
+    </message>
+    <message>
+        <source>Local IP:</source>
+        <translation>IP محلی:</translation>
+    </message>
+    <message>
+        <source>Equal to the Remote IP</source>
+        <translation>برابر با IP راه دور</translation>
+    </message>
+    <message>
+        <source>Local Port:</source>
+        <translation>پورت محلی:</translation>
+    </message>
+    <message>
+        <source>Equal to the Remote Port</source>
+        <translation>برابر با پورت راه دور</translation>
+    </message>
+    <message>
+        <source>ICMP Type:</source>
+        <translation>نوع ICMP:</translation>
+    </message>
+    <message>
+        <source>ICMP Code:</source>
+        <translation>کد ICMP:</translation>
+    </message>
+    <message>
+        <source>Options:</source>
+        <translation>گزینه‌ها:</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>ثبت</translation>
+    </message>
+    <message>
+        <source>Collect the connection, even if the Rule doesn&apos;t</source>
+        <translation>ثبت اتصال، حتی اگر قانون آن را ثبت نکند</translation>
+    </message>
+    <message>
+        <source>No Log</source>
+        <translation>بدون ثبت</translation>
+    </message>
+    <message>
+        <source>Don&apos;t collect the connection</source>
+        <translation>اتصال ثبت نشود</translation>
+    </message>
+    <message>
+        <source>Alert</source>
+        <translation>هشدار</translation>
+    </message>
+    <message>
+        <source>Collect the connection as alerted, also with &quot;Alerted only&quot;</source>
+        <translation>ثبت اتصال به‌عنوان هشدار، همچنین با «فقط موارد هشدار»</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>متن</translation>
+    </message>
+    <message>
+        <source>Copy Text</source>
+        <translation>کپی متن</translation>
+    </message>
+    <message>
+        <source>Paste Text</source>
+        <translation>چسباندن متن</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>تأیید</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>انصراف</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>افزودن فیلتر</translation>
+    </message>
+    <message>
+        <source>Edit Filter</source>
+        <translation>ویرایش فیلتر</translation>
+    </message>
+    <message>
+        <source>All, except these</source>
+        <translation>همه، به‌جز این‌ها</translation>
+    </message>
+    <message>
+        <source>The text must be one line of filters</source>
+        <translation>متن باید یک خط از فیلترها باشد</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>پاک کردن</translation>
+    </message>
+</context>
+<context>
+    <name>FilterSimController</name>
+    <message>
+        <source>Cannot simulate the connection</source>
+        <translation>شبیه‌سازی اتصال ممکن نیست</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>شبیه‌ساز فیلتر</translation>
+    </message>
+</context>
+<context>
+    <name>FilterSimWindow</name>
+    <message>
+        <source>Ask to Connect</source>
+        <translation>پرسش برای اتصال</translation>
+    </message>
+    <message>
+        <source>Ignored: other firewalls decide</source>
+        <translation>نادیده گرفته شد: فایروال‌های دیگر تصمیم می‌گیرند</translation>
+    </message>
+    <message>
+        <source>Block Zone of the DNS Forwarder</source>
+        <translation>منطقه مسدودسازی بازارسال‌کننده DNS</translation>
+    </message>
+    <message>
+        <source>The IP is of the names, which the DNS Forwarder matches the host name by now. The canonical names and the HTTPS records&apos; targets of its answer aren&apos;t known here.</source>
+        <translation>این IP متعلق به نام‌هایی در نظر گرفته می‌شود که بازارسال‌کننده DNS اکنون نام میزبان را با آن‌ها تطبیق می‌دهد. نام‌های متعارف و مقصدهای رکوردهای HTTPS پاسخ آن در اینجا معلوم نیستند.</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder doesn&apos;t resolve the host name.</source>
+        <translation>بازارسال‌کننده DNS این نام میزبان را تفکیک نمی‌کند.</translation>
+    </message>
+    <message>
+        <source>The system&apos;s DNS queries aren&apos;t sent to the DNS Forwarder: the driver doesn&apos;t get the names&apos; addresses.</source>
+        <translation>پرس‌وجوهای DNS سیستم به بازارسال‌کننده DNS فرستاده نمی‌شوند: درایور آدرس‌های نام‌ها را دریافت نمی‌کند.</translation>
+    </message>
+    <message>
+        <source>The driver&apos;s result may differ: it depends on the host names of the remote IP (the host() filters and the Hosts Zones). Enter the Host Name to simulate them.</source>
+        <translation>نتیجه درایور ممکن است متفاوت باشد: به نام‌های میزبان IP راه دور (فیلترهای host() و مناطق میزبان‌ها) بستگی دارد. برای شبیه‌سازی آن‌ها، نام میزبان را وارد کنید.</translation>
+    </message>
+    <message>
+        <source>Not found</source>
+        <translation>یافت نشد</translation>
+    </message>
+    <message>
+        <source>Connection</source>
+        <translation>اتصال</translation>
+    </message>
+    <message>
+        <source>Program Path:</source>
+        <translation>مسیر برنامه:</translation>
+    </message>
+    <message>
+        <source>Select File</source>
+        <translation>انتخاب فایل</translation>
+    </message>
+    <message>
+        <source>Direction:</source>
+        <translation>جهت:</translation>
+    </message>
+    <message>
+        <source>Protocol:</source>
+        <translation>پروتکل:</translation>
+    </message>
+    <message>
+        <source>Remote IP:</source>
+        <translation>IP راه دور:</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>پورت:</translation>
+    </message>
+    <message>
+        <source>Host Name:</source>
+        <translation>نام میزبان:</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>ناشناخته</translation>
+    </message>
+    <message>
+        <source>The name, which the program resolved to the remote IP: the IP is of the host() filters&apos; and the Hosts Zones&apos; names, which the DNS Forwarder matches the name by.</source>
+        <translation>نامی که برنامه به IP راه دور تفکیک کرد: این IP متعلق به نام‌های فیلترهای host() و مناطق میزبان‌ها در نظر گرفته می‌شود که بازارسال‌کننده DNS این نام را با آن‌ها تطبیق می‌دهد.</translation>
+    </message>
+    <message>
+        <source>Local IP:</source>
+        <translation>IP محلی:</translation>
+    </message>
+    <message>
+        <source>Any</source>
+        <translation>هر</translation>
+    </message>
+    <message>
+        <source>Loopback</source>
+        <translation>حلقه‌بازگشت</translation>
+    </message>
+    <message>
+        <source>The connection to an address of this computer. The addresses 127.0.0.0/8 and ::1 are always loopback.</source>
+        <translation>اتصال به یکی از آدرس‌های همین رایانه. آدرس‌های 127.0.0.0/8 و ::1 همیشه حلقه‌بازگشت هستند.</translation>
+    </message>
+    <message>
+        <source>DNS Forwarder</source>
+        <translation>بازارسال‌کننده DNS</translation>
+    </message>
+    <message>
+        <source>The connection of ZeroWall&apos;s Service, allowed while DNS is filtered. Without the Service it&apos;s filtered as the other programs&apos; ones.</source>
+        <translation>اتصال سرویس ZeroWall، که هنگام فیلتر شدن DNS مجاز است. بدون سرویس، مانند اتصال‌های برنامه‌های دیگر فیلتر می‌شود.</translation>
+    </message>
+    <message>
+        <source>Network Profile:</source>
+        <translation>پروفایل شبکه:</translation>
+    </message>
+    <message>
+        <source>Simulate</source>
+        <translation>شبیه‌سازی</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>نتیجه</translation>
+    </message>
+    <message>
+        <source>Action:</source>
+        <translation>اقدام:</translation>
+    </message>
+    <message>
+        <source>Reason:</source>
+        <translation>دلیل:</translation>
+    </message>
+    <message>
+        <source>Rule:</source>
+        <translation>قانون:</translation>
+    </message>
+    <message>
+        <source>Zone:</source>
+        <translation>منطقه:</translation>
+    </message>
+    <message>
+        <source>Program:</source>
+        <translation>برنامه:</translation>
+    </message>
+    <message>
+        <source>The program is checked by its path: the settings propagated from a parent process aren&apos;t taken into account.</source>
+        <translation>برنامه بر اساس مسیرش بررسی می‌شود: تنظیماتی که از فرایند والد منتقل می‌شوند در نظر گرفته نمی‌شوند.</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>شبیه‌ساز فیلتر</translation>
+    </message>
+    <message>
+        <source>Inbound</source>
+        <translation>ورودی</translation>
+    </message>
+    <message>
+        <source>Outbound</source>
+        <translation>خروجی</translation>
+    </message>
+    <message>
+        <source>Programs (*.exe);;All files (*.*)</source>
+        <translation>برنامه‌ها (*.exe);;همه فایل‌ها (*.*)</translation>
+    </message>
+    <message>
+        <source>Invalid remote IP address</source>
+        <translation>آدرس IP راه دور نامعتبر است</translation>
+    </message>
+    <message>
+        <source>Invalid host name</source>
+        <translation>نام میزبان نامعتبر است</translation>
+    </message>
+    <message>
+        <source>Invalid local IP address</source>
+        <translation>آدرس IP محلی نامعتبر است</translation>
+    </message>
+</context>
+<context>
+    <name>FirewallConf</name>
+    <message>
+        <source>Block All Traffic (incl. Localhost)</source>
+        <translation>مسدود کردن همه ترافیک (شامل میزبان محلی)</translation>
+    </message>
+    <message>
+        <source>Auto-Learn</source>
+        <translation>یادگیری خودکار</translation>
+    </message>
+    <message>
+        <source>Block, if not allowed</source>
+        <translation>مسدود، اگر مجاز نباشد</translation>
+    </message>
+    <message>
+        <source>Allow, if not blocked</source>
+        <translation>مجاز، اگر مسدود نباشد</translation>
+    </message>
+    <message>
+        <source>Ignore, if not blocked or allowed</source>
+        <translation>نادیده گرفتن، اگر مسدود یا مجاز نباشد</translation>
+    </message>
+    <message>
+        <source>Internet Addresses</source>
+        <translation>آدرس‌های اینترنت</translation>
+    </message>
+    <message>
+        <source>Local Network Addresses</source>
+        <translation>آدرس‌های شبکه محلی</translation>
+    </message>
+    <message>
+        <source>Allow Addresses</source>
+        <translation>مجاز کردن آدرس‌ها</translation>
+    </message>
+    <message>
+        <source>Block Addresses</source>
+        <translation>مسدود کردن آدرس‌ها</translation>
+    </message>
+    <message>
+        <source>Ask to Connect</source>
+        <translation>پرسش برای اتصال</translation>
+    </message>
+    <message>
+        <source>Block Internet Traffic</source>
+        <translation>مسدود کردن ترافیک اینترنت</translation>
+    </message>
+    <message>
+        <source>No Block</source>
+        <translation>بدون مسدودسازی</translation>
+    </message>
+    <message>
+        <source>Block Internet and LAN Traffic</source>
+        <translation>مسدود کردن ترافیک اینترنت و شبکه محلی</translation>
+    </message>
+    <message>
+        <source>Block LAN Traffic</source>
+        <translation>مسدود کردن ترافیک شبکه محلی</translation>
+    </message>
+</context>
+<context>
+    <name>FontSelector</name>
+    <message>
+        <source>Select Font</source>
+        <translation>انتخاب قلم</translation>
+    </message>
+</context>
+<context>
+    <name>FortManager</name>
+    <message>
+        <source>Application is already running!</source>
+        <translation>برنامه از قبل در حال اجراست!</translation>
+    </message>
+    <message>
+        <source>The Driver isn&apos;t started: Memory Integrity (HVCI) is enabled!</source>
+        <translation>درایور شروع نشده است: یکپارچگی حافظه (HVCI) فعال است!</translation>
+    </message>
+    <message>
+        <source>Turn off the Memory Integrity in Windows Security: Device Security &gt; Core Isolation, then restart the computer.</source>
+        <translation>یکپارچگی حافظه را در امنیت Windows خاموش کنید: امنیت دستگاه &gt; جداسازی هسته، سپس رایانه را راه‌اندازی مجدد کنید.</translation>
+    </message>
+    <message>
+        <source>Install the Windows Service now?</source>
+        <translation>هم‌اکنون سرویس ویندوز نصب شود؟</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to quit the program?</source>
+        <translation>آیا مطمئن هستید که می‌خواهید از برنامه خارج شوید؟</translation>
+    </message>
+    <message>
+        <source>Remove the Windows Service and the Driver before quitting?</source>
+        <translation>پیش از خروج، سرویس ویندوز و درایور حذف شوند؟</translation>
+    </message>
+    <message>
+        <source>Quota Alert</source>
+        <translation>هشدار سهمیه</translation>
+    </message>
+    <message>
+        <source>New version v%1 available!</source>
+        <translation>نسخه جدید v%1 موجود است!</translation>
+    </message>
+    <message>
+        <source>Zone Addresses Updated: %1.</source>
+        <translation>آدرس‌های منطقه به‌روز شدند: %1.</translation>
+    </message>
+    <message>
+        <source>Run ZeroWall as Administrator or install its Windows Service to access the Driver!</source>
+        <translation>برای دسترسی به درایور، ZeroWall را به‌عنوان مدیر (Administrator) اجرا کنید یا سرویس ویندوز آن را نصب کنید!</translation>
+    </message>
+</context>
+<context>
+    <name>FortSettings</name>
+    <message>
+        <source>Window closed</source>
+        <translation>بسته شدن پنجره</translation>
+    </message>
+    <message>
+        <source>Session lockout</source>
+        <translation>قفل شدن نشست</translation>
+    </message>
+    <message>
+        <source>Program exit</source>
+        <translation>خروج از برنامه</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 دقیقه</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 دقیقه</translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation>30 دقیقه</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 ساعت</translation>
+    </message>
+</context>
+<context>
+    <name>GraphEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>نام:</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>پیش‌فرض</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>تأیید</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>اعمال</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>انصراف</translation>
+    </message>
+    <message>
+        <source>Edit Graph</source>
+        <translation>ویرایش نمودار</translation>
+    </message>
+</context>
+<context>
+    <name>GraphListModel</name>
+    <message>
+        <source>Graph</source>
+        <translation>نمودار</translation>
+    </message>
+    <message>
+        <source>Graph type</source>
+        <translation>نوع نمودار</translation>
+    </message>
+</context>
+<context>
+    <name>GraphOptionsArea</name>
+    <message>
+        <source>Window</source>
+        <translation>پنجره</translation>
+    </message>
+    <message>
+        <source>Window Geometry</source>
+        <translation>اندازه و موقعیت پنجره</translation>
+    </message>
+    <message>
+        <source>Taskbar</source>
+        <translation>نوار وظیفه</translation>
+    </message>
+    <message>
+        <source>Graph</source>
+        <translation>نمودار</translation>
+    </message>
+    <message>
+        <source>Speed</source>
+        <translation>سرعت</translation>
+    </message>
+    <message>
+        <source>Colors (Light | Dark)</source>
+        <translation>رنگ‌ها (روشن | تیره)</translation>
+    </message>
+    <message>
+        <source>Hide on close</source>
+        <translation>پنهان شدن هنگام بستن</translation>
+    </message>
+    <message>
+        <source>Always on top</source>
+        <translation>همیشه در بالا</translation>
+    </message>
+    <message>
+        <source>Frameless</source>
+        <translation>بدون قاب</translation>
+    </message>
+    <message>
+        <source>Click through</source>
+        <translation>عبور کلیک</translation>
+    </message>
+    <message>
+        <source>Hide on hover</source>
+        <translation>پنهان شدن هنگام عبور ماوس</translation>
+    </message>
+    <message>
+        <source>Opacity:</source>
+        <translation>شفافیت:</translation>
+    </message>
+    <message>
+        <source>Hover opacity:</source>
+        <translation>شفافیت هنگام عبور ماوس:</translation>
+    </message>
+    <message>
+        <source>Border width:</source>
+        <translation>عرض حاشیه:</translation>
+    </message>
+    <message>
+        <source>Maximized</source>
+        <translation>بیشینه‌شده</translation>
+    </message>
+    <message>
+        <source>X:</source>
+        <translation>X:</translation>
+    </message>
+    <message>
+        <source>Y:</source>
+        <translation>Y:</translation>
+    </message>
+    <message>
+        <source>Width:</source>
+        <translation>عرض:</translation>
+    </message>
+    <message>
+        <source>Height:</source>
+        <translation>ارتفاع:</translation>
+    </message>
+    <message>
+        <source>Show in taskbar</source>
+        <translation>نمایش در نوار وظیفه</translation>
+    </message>
+    <message>
+        <source>Show graph</source>
+        <translation>نمایش نمودار</translation>
+    </message>
+    <message>
+        <source>Graph type:</source>
+        <translation>نوع نمودار:</translation>
+    </message>
+    <message>
+        <source>Show:</source>
+        <translation>نمایش:</translation>
+    </message>
+    <message>
+        <source>Total</source>
+        <translation>مجموع</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>دانلود</translation>
+    </message>
+    <message>
+        <source>Upload</source>
+        <translation>ارسال</translation>
+    </message>
+    <message>
+        <source>Bar width:</source>
+        <translation>عرض ستون:</translation>
+    </message>
+    <message>
+        <source>History length:</source>
+        <translation>طول تاریخچه:</translation>
+    </message>
+    <message>
+        <source>How many seconds of the traffic the graph shows</source>
+        <translation>تعداد ثانیه‌های ترافیک که نمودار نشان می‌دهد</translation>
+    </message>
+    <message>
+        <source>Fixed speed:</source>
+        <translation>سرعت ثابت:</translation>
+    </message>
+    <message>
+        <source>The constant top of the speed scale instead of the automatic one</source>
+        <translation>سقف ثابت مقیاس سرعت به‌جای حالت خودکار</translation>
+    </message>
+    <message>
+        <source>Animation</source>
+        <translation>پویانمایی</translation>
+    </message>
+    <message>
+        <source>Axis lines:</source>
+        <translation>خطوط محورها:</translation>
+    </message>
+    <message>
+        <source>Axis ticks</source>
+        <translation>درجه‌های محور</translation>
+    </message>
+    <message>
+        <source>Grid lines</source>
+        <translation>خطوط شبکه</translation>
+    </message>
+    <message>
+        <source>Y axis scale labels</source>
+        <translation>برچسب‌های مقیاس محور Y</translation>
+    </message>
+    <message>
+        <source>Tick label font:</source>
+        <translation>قلم برچسب درجه:</translation>
+    </message>
+    <message>
+        <source>Show speed</source>
+        <translation>نمایش سرعت</translation>
+    </message>
+    <message>
+        <source>Speed label font:</source>
+        <translation>قلم برچسب سرعت:</translation>
+    </message>
+    <message>
+        <source>Position:</source>
+        <translation>موقعیت:</translation>
+    </message>
+    <message>
+        <source>Inside the graph</source>
+        <translation>داخل نمودار</translation>
+    </message>
+    <message>
+        <source>Units:</source>
+        <translation>واحدها:</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>سفارشی</translation>
+    </message>
+    <message>
+        <source>Auto-scale</source>
+        <translation>مقیاس خودکار</translation>
+    </message>
+    <message>
+        <source>Background:</source>
+        <translation>پس‌زمینه:</translation>
+    </message>
+    <message>
+        <source>Border:</source>
+        <translation>حاشیه:</translation>
+    </message>
+    <message>
+        <source>Download:</source>
+        <translation>دریافت:</translation>
+    </message>
+    <message>
+        <source>Upload:</source>
+        <translation>ارسال:</translation>
+    </message>
+    <message>
+        <source>Total:</source>
+        <translation>مجموع:</translation>
+    </message>
+    <message>
+        <source>Axis:</source>
+        <translation>محور:</translation>
+    </message>
+    <message>
+        <source>Tick label:</source>
+        <translation>برچسب درجه:</translation>
+    </message>
+    <message>
+        <source>Speed label:</source>
+        <translation>برچسب سرعت:</translation>
+    </message>
+    <message>
+        <source>Grid:</source>
+        <translation>شبکه‌بندی:</translation>
+    </message>
+</context>
+<context>
+    <name>GraphTypes</name>
+    <message>
+        <source>Traffic Graph</source>
+        <translation>نمودار ترافیک</translation>
+    </message>
+    <message>
+        <source>Column</source>
+        <translation>ستونی</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>خطی</translation>
+    </message>
+    <message>
+        <source>Top</source>
+        <translation>بالا</translation>
+    </message>
+    <message>
+        <source>Bottom</source>
+        <translation>پایین</translation>
+    </message>
+    <message>
+        <source>Left</source>
+        <translation>چپ</translation>
+    </message>
+    <message>
+        <source>Right</source>
+        <translation>راست</translation>
+    </message>
+</context>
+<context>
+    <name>GraphsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>ویرایش</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>افزودن</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>حذف</translation>
+    </message>
+    <message>
+        <source>Graphs</source>
+        <translation>نمودارها</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected graph?</source>
+        <translation>آیا از حذف نمودار انتخاب‌شده اطمینان دارید؟</translation>
+    </message>
+</context>
+<context>
+    <name>GroupEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>نام:</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>یادداشت‌ها:</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>فعال</translation>
+    </message>
+    <message>
+        <source>Exclusive</source>
+        <translation>انحصاری</translation>
+    </message>
+    <message>
+        <source>A program is enabled only if ANY of its exclusive groups is enabled, or, without exclusive groups, ANY of its groups is enabled.</source>
+        <translation>یک برنامه فقط زمانی فعال است که دست‌کم یکی از گروه‌های انحصاری‌اش فعال باشد، یا اگر گروه انحصاری ندارد، دست‌کم یکی از گروه‌هایش فعال باشد.</translation>
+    </message>
+    <message>
+        <source>Rule:</source>
+        <translation>قانون:</translation>
+    </message>
+    <message>
+        <source>The Rule is applied to the Group&apos;s programs before their own Rule, while the Group is active.</source>
+        <translation>تا زمانی که گروه فعال است، قانون آن پیش از قانون خودِ برنامه‌های گروه بر آن‌ها اعمال می‌شود.</translation>
+    </message>
+    <message>
+        <source>The Group is active only in this Time Period.</source>
+        <translation>گروه فقط در این بازه زمانی فعال است.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>تأیید</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>انصراف</translation>
+    </message>
+    <message>
+        <source>Edit Group</source>
+        <translation>ویرایش گروه</translation>
+    </message>
+</context>
+<context>
+    <name>GroupListModel</name>
+    <message>
+        <source>Group</source>
+        <translation>گروه</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>زمان تغییر</translation>
+    </message>
+</context>
+<context>
+    <name>GroupsController</name>
+    <message>
+        <source>Group Configuration Error</source>
+        <translation>خطای پیکربندی گروه</translation>
+    </message>
+    <message>
+        <source>Cannot edit Group</source>
+        <translation>ویرایش گروه ممکن نیست</translation>
+    </message>
+    <message>
+        <source>Cannot delete Group</source>
+        <translation>حذف گروه ممکن نیست</translation>
+    </message>
+    <message>
+        <source>Cannot update Group&apos;s name</source>
+        <translation>به‌روزرسانی نام گروه ممکن نیست</translation>
+    </message>
+</context>
+<context>
+    <name>GroupsSelector</name>
+    <message>
+        <source>Select Groups.
+A program is enabled only if ANY of its exclusive groups is enabled, or, without exclusive groups, ANY of its groups is enabled.</source>
+        <translation>انتخاب گروه‌ها.
+یک برنامه فقط زمانی فعال است که دست‌کم یکی از گروه‌های انحصاری‌اش فعال باشد، یا اگر گروه انحصاری ندارد، دست‌کم یکی از گروه‌هایش فعال باشد.</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>گروه‌ها</translation>
+    </message>
+    <message>
+        <source>(exclusive)</source>
+        <translation>(انحصاری)</translation>
+    </message>
+</context>
+<context>
+    <name>GroupsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>ویرایش</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>افزودن</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>حذف</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>گروه‌ها</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected group?</source>
+        <translation>آیا از حذف گروه انتخاب‌شده اطمینان دارید؟</translation>
+    </message>
+</context>
+<context>
+    <name>HostRange</name>
+    <message>
+        <source>Bad host name</source>
+        <translation>نام میزبان نادرست</translation>
+    </message>
+    <message>
+        <source>Too many host name masks</source>
+        <translation>تعداد ماسک‌های نام میزبان بیش از حد است</translation>
+    </message>
+</context>
+<context>
+    <name>HostZonesSelector</name>
+    <message>
+        <source>Select Hosts Zones</source>
+        <translation>انتخاب مناطق میزبان‌ها</translation>
+    </message>
+</context>
+<context>
+    <name>IcmpSelector</name>
+    <message>
+        <source>Echo Reply</source>
+        <translation>پاسخ اکو</translation>
+    </message>
+    <message>
+        <source>Destination Unreachable</source>
+        <translation>مقصد در دسترس نیست</translation>
+    </message>
+    <message>
+        <source>Network Unreachable</source>
+        <translation>شبکه در دسترس نیست</translation>
+    </message>
+    <message>
+        <source>Host Unreachable</source>
+        <translation>میزبان در دسترس نیست</translation>
+    </message>
+    <message>
+        <source>Protocol Unreachable</source>
+        <translation>پروتکل در دسترس نیست</translation>
+    </message>
+    <message>
+        <source>Port Unreachable</source>
+        <translation>پورت در دسترس نیست</translation>
+    </message>
+    <message>
+        <source>Fragmentation Needed</source>
+        <translation>تکه‌تکه‌سازی لازم است</translation>
+    </message>
+    <message>
+        <source>Source Route Failed</source>
+        <translation>مسیر مبدأ ناموفق</translation>
+    </message>
+    <message>
+        <source>Administratively Prohibited</source>
+        <translation>ممنوع از نظر مدیریتی</translation>
+    </message>
+    <message>
+        <source>Redirect</source>
+        <translation>تغییر مسیر</translation>
+    </message>
+    <message>
+        <source>Redirect for Network</source>
+        <translation>تغییر مسیر برای شبکه</translation>
+    </message>
+    <message>
+        <source>Redirect for Host</source>
+        <translation>تغییر مسیر برای میزبان</translation>
+    </message>
+    <message>
+        <source>Echo Request</source>
+        <translation>درخواست اکو</translation>
+    </message>
+    <message>
+        <source>Router Advertisement</source>
+        <translation>اعلان مسیریاب</translation>
+    </message>
+    <message>
+        <source>Router Solicitation</source>
+        <translation>درخواست مسیریاب</translation>
+    </message>
+    <message>
+        <source>Time Exceeded</source>
+        <translation>زمان تمام شد</translation>
+    </message>
+    <message>
+        <source>TTL Exceeded in Transit</source>
+        <translation>TTL در مسیر تمام شد</translation>
+    </message>
+    <message>
+        <source>Fragment Reassembly Time Exceeded</source>
+        <translation>زمان بازسازی قطعات تمام شد</translation>
+    </message>
+    <message>
+        <source>Parameter Problem</source>
+        <translation>مشکل پارامتر</translation>
+    </message>
+    <message>
+        <source>Pointer Indicates the Error</source>
+        <translation>اشاره‌گر خطا را نشان می‌دهد</translation>
+    </message>
+    <message>
+        <source>Missing a Required Option</source>
+        <translation>گزینه لازم وجود ندارد</translation>
+    </message>
+    <message>
+        <source>Bad Length</source>
+        <translation>طول نادرست</translation>
+    </message>
+    <message>
+        <source>Timestamp Request</source>
+        <translation>درخواست مهر زمانی</translation>
+    </message>
+    <message>
+        <source>Timestamp Reply</source>
+        <translation>پاسخ مهر زمانی</translation>
+    </message>
+    <message>
+        <source>No Route</source>
+        <translation>مسیری وجود ندارد</translation>
+    </message>
+    <message>
+        <source>Address Unreachable</source>
+        <translation>آدرس در دسترس نیست</translation>
+    </message>
+    <message>
+        <source>Packet Too Big</source>
+        <translation>بسته بیش از حد بزرگ است</translation>
+    </message>
+    <message>
+        <source>Hop Limit Exceeded in Transit</source>
+        <translation>حد گام‌ها در مسیر تمام شد</translation>
+    </message>
+    <message>
+        <source>Erroneous Header Field</source>
+        <translation>فیلد سرآیند نادرست</translation>
+    </message>
+    <message>
+        <source>Unrecognized Next Header</source>
+        <translation>سرآیند بعدی ناشناخته</translation>
+    </message>
+    <message>
+        <source>Unrecognized IPv6 Option</source>
+        <translation>گزینه IPv6 ناشناخته</translation>
+    </message>
+    <message>
+        <source>Multicast Listener Query</source>
+        <translation>پرس‌وجوی شنونده چندپخشی</translation>
+    </message>
+    <message>
+        <source>Multicast Listener Report</source>
+        <translation>گزارش شنونده چندپخشی</translation>
+    </message>
+    <message>
+        <source>Multicast Listener Done</source>
+        <translation>پایان شنونده چندپخشی</translation>
+    </message>
+    <message>
+        <source>Neighbor Solicitation</source>
+        <translation>درخواست همسایه</translation>
+    </message>
+    <message>
+        <source>Neighbor Advertisement</source>
+        <translation>اعلان همسایه</translation>
+    </message>
+    <message>
+        <source>Multicast Listener Report v2</source>
+        <translation>گزارش شنونده چندپخشی v2</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>سفارشی</translation>
+    </message>
+</context>
+<context>
+    <name>IfacePage</name>
+    <message>
+        <source>Global</source>
+        <translation>سراسری</translation>
+    </message>
+    <message>
+        <source>Hot Keys</source>
+        <translation>کلیدهای میانبر</translation>
+    </message>
+    <message>
+        <source>ZeroWall</source>
+        <translation>Fort من</translation>
+    </message>
+    <message>
+        <source>Tray</source>
+        <translation>سینی سیستم</translation>
+    </message>
+    <message>
+        <source>Action Confirmations</source>
+        <translation>تأیید اقدامات</translation>
+    </message>
+    <message>
+        <source>Use System Regional Settings</source>
+        <translation>استفاده از تنظیمات منطقه‌ای سیستم</translation>
+    </message>
+    <message>
+        <source>Language:</source>
+        <translation>زبان:</translation>
+    </message>
+    <message>
+        <source>Theme:</source>
+        <translation>پوسته:</translation>
+    </message>
+    <message>
+        <source>Style Sheet:</source>
+        <translation>شیوه‌نامه:</translation>
+    </message>
+    <message>
+        <source>Select File</source>
+        <translation>انتخاب فایل</translation>
+    </message>
+    <message>
+        <source>Font:</source>
+        <translation>قلم:</translation>
+    </message>
+    <message>
+        <source>Icon Size in Lists:</source>
+        <translation>اندازه آیکون در فهرست‌ها:</translation>
+    </message>
+    <message>
+        <source>Hide the windows from screenshots and screen recordings</source>
+        <translation>پنهان کردن پنجره‌ها از اسکرین‌شات‌ها و ضبط صفحه</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>فعال</translation>
+    </message>
+    <message>
+        <source>Hot Key:</source>
+        <translation>کلید میانبر:</translation>
+    </message>
+    <message>
+        <source>Shortcut:</source>
+        <translation>میانبر:</translation>
+    </message>
+    <message>
+        <source>Show Splash screen on startup</source>
+        <translation>نمایش صفحه آغازین هنگام راه‌اندازی</translation>
+    </message>
+    <message>
+        <source>Auto-focus Alert Window</source>
+        <translation>تمرکز خودکار روی پنجره هشدار</translation>
+    </message>
+    <message>
+        <source>Clear the alert marks, when the Programs window is closed</source>
+        <translation>پاک کردن نشان‌های هشدار هنگام بسته شدن پنجره برنامه‌ها</translation>
+    </message>
+    <message>
+        <source>Like turning off Auto-Show Alert Window for New Programs, but quick to switch back</source>
+        <translation>مانند خاموش کردن نمایش خودکار پنجره هشدار برای برنامه‌های جدید، اما بازگرداندن آن سریع است</translation>
+    </message>
+    <message>
+        <source>Show Icon</source>
+        <translation>نمایش آیکون</translation>
+    </message>
+    <message>
+        <source>Animate Alert Icon</source>
+        <translation>متحرک‌سازی آیکون هشدار</translation>
+    </message>
+    <message>
+        <source>Maximum count of Groups in menu:</source>
+        <translation>حداکثر تعداد گروه‌ها در منو:</translation>
+    </message>
+    <message>
+        <source>Event:</source>
+        <translation>رویداد:</translation>
+    </message>
+    <message>
+        <source>Action:</source>
+        <translation>اقدام:</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>خروج</translation>
+    </message>
+    <message>
+        <source>System</source>
+        <translation>سیستم</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>روشن</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>تیره</translation>
+    </message>
+    <message>
+        <source>Block Traffic:</source>
+        <translation>مسدودسازی ترافیک:</translation>
+    </message>
+    <message>
+        <source>Filter Mode:</source>
+        <translation>حالت فیلتر:</translation>
+    </message>
+    <message>
+        <source>Single Click</source>
+        <translation>تک‌کلیک</translation>
+    </message>
+    <message>
+        <source>Ctrl + Single Click</source>
+        <translation>Ctrl + تک‌کلیک</translation>
+    </message>
+    <message>
+        <source>Alt + Single Click</source>
+        <translation>Alt + تک‌کلیک</translation>
+    </message>
+    <message>
+        <source>Double Click</source>
+        <translation>دوبار کلیک</translation>
+    </message>
+    <message>
+        <source>Middle Click</source>
+        <translation>کلیک میانی</translation>
+    </message>
+    <message>
+        <source>Right Click</source>
+        <translation>کلیک راست</translation>
+    </message>
+    <message>
+        <source>Show ZeroWall</source>
+        <translation>نمایش Fort من</translation>
+    </message>
+    <message>
+        <source>Show Programs</source>
+        <translation>نمایش برنامه‌ها</translation>
+    </message>
+    <message>
+        <source>Show Programs Or Alert Window</source>
+        <translation>نمایش برنامه‌ها یا پنجره هشدار</translation>
+    </message>
+    <message>
+        <source>Show Options</source>
+        <translation>نمایش تنظیمات</translation>
+    </message>
+    <message>
+        <source>Show/Hide Traffic Graph</source>
+        <translation>نمایش/پنهان کردن نمودار ترافیک</translation>
+    </message>
+    <message>
+        <source>Show Activity</source>
+        <translation>نمایش فعالیت</translation>
+    </message>
+    <message>
+        <source>Switch Filter Enabled</source>
+        <translation>تغییر وضعیت فعال بودن فیلتر</translation>
+    </message>
+    <message>
+        <source>Show Block Traffic Menu</source>
+        <translation>نمایش منوی مسدودسازی ترافیک</translation>
+    </message>
+    <message>
+        <source>Show Filter Mode Menu</source>
+        <translation>نمایش منوی حالت فیلتر</translation>
+    </message>
+    <message>
+        <source>Show Tray Menu</source>
+        <translation>نمایش منوی سینی</translation>
+    </message>
+    <message>
+        <source>Ignore</source>
+        <translation>نادیده گرفتن</translation>
+    </message>
+    <message>
+        <source>Style Sheets (*.qss);;All files (*.*)</source>
+        <translation>شیوه‌نامه‌ها (*.qss);;همه فایل‌ها (*.*)</translation>
+    </message>
+    <message>
+        <source>Exclude from screen capture</source>
+        <translation>مستثنی کردن از ضبط صفحه</translation>
+    </message>
+    <message>
+        <source>Show Alert Icon</source>
+        <translation>نمایش آیکون هشدار</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>برنامه‌ها</translation>
+    </message>
+    <message>
+        <source>Show the current state in the windows&apos; icons</source>
+        <translation>نمایش وضعیت فعلی در آیکون پنجره‌ها</translation>
+    </message>
+    <message>
+        <source>Fort&apos;s windows&apos; icons follow the tray icon&apos;s state (Filter Mode, alerts)</source>
+        <translation>آیکون پنجره‌های Fort از وضعیت آیکون سینی پیروی می‌کند (حالت فیلتر، هشدارها)</translation>
+    </message>
+    <message>
+        <source>Use System Notifications for New Programs</source>
+        <translation>استفاده از اعلان‌های سیستم برای برنامه‌های جدید</translation>
+    </message>
+    <message>
+        <source>Auto-Show Alert Window for New Programs</source>
+        <translation>نمایش خودکار پنجره هشدار برای برنامه‌های جدید</translation>
+    </message>
+    <message>
+        <source>Alert Modes</source>
+        <translation>حالت‌های هشدار</translation>
+    </message>
+    <message>
+        <source>Alert Window is Always on top</source>
+        <translation>پنجره هشدار همیشه در بالا باشد</translation>
+    </message>
+    <message>
+        <source>Operations from Tray Menu</source>
+        <translation>عملیات از منوی سینی</translation>
+    </message>
+    <message>
+        <source>Sound Alert</source>
+        <translation>هشدار صوتی</translation>
+    </message>
+    <message>
+        <source>Style:</source>
+        <translation>سبک:</translation>
+    </message>
+    <message>
+        <source>Auto-Clear alerts on window close</source>
+        <translation>پاک کردن خودکار هشدارها هنگام بستن پنجره</translation>
+    </message>
+    <message>
+        <source>Snooze Alerts</source>
+        <translation>تعویق هشدارها</translation>
+    </message>
+    <message>
+        <source>Show Traffic</source>
+        <translation>نمایش ترافیک</translation>
+    </message>
+    <message>
+        <source>Show Connections</source>
+        <translation>نمایش اتصال‌ها</translation>
+    </message>
+    <message>
+        <source>Switch Snooze Alerts</source>
+        <translation>تغییر وضعیت تعویق هشدارها</translation>
+    </message>
+    <message>
+        <source>Auto-Show Window</source>
+        <translation>نمایش خودکار پنجره</translation>
+    </message>
+    <message>
+        <source>Auto-Show Window, when Tray Icon is hidden</source>
+        <translation>نمایش خودکار پنجره، وقتی آیکون سینی پنهان است</translation>
+    </message>
+    <message>
+        <source>Auto-focus the alert window, when it&apos;s shown</source>
+        <translation>فوکوس خودکار روی پنجره هشدار، هنگام نمایش آن</translation>
+    </message>
+    <message>
+        <source>Switch Window visibility</source>
+        <translation>تغییر وضعیت نمایش پنجره</translation>
+    </message>
+</context>
+<context>
+    <name>InstallationButton</name>
+    <message>
+        <source>Installation</source>
+        <translation>نصب</translation>
+    </message>
+</context>
+<context>
+    <name>InstallationWindow</name>
+    <message>
+        <source>Driver</source>
+        <translation>درایور</translation>
+    </message>
+    <message>
+        <source>Reinstall</source>
+        <translation>نصب مجدد</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>حذف</translation>
+    </message>
+    <message>
+        <source>Are you sure to reinstall the Driver?</source>
+        <translation>آیا از نصب مجدد درایور اطمینان دارید؟</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the Driver?</source>
+        <translation>آیا از حذف درایور اطمینان دارید؟</translation>
+    </message>
+    <message>
+        <source>Portable</source>
+        <translation>قابل حمل</translation>
+    </message>
+    <message>
+        <source>Uninstall</source>
+        <translation>حذف نصب</translation>
+    </message>
+    <message>
+        <source>Are you sure to uninstall the ZeroWall?</source>
+        <translation>آیا از حذف نصب ZeroWall اطمینان دارید؟</translation>
+    </message>
+    <message>
+        <source>Windows Service</source>
+        <translation>سرویس ویندوز</translation>
+    </message>
+    <message>
+        <source>Install</source>
+        <translation>نصب</translation>
+    </message>
+    <message>
+        <source>Run ZeroWall as a Service in background</source>
+        <translation>اجرای ZeroWall به‌عنوان سرویس در پس‌زمینه</translation>
+    </message>
+    <message>
+        <source>Installation</source>
+        <translation>نصب</translation>
+    </message>
+    <message>
+        <source>Driver Installed</source>
+        <translation>درایور نصب شده است</translation>
+    </message>
+    <message>
+        <source>Driver Not Installed</source>
+        <translation>درایور نصب نشده است</translation>
+    </message>
+    <message>
+        <source>Service Installed</source>
+        <translation>سرویس نصب شده است</translation>
+    </message>
+    <message>
+        <source>Service Not Installed</source>
+        <translation>سرویس نصب نشده است</translation>
+    </message>
+    <message>
+        <source>Are you sure to install the Service?</source>
+        <translation>آیا از نصب سرویس اطمینان دارید؟</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the Service?</source>
+        <translation>آیا از حذف سرویس اطمینان دارید؟</translation>
+    </message>
+    <message>
+        <source>Windows Service installation changed.</source>
+        <translation>نصب سرویس ویندوز تغییر کرد.</translation>
+    </message>
+    <message>
+        <source>Integration</source>
+        <translation>یکپارچه‌سازی</translation>
+    </message>
+    <message>
+        <source>Windows Explorer integration</source>
+        <translation>یکپارچه‌سازی با اکسپلورر ویندوز</translation>
+    </message>
+    <message>
+        <source>Control Panel: Sounds integration</source>
+        <translation>کنترل پنل: یکپارچه‌سازی با صداها</translation>
+    </message>
+    <message>
+        <source>Auto-run:</source>
+        <translation>اجرای خودکار:</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>غیرفعال</translation>
+    </message>
+    <message>
+        <source>For current user</source>
+        <translation>برای کاربر فعلی</translation>
+    </message>
+    <message>
+        <source>For all users</source>
+        <translation>برای همه کاربران</translation>
+    </message>
+    <message>
+        <source>Portable Installed</source>
+        <translation>نسخه قابل حمل نصب شده است</translation>
+    </message>
+</context>
+<context>
+    <name>IpRange</name>
+    <message>
+        <source>Bad format</source>
+        <translation>قالب نادرست</translation>
+    </message>
+    <message>
+        <source>Bad mask</source>
+        <translation>ماسک نادرست</translation>
+    </message>
+    <message>
+        <source>Bad IP address</source>
+        <translation>آدرس IP نادرست</translation>
+    </message>
+    <message>
+        <source>Bad second IP address</source>
+        <translation>آدرس IP دوم نادرست</translation>
+    </message>
+    <message>
+        <source>Bad range</source>
+        <translation>بازه نادرست</translation>
+    </message>
+</context>
+<context>
+    <name>LabelColor</name>
+    <message>
+        <source>Select color for %1</source>
+        <translation>انتخاب رنگ برای %1</translation>
+    </message>
+    <message>
+        <source>Select dark color for %1</source>
+        <translation>انتخاب رنگ تیره برای %1</translation>
+    </message>
+</context>
+<context>
+    <name>MainMenuBar</name>
+    <message>
+        <source>File</source>
+        <translation>فایل</translation>
+    </message>
+    <message>
+        <source>Tools</source>
+        <translation>ابزارها</translation>
+    </message>
+    <message>
+        <source>Review Alerts</source>
+        <translation>بررسی هشدارها</translation>
+    </message>
+    <message>
+        <source>Installation</source>
+        <translation>نصب</translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation>پنجره</translation>
+    </message>
+    <message>
+        <source>Backup</source>
+        <translation>پشتیبان‌گیری</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>صدور</translation>
+    </message>
+    <message>
+        <source>Import</source>
+        <translation>وارد کردن</translation>
+    </message>
+    <message>
+        <source>Import new programs</source>
+        <translation>وارد کردن برنامه‌های جدید</translation>
+    </message>
+    <message>
+        <source>Reset Layout</source>
+        <translation>بازنشانی چیدمان</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>راهنما</translation>
+    </message>
+    <message>
+        <source>Check for Updates</source>
+        <translation>بررسی به‌روزرسانی‌ها</translation>
+    </message>
+    <message>
+        <source>About</source>
+        <translation>درباره</translation>
+    </message>
+</context>
+<context>
+    <name>MainWindow</name>
+    <message>
+        <source>No Password</source>
+        <translation>بدون گذرواژه</translation>
+    </message>
+    <message>
+        <source>Open a panel from the tool bar&apos;s menus.
+Or move a window here by its menu&apos;s &quot;Dock to ZeroWall&quot; item.</source>
+        <translation>یک پنل را از منوهای نوار ابزار باز کنید.
+یا پنجره‌ای را با گزینه &quot;الحاق به Fort من&quot; منوی آن به اینجا منتقل کنید.</translation>
+    </message>
+    <message>
+        <source>Lock</source>
+        <translation>قفل</translation>
+    </message>
+    <message>
+        <source>Unlock</source>
+        <translation>باز کردن قفل</translation>
+    </message>
+</context>
+<context>
+    <name>MenuButton</name>
+    <message>
+        <source>Menu</source>
+        <translation>منو</translation>
+    </message>
+</context>
+<context>
+    <name>OptMainPage</name>
+    <message>
+        <source>Options</source>
+        <translation>تنظیمات</translation>
+    </message>
+    <message>
+        <source>IP Addresses</source>
+        <translation>آدرس‌های IP</translation>
+    </message>
+    <message>
+        <source>DNS</source>
+        <translation>DNS</translation>
+    </message>
+    <message>
+        <source>Statistics</source>
+        <translation>آمار</translation>
+    </message>
+    <message>
+        <source>Schedule</source>
+        <translation>زمان‌بندی</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>تأیید</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>اعمال</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>انصراف</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>پیش‌فرض</translation>
+    </message>
+    <message>
+        <source>Reset to default all options</source>
+        <translation>بازنشانی همه گزینه‌ها به پیش‌فرض</translation>
+    </message>
+    <message>
+        <source>Reset to default current tab</source>
+        <translation>بازنشانی زبانه فعلی به پیش‌فرض</translation>
+    </message>
+    <message>
+        <source>Interface</source>
+        <translation>رابط کاربری</translation>
+    </message>
+</context>
+<context>
+    <name>OptionsButton</name>
+    <message>
+        <source>Options</source>
+        <translation>گزینه‌ها</translation>
+    </message>
+</context>
+<context>
+    <name>OptionsController</name>
+    <message>
+        <source>Cannot save the options</source>
+        <translation>ذخیره گزینه‌ها ممکن نیست</translation>
+    </message>
+</context>
+<context>
+    <name>OptionsPage</name>
+    <message>
+        <source>Traffic</source>
+        <translation>ترافیک</translation>
+    </message>
+    <message>
+        <source>Filter Enabled</source>
+        <translation>فیلتر فعال</translation>
+    </message>
+    <message>
+        <source>Block the traffic of programs in a disabled Group</source>
+        <translation>مسدود کردن ترافیک برنامه‌های یک گروه غیرفعال</translation>
+    </message>
+    <message>
+        <source>Filter Off duration:</source>
+        <translation>مدت خاموش بودن فیلتر:</translation>
+    </message>
+    <message>
+        <source>How long the filter stays disabled, then it is enabled again (Disabled: no limit)</source>
+        <translation>مدتی که فیلتر غیرفعال می‌ماند و سپس دوباره فعال می‌شود (غیرفعال: بدون محدودیت)</translation>
+    </message>
+    <message>
+        <source>Auto-learn duration:</source>
+        <translation>مدت یادگیری خودکار:</translation>
+    </message>
+    <message>
+        <source>How long the Auto-Learn Filter Mode lasts, then it switches to &quot;Ask to Connect&quot; (Disabled: no limit)</source>
+        <translation>مدتی که حالت فیلتر یادگیری خودکار ادامه دارد و سپس به «پرسش برای اتصال» تغییر می‌کند (غیرفعال: بدون محدودیت)</translation>
+    </message>
+    <message>
+        <source>Ask to Connect timeout:</source>
+        <translation>مهلت پرسش برای اتصال:</translation>
+    </message>
+    <message>
+        <source>How long a connection waits for your decision, then it is blocked</source>
+        <translation>مدتی که یک اتصال منتظر تصمیم شما می‌ماند و سپس مسدود می‌شود</translation>
+    </message>
+    <message>
+        <source>Keep the boot-time filter, so the traffic is blocked before the firewall starts and while it is stopped</source>
+        <translation>حفظ فیلتر زمان بوت تا ترافیک پیش از شروع فایروال و در زمان توقف آن مسدود شود</translation>
+    </message>
+    <message>
+        <source>Don&apos;t answer the incoming connection attempts to the closed ports</source>
+        <translation>پاسخ ندادن به تلاش‌های اتصال ورودی به پورت‌های بسته</translation>
+    </message>
+    <message>
+        <source>Don&apos;t allow to stop or pause the Service</source>
+        <translation>اجازه ندادن به توقف یا مکث سرویس</translation>
+    </message>
+    <message>
+        <source>Reject the control commands from the command line</source>
+        <translation>رد دستورهای کنترلی از خط فرمان</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>گذرواژه:</translation>
+    </message>
+    <message>
+        <source>Add unknown programs which try to connect to the alerted ones</source>
+        <translation>افزودن برنامه‌های ناشناخته‌ای که تلاش می‌کنند متصل شوند به برنامه‌های دارای هشدار</translation>
+    </message>
+    <message>
+        <source>Remove learnt programs on Auto-Learn Off</source>
+        <translation>حذف برنامه‌های یادگرفته‌شده هنگام خاموش شدن یادگیری خودکار</translation>
+    </message>
+    <message>
+        <source>Delete the alerted programs, when the Auto-Learn Filter Mode is left</source>
+        <translation>حذف برنامه‌های دارای هشدار هنگام خروج از حالت فیلتر یادگیری خودکار</translation>
+    </message>
+    <message>
+        <source>Don&apos;t delete the programs of the drives which are not mounted now</source>
+        <translation>حذف نکردن برنامه‌های درایوهایی که اکنون متصل نیستند</translation>
+    </message>
+    <message>
+        <source>Write the driver&apos;s configuration changes to the System event log</source>
+        <translation>نوشتن تغییرات پیکربندی درایور در گزارش رویدادهای سیستم</translation>
+    </message>
+    <message>
+        <source>10 seconds</source>
+        <translation>10 ثانیه</translation>
+    </message>
+    <message>
+        <source>30 seconds</source>
+        <translation>30 ثانیه</translation>
+    </message>
+    <message>
+        <source>Lock the password (unlocked till &quot;%1&quot;)</source>
+        <translation>قفل کردن گذرواژه (باز تا «%1»)</translation>
+    </message>
+    <message>
+        <source>Installed</source>
+        <translation>نصب شده</translation>
+    </message>
+    <message>
+        <source>Not Installed</source>
+        <translation>نصب نشده</translation>
+    </message>
+    <message>
+        <source>Logs</source>
+        <translation>گزارش‌ها</translation>
+    </message>
+    <message>
+        <source>Log debug messages</source>
+        <translation>ثبت پیام‌های اشکال‌زدایی</translation>
+    </message>
+    <message>
+        <source>Show log messages in console</source>
+        <translation>نمایش پیام‌های گزارش در کنسول</translation>
+    </message>
+    <message>
+        <source>Filter Mode:</source>
+        <translation>حالت فیلتر:</translation>
+    </message>
+    <message>
+        <source>Self Protection</source>
+        <translation>محافظت از خود</translation>
+    </message>
+    <message>
+        <source>Disable Service controls</source>
+        <translation>غیرفعال کردن کنترل‌های سرویس</translation>
+    </message>
+    <message>
+        <source>Check password on Uninstall</source>
+        <translation>بررسی گذرواژه هنگام حذف نصب</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>برنامه‌ها</translation>
+    </message>
+    <message>
+        <source>Block traffic when ZeroWall is not running</source>
+        <translation>مسدود کردن ترافیک وقتی ZeroWall در حال اجرا نیست</translation>
+    </message>
+    <message>
+        <source>Collect New Programs</source>
+        <translation>جمع‌آوری برنامه‌های جدید</translation>
+    </message>
+    <message>
+        <source>Purge Obsolete only on mounted drives</source>
+        <translation>پاک‌سازی موارد منسوخ فقط در درایوهای متصل</translation>
+    </message>
+    <message>
+        <source>Block Traffic:</source>
+        <translation>مسدودسازی ترافیک:</translation>
+    </message>
+    <message>
+        <source>Auto Update</source>
+        <translation>به‌روزرسانی خودکار</translation>
+    </message>
+    <message>
+        <source>Keep current version</source>
+        <translation>حفظ نسخه فعلی</translation>
+    </message>
+    <message>
+        <source>Auto-download new version</source>
+        <translation>دانلود خودکار نسخه جدید</translation>
+    </message>
+    <message>
+        <source>Auto-install after download</source>
+        <translation>نصب خودکار پس از دانلود</translation>
+    </message>
+    <message>
+        <source>Stealth mode (Prevent port scanning)</source>
+        <translation>حالت مخفی (جلوگیری از اسکن پورت)</translation>
+    </message>
+    <message>
+        <source>Block traffic for disabled Groups</source>
+        <translation>مسدود کردن ترافیک گروه‌های غیرفعال</translation>
+    </message>
+    <message>
+        <source>Speed Limiter Enabled</source>
+        <translation>محدودکننده سرعت فعال</translation>
+    </message>
+    <message>
+        <source>Disable command line management</source>
+        <translation>غیرفعال کردن مدیریت از خط فرمان</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>سفارشی</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>غیرفعال</translation>
+    </message>
+    <message>
+        <source>20 seconds</source>
+        <translation>20 ثانیه</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 دقیقه</translation>
+    </message>
+    <message>
+        <source>2 minutes</source>
+        <translation>2 دقیقه</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 دقیقه</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 دقیقه</translation>
+    </message>
+    <message>
+        <source> second(s)</source>
+        <translation> ثانیه</translation>
+    </message>
+    <message>
+        <source>Trace Driver Events</source>
+        <translation>ردیابی رویدادهای درایور</translation>
+    </message>
+    <message>
+        <source>Don&apos;t delete the last downloaded installer after installation</source>
+        <translation>آخرین نصب‌کننده دانلودشده پس از نصب حذف نشود</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 ساعت</translation>
+    </message>
+    <message>
+        <source>1 day</source>
+        <translation>1 روز</translation>
+    </message>
+</context>
+<context>
+    <name>OptionsWindow</name>
+    <message>
+        <source>Options</source>
+        <translation>تنظیمات</translation>
+    </message>
+</context>
+<context>
+    <name>PanelDock</name>
+    <message>
+        <source>Close</source>
+        <translation>بستن</translation>
+    </message>
+</context>
+<context>
+    <name>PasswordDialog</name>
+    <message>
+        <source>Please enter the password:</source>
+        <translation>لطفاً گذرواژه را وارد کنید:</translation>
+    </message>
+    <message>
+        <source>Unlock till:</source>
+        <translation>باز تا:</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>تأیید</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>انصراف</translation>
+    </message>
+    <message>
+        <source>Password input</source>
+        <translation>ورود گذرواژه</translation>
+    </message>
+</context>
+<context>
+    <name>PortRange</name>
+    <message>
+        <source>Bad format</source>
+        <translation>قالب نادرست</translation>
+    </message>
+    <message>
+        <source>Bad range</source>
+        <translation>بازه نادرست</translation>
+    </message>
+    <message>
+        <source>Bad Port</source>
+        <translation>پورت نادرست</translation>
+    </message>
+</context>
+<context>
+    <name>ProfileRange</name>
+    <message>
+        <source>Public</source>
+        <translation>عمومی</translation>
+    </message>
+    <message>
+        <source>Private</source>
+        <translation>خصوصی</translation>
+    </message>
+    <message>
+        <source>Domain</source>
+        <translation>دامنه</translation>
+    </message>
+</context>
+<context>
+    <name>ProgGeneralPage</name>
+    <message>
+        <source>Wildcard Paths:</source>
+        <translation>مسیرهای الگوی عام:</translation>
+    </message>
+    <message>
+        <source>File Path:</source>
+        <translation>مسیر فایل:</translation>
+    </message>
+    <message>
+        <source>Select File</source>
+        <translation>انتخاب فایل</translation>
+    </message>
+    <message>
+        <source>Switch Wildcard</source>
+        <translation>تغییر الگوی عام</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>نام:</translation>
+    </message>
+    <message>
+        <source>Get Program Name</source>
+        <translation>دریافت نام برنامه</translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation>یادداشت‌ها</translation>
+    </message>
+    <message>
+        <source>Set Icon</source>
+        <translation>تنظیم آیکون</translation>
+    </message>
+    <message>
+        <source>Delete Icon</source>
+        <translation>حذف آیکون</translation>
+    </message>
+    <message>
+        <source>Rules inheritance:</source>
+        <translation>وراثت قوانین:</translation>
+    </message>
+    <message>
+        <source>Ask to Connect: pause the connection till the user&apos;s decision</source>
+        <translation>پرسش برای اتصال: توقف اتصال تا تصمیم کاربر</translation>
+    </message>
+    <message>
+        <source>Kill Process</source>
+        <translation>خاتمه فرایند</translation>
+    </message>
+    <message>
+        <source>Schedule</source>
+        <translation>زمان‌بندی</translation>
+    </message>
+    <message>
+        <source>Allow and Save</source>
+        <translation>اجازه و ذخیره</translation>
+    </message>
+    <message>
+        <source>Block and Save</source>
+        <translation>مسدودسازی و ذخیره</translation>
+    </message>
+    <message>
+        <source>Remove Later</source>
+        <translation>حذف بعدی</translation>
+    </message>
+    <message>
+        <source># Examples:</source>
+        <translation># مثال‌ها:</translation>
+    </message>
+    <message>
+        <source># All programs in the sub-path:</source>
+        <translation># همه برنامه‌ها در زیرمسیر:</translation>
+    </message>
+    <message>
+        <source># Name wildcard:</source>
+        <translation># الگوی عام نام:</translation>
+    </message>
+    <message>
+        <source># Environment Variable:</source>
+        <translation># متغیر محیطی:</translation>
+    </message>
+    <message>
+        <source>Propagate to all child processes</source>
+        <translation>انتقال به همه فرایندهای فرزند</translation>
+    </message>
+    <message>
+        <source>Propagate to designated child processes</source>
+        <translation>انتقال به فرایندهای فرزند تعیین‌شده</translation>
+    </message>
+    <message>
+        <source>Receive from the parent process</source>
+        <translation>دریافت از فرایند والد</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>حذف</translation>
+    </message>
+    <message>
+        <source>In:</source>
+        <translation>پس از:</translation>
+    </message>
+    <message>
+        <source>At:</source>
+        <translation>در:</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>سفارشی</translation>
+    </message>
+    <message>
+        <source>1 second</source>
+        <translation>1 ثانیه</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 دقیقه</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 دقیقه</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 دقیقه</translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation>30 دقیقه</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 ساعت</translation>
+    </message>
+    <message>
+        <source>3 hours</source>
+        <translation>3 ساعت</translation>
+    </message>
+    <message>
+        <source>6 hours</source>
+        <translation>6 ساعت</translation>
+    </message>
+    <message>
+        <source>12 hours</source>
+        <translation>12 ساعت</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>روز</translation>
+    </message>
+    <message>
+        <source>Week</source>
+        <translation>هفته</translation>
+    </message>
+    <message>
+        <source>Month</source>
+        <translation>ماه</translation>
+    </message>
+    <message>
+        <source> minute(s)</source>
+        <translation> دقیقه</translation>
+    </message>
+    <message>
+        <source>%1 minute(s)</source>
+        <translation>%1 دقیقه</translation>
+    </message>
+    <message>
+        <source>Programs (*.exe);;All files (*.*)</source>
+        <translation>برنامه‌ها (*.exe);;همه فایل‌ها (*.*)</translation>
+    </message>
+    <message>
+        <source>Icon for program</source>
+        <translation>آیکون برنامه</translation>
+    </message>
+    <message>
+        <source>Icons (*.ico; *.png; *.exe)</source>
+        <translation>آیکون‌ها (*.ico; *.png; *.exe)</translation>
+    </message>
+    <message>
+        <source>Allow Temporarily</source>
+        <translation>اجازه موقت</translation>
+    </message>
+    <message>
+        <source>Block Temporarily</source>
+        <translation>مسدودسازی موقت</translation>
+    </message>
+</context>
+<context>
+    <name>ProgMainPage</name>
+    <message>
+        <source>General</source>
+        <translation>عمومی</translation>
+    </message>
+    <message>
+        <source>Network Filters</source>
+        <translation>فیلترهای شبکه</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <translation>بیشتر</translation>
+    </message>
+    <message>
+        <source>Paused Connections</source>
+        <translation>اتصال‌های متوقف‌شده</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>اتصال‌ها</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>سرویس</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>تأیید</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>انصراف</translation>
+    </message>
+    <message>
+        <source>Rules</source>
+        <translation>قوانین</translation>
+    </message>
+</context>
+<context>
+    <name>ProgMorePage</name>
+    <message>
+        <source>Kill child processes</source>
+        <translation>خاتمه فرایندهای فرزند</translation>
+    </message>
+    <message>
+        <source>Stop the program from starting new child processes (restart the program after changing this option)</source>
+        <translation>جلوگیری از شروع فرایندهای فرزند جدید توسط برنامه (پس از تغییر این گزینه برنامه را دوباره راه‌اندازی کنید)</translation>
+    </message>
+    <message>
+        <source>Parked</source>
+        <translation>پارک‌شده</translation>
+    </message>
+    <message>
+        <source>Don&apos;t purge as obsolete</source>
+        <translation>به‌عنوان منسوخ پاک‌سازی نشود</translation>
+    </message>
+    <message>
+        <source>Collect allowed connections</source>
+        <translation>ثبت اتصال‌های مجاز</translation>
+    </message>
+    <message>
+        <source>Collect blocked connections</source>
+        <translation>ثبت اتصال‌های مسدود</translation>
+    </message>
+    <message>
+        <source>Collect Traffic Statistics</source>
+        <translation>جمع‌آوری آمار ترافیک</translation>
+    </message>
+</context>
+<context>
+    <name>ProgNetworkPage</name>
+    <message>
+        <source>Block:</source>
+        <translation>مسدود:</translation>
+    </message>
+    <message>
+        <source>In</source>
+        <translation>ورودی</translation>
+    </message>
+    <message>
+        <source>Block Inbound Connections</source>
+        <translation>مسدود کردن اتصال‌های ورودی</translation>
+    </message>
+    <message>
+        <source>Out</source>
+        <translation>خروجی</translation>
+    </message>
+    <message>
+        <source>Block Outbound Connections</source>
+        <translation>مسدود کردن اتصال‌های خروجی</translation>
+    </message>
+    <message>
+        <source>Internet</source>
+        <translation>اینترنت</translation>
+    </message>
+    <message>
+        <source>Block Internet Traffic</source>
+        <translation>مسدود کردن ترافیک اینترنت</translation>
+    </message>
+    <message>
+        <source>Download:</source>
+        <translation>دریافت:</translation>
+    </message>
+    <message>
+        <source>Upload:</source>
+        <translation>ارسال:</translation>
+    </message>
+    <message>
+        <source>No Limit</source>
+        <translation>بدون محدودیت</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>افزودن فیلتر</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>حذف</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>ویرایش</translation>
+    </message>
+    <message>
+        <source>Move Up</source>
+        <translation>انتقال به بالا</translation>
+    </message>
+    <message>
+        <source>Move Down</source>
+        <translation>انتقال به پایین</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramAlertWindow</name>
+    <message>
+        <source>Alert Program</source>
+        <translation>هشدار برنامه</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramEditController</name>
+    <message>
+        <source>Attention: This option is very dangerous!!!
+
+Be careful when killing a system services or other important programs!
+It can cause a Windows malfunction or totally unusable.</source>
+        <translation>توجه: این گزینه بسیار خطرناک است!!!
+
+هنگام خاتمه دادن به سرویس‌های سیستمی یا دیگر برنامه‌های مهم مراقب باشید!
+این کار می‌تواند باعث اختلال در عملکرد ویندوز یا غیرقابل استفاده شدن کامل آن شود.</translation>
+    </message>
+    <message>
+        <source>Attention: This option only affects new processes!
+
+Please restart the running program to take effect of this option.</source>
+        <translation>توجه: این گزینه فقط بر فرایندهای جدید اثر می‌گذارد!
+
+لطفاً برای اعمال این گزینه، برنامه در حال اجرا را دوباره راه‌اندازی کنید.</translation>
+    </message>
+    <message>
+        <source>Failed to save the program!
+Please check other program with the same path.</source>
+        <translation>ذخیره برنامه ناموفق بود!
+لطفاً برنامه دیگری با همین مسیر را بررسی کنید.</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramEditDialog</name>
+    <message>
+        <source>Edit Wildcard</source>
+        <translation>ویرایش الگوی عام</translation>
+    </message>
+    <message>
+        <source>Edit Program</source>
+        <translation>ویرایش برنامه</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramsController</name>
+    <message>
+        <source>App Configuration Error</source>
+        <translation>خطای پیکربندی برنامه</translation>
+    </message>
+    <message>
+        <source>Cannot update program&apos;s state</source>
+        <translation>به‌روزرسانی وضعیت برنامه ممکن نیست</translation>
+    </message>
+    <message>
+        <source>Cannot delete program</source>
+        <translation>حذف برنامه ممکن نیست</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>ویرایش</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>افزودن</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>حذف</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>برنامه‌ها</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected program(s)?</source>
+        <translation>آیا از حذف برنامه(های) انتخاب‌شده اطمینان دارید؟</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove all non-existent programs?</source>
+        <translation>آیا از حذف همه برنامه‌های ناموجود اطمینان دارید؟</translation>
+    </message>
+    <message>
+        <source>Purge Obsolete</source>
+        <translation>پاک‌سازی موارد منسوخ</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>جستجو</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>یافتن</translation>
+    </message>
+    <message>
+        <source>Kill Process</source>
+        <translation>خاتمه فرایند</translation>
+    </message>
+    <message>
+        <source>Add Wildcard</source>
+        <translation>افزودن الگوی عام</translation>
+    </message>
+    <message>
+        <source>Review Alerts</source>
+        <translation>بررسی هشدارها</translation>
+    </message>
+    <message>
+        <source>Filters</source>
+        <translation>فیلترها</translation>
+    </message>
+    <message>
+        <source>Clear Filters</source>
+        <translation>پاک کردن فیلترها</translation>
+    </message>
+    <message>
+        <source>Wildcard Paths</source>
+        <translation>مسیرهای الگوی عام</translation>
+    </message>
+    <message>
+        <source>Parked</source>
+        <translation>پارک‌شده</translation>
+    </message>
+    <message>
+        <source>Clear Alerts</source>
+        <translation>پاک کردن هشدارها</translation>
+    </message>
+    <message>
+        <source>Are you sure to clear alerts?</source>
+        <translation>آیا از پاک کردن هشدارها اطمینان دارید؟</translation>
+    </message>
+    <message>
+        <source>Alerts</source>
+        <translation>هشدارها</translation>
+    </message>
+    <message>
+        <source>Stretch last column</source>
+        <translation>گسترش ستون آخر</translation>
+    </message>
+    <message>
+        <source>Remove Alerted Programs</source>
+        <translation>حذف برنامه‌های دارای هشدار</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove alerted programs?</source>
+        <translation>آیا از حذف برنامه‌های دارای هشدار اطمینان دارید؟</translation>
+    </message>
+    <message>
+        <source>Copy Path</source>
+        <translation>کپی مسیر</translation>
+    </message>
+    <message>
+        <source>Open Folder</source>
+        <translation>باز کردن پوشه</translation>
+    </message>
+    <message>
+        <source>Timer</source>
+        <translation>زمان‌سنج</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>اتصال‌ها</translation>
+    </message>
+    <message>
+        <source>Obsolete</source>
+        <translation>منسوخ</translation>
+    </message>
+    <message>
+        <source>Filter by Groups</source>
+        <translation>فیلتر بر اساس گروه‌ها</translation>
+    </message>
+    <message>
+        <source>Disable</source>
+        <translation>غیرفعال کردن</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 دقیقه</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 دقیقه</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 دقیقه</translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation>30 دقیقه</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 ساعت</translation>
+    </message>
+    <message>
+        <source>3 hours</source>
+        <translation>3 ساعت</translation>
+    </message>
+    <message>
+        <source>6 hours</source>
+        <translation>6 ساعت</translation>
+    </message>
+</context>
+<context>
+    <name>ProtoRange</name>
+    <message>
+        <source>Bad format</source>
+        <translation>قالب نادرست</translation>
+    </message>
+    <message>
+        <source>Bad range</source>
+        <translation>بازه نادرست</translation>
+    </message>
+    <message>
+        <source>Bad Protocol</source>
+        <translation>پروتکل نادرست</translation>
+    </message>
+</context>
+<context>
+    <name>ProtocolSelector</name>
+    <message>
+        <source>Custom</source>
+        <translation>سفارشی</translation>
+    </message>
+</context>
+<context>
+    <name>QuotaManager</name>
+    <message>
+        <source>Day traffic quota exceeded!</source>
+        <translation>سهمیه ترافیک روزانه تمام شد!</translation>
+    </message>
+    <message>
+        <source>Month traffic quota exceeded!</source>
+        <translation>سهمیه ترافیک ماهانه تمام شد!</translation>
+    </message>
+</context>
+<context>
+    <name>RpcManager</name>
+    <message>
+        <source>Service isn&apos;t available.</source>
+        <translation>سرویس در دسترس نیست.</translation>
+    </message>
+    <message>
+        <source>Service isn&apos;t responding.</source>
+        <translation>سرویس پاسخ نمی‌دهد.</translation>
+    </message>
+</context>
+<context>
+    <name>RuleEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>نام:</translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation>یادداشت‌ها</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>فعال</translation>
+    </message>
+    <message>
+        <source>Show the Rule in the tray menu to switch it on and off</source>
+        <translation>نمایش قانون در منوی سینی برای روشن و خاموش کردن آن</translation>
+    </message>
+    <message>
+        <source>Ask to Connect: pause the connection till the user&apos;s decision</source>
+        <translation>پرسش برای اتصال: توقف اتصال تا تصمیم کاربر</translation>
+    </message>
+    <message>
+        <source>Exclusive</source>
+        <translation>انحصاری</translation>
+    </message>
+    <message>
+        <source>Allow Rule: its Preset Rules are checked only when its own zones and text match</source>
+        <translation>قانون مجاز: قوانین از پیش تعیین‌شده آن فقط وقتی بررسی می‌شوند که مناطق و متن خودش مطابقت داشته باشد</translation>
+    </message>
+    <message>
+        <source>Test the zones only by the &quot;zones&quot; filter of the Rule&apos;s text, not as the Rule&apos;s own condition</source>
+        <translation>آزمایش مناطق فقط با فیلتر «zones» در متن قانون، نه به‌عنوان شرط خود قانون</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>افزودن فیلتر</translation>
+    </message>
+    <message>
+        <source>The Rule is active only in this Time Period.</source>
+        <translation>قانون فقط در این بازه زمانی فعال است.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>تأیید</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>انصراف</translation>
+    </message>
+    <message>
+        <source>Edit Rule</source>
+        <translation>ویرایش قانون</translation>
+    </message>
+    <message>
+        <source>Type:</source>
+        <translation>نوع:</translation>
+    </message>
+    <message>
+        <source># Examples:</source>
+        <translation># مثال‌ها:</translation>
+    </message>
+    <message>
+        <source># IP address and port:</source>
+        <translation># آدرس IP و پورت:</translation>
+    </message>
+    <message>
+        <source>General</source>
+        <translation>عمومی</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>از پیش تعیین‌شده‌ها</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <translation>بیشتر</translation>
+    </message>
+    <message>
+        <source>The default Preset Rule is updated by the program&apos;s new versions: your changes will be lost, except the Enabled and Tray Menu flags. Duplicate it to keep them.
+
+Save the changes?</source>
+        <translation>قانون از پیش تعیین‌شده پیش‌فرض با نسخه‌های جدید برنامه به‌روز می‌شود: تغییرات شما، به‌جز پرچم‌های «فعال» و «منوی سینی»، از بین خواهند رفت. برای حفظ آن‌ها، از قانون یک نسخه تکراری بسازید.
+
+تغییرات ذخیره شوند؟</translation>
+    </message>
+    <message>
+        <source>Global rules count exceeded!</source>
+        <translation>تعداد قوانین سراسری از حد مجاز بیشتر شد!</translation>
+    </message>
+    <message>
+        <source>Tray Menu</source>
+        <translation>منوی سینی</translation>
+    </message>
+    <message>
+        <source>Usages</source>
+        <translation>موارد استفاده</translation>
+    </message>
+    <message>
+        <source>Inline Zones</source>
+        <translation>مناطق درون‌خطی</translation>
+    </message>
+    <message>
+        <source>Collect allowed connections</source>
+        <translation>ثبت اتصال‌های مجاز</translation>
+    </message>
+    <message>
+        <source>Collect blocked connections</source>
+        <translation>ثبت اتصال‌های مسدود</translation>
+    </message>
+</context>
+<context>
+    <name>RuleListModel</name>
+    <message>
+        <source>Terminating Rule:</source>
+        <translation>قانون پایانی:</translation>
+    </message>
+    <message>
+        <source>Rule</source>
+        <translation>قانون</translation>
+    </message>
+    <message>
+        <source>Terminating Rule</source>
+        <translation>قانون پایانی</translation>
+    </message>
+    <message>
+        <source>Time Period</source>
+        <translation>بازه زمانی</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>زمان تغییر</translation>
+    </message>
+    <message>
+        <source>Application Rules</source>
+        <translation>قوانین برنامه‌ها</translation>
+    </message>
+    <message>
+        <source>Global Rules, applied before App Rules</source>
+        <translation>قوانین سراسری، اعمال‌شده پیش از قوانین برنامه</translation>
+    </message>
+    <message>
+        <source>Global Rules, applied after App Rules</source>
+        <translation>قوانین سراسری، اعمال‌شده پس از قوانین برنامه</translation>
+    </message>
+    <message>
+        <source>Preset Rules</source>
+        <translation>قوانین از پیش تعیین‌شده</translation>
+    </message>
+</context>
+<context>
+    <name>RuleSelector</name>
+    <message>
+        <source>Rule</source>
+        <translation>قانون</translation>
+    </message>
+    <message>
+        <source>Select Rule</source>
+        <translation>انتخاب قانون</translation>
+    </message>
+</context>
+<context>
+    <name>RuleSetArea</name>
+    <message>
+        <source>Add Preset Rule</source>
+        <translation>افزودن قانون از پیش تعیین‌شده</translation>
+    </message>
+    <message>
+        <source>Add Rule</source>
+        <translation>افزودن قانون</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>حذف</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>ویرایش</translation>
+    </message>
+    <message>
+        <source>Move Up</source>
+        <translation>انتقال به بالا</translation>
+    </message>
+    <message>
+        <source>Move Down</source>
+        <translation>انتقال به پایین</translation>
+    </message>
+</context>
+<context>
+    <name>RuleTextParser</name>
+    <message>
+        <source>Bad symbol: %1</source>
+        <translation>نماد نادرست: %1</translation>
+    </message>
+    <message>
+        <source>Unexpected start of line</source>
+        <translation>شروع غیرمنتظره خط</translation>
+    </message>
+    <message>
+        <source>Unexpected end of list</source>
+        <translation>پایان غیرمنتظره فهرست</translation>
+    </message>
+    <message>
+        <source>Max list depth exceeded: %1</source>
+        <translation>از حداکثر عمق فهرست فراتر رفت: %1</translation>
+    </message>
+    <message>
+        <source>Unexpected symbol of list end</source>
+        <translation>نماد غیرمنتظره پایان فهرست</translation>
+    </message>
+    <message>
+        <source>Extra filter name: %1</source>
+        <translation>نام فیلتر اضافی: %1</translation>
+    </message>
+    <message>
+        <source>Bad filter name: %1</source>
+        <translation>نام فیلتر نادرست: %1</translation>
+    </message>
+    <message>
+        <source>Unexpected end of values list</source>
+        <translation>پایان غیرمنتظره فهرست مقادیر</translation>
+    </message>
+    <message>
+        <source>Unexpected end of value</source>
+        <translation>پایان غیرمنتظره مقدار</translation>
+    </message>
+    <message>
+        <source>No filter name</source>
+        <translation>نام فیلتر وجود ندارد</translation>
+    </message>
+</context>
+<context>
+    <name>RulesController</name>
+    <message>
+        <source>Rule Configuration Error</source>
+        <translation>خطای پیکربندی قانون</translation>
+    </message>
+    <message>
+        <source>Cannot edit Rule</source>
+        <translation>ویرایش قانون ممکن نیست</translation>
+    </message>
+    <message>
+        <source>Cannot delete Rule</source>
+        <translation>حذف قانون ممکن نیست</translation>
+    </message>
+    <message>
+        <source>Cannot update Rule&apos;s name</source>
+        <translation>به‌روزرسانی نام قانون ممکن نیست</translation>
+    </message>
+    <message>
+        <source>Cannot add the default Preset Rules</source>
+        <translation>افزودن قوانین از پیش تعیین‌شده پیش‌فرض ممکن نیست</translation>
+    </message>
+</context>
+<context>
+    <name>RulesWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>ویرایش</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>افزودن</translation>
+    </message>
+    <message>
+        <source>Duplicate</source>
+        <translation>تکثیر</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>حذف</translation>
+    </message>
+    <message>
+        <source>Add Default Preset Rules</source>
+        <translation>افزودن قوانین از پیش تعیین‌شده پیش‌فرض</translation>
+    </message>
+    <message>
+        <source>Rules</source>
+        <translation>قوانین</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected rule?</source>
+        <translation>آیا از حذف قانون انتخاب‌شده اطمینان دارید؟</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>جستجو</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>تأیید</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>انصراف</translation>
+    </message>
+    <message>
+        <source>Select Rule</source>
+        <translation>انتخاب قانون</translation>
+    </message>
+</context>
+<context>
+    <name>SchedulePage</name>
+    <message>
+        <source>Run</source>
+        <translation>اجرا</translation>
+    </message>
+    <message>
+        <source>Abort</source>
+        <translation>لغو</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>سفارشی</translation>
+    </message>
+    <message>
+        <source>Hourly</source>
+        <translation>هر ساعت</translation>
+    </message>
+    <message>
+        <source>Each 6 hours</source>
+        <translation>هر 6 ساعت</translation>
+    </message>
+    <message>
+        <source>Each 12 hours</source>
+        <translation>هر 12 ساعت</translation>
+    </message>
+    <message>
+        <source>Daily</source>
+        <translation>روزانه</translation>
+    </message>
+    <message>
+        <source>Weekly</source>
+        <translation>هفتگی</translation>
+    </message>
+    <message>
+        <source>Monthly</source>
+        <translation>ماهانه</translation>
+    </message>
+    <message>
+        <source>Run On Startup</source>
+        <translation>اجرا هنگام راه‌اندازی</translation>
+    </message>
+    <message>
+        <source>Options</source>
+        <translation>گزینه‌ها</translation>
+    </message>
+    <message>
+        <source>Maximum retries count:</source>
+        <translation>حداکثر تعداد تلاش مجدد:</translation>
+    </message>
+    <message>
+        <source>Delay startup by the retry delay</source>
+        <translation>به تأخیر انداختن راه‌اندازی به اندازه تأخیر تلاش مجدد</translation>
+    </message>
+    <message>
+        <source>Run the task on startup after the delay to retry, not at once</source>
+        <translation>اجرای وظیفه هنگام راه‌اندازی پس از تأخیر تلاش مجدد، نه بلافاصله</translation>
+    </message>
+    <message>
+        <source>Retry delay:</source>
+        <translation>تأخیر تلاش مجدد:</translation>
+    </message>
+    <message>
+        <source>Each 5 minutes</source>
+        <translation>هر 5 دقیقه</translation>
+    </message>
+    <message>
+        <source>Each 15 minutes</source>
+        <translation>هر 15 دقیقه</translation>
+    </message>
+    <message>
+        <source>Each 30 minutes</source>
+        <translation>هر 30 دقیقه</translation>
+    </message>
+    <message>
+        <source> minute(s)</source>
+        <translation> دقیقه</translation>
+    </message>
+    <message>
+        <source>20 seconds</source>
+        <translation>20 ثانیه</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 دقیقه</translation>
+    </message>
+    <message>
+        <source>2 minutes</source>
+        <translation>2 دقیقه</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 دقیقه</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 دقیقه</translation>
+    </message>
+    <message>
+        <source> second(s)</source>
+        <translation> ثانیه</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>غیرفعال</translation>
+    </message>
+</context>
+<context>
+    <name>ServiceListModel</name>
+    <message>
+        <source>Service Name</source>
+        <translation>نام سرویس</translation>
+    </message>
+    <message>
+        <source>Display Name</source>
+        <translation>نام نمایشی</translation>
+    </message>
+    <message>
+        <source>Command Line</source>
+        <translation>خط فرمان</translation>
+    </message>
+    <message>
+        <source>The changes were reset by the system. Make the service trackable again.</source>
+        <translation>تغییرات توسط سیستم بازنشانی شدند. سرویس را دوباره قابل ردیابی کنید.</translation>
+    </message>
+    <message>
+        <source>Please restart the service to apply the changes.</source>
+        <translation>لطفاً برای اعمال تغییرات، سرویس را دوباره راه‌اندازی کنید.</translation>
+    </message>
+    <message>
+        <source>Please restart the computer to apply the changes.</source>
+        <translation>لطفاً برای اعمال تغییرات، رایانه را دوباره راه‌اندازی کنید.</translation>
+    </message>
+</context>
+<context>
+    <name>ServicesWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>ویرایش</translation>
+    </message>
+    <message>
+        <source>Make Trackable</source>
+        <translation>قابل ردیابی کردن</translation>
+    </message>
+    <message>
+        <source>Revert Changes</source>
+        <translation>بازگردانی تغییرات</translation>
+    </message>
+    <message>
+        <source>Restart Service</source>
+        <translation>راه‌اندازی مجدد سرویس</translation>
+    </message>
+    <message>
+        <source>Add Program</source>
+        <translation>افزودن برنامه</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>یافتن</translation>
+    </message>
+    <message>
+        <source>Run the service in its own process, so Fort can see it separately from the other services</source>
+        <translation>اجرای سرویس در فرایند جداگانه خودش تا Fort بتواند آن را جدا از سرویس‌های دیگر ببیند</translation>
+    </message>
+    <message>
+        <source>Restore the original configuration of the service</source>
+        <translation>بازگرداندن پیکربندی اصلی سرویس</translation>
+    </message>
+    <message>
+        <source>Restart the service to apply the changes</source>
+        <translation>راه‌اندازی مجدد سرویس برای اعمال تغییرات</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>تازه‌سازی</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>جستجو</translation>
+    </message>
+    <message>
+        <source>Services</source>
+        <translation>سرویس‌ها</translation>
+    </message>
+    <message>
+        <source>Restart the service &quot;%1&quot;?</source>
+        <translation>سرویس «%1» دوباره راه‌اندازی شود؟</translation>
+    </message>
+    <message>
+        <source>Restart the service &quot;%1&quot; to apply the changes?</source>
+        <translation>برای اعمال تغییرات، سرویس «%1» دوباره راه‌اندازی شود؟</translation>
+    </message>
+    <message>
+        <source>Please restart the computer to apply the changes.</source>
+        <translation>لطفاً برای اعمال تغییرات، رایانه را دوباره راه‌اندازی کنید.</translation>
+    </message>
+    <message>
+        <source>Cannot restart the service &quot;%1&quot;.</source>
+        <translation>راه‌اندازی مجدد سرویس «%1» ممکن نیست.</translation>
+    </message>
+</context>
+<context>
+    <name>SpeedLimitEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>نام:</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>یادداشت‌ها:</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>فعال</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>دریافت</translation>
+    </message>
+    <message>
+        <source>Upload</source>
+        <translation>ارسال</translation>
+    </message>
+    <message>
+        <source>Speed:</source>
+        <translation>سرعت:</translation>
+    </message>
+    <message>
+        <source>Latency:</source>
+        <translation>تأخیر:</translation>
+    </message>
+    <message>
+        <source>Optional delay of the packets</source>
+        <translation>تأخیر اختیاری بسته‌ها</translation>
+    </message>
+    <message>
+        <source>Packet Loss:</source>
+        <translation>از دست رفتن بسته:</translation>
+    </message>
+    <message>
+        <source>Optional share of the packets to drop (simulated)</source>
+        <translation>سهم اختیاری بسته‌هایی که حذف می‌شوند (شبیه‌سازی‌شده)</translation>
+    </message>
+    <message>
+        <source>Buffer Size:</source>
+        <translation>اندازه بافر:</translation>
+    </message>
+    <message>
+        <source>Size of the packets&apos; queue; the overflowing packets are dropped (0: unlimited)</source>
+        <translation>اندازه صف بسته‌ها؛ بسته‌های سرریز حذف می‌شوند (0: نامحدود)</translation>
+    </message>
+    <message>
+        <source>The Speed Limit is active only in this Time Period.</source>
+        <translation>محدودیت سرعت فقط در این بازه زمانی فعال است.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>تأیید</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>انصراف</translation>
+    </message>
+    <message>
+        <source>Edit Speed Limit</source>
+        <translation>ویرایش محدودیت سرعت</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>سفارشی</translation>
+    </message>
+</context>
+<context>
+    <name>SpeedLimitListModel</name>
+    <message>
+        <source>Buffer overflow: %1
+Packet loss: %2</source>
+        <translation>سرریز بافر: %1
+از دست رفتن بسته: %2</translation>
+    </message>
+    <message>
+        <source>Speed Limit</source>
+        <translation>محدودیت سرعت</translation>
+    </message>
+    <message>
+        <source>Queue</source>
+        <translation>صف</translation>
+    </message>
+    <message>
+        <source>Dropped</source>
+        <translation>رهاشده</translation>
+    </message>
+    <message>
+        <source>Direction</source>
+        <translation>جهت</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>زمان تغییر</translation>
+    </message>
+</context>
+<context>
+    <name>SpeedLimitsController</name>
+    <message>
+        <source>Speed Limit Configuration Error</source>
+        <translation>خطای پیکربندی محدودیت سرعت</translation>
+    </message>
+    <message>
+        <source>Cannot edit Speed Limit</source>
+        <translation>ویرایش محدودیت سرعت ممکن نیست</translation>
+    </message>
+    <message>
+        <source>Cannot delete Speed Limit</source>
+        <translation>حذف محدودیت سرعت ممکن نیست</translation>
+    </message>
+    <message>
+        <source>Cannot update Speed Limit&apos;s name</source>
+        <translation>به‌روزرسانی نام محدودیت سرعت ممکن نیست</translation>
+    </message>
+</context>
+<context>
+    <name>SpeedLimitsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>ویرایش</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>افزودن</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>حذف</translation>
+    </message>
+    <message>
+        <source>Speed Limits</source>
+        <translation>محدودیت‌های سرعت</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected speed limit?</source>
+        <translation>آیا از حذف محدودیت سرعت انتخاب‌شده اطمینان دارید؟</translation>
+    </message>
+</context>
+<context>
+    <name>StatisticsButton</name>
+    <message>
+        <source>Statistics</source>
+        <translation>آمار</translation>
+    </message>
+</context>
+<context>
+    <name>StatisticsPage</name>
+    <message>
+        <source>Collect Traffic Statistics</source>
+        <translation>جمع‌آوری آمار ترافیک</translation>
+    </message>
+    <message>
+        <source>Collect Traffic, when Filter Disabled</source>
+        <translation>جمع‌آوری ترافیک، وقتی فیلتر غیرفعال است</translation>
+    </message>
+    <message>
+        <source>Keep counting the traffic while the filter is off</source>
+        <translation>ادامه شمارش ترافیک در زمان خاموش بودن فیلتر</translation>
+    </message>
+    <message>
+        <source>Count the packets which other drivers send again through the firewall</source>
+        <translation>شمارش بسته‌هایی که درایورهای دیگر دوباره از طریق فایروال ارسال می‌کنند</translation>
+    </message>
+    <message>
+        <source>Month starts on:</source>
+        <translation>شروع ماه در روز:</translation>
+    </message>
+    <message>
+        <source>Keep data for &apos;Hourly&apos;:</source>
+        <translation>نگهداری داده‌های «ساعتی»:</translation>
+    </message>
+    <message>
+        <source> day(s)</source>
+        <translation> روز</translation>
+    </message>
+    <message>
+        <source>Keep data for &apos;Daily&apos;:</source>
+        <translation>نگهداری داده‌های «روزانه»:</translation>
+    </message>
+    <message>
+        <source>Keep data for &apos;Monthly&apos;:</source>
+        <translation>نگهداری داده‌های «ماهانه»:</translation>
+    </message>
+    <message>
+        <source> month(s)</source>
+        <translation> ماه</translation>
+    </message>
+    <message>
+        <source>Day&apos;s Quota:</source>
+        <translation>سهمیه روزانه:</translation>
+    </message>
+    <message>
+        <source>Month&apos;s Quota:</source>
+        <translation>سهمیه ماهانه:</translation>
+    </message>
+    <message>
+        <source>Collect only the connections of alerted programs or marked by the Alert action</source>
+        <translation>جمع‌آوری فقط اتصال‌های برنامه‌های دارای هشدار یا علامت‌گذاری‌شده با عمل هشدار</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>سفارشی</translation>
+    </message>
+    <message>
+        <source>Forever</source>
+        <translation>برای همیشه</translation>
+    </message>
+    <message>
+        <source>3 months</source>
+        <translation>3 ماه</translation>
+    </message>
+    <message>
+        <source>6 months</source>
+        <translation>6 ماه</translation>
+    </message>
+    <message>
+        <source>1 year</source>
+        <translation>1 سال</translation>
+    </message>
+    <message>
+        <source>3 years</source>
+        <translation>3 سال</translation>
+    </message>
+    <message>
+        <source>5 years</source>
+        <translation>5 سال</translation>
+    </message>
+    <message>
+        <source>10 years</source>
+        <translation>10 سال</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>غیرفعال</translation>
+    </message>
+    <message>
+        <source>Traffic</source>
+        <translation>ترافیک</translation>
+    </message>
+    <message>
+        <source>Collect Traffic re-injected by other drivers</source>
+        <translation>جمع‌آوری ترافیکی که درایورهای دیگر دوباره تزریق کرده‌اند</translation>
+    </message>
+    <message>
+        <source>The Traffic is collected only in this Time Period.</source>
+        <translation>ترافیک فقط در این بازه زمانی جمع‌آوری می‌شود.</translation>
+    </message>
+    <message>
+        <source>Collect allowed connections</source>
+        <translation>ثبت اتصال‌های مجاز</translation>
+    </message>
+    <message>
+        <source>Collect blocked connections</source>
+        <translation>ثبت اتصال‌های مسدود</translation>
+    </message>
+    <message>
+        <source>Alerted only</source>
+        <translation>فقط موارد هشدار</translation>
+    </message>
+    <message>
+        <source>Block Internet traffic when quota exceeds</source>
+        <translation>مسدود کردن ترافیک اینترنت هنگام تمام شدن سهمیه</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>اتصال‌ها</translation>
+    </message>
+    <message>
+        <source>Keep count for connections:</source>
+        <translation>تعداد اتصال‌های نگهداری‌شده:</translation>
+    </message>
+    <message>
+        <source>Clear connections on exit (reduce disk writes)</source>
+        <translation>پاک کردن اتصال‌ها هنگام خروج (کاهش نوشتن روی دیسک)</translation>
+    </message>
+</context>
+<context>
+    <name>TaskInfo</name>
+    <message>
+        <source>ZeroWall Update Checker</source>
+        <translation>بررسی‌کننده به‌روزرسانی ZeroWall</translation>
+    </message>
+    <message>
+        <source>Zones Downloader</source>
+        <translation>دانلودکننده مناطق</translation>
+    </message>
+    <message>
+        <source>Purge Obsolete Programs</source>
+        <translation>پاک‌سازی برنامه‌های منسوخ</translation>
+    </message>
+</context>
+<context>
+    <name>TaskListModel</name>
+    <message>
+        <source>Name</source>
+        <translation>نام</translation>
+    </message>
+    <message>
+        <source>Last Run</source>
+        <translation>آخرین اجرا</translation>
+    </message>
+    <message>
+        <source>Last Success</source>
+        <translation>آخرین موفقیت</translation>
+    </message>
+    <message>
+        <source>Run On Startup</source>
+        <translation>اجرا هنگام راه‌اندازی</translation>
+    </message>
+    <message>
+        <source>Interval, minutes</source>
+        <translation>فاصله، دقیقه</translation>
+    </message>
+    <message>
+        <source>Maximum retries count</source>
+        <translation>حداکثر تعداد تلاش مجدد</translation>
+    </message>
+</context>
+<context>
+    <name>TerminatingRuleSelector</name>
+    <message>
+        <source>Terminating Rule:</source>
+        <translation>قانون پایانی:</translation>
+    </message>
+    <message>
+        <source>Alert</source>
+        <translation>هشدار</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>نام:</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>یادداشت‌ها:</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>فعال</translation>
+    </message>
+    <message>
+        <source>The disabled Time Period doesn&apos;t restrict its Groups and Speed Limits.</source>
+        <translation>بازه زمانی غیرفعال، گروه‌ها و محدودیت‌های سرعت خود را محدود نمی‌کند.</translation>
+    </message>
+    <message>
+        <source>Intervals:</source>
+        <translation>فواصل:</translation>
+    </message>
+    <message>
+        <source>The Time Period is active in ANY of its intervals.</source>
+        <translation>بازه زمانی در هر یک از فواصل خود فعال است.</translation>
+    </message>
+    <message>
+        <source>Add Interval</source>
+        <translation>افزودن فاصله</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>تأیید</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>انصراف</translation>
+    </message>
+    <message>
+        <source>Edit Time Period</source>
+        <translation>ویرایش بازه زمانی</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodIntervalEdit</name>
+    <message>
+        <source>From</source>
+        <translation>از</translation>
+    </message>
+    <message>
+        <source>To (the same time means the whole 24 hours)</source>
+        <translation>تا (زمان یکسان به معنای کل 24 ساعت است)</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>حذف</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodListModel</name>
+    <message>
+        <source>Time Period</source>
+        <translation>بازه زمانی</translation>
+    </message>
+    <message>
+        <source>Intervals</source>
+        <translation>فواصل</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>زمان تغییر</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodSelector</name>
+    <message>
+        <source>Time Period:</source>
+        <translation>بازه زمانی:</translation>
+    </message>
+    <message>
+        <source>No Period</source>
+        <translation>بدون بازه</translation>
+    </message>
+    <message>
+        <source>Time Periods</source>
+        <translation>بازه‌های زمانی</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodsController</name>
+    <message>
+        <source>Time Period Configuration Error</source>
+        <translation>خطای پیکربندی بازه زمانی</translation>
+    </message>
+    <message>
+        <source>Cannot edit Time Period</source>
+        <translation>ویرایش بازه زمانی ممکن نیست</translation>
+    </message>
+    <message>
+        <source>Cannot delete Time Period</source>
+        <translation>حذف بازه زمانی ممکن نیست</translation>
+    </message>
+    <message>
+        <source>Cannot update Time Period&apos;s name</source>
+        <translation>به‌روزرسانی نام بازه زمانی ممکن نیست</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>ویرایش</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>افزودن</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>حذف</translation>
+    </message>
+    <message>
+        <source>Time Periods</source>
+        <translation>بازه‌های زمانی</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected time period?</source>
+        <translation>آیا از حذف بازه زمانی انتخاب‌شده اطمینان دارید؟</translation>
+    </message>
+</context>
+<context>
+    <name>TrafListModel</name>
+    <message>
+        <source>Date</source>
+        <translation>تاریخ</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>دریافت</translation>
+    </message>
+    <message>
+        <source>Upload</source>
+        <translation>ارسال</translation>
+    </message>
+    <message>
+        <source>Sum</source>
+        <translation>مجموع</translation>
+    </message>
+</context>
+<context>
+    <name>TrafficWindow</name>
+    <message>
+        <source>Refresh</source>
+        <translation>تازه‌سازی</translation>
+    </message>
+    <message>
+        <source>Reset Total</source>
+        <translation>بازنشانی کل</translation>
+    </message>
+    <message>
+        <source>Clear All</source>
+        <translation>پاک کردن همه</translation>
+    </message>
+    <message>
+        <source>Units:</source>
+        <translation>واحدها:</translation>
+    </message>
+    <message>
+        <source>Adaptive</source>
+        <translation>تطبیقی</translation>
+    </message>
+    <message>
+        <source>Bytes</source>
+        <translation>بایت</translation>
+    </message>
+    <message>
+        <source>Hourly</source>
+        <translation>ساعتی</translation>
+    </message>
+    <message>
+        <source>Daily</source>
+        <translation>روزانه</translation>
+    </message>
+    <message>
+        <source>Monthly</source>
+        <translation>ماهانه</translation>
+    </message>
+    <message>
+        <source>Total</source>
+        <translation>کل</translation>
+    </message>
+    <message>
+        <source>Are you sure to reset total statistics?</source>
+        <translation>آیا از بازنشانی آمار کل اطمینان دارید؟</translation>
+    </message>
+    <message>
+        <source>Are you sure to clear all statistics?</source>
+        <translation>آیا از پاک کردن همه آمار اطمینان دارید؟</translation>
+    </message>
+    <message>
+        <source>Make Active When Window Opens</source>
+        <translation>فعال شدن هنگام باز شدن پنجره</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>ویرایش</translation>
+    </message>
+    <message>
+        <source>Add Program</source>
+        <translation>افزودن برنامه</translation>
+    </message>
+    <message>
+        <source>Remove Program</source>
+        <translation>حذف برنامه</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>یافتن</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>جستجو</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove statistics for selected program?</source>
+        <translation>آیا از حذف آمار برنامه انتخاب‌شده اطمینان دارید؟</translation>
+    </message>
+    <message>
+        <source>Traffic</source>
+        <translation>ترافیک</translation>
+    </message>
+</context>
+<context>
+    <name>TranslationManager</name>
+    <message>
+        <source>System Language</source>
+        <translation>زبان سیستم</translation>
+    </message>
+</context>
+<context>
+    <name>TrayIcon</name>
+    <message>
+        <source>Programs</source>
+        <translation>برنامه‌ها</translation>
+    </message>
+    <message>
+        <source>Options</source>
+        <translation>تنظیمات</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>مناطق</translation>
+    </message>
+    <message>
+        <source>Speed Limits</source>
+        <translation>محدودیت‌های سرعت</translation>
+    </message>
+    <message>
+        <source>Time Periods</source>
+        <translation>بازه‌های زمانی</translation>
+    </message>
+    <message>
+        <source>Activity</source>
+        <translation>فعالیت</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>شبیه‌ساز فیلتر</translation>
+    </message>
+    <message>
+        <source>Traffic Graph</source>
+        <translation>نمودار ترافیک</translation>
+    </message>
+    <message>
+        <source>Filter Enabled</source>
+        <translation>فیلتر فعال</translation>
+    </message>
+    <message>
+        <source>Group Modifier</source>
+        <translation>کلید اصلاح‌گر گروه‌ها</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>خروج</translation>
+    </message>
+    <message>
+        <source>Statistics</source>
+        <translation>آمار</translation>
+    </message>
+    <message>
+        <source>Graphs</source>
+        <translation>نمودارها</translation>
+    </message>
+    <message>
+        <source>New program(s) request network access</source>
+        <translation>برنامه‌های جدید درخواست دسترسی به شبکه دارند</translation>
+    </message>
+    <message>
+        <source>Are you sure to switch the &quot;%1&quot;?</source>
+        <translation>آیا از تغییر وضعیت «%1» اطمینان دارید؟</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>حالت فیلتر</translation>
+    </message>
+    <message>
+        <source>Are you sure to select the &quot;%1&quot;?</source>
+        <translation>آیا از انتخاب «%1» اطمینان دارید؟</translation>
+    </message>
+    <message>
+        <source>ZeroWall</source>
+        <translation>Fort من</translation>
+    </message>
+    <message>
+        <source>Rules</source>
+        <translation>قوانین</translation>
+    </message>
+    <message>
+        <source>Block Traffic</source>
+        <translation>مسدودسازی ترافیک</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>گروه‌ها</translation>
+    </message>
+    <message>
+        <source>Services</source>
+        <translation>سرویس‌ها</translation>
+    </message>
+    <message>
+        <source>Snooze Alerts</source>
+        <translation>تعویق هشدارها</translation>
+    </message>
+    <message>
+        <source>Rule Modifier</source>
+        <translation>کلید اصلاح‌گر قوانین</translation>
+    </message>
+    <message>
+        <source>Traffic</source>
+        <translation>ترافیک</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>اتصال‌ها</translation>
+    </message>
+</context>
+<context>
+    <name>UpdatesWindow</name>
+    <message>
+        <source>New Version</source>
+        <translation>نسخه جدید</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>دانلود</translation>
+    </message>
+    <message>
+        <source>Updates</source>
+        <translation>به‌روزرسانی‌ها</translation>
+    </message>
+    <message>
+        <source>No Update</source>
+        <translation>به‌روزرسانی وجود ندارد</translation>
+    </message>
+    <message>
+        <source>Install</source>
+        <translation>نصب</translation>
+    </message>
+    <message>
+        <source>Check for Updates</source>
+        <translation>بررسی به‌روزرسانی‌ها</translation>
+    </message>
+    <message>
+        <source>Current Version</source>
+        <translation>نسخه فعلی</translation>
+    </message>
+</context>
+<context>
+    <name>UsagesModel</name>
+    <message>
+        <source>IP Addresses</source>
+        <translation>آدرس‌های IP</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>برنامه‌ها</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>گروه‌ها</translation>
+    </message>
+</context>
+<context>
+    <name>ValueRange</name>
+    <message>
+        <source>Error at line %1: %2 (%3)</source>
+        <translation>خطا در خط %1: %2 (%3)</translation>
+    </message>
+</context>
+<context>
+    <name>WeekDaysSelector</name>
+    <message>
+        <source>All</source>
+        <translation>همه</translation>
+    </message>
+    <message>
+        <source>Week Days</source>
+        <translation>روزهای هفته</translation>
+    </message>
+    <message>
+        <source>No Days</source>
+        <translation>هیچ روزی</translation>
+    </message>
+</context>
+<context>
+    <name>WindowManager</name>
+    <message>
+        <source>About</source>
+        <translation>درباره</translation>
+    </message>
+    <message>
+        <source>Restart Now?</source>
+        <translation>اکنون راه‌اندازی مجدد شود؟</translation>
+    </message>
+    <message>
+        <source>Restart Required</source>
+        <translation>راه‌اندازی مجدد لازم است</translation>
+    </message>
+</context>
+<context>
+    <name>WindowMenuButton</name>
+    <message>
+        <source>Window Menu</source>
+        <translation>منوی پنجره</translation>
+    </message>
+    <message>
+        <source>Undock from ZeroWall</source>
+        <translation>جدا کردن از Fort من</translation>
+    </message>
+    <message>
+        <source>Dock to ZeroWall</source>
+        <translation>الحاق به Fort من</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>راهنما</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>بستن</translation>
+    </message>
+</context>
+<context>
+    <name>ZoneEditDialog</name>
+    <message>
+        <source>General</source>
+        <translation>عمومی</translation>
+    </message>
+    <message>
+        <source>Usages</source>
+        <translation>موارد استفاده</translation>
+    </message>
+    <message>
+        <source>Source:</source>
+        <translation>منبع:</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>فعال</translation>
+    </message>
+    <message>
+        <source>Custom URL</source>
+        <translation>URL سفارشی</translation>
+    </message>
+    <message>
+        <source>Use own URL and Form Data instead of the Source&apos;s ones</source>
+        <translation>استفاده از URL و داده‌های فرم خودتان به‌جای مقادیر منبع</translation>
+    </message>
+    <message>
+        <source>URL:</source>
+        <translation>URL:</translation>
+    </message>
+    <message>
+        <source>Form Data:</source>
+        <translation>داده‌های فرم:</translation>
+    </message>
+    <message>
+        <source>The data sent with the download request</source>
+        <translation>داده‌هایی که همراه درخواست دانلود ارسال می‌شوند</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>تأیید</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>انصراف</translation>
+    </message>
+    <message>
+        <source>Edit Zone</source>
+        <translation>ویرایش منطقه</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>نام:</translation>
+    </message>
+</context>
+<context>
+    <name>ZoneListModel</name>
+    <message>
+        <source>Zone</source>
+        <translation>منطقه</translation>
+    </message>
+    <message>
+        <source>Source</source>
+        <translation>منبع</translation>
+    </message>
+    <message>
+        <source>Last Success</source>
+        <translation>آخرین موفقیت</translation>
+    </message>
+    <message>
+        <source>Addresses</source>
+        <translation>آدرس‌ها</translation>
+    </message>
+    <message>
+        <source>Last Download</source>
+        <translation>آخرین دانلود</translation>
+    </message>
+    <message>
+        <source>Addresses from Inline Text</source>
+        <translation>آدرس‌ها از متن درون‌خطی</translation>
+    </message>
+    <message>
+        <source>Addresses from Local File</source>
+        <translation>آدرس‌ها از فایل محلی</translation>
+    </message>
+    <message>
+        <source>Hosts from Inline Text</source>
+        <translation>میزبان‌ها از متن درون‌خطی</translation>
+    </message>
+    <message>
+        <source>Hosts from Local File</source>
+        <translation>میزبان‌ها از فایل محلی</translation>
+    </message>
+    <message>
+        <source>Hosts with Subdomains from Local File</source>
+        <translation>میزبان‌ها با زیردامنه‌ها از فایل محلی</translation>
+    </message>
+    <message>
+        <source>Hosts with Subdomains from Hosts File</source>
+        <translation>میزبان‌ها با زیردامنه‌ها از فایل hosts</translation>
+    </message>
+    <message>
+        <source>WindowsSpyBlocker</source>
+        <translation>WindowsSpyBlocker</translation>
+    </message>
+    <message>
+        <source>FireHOL Level-1</source>
+        <translation>FireHOL Level-1</translation>
+    </message>
+    <message>
+        <source>TAS-IX Addresses</source>
+        <translation>آدرس‌های TAS-IX</translation>
+    </message>
+    <message>
+        <source>NetAPI Honeypot Attackers</source>
+        <translation>مهاجمان هانی‌پات NetAPI</translation>
+    </message>
+    <message>
+        <source>OISD Big</source>
+        <translation>OISD Big</translation>
+    </message>
+    <message>
+        <source>StevenBlack Hosts</source>
+        <translation>StevenBlack Hosts</translation>
+    </message>
+</context>
+<context>
+    <name>ZonesController</name>
+    <message>
+        <source>Cannot edit Zone</source>
+        <translation>ویرایش منطقه ممکن نیست</translation>
+    </message>
+    <message>
+        <source>Cannot delete Zone</source>
+        <translation>حذف منطقه ممکن نیست</translation>
+    </message>
+    <message>
+        <source>Cannot update Zone&apos;s name</source>
+        <translation>به‌روزرسانی نام منطقه ممکن نیست</translation>
+    </message>
+    <message>
+        <source>Zone Configuration Error</source>
+        <translation>خطای پیکربندی منطقه</translation>
+    </message>
+</context>
+<context>
+    <name>ZonesSelector</name>
+    <message>
+        <source>Select Zones</source>
+        <translation>انتخاب مناطق</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>مناطق</translation>
+    </message>
+</context>
+<context>
+    <name>ZonesWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>ویرایش</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>افزودن</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>حذف</translation>
+    </message>
+    <message>
+        <source>Save As Text</source>
+        <translation>ذخیره به‌صورت متن</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>مناطق</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected zone?</source>
+        <translation>آیا از حذف منطقه انتخاب‌شده اطمینان دارید؟</translation>
+    </message>
+    <message>
+        <source>Text files (*.txt);;All files (*.*)</source>
+        <translation>فایل‌های متنی (*.txt);;همه فایل‌ها (*.*)</translation>
+    </message>
+    <message>
+        <source>Cannot save Zone addresses as text file</source>
+        <translation>ذخیره آدرس‌های منطقه به‌صورت فایل متنی ممکن نیست</translation>
+    </message>
+    <message>
+        <source>Download the Zone?</source>
+        <translation>منطقه دانلود شود؟</translation>
+    </message>
+    <message>
+        <source>Update Zones</source>
+        <translation>به‌روزرسانی مناطق</translation>
+    </message>
+</context>
+</TS>

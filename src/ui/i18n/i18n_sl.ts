@@ -1,0 +1,4933 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="sl_SI" sourcelanguage="en_US">
+<context>
+    <name>ActionRange</name>
+    <message>
+        <source>Allow</source>
+        <translation>Dovoli</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>Blokiraj</translation>
+    </message>
+    <message>
+        <source>Ask</source>
+        <translation>Vprašaj</translation>
+    </message>
+    <message>
+        <source>Drop</source>
+        <translation>Zavrži</translation>
+    </message>
+</context>
+<context>
+    <name>ActivityTreeModel</name>
+    <message>
+        <source>Process %1</source>
+        <translation>Proces %1</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Program</translation>
+    </message>
+    <message>
+        <source>PID</source>
+        <translation>PID</translation>
+    </message>
+    <message>
+        <source>Parent</source>
+        <translation>Nadrejeni</translation>
+    </message>
+    <message>
+        <source>Protocol</source>
+        <translation>Protokol</translation>
+    </message>
+    <message>
+        <source>Local Address</source>
+        <translation>Lokalni naslov</translation>
+    </message>
+    <message>
+        <source>Local Port</source>
+        <translation>Lokalno vrata</translation>
+    </message>
+    <message>
+        <source>Remote Address</source>
+        <translation>Oddaljeni naslov</translation>
+    </message>
+    <message>
+        <source>Remote Port</source>
+        <translation>Oddaljena vrata</translation>
+    </message>
+    <message>
+        <source>Host Name</source>
+        <translation>Ime gostitelja</translation>
+    </message>
+    <message>
+        <source>Direction</source>
+        <translation>Smer</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>Razlog</translation>
+    </message>
+    <message>
+        <source>DL Speed</source>
+        <translation>Hitrost prenosa</translation>
+    </message>
+    <message>
+        <source>UL Speed</source>
+        <translation>Hitrost nalaganja</translation>
+    </message>
+    <message>
+        <source>DL Total</source>
+        <translation>Skupno preneseno</translation>
+    </message>
+    <message>
+        <source>UL Total</source>
+        <translation>Skupno naloženo</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>Povezave</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Čas</translation>
+    </message>
+</context>
+<context>
+    <name>ActivityWindow</name>
+    <message>
+        <source>Search</source>
+        <translation>Poišči</translation>
+    </message>
+    <message>
+        <source>Copy as Filter</source>
+        <translation>Kopiraj kot filter</translation>
+    </message>
+    <message>
+        <source>Lookup IP</source>
+        <translation>Iskanje IP-ja</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>Simulator filtra</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>Poišči</translation>
+    </message>
+    <message>
+        <source>Activity</source>
+        <translation>Dejavnost</translation>
+    </message>
+    <message>
+        <source>Stretch last column</source>
+        <translation>Raztegnite zadnji stolpec</translation>
+    </message>
+</context>
+<context>
+    <name>AddressesPage</name>
+    <message>
+        <source>Add Local Networks</source>
+        <translation>Dodaj lokalna omrežja</translation>
+    </message>
+    <message>
+        <source># Examples:</source>
+        <translation>#Primeri:</translation>
+    </message>
+    <message>
+        <source>Local Area Network</source>
+        <translation>Lokalno omrežje</translation>
+    </message>
+    <message>
+        <source>Internet</source>
+        <translation>Internet</translation>
+    </message>
+    <message>
+        <source>Filter Local Addresses</source>
+        <translation>Filtriraj lokalne naslove</translation>
+    </message>
+    <message>
+        <source>Filter Local Loopback (127.0.0.0/8) and Broadcast (255.255.255.255) Addresses</source>
+        <translation>Filtriraj naslove lokalne povratne zanke (127.0.0.0/8) in oddajne (255.255.255.255) naslove</translation>
+    </message>
+    <message>
+        <source>Filter Local Network</source>
+        <translation>Filtriraj lokalno omrežje</translation>
+    </message>
+</context>
+<context>
+    <name>AppConnsWindow</name>
+    <message>
+        <source>Program Connections</source>
+        <translation>Povezave programa</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove all connections of the program?</source>
+        <translation>Ali ste prepričani, da želite odstraniti vse povezave programa?</translation>
+    </message>
+</context>
+<context>
+    <name>AppInfoRow</name>
+    <message>
+        <source>Copy Path</source>
+        <translation>Kopiraj pot</translation>
+    </message>
+    <message>
+        <source>Open Folder</source>
+        <translation>Odpri mapo</translation>
+    </message>
+</context>
+<context>
+    <name>AppLinks</name>
+    <message>
+        <source>Profile</source>
+        <translation>Profil</translation>
+    </message>
+    <message>
+        <source>Logs</source>
+        <translation>Dnevniki</translation>
+    </message>
+    <message>
+        <source>Service Logs</source>
+        <translation>Dnevniki storitev</translation>
+    </message>
+    <message>
+        <source>Releases</source>
+        <translation>Izdaje</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Pomoč</translation>
+    </message>
+</context>
+<context>
+    <name>AppListModel</name>
+    <message>
+        <source>Creation Time</source>
+        <translation>Čas nastanka</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Ime</translation>
+    </message>
+    <message>
+        <source>Filters</source>
+        <translation>Filtri</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>Skupine</translation>
+    </message>
+    <message>
+        <source>Group</source>
+        <translation>Skupina</translation>
+    </message>
+    <message>
+        <source>Speed Limits</source>
+        <translation>Omejitve hitrosti</translation>
+    </message>
+    <message>
+        <source>File Path</source>
+        <translation>Pot do datoteke</translation>
+    </message>
+    <message>
+        <source>Kill Process</source>
+        <translation>Uniči proces</translation>
+    </message>
+    <message>
+        <source>Action</source>
+        <translation>Akcija</translation>
+    </message>
+    <message>
+        <source>Scheduled</source>
+        <translation>Načrtovano</translation>
+    </message>
+    <message>
+        <source>Rule</source>
+        <translation>Pravilo</translation>
+    </message>
+    <message>
+        <source>Block Internet Traffic</source>
+        <translation>Onemogoči internetni promet</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>Področja</translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation>Opombe</translation>
+    </message>
+    <message>
+        <source>Allowed Zones:</source>
+        <translation>Dovoljena območja:</translation>
+    </message>
+    <message>
+        <source>Blocked Zones:</source>
+        <translation>Blokirana območja:</translation>
+    </message>
+    <message>
+        <source>Time left: %1</source>
+        <translation>Preostali čas: %1</translation>
+    </message>
+</context>
+<context>
+    <name>AppPendingConnSearchModel</name>
+    <message>
+        <source>No longer paused</source>
+        <translation>Ni več začasno ustavljena</translation>
+    </message>
+    <message>
+        <source>Blocked in %1 s</source>
+        <translation>Blokirano čez %1 s</translation>
+    </message>
+</context>
+<context>
+    <name>AppPendingConnsWindow</name>
+    <message>
+        <source>Paused Connections</source>
+        <translation>Začasno ustavljene povezave</translation>
+    </message>
+    <message>
+        <source>Allow the process till its exit or for the time by the menu</source>
+        <translation>Dovoli proces do izhoda ali za čas, izbran v meniju</translation>
+    </message>
+    <message>
+        <source>Continue by the current rules: the still paused ones are blocked</source>
+        <translation>Nadaljuj po trenutnih pravilih: še vedno začasno ustavljene povezave se blokirajo</translation>
+    </message>
+    <message>
+        <source>Allow once</source>
+        <translation>Dovoli enkrat</translation>
+    </message>
+    <message>
+        <source>Allow Process</source>
+        <translation>Dovoli proces</translation>
+    </message>
+    <message>
+        <source>Block once</source>
+        <translation>Blokiraj enkrat</translation>
+    </message>
+    <message>
+        <source>Continue</source>
+        <translation>Nadaljuj</translation>
+    </message>
+    <message>
+        <source>10 seconds</source>
+        <translation>10 sekund</translation>
+    </message>
+    <message>
+        <source>30 seconds</source>
+        <translation>30 sekund</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 minuta</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 minut</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 minut</translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation>30 minut</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 uro</translation>
+    </message>
+    <message>
+        <source>3 hours</source>
+        <translation>3 ure</translation>
+    </message>
+    <message>
+        <source>6 hours</source>
+        <translation>6 ur</translation>
+    </message>
+</context>
+<context>
+    <name>AppStatModel</name>
+    <message>
+        <source>All</source>
+        <translation>Vse</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Program</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>Prenos</translation>
+    </message>
+    <message>
+        <source>Upload</source>
+        <translation>Nalaganje</translation>
+    </message>
+</context>
+<context>
+    <name>BackupController</name>
+    <message>
+        <source>Export Backup</source>
+        <translation>Izvozi varnostno kopijo</translation>
+    </message>
+    <message>
+        <source>Backup Exported Successfully</source>
+        <translation>Varnostna kopija je uspešno izvožena</translation>
+    </message>
+    <message>
+        <source>Cannot Export Backup</source>
+        <translation>Ni mogoče zvoziti varnostno kopijo</translation>
+    </message>
+    <message>
+        <source>Import Backup</source>
+        <translation>Uvozi varnostno kopijo</translation>
+    </message>
+    <message>
+        <source>Backup Imported Successfully</source>
+        <translation>Varnostna kopija je uspešno uvožena</translation>
+    </message>
+    <message>
+        <source>Cannot Import Backup</source>
+        <translation>Ni mogoče uvoziti varnostno kopijo</translation>
+    </message>
+    <message>
+        <source>All Options and Programs will be replaced after successful import. Continue?
+
+Make sure that you have a fresh backup.</source>
+        <translation>Vse možnosti in programi bodo po uspešnem uvozu zamenjani. Želite nadaljevati?
+
+Prepričajte se, da imate svežo varnostno kopijo.</translation>
+    </message>
+    <message>
+        <source>Only new Programs will be added after successful import. Continue?</source>
+        <translation>Po uspešnem uvozu bodo dodani samo novi programi. Nadaljevati?</translation>
+    </message>
+</context>
+<context>
+    <name>ConfBuffer</name>
+    <message>
+        <source>Too many application paths</source>
+        <translation>Preveč aplikacijskih poti</translation>
+    </message>
+    <message>
+        <source>Too many IP addresses</source>
+        <translation>Preveč naslovov IP</translation>
+    </message>
+    <message>
+        <source>Length of Application&apos;s Path must be &lt; %1</source>
+        <translation>Dolžina poti aplikacij mora biti &lt; %1</translation>
+    </message>
+    <message>
+        <source>Too many values</source>
+        <translation>Preveč vrednosti</translation>
+    </message>
+</context>
+<context>
+    <name>ConfManager</name>
+    <message>
+        <source>Configuration Error</source>
+        <translation>Napaka nastavitev</translation>
+    </message>
+    <message>
+        <source>Please first install ZeroWall v%1 and save Options from it.</source>
+        <translation>Najprej namestite &apos;ZeroWall&apos; v%1 in iz njega shranite možnosti.</translation>
+    </message>
+    <message>
+        <source>Cannot load Settings</source>
+        <translation>Nastavitev ni mogoče naložiti</translation>
+    </message>
+</context>
+<context>
+    <name>ConnListModel</name>
+    <message>
+        <source>In</source>
+        <translation>V</translation>
+    </message>
+    <message>
+        <source>Out</source>
+        <translation>Ven</translation>
+    </message>
+    <message>
+        <source>Blocked</source>
+        <translation>Blokiran</translation>
+    </message>
+    <message>
+        <source>Allowed</source>
+        <translation>Dovoljeno</translation>
+    </message>
+    <message>
+        <source>Blocked Internet address</source>
+        <translation>Blokiran internetni naslov</translation>
+    </message>
+    <message>
+        <source>Paused by &quot;Ask to Connect&quot;</source>
+        <translation>Začasno ustavljeno z &quot;Vprašaj za povezavo&quot;</translation>
+    </message>
+    <message>
+        <source>Allowed once by &quot;Ask to Connect&quot;</source>
+        <translation>Enkrat dovoljeno z &quot;Vprašaj za povezavo&quot;</translation>
+    </message>
+    <message>
+        <source>Blocked by &quot;Ask to Connect&quot;</source>
+        <translation>Blokirano z &quot;Vprašaj za povezavo&quot;</translation>
+    </message>
+    <message>
+        <source>Process allowed by &quot;Ask to Connect&quot;</source>
+        <translation>Proces dovoljen z &quot;Vprašaj za povezavo&quot;</translation>
+    </message>
+    <message>
+        <source>DNS Forwarder</source>
+        <translation>Posredovalnik DNS</translation>
+    </message>
+    <message>
+        <source>Inherited</source>
+        <translation>Podedovano</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Program</translation>
+    </message>
+    <message>
+        <source>Protocol</source>
+        <translation>Protokol</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Čas</translation>
+    </message>
+    <message>
+        <source>Process ID</source>
+        <translation>ID procesa</translation>
+    </message>
+    <message>
+        <source>Existing connection</source>
+        <translation>Obstoječa povezava</translation>
+    </message>
+    <message>
+        <source>Disabled Group</source>
+        <translation>Onemogočena skupina</translation>
+    </message>
+    <message>
+        <source>Block Internet</source>
+        <translation>Blokiraj internet</translation>
+    </message>
+    <message>
+        <source>Direction</source>
+        <translation>Smer</translation>
+    </message>
+    <message>
+        <source>Action</source>
+        <translation>Akcija</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>Razlog</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>Način filtra</translation>
+    </message>
+    <message>
+        <source>Zone</source>
+        <translation>Področje</translation>
+    </message>
+    <message>
+        <source>Rule</source>
+        <translation>Pravilo</translation>
+    </message>
+    <message>
+        <source>Global Rule before App Rules</source>
+        <translation>Globalno pravilo pred pravili aplikacije</translation>
+    </message>
+    <message>
+        <source>Global Rule after App Rules</source>
+        <translation>Globalno pravilo za pravili aplikacije</translation>
+    </message>
+    <message>
+        <source>&quot;Ask to Connect&quot; limit reached</source>
+        <translation>Dosežena omejitev &quot;Vprašaj za povezavo&quot;</translation>
+    </message>
+    <message>
+        <source>Block Inbound</source>
+        <translation>Blokiraj dohodne</translation>
+    </message>
+    <message>
+        <source>Program&apos;s Network Filter</source>
+        <translation>Omrežni filter programa</translation>
+    </message>
+    <message>
+        <source>Block Outbound</source>
+        <translation>Blokiraj odhodne</translation>
+    </message>
+    <message>
+        <source>Allowed Internet address</source>
+        <translation>Dovoljen internetni naslov</translation>
+    </message>
+    <message>
+        <source>Block DNS port</source>
+        <translation>Blokiraj vrata DNS</translation>
+    </message>
+    <message>
+        <source>Block DNS over TLS port</source>
+        <translation>Blokiraj vrata DNS over TLS</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Neznano</translation>
+    </message>
+    <message>
+        <source>Rule: %1</source>
+        <translation>Pravilo: %1</translation>
+    </message>
+    <message>
+        <source>Zone: %1</source>
+        <translation>Področje: %1</translation>
+    </message>
+    <message>
+        <source>Loopback</source>
+        <translation>Povratna zanka</translation>
+    </message>
+    <message>
+        <source>Terminating Rule</source>
+        <translation>Končno pravilo</translation>
+    </message>
+    <message>
+        <source>Inherited from: %1</source>
+        <translation>Podedovano od: %1</translation>
+    </message>
+    <message>
+        <source>Dropped</source>
+        <translation>Zavrženo</translation>
+    </message>
+    <message>
+        <source>Local Host Name</source>
+        <translation>Ime lokalnega gostitelja</translation>
+    </message>
+    <message>
+        <source>Local IP</source>
+        <translation>Lokalni IP</translation>
+    </message>
+    <message>
+        <source>Local Port</source>
+        <translation>Lokalno vrata</translation>
+    </message>
+    <message>
+        <source>Remote Host Name</source>
+        <translation>Ime oddaljenega gostitelja</translation>
+    </message>
+    <message>
+        <source>Remote IP</source>
+        <translation>Oddaljeni IP</translation>
+    </message>
+    <message>
+        <source>Remote Port</source>
+        <translation>Oddaljena vrata</translation>
+    </message>
+</context>
+<context>
+    <name>ConnectionsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Uredi</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Kopiraj</translation>
+    </message>
+    <message>
+        <source>Add Program</source>
+        <translation>Dodaj program</translation>
+    </message>
+    <message>
+        <source>Allowed connections are collected</source>
+        <translation>Dovoljene povezave se zbirajo</translation>
+    </message>
+    <message>
+        <source>Allowed connections are not collected</source>
+        <translation>Dovoljene povezave se ne zbirajo</translation>
+    </message>
+    <message>
+        <source>Blocked connections are collected</source>
+        <translation>Blokirane povezave se zbirajo</translation>
+    </message>
+    <message>
+        <source>Blocked connections are not collected</source>
+        <translation>Blokirane povezave se ne zbirajo</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>Dodaj filter</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>Simulator filtra</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Odstrani</translation>
+    </message>
+    <message>
+        <source>Clear All</source>
+        <translation>Počisti vse</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>Poišči</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Poišči</translation>
+    </message>
+    <message>
+        <source>List Options</source>
+        <translation>Možnosti seznama</translation>
+    </message>
+    <message>
+        <source>Auto scroll</source>
+        <translation>Samodejni pomik</translation>
+    </message>
+    <message>
+        <source>Only the connections of alerted programs or marked by the Alert action are collected</source>
+        <translation>Zbirajo se samo povezave opozorjenih programov ali označene z dejanjem Opozorilo</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove connections till this row?</source>
+        <translation>Ali ste prepričani, da želite odstrajiti povezave do te vrstice?</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove all connections?</source>
+        <translation>Ali ste prepričani, da želite odstraniti vse povezave?</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the found connections?</source>
+        <translation>Ali ste prepričani, da želite odstraniti najdene povezave?</translation>
+    </message>
+    <message>
+        <source>Only the last connections are searched: older ones may be found after that.</source>
+        <translation>Iščejo se samo zadnje povezave: starejše bodo morda najdene pozneje.</translation>
+    </message>
+    <message>
+        <source>Copy as Filter</source>
+        <translation>Kopiraj kot filter</translation>
+    </message>
+    <message>
+        <source>Stretch last column</source>
+        <translation>Raztegnite zadnji stolpec</translation>
+    </message>
+    <message>
+        <source>Lookup IP</source>
+        <translation>Iskanje IP-ja</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>Povezave</translation>
+    </message>
+</context>
+<context>
+    <name>DateUtil</name>
+    <message>
+        <source>&gt;%1h</source>
+        <translation>&gt;%1u</translation>
+    </message>
+    <message>
+        <source>%1h</source>
+        <translation>%1u</translation>
+    </message>
+    <message>
+        <source>%1m</source>
+        <translation>%1m</translation>
+    </message>
+    <message>
+        <source>%1s</source>
+        <translation>%1s</translation>
+    </message>
+    <message>
+        <source>%1d</source>
+        <translation>%1d</translation>
+    </message>
+</context>
+<context>
+    <name>DbErrorManager</name>
+    <message>
+        <source>Profile&apos;s drive mounted</source>
+        <translation>Profilov pogon je nameščen</translation>
+    </message>
+</context>
+<context>
+    <name>DnsPage</name>
+    <message>
+        <source>Without the Service, the DNS options don&apos;t work</source>
+        <translation>Brez Storitve možnosti DNS ne delujejo</translation>
+    </message>
+    <message>
+        <source>DNS Forwarder</source>
+        <translation>Posredovalnik DNS</translation>
+    </message>
+    <message>
+        <source>Filter DNS</source>
+        <translation>Filtriraj DNS</translation>
+    </message>
+    <message>
+        <source>Resolve the host names by the upstream DNS servers, adding the addresses of the Hosts Zones used by the IP Addresses, Programs and Rules and of the host() filters before answering; the names of the Block Zones are not found (only with the Service). The programs resolving the names by DNS over HTTPS themselves, e.g. the browsers with Secure DNS, bypass the DNS Forwarder</source>
+        <translation>Razreši imena gostiteljev prek nadrejenih strežnikov DNS in pred odgovorom dodaj naslove Področij gostiteljev, ki jih uporabljajo Naslovi IP, Programi in Pravila, ter filtrov host(); imena Področij blokiranja niso najdena (samo s Storitvijo). Programi, ki imena sami razrešujejo prek DNS over HTTPS, npr. brskalniki z varnim DNS, obidejo Posredovalnik DNS</translation>
+    </message>
+    <message>
+        <source>Ask each server for &quot;example.com&quot; and check that the system&apos;s DNS queries are sent to the DNS Forwarder (only with the Service)</source>
+        <translation>Vprašajte vsak strežnik za »example.com« in preverite, da se sistemske poizvedbe DNS pošiljajo Posredovalniku DNS (samo s Storitvijo)</translation>
+    </message>
+    <message>
+        <source>Block Zones:</source>
+        <translation>Področja blokiranja:</translation>
+    </message>
+    <message>
+        <source>The names of the enabled Hosts Zones are not found, even if a host() filter lists them</source>
+        <translation>Imena omogočenih Področij gostiteljev niso najdena, tudi če jih navaja filter host()</translation>
+    </message>
+    <message>
+        <source>Block ports 53 and 853 for other programs</source>
+        <translation>Blokiraj vrata 53 in 853 za druge programe</translation>
+    </message>
+    <message>
+        <source>Upstream DNS servers:</source>
+        <translation>Nadrejeni strežniki DNS:</translation>
+    </message>
+    <message>
+        <source>the rule of the Name Resolution Policy Table is overridden, e.g. by the Group Policy&apos;s rules, or the connections to the port 53 of the loopback are blocked, e.g. by a VPN&apos;s DNS leak protection</source>
+        <translation>pravilo tabele pravilnika za razreševanje imen je preglašeno, npr. s pravili pravilnika skupine, ali pa so povezave na vrata 53 povratne zanke blokirane, npr. z zaščito VPN pred uhajanjem DNS</translation>
+    </message>
+    <message>
+        <source>The system&apos;s DNS queries aren&apos;t sent to the DNS Forwarder: %1</source>
+        <translation>Sistemske poizvedbe DNS se ne pošiljajo Posredovalniku DNS: %1</translation>
+    </message>
+    <message>
+        <source>Adapters&apos; DNS servers</source>
+        <translation>Strežniki DNS vmesnikov</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Po meri</translation>
+    </message>
+    <message>
+        <source>Block the connections of the programs other than ZeroWall&apos;s Service to the DNS servers&apos; port 53 and to the DNS over TLS and over QUIC servers&apos; port 853, while DNS is filtered: they can&apos;t resolve the names past the DNS Forwarder by these protocols. The programs using their own DNS resolver instead of the system&apos;s one can&apos;t resolve the names at all. Turn it on after checking that the names are resolved with DNS filtered: while the DNS Forwarder fails, e.g. its port is blocked by a VPN, no name is resolved. DNS over HTTPS goes to the port 443 of the web sites, which isn&apos;t blocked</source>
+        <translation>Blokiraj povezave programov, razen Storitve ZeroWall, na vrata 53 strežnikov DNS in na vrata 853 strežnikov DNS over TLS in over QUIC, medtem ko je DNS filtriran: imen ne morejo razreševati prek teh protokolov mimo Posredovalnika DNS. Programi, ki namesto sistemskega uporabljajo lasten razreševalnik DNS, sploh ne morejo razreševati imen. Vklopite ga, ko preverite, da se imena razrešujejo s filtriranim DNS: dokler Posredovalnik DNS ne deluje, npr. ker so njegova vrata blokirana z VPN, se nobeno ime ne razreši. DNS over HTTPS gre na vrata 443 spletnih mest, ki niso blokirana</translation>
+    </message>
+    <message>
+        <source>Test</source>
+        <translation>Preizkusi</translation>
+    </message>
+    <message>
+        <source>A server per line: addresses, e.g. &quot;1.1.1.1&quot;, or DNS over HTTPS URLs with the server&apos;s address, e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</source>
+        <translation>En strežnik na vrstico: naslovi, npr. &quot;1.1.1.1&quot;, ali URL-ji DNS over HTTPS z naslovom strežnika, npr. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</translation>
+    </message>
+    <message>
+        <source>System&apos;s DNS queries</source>
+        <translation>Sistemske poizvedbe DNS</translation>
+    </message>
+    <message>
+        <source>Sent to the DNS Forwarder</source>
+        <translation>Poslane Posredovalniku DNS</translation>
+    </message>
+    <message>
+        <source>Not sent to the DNS Forwarder</source>
+        <translation>Niso poslane Posredovalniku DNS</translation>
+    </message>
+    <message>
+        <source>%1; the names aren&apos;t resolved while the ports 53 and 853 are blocked for other programs</source>
+        <translation>%1; imena se ne razrešujejo, dokler so vrata 53 in 853 blokirana za druge programe</translation>
+    </message>
+    <message>
+        <source>the rule of the Name Resolution Policy Table can&apos;t be added</source>
+        <translation>pravila tabele pravilnika za razreševanje imen ni mogoče dodati</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers mix plain and DNS over HTTPS ones</source>
+        <translation>Posredovalnik DNS ni zagnan: shranjeni nadrejeni strežniki DNS mešajo navadne strežnike in strežnike DNS over HTTPS</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers are invalid</source>
+        <translation>Posredovalnik DNS ni zagnan: shranjeni nadrejeni strežniki DNS so neveljavni</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder isn&apos;t started: can&apos;t listen on the port 53: %1</source>
+        <translation>Posredovalnik DNS ni zagnan: ni mogoče poslušati na vratih 53: %1</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder doesn&apos;t match the Hosts Zones&apos; names or matches the outdated ones: their database can&apos;t be opened or written: %1</source>
+        <translation>Posredovalnik DNS imen ne primerja s Področji gostiteljev ali jih primerja z zastarelimi: njihove zbirke podatkov ni mogoče odpreti ali zapisati: %1</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder doesn&apos;t block the names of the enabled Block Zones not updated yet: update them in the Zones window</source>
+        <translation>Posredovalnik DNS ne blokira imen omogočenih Področij blokiranja, ki še niso posodobljena: posodobite jih v oknu Področja</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder doesn&apos;t resolve the names: the names of the enabled Block Zones aren&apos;t loaded</source>
+        <translation>Posredovalnik DNS ne razrešuje imen: imena omogočenih Področij blokiranja niso naložena</translation>
+    </message>
+    <message>
+        <source>Error: %1</source>
+        <translation>Napaka: %1</translation>
+    </message>
+    <message>
+        <source>Testing...</source>
+        <translation>Preizkušanje...</translation>
+    </message>
+    <message>
+        <source>Timeout</source>
+        <translation>Časovna omejitev je potekla</translation>
+    </message>
+    <message>
+        <source>Loop: the server is the DNS Forwarder itself</source>
+        <translation>Zanka: strežnik je sam Posredovalnik DNS</translation>
+    </message>
+    <message>
+        <source>Invalid server</source>
+        <translation>Neveljaven strežnik</translation>
+    </message>
+    <message>
+        <source>%1 ms</source>
+        <translation>%1 ms</translation>
+    </message>
+    <message>
+        <source>Plain and DNS over HTTPS servers can&apos;t be mixed</source>
+        <translation>Navadnih strežnikov DNS in strežnikov DNS over HTTPS ni mogoče mešati</translation>
+    </message>
+</context>
+<context>
+    <name>FilterEditDialog</name>
+    <message>
+        <source>Action:</source>
+        <translation>Akcija:</translation>
+    </message>
+    <message>
+        <source>The Rule&apos;s action is applied</source>
+        <translation>Uporabi se dejanje pravila</translation>
+    </message>
+    <message>
+        <source>Block silently, without a response</source>
+        <translation>Blokiraj tiho, brez odgovora</translation>
+    </message>
+    <message>
+        <source>Direction:</source>
+        <translation>Smer:</translation>
+    </message>
+    <message>
+        <source>Any</source>
+        <translation>Poljubno</translation>
+    </message>
+    <message>
+        <source>Inbound</source>
+        <translation>Dohodni</translation>
+    </message>
+    <message>
+        <source>Filter Configuration Error</source>
+        <translation>Napaka nastavitev filtra</translation>
+    </message>
+    <message>
+        <source>By Rule</source>
+        <translation>Po pravilu</translation>
+    </message>
+    <message>
+        <source>Ask to Connect: pause the connection till the user&apos;s decision</source>
+        <translation>Vprašaj za povezavo: začasno ustavi povezavo do odločitve uporabnika</translation>
+    </message>
+    <message>
+        <source>Outbound</source>
+        <translation>Odhodni</translation>
+    </message>
+    <message>
+        <source>Protocol:</source>
+        <translation>Protokol:</translation>
+    </message>
+    <message>
+        <source>Area:</source>
+        <translation>Območje:</translation>
+    </message>
+    <message>
+        <source>Localhost</source>
+        <translation>Localhost</translation>
+    </message>
+    <message>
+        <source>LAN</source>
+        <translation>LAN</translation>
+    </message>
+    <message>
+        <source>LAN: by the &quot;Local Area Network&quot; addresses in Options</source>
+        <translation>LAN: po naslovih &quot;Lokalno omrežje&quot; v Možnostih</translation>
+    </message>
+    <message>
+        <source>Internet</source>
+        <translation>Internet</translation>
+    </message>
+    <message>
+        <source>Host:</source>
+        <translation>Gostitelj:</translation>
+    </message>
+    <message>
+        <source>The name only</source>
+        <translation>Samo ime</translation>
+    </message>
+    <message>
+        <source>Its subdomains</source>
+        <translation>Njegove poddomene</translation>
+    </message>
+    <message>
+        <source>The name and its subdomains</source>
+        <translation>Ime in njegove poddomene</translation>
+    </message>
+    <message>
+        <source>A mask in the name</source>
+        <translation>Maska v imenu</translation>
+    </message>
+    <message>
+        <source>Remote IP:</source>
+        <translation>Oddaljeni IP:</translation>
+    </message>
+    <message>
+        <source>Remote Port:</source>
+        <translation>Oddaljena vrata:</translation>
+    </message>
+    <message>
+        <source>Local IP:</source>
+        <translation>Lokalni IP:</translation>
+    </message>
+    <message>
+        <source>Equal to the Remote IP</source>
+        <translation>Enako oddaljenemu IP</translation>
+    </message>
+    <message>
+        <source>Local Port:</source>
+        <translation>Lokalna vrata:</translation>
+    </message>
+    <message>
+        <source>Equal to the Remote Port</source>
+        <translation>Enako oddaljenim vratom</translation>
+    </message>
+    <message>
+        <source>ICMP Type:</source>
+        <translation>Vrsta ICMP:</translation>
+    </message>
+    <message>
+        <source>ICMP Code:</source>
+        <translation>Koda ICMP:</translation>
+    </message>
+    <message>
+        <source>Options:</source>
+        <translation>Možnosti:</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Dnevnik</translation>
+    </message>
+    <message>
+        <source>Collect the connection, even if the Rule doesn&apos;t</source>
+        <translation>Zberi povezavo, tudi če je pravilo ne zbere</translation>
+    </message>
+    <message>
+        <source>No Log</source>
+        <translation>Brez dnevnika</translation>
+    </message>
+    <message>
+        <source>Don&apos;t collect the connection</source>
+        <translation>Ne zbiraj povezave</translation>
+    </message>
+    <message>
+        <source>Alert</source>
+        <translation>Opozorilo</translation>
+    </message>
+    <message>
+        <source>Collect the connection as alerted, also with &quot;Alerted only&quot;</source>
+        <translation>Zberi povezavo kot opozorjeno, tudi z &quot;Samo opozorjeno&quot;</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Besedilo</translation>
+    </message>
+    <message>
+        <source>Copy Text</source>
+        <translation>Kopiraj besedilo</translation>
+    </message>
+    <message>
+        <source>Paste Text</source>
+        <translation>Prilepi besedilo</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Vredu</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Prekliči</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>Dodaj filter</translation>
+    </message>
+    <message>
+        <source>Edit Filter</source>
+        <translation>Uredi filter</translation>
+    </message>
+    <message>
+        <source>All, except these</source>
+        <translation>Vse razen teh</translation>
+    </message>
+    <message>
+        <source>The text must be one line of filters</source>
+        <translation>Besedilo mora biti ena vrstica filtrov</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Počisti</translation>
+    </message>
+</context>
+<context>
+    <name>FilterSimController</name>
+    <message>
+        <source>Cannot simulate the connection</source>
+        <translation>Povezave ni mogoče simulirati</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>Simulator filtra</translation>
+    </message>
+</context>
+<context>
+    <name>FilterSimWindow</name>
+    <message>
+        <source>Ask to Connect</source>
+        <translation>Vprašaj za povezavo</translation>
+    </message>
+    <message>
+        <source>Ignored: other firewalls decide</source>
+        <translation>Prezrto: odločajo drugi požarni zidovi</translation>
+    </message>
+    <message>
+        <source>Block Zone of the DNS Forwarder</source>
+        <translation>Področje blokiranja Posredovalnika DNS</translation>
+    </message>
+    <message>
+        <source>The IP is of the names, which the DNS Forwarder matches the host name by now. The canonical names and the HTTPS records&apos; targets of its answer aren&apos;t known here.</source>
+        <translation>IP velja za naslov imen, s katerimi Posredovalnik DNS zdaj primerja ime gostitelja. Kanonična imena in cilji zapisov HTTPS njegovega odgovora tukaj niso znani.</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder doesn&apos;t resolve the host name.</source>
+        <translation>Posredovalnik DNS ne razreši imena gostitelja.</translation>
+    </message>
+    <message>
+        <source>The system&apos;s DNS queries aren&apos;t sent to the DNS Forwarder: the driver doesn&apos;t get the names&apos; addresses.</source>
+        <translation>Sistemske poizvedbe DNS se ne pošiljajo Posredovalniku DNS: gonilnik ne prejme naslovov imen.</translation>
+    </message>
+    <message>
+        <source>The driver&apos;s result may differ: it depends on the host names of the remote IP (the host() filters and the Hosts Zones). Enter the Host Name to simulate them.</source>
+        <translation>Rezultat gonilnika se lahko razlikuje: odvisen je od imen gostiteljev oddaljenega IP (filtrov host() in Področij gostiteljev). Vnesite ime gostitelja, da jih simulirate.</translation>
+    </message>
+    <message>
+        <source>Not found</source>
+        <translation>Ni najdeno</translation>
+    </message>
+    <message>
+        <source>Connection</source>
+        <translation>Povezava</translation>
+    </message>
+    <message>
+        <source>Program Path:</source>
+        <translation>Pot do programa:</translation>
+    </message>
+    <message>
+        <source>Select File</source>
+        <translation>Izberi datoteko</translation>
+    </message>
+    <message>
+        <source>Direction:</source>
+        <translation>Smer:</translation>
+    </message>
+    <message>
+        <source>Protocol:</source>
+        <translation>Protokol:</translation>
+    </message>
+    <message>
+        <source>Remote IP:</source>
+        <translation>Oddaljeni IP:</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Vrata:</translation>
+    </message>
+    <message>
+        <source>Host Name:</source>
+        <translation>Ime gostitelja:</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Neznano</translation>
+    </message>
+    <message>
+        <source>The name, which the program resolved to the remote IP: the IP is of the host() filters&apos; and the Hosts Zones&apos; names, which the DNS Forwarder matches the name by.</source>
+        <translation>Ime, ki ga je program razrešil v oddaljeni IP: IP velja za naslov imen filtrov host() in Področij gostiteljev, s katerimi Posredovalnik DNS primerja to ime.</translation>
+    </message>
+    <message>
+        <source>Local IP:</source>
+        <translation>Lokalni IP:</translation>
+    </message>
+    <message>
+        <source>Any</source>
+        <translation>Poljubno</translation>
+    </message>
+    <message>
+        <source>Loopback</source>
+        <translation>Povratna zanka</translation>
+    </message>
+    <message>
+        <source>The connection to an address of this computer. The addresses 127.0.0.0/8 and ::1 are always loopback.</source>
+        <translation>Povezava na naslov tega računalnika. Naslovi 127.0.0.0/8 in ::1 so vedno povratna zanka.</translation>
+    </message>
+    <message>
+        <source>DNS Forwarder</source>
+        <translation>Posredovalnik DNS</translation>
+    </message>
+    <message>
+        <source>The connection of ZeroWall&apos;s Service, allowed while DNS is filtered. Without the Service it&apos;s filtered as the other programs&apos; ones.</source>
+        <translation>Povezava Storitve ZeroWall, dovoljena, medtem ko je DNS filtriran. Brez Storitve je filtrirana kot povezave drugih programov.</translation>
+    </message>
+    <message>
+        <source>Network Profile:</source>
+        <translation>Omrežni profil:</translation>
+    </message>
+    <message>
+        <source>Simulate</source>
+        <translation>Simuliraj</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Rezultat</translation>
+    </message>
+    <message>
+        <source>Action:</source>
+        <translation>Akcija:</translation>
+    </message>
+    <message>
+        <source>Reason:</source>
+        <translation>Razlog:</translation>
+    </message>
+    <message>
+        <source>Rule:</source>
+        <translation>Pravilo:</translation>
+    </message>
+    <message>
+        <source>Zone:</source>
+        <translation>Področje:</translation>
+    </message>
+    <message>
+        <source>Program:</source>
+        <translation>Program:</translation>
+    </message>
+    <message>
+        <source>The program is checked by its path: the settings propagated from a parent process aren&apos;t taken into account.</source>
+        <translation>Program se preverja po poti: nastavitve, podedovane od nadrejenega procesa, se ne upoštevajo.</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>Simulator filtra</translation>
+    </message>
+    <message>
+        <source>Inbound</source>
+        <translation>Dohodni</translation>
+    </message>
+    <message>
+        <source>Outbound</source>
+        <translation>Odhodni</translation>
+    </message>
+    <message>
+        <source>Programs (*.exe);;All files (*.*)</source>
+        <translation>Programi (*.exe);;Vse datoteke (*.*)</translation>
+    </message>
+    <message>
+        <source>Invalid remote IP address</source>
+        <translation>Neveljaven oddaljeni naslov IP</translation>
+    </message>
+    <message>
+        <source>Invalid host name</source>
+        <translation>Neveljavno ime gostitelja</translation>
+    </message>
+    <message>
+        <source>Invalid local IP address</source>
+        <translation>Neveljaven lokalni naslov IP</translation>
+    </message>
+</context>
+<context>
+    <name>FirewallConf</name>
+    <message>
+        <source>Block All Traffic (incl. Localhost)</source>
+        <translation>Blokiraj ves promet (vklj. localhost)</translation>
+    </message>
+    <message>
+        <source>Auto-Learn</source>
+        <translation>Samodejno učenje</translation>
+    </message>
+    <message>
+        <source>Block, if not allowed</source>
+        <translation>Blokiraj, če ni dovoljeno</translation>
+    </message>
+    <message>
+        <source>Allow, if not blocked</source>
+        <translation>Dovoli, če ni blokirano</translation>
+    </message>
+    <message>
+        <source>Ignore, if not blocked or allowed</source>
+        <translation>Prezri, če ni blokirano ali dovoljeno</translation>
+    </message>
+    <message>
+        <source>Internet Addresses</source>
+        <translation>Internetni naslovi</translation>
+    </message>
+    <message>
+        <source>Local Network Addresses</source>
+        <translation>Naslovi lokalnega omrežja</translation>
+    </message>
+    <message>
+        <source>Allow Addresses</source>
+        <translation>Dovoli naslove</translation>
+    </message>
+    <message>
+        <source>Block Addresses</source>
+        <translation>Blokiraj naslove</translation>
+    </message>
+    <message>
+        <source>Ask to Connect</source>
+        <translation>Vprašaj za povezavo</translation>
+    </message>
+    <message>
+        <source>Block Internet Traffic</source>
+        <translation>Blokirajte internetni promet</translation>
+    </message>
+    <message>
+        <source>No Block</source>
+        <translation>Brez bloka</translation>
+    </message>
+    <message>
+        <source>Block Internet and LAN Traffic</source>
+        <translation>Blokirajte internetni in LAN promet</translation>
+    </message>
+    <message>
+        <source>Block LAN Traffic</source>
+        <translation>Blokiraj LAN promet</translation>
+    </message>
+</context>
+<context>
+    <name>FontSelector</name>
+    <message>
+        <source>Select Font</source>
+        <translation>Izberi pisavo</translation>
+    </message>
+</context>
+<context>
+    <name>FortManager</name>
+    <message>
+        <source>Application is already running!</source>
+        <translation>Aplikacija se že izvaja</translation>
+    </message>
+    <message>
+        <source>The Driver isn&apos;t started: Memory Integrity (HVCI) is enabled!</source>
+        <translation>Gonilnik ni zagnan: celovitost pomnilnika (HVCI) je omogočena!</translation>
+    </message>
+    <message>
+        <source>Turn off the Memory Integrity in Windows Security: Device Security &gt; Core Isolation, then restart the computer.</source>
+        <translation>Izklopite celovitost pomnilnika v Varnosti sistema Windows: Varnost naprave &gt; Izolacija jedra, nato znova zaženite računalnik.</translation>
+    </message>
+    <message>
+        <source>Install the Windows Service now?</source>
+        <translation>Želite zdaj namestiti storitev Windows?</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to quit the program?</source>
+        <translation>Ali ste prepričani, da želite končati program?</translation>
+    </message>
+    <message>
+        <source>Remove the Windows Service and the Driver before quitting?</source>
+        <translation>Želite pred izhodom odstraniti storitev Windows in gonilnik?</translation>
+    </message>
+    <message>
+        <source>Quota Alert</source>
+        <translation>Opozorilo o kvoti</translation>
+    </message>
+    <message>
+        <source>New version v%1 available!</source>
+        <translation>Na voljo je nova različica v%1!</translation>
+    </message>
+    <message>
+        <source>Zone Addresses Updated: %1.</source>
+        <translation>Posodobljeni naslovi področij: %1.</translation>
+    </message>
+    <message>
+        <source>Run ZeroWall as Administrator or install its Windows Service to access the Driver!</source>
+        <translation>Zaženite ZeroWall kot skrbnik ali namestite njegovo storitev Windows za dostop do gonilnika!</translation>
+    </message>
+</context>
+<context>
+    <name>FortSettings</name>
+    <message>
+        <source>Window closed</source>
+        <translation>Okno je zaprto</translation>
+    </message>
+    <message>
+        <source>Session lockout</source>
+        <translation>Zaklepanje seje</translation>
+    </message>
+    <message>
+        <source>Program exit</source>
+        <translation>Izhod iz programa</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 minut</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 minut</translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation>30 minut</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 uro</translation>
+    </message>
+</context>
+<context>
+    <name>GraphEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>Ime:</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Privzeto</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Vredu</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Uporabi</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Prekliči</translation>
+    </message>
+    <message>
+        <source>Edit Graph</source>
+        <translation>Uredi graf</translation>
+    </message>
+</context>
+<context>
+    <name>GraphListModel</name>
+    <message>
+        <source>Graph</source>
+        <translation>Graf</translation>
+    </message>
+    <message>
+        <source>Graph type</source>
+        <translation>Vrsta grafa</translation>
+    </message>
+</context>
+<context>
+    <name>GraphOptionsArea</name>
+    <message>
+        <source>Window</source>
+        <translation>Okno</translation>
+    </message>
+    <message>
+        <source>Window Geometry</source>
+        <translation>Geometrija okna</translation>
+    </message>
+    <message>
+        <source>Taskbar</source>
+        <translation>Programska vrstica</translation>
+    </message>
+    <message>
+        <source>Graph</source>
+        <translation>Graf</translation>
+    </message>
+    <message>
+        <source>Speed</source>
+        <translation>Hitrost</translation>
+    </message>
+    <message>
+        <source>Colors (Light | Dark)</source>
+        <translation>Barve (Svetla | Temna)</translation>
+    </message>
+    <message>
+        <source>Hide on close</source>
+        <translation>Skrij ob zapiranju</translation>
+    </message>
+    <message>
+        <source>Always on top</source>
+        <translation>Vedno na zaslonu</translation>
+    </message>
+    <message>
+        <source>Frameless</source>
+        <translation>Brez okvirjev</translation>
+    </message>
+    <message>
+        <source>Click through</source>
+        <translation>Klik skozi</translation>
+    </message>
+    <message>
+        <source>Hide on hover</source>
+        <translation>Skrij ob prehodu</translation>
+    </message>
+    <message>
+        <source>Opacity:</source>
+        <translation>Motnost:</translation>
+    </message>
+    <message>
+        <source>Hover opacity:</source>
+        <translation>Motnost prehoda:</translation>
+    </message>
+    <message>
+        <source>Border width:</source>
+        <translation>Širina obrobe:</translation>
+    </message>
+    <message>
+        <source>Maximized</source>
+        <translation>Maksimirano</translation>
+    </message>
+    <message>
+        <source>X:</source>
+        <translation>X:</translation>
+    </message>
+    <message>
+        <source>Y:</source>
+        <translation>Y:</translation>
+    </message>
+    <message>
+        <source>Width:</source>
+        <translation>Širina:</translation>
+    </message>
+    <message>
+        <source>Height:</source>
+        <translation>Višina:</translation>
+    </message>
+    <message>
+        <source>Show in taskbar</source>
+        <translation>Prikaži v programski vrstici</translation>
+    </message>
+    <message>
+        <source>Show graph</source>
+        <translation>Prikaži graf</translation>
+    </message>
+    <message>
+        <source>Graph type:</source>
+        <translation>Vrsta grafa:</translation>
+    </message>
+    <message>
+        <source>Show:</source>
+        <translation>Prikaži:</translation>
+    </message>
+    <message>
+        <source>Total</source>
+        <translation>Skupno</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>Prenos</translation>
+    </message>
+    <message>
+        <source>Upload</source>
+        <translation>Nalaganje</translation>
+    </message>
+    <message>
+        <source>Bar width:</source>
+        <translation>Širina stolpca:</translation>
+    </message>
+    <message>
+        <source>History length:</source>
+        <translation>Dolžina zgodovine:</translation>
+    </message>
+    <message>
+        <source>How many seconds of the traffic the graph shows</source>
+        <translation>Koliko sekund prometa prikazuje graf</translation>
+    </message>
+    <message>
+        <source>Fixed speed:</source>
+        <translation>Fiksna hitrost:</translation>
+    </message>
+    <message>
+        <source>The constant top of the speed scale instead of the automatic one</source>
+        <translation>Stalna zgornja meja lestvice hitrosti namesto samodejne</translation>
+    </message>
+    <message>
+        <source>Animation</source>
+        <translation>Animacija</translation>
+    </message>
+    <message>
+        <source>Axis lines:</source>
+        <translation>Črte osi:</translation>
+    </message>
+    <message>
+        <source>Axis ticks</source>
+        <translation>Oznake osi</translation>
+    </message>
+    <message>
+        <source>Grid lines</source>
+        <translation>Črte mreže</translation>
+    </message>
+    <message>
+        <source>Y axis scale labels</source>
+        <translation>Oznake merila osi Y</translation>
+    </message>
+    <message>
+        <source>Tick label font:</source>
+        <translation>Pisava oznake kljukice:</translation>
+    </message>
+    <message>
+        <source>Show speed</source>
+        <translation>Prikaži hitrost</translation>
+    </message>
+    <message>
+        <source>Speed label font:</source>
+        <translation>Pisava oznake hitrosti:</translation>
+    </message>
+    <message>
+        <source>Position:</source>
+        <translation>Položaj:</translation>
+    </message>
+    <message>
+        <source>Inside the graph</source>
+        <translation>Znotraj grafa</translation>
+    </message>
+    <message>
+        <source>Units:</source>
+        <translation>Enote:</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Po meri</translation>
+    </message>
+    <message>
+        <source>Auto-scale</source>
+        <translation>Samodejno merilo</translation>
+    </message>
+    <message>
+        <source>Background:</source>
+        <translation>Ozadje:</translation>
+    </message>
+    <message>
+        <source>Border:</source>
+        <translation>Rob:</translation>
+    </message>
+    <message>
+        <source>Download:</source>
+        <translation>Prenos:</translation>
+    </message>
+    <message>
+        <source>Upload:</source>
+        <translation>Nalaganje:</translation>
+    </message>
+    <message>
+        <source>Total:</source>
+        <translation>Skupno:</translation>
+    </message>
+    <message>
+        <source>Axis:</source>
+        <translation>Os:</translation>
+    </message>
+    <message>
+        <source>Tick label:</source>
+        <translation>Oznaka kljukice:</translation>
+    </message>
+    <message>
+        <source>Speed label:</source>
+        <translation>Oznaka hitrosti:</translation>
+    </message>
+    <message>
+        <source>Grid:</source>
+        <translation>Mreža:</translation>
+    </message>
+</context>
+<context>
+    <name>GraphTypes</name>
+    <message>
+        <source>Traffic Graph</source>
+        <translation>Graf prometa</translation>
+    </message>
+    <message>
+        <source>Column</source>
+        <translation>Stolpec</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Črta</translation>
+    </message>
+    <message>
+        <source>Top</source>
+        <translation>Zgoraj</translation>
+    </message>
+    <message>
+        <source>Bottom</source>
+        <translation>Spodaj</translation>
+    </message>
+    <message>
+        <source>Left</source>
+        <translation>Levo</translation>
+    </message>
+    <message>
+        <source>Right</source>
+        <translation>Desno</translation>
+    </message>
+</context>
+<context>
+    <name>GraphsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Uredi</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Dodaj</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Odstrani</translation>
+    </message>
+    <message>
+        <source>Graphs</source>
+        <translation>Grafi</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected graph?</source>
+        <translation>Ali ste prepričani, da želite odstraniti izbrani graf?</translation>
+    </message>
+</context>
+<context>
+    <name>GroupEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>Ime:</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>Opombe:</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>Omogočeno</translation>
+    </message>
+    <message>
+        <source>Exclusive</source>
+        <translation>Izključno</translation>
+    </message>
+    <message>
+        <source>A program is enabled only if ANY of its exclusive groups is enabled, or, without exclusive groups, ANY of its groups is enabled.</source>
+        <translation>Program je omogočen samo, če je omogočena KATERAKOLI od njegovih ekskluzivnih skupin ali, brez ekskluzivnih skupin, KATERAKOLI od njegovih skupin.</translation>
+    </message>
+    <message>
+        <source>Rule:</source>
+        <translation>Pravilo:</translation>
+    </message>
+    <message>
+        <source>The Rule is applied to the Group&apos;s programs before their own Rule, while the Group is active.</source>
+        <translation>Pravilo se uporabi za programe skupine pred njihovim lastnim pravilom, dokler je skupina aktivna.</translation>
+    </message>
+    <message>
+        <source>The Group is active only in this Time Period.</source>
+        <translation>Skupina je aktivna samo v tem časovnem obdobju.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Vredu</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Prekliči</translation>
+    </message>
+    <message>
+        <source>Edit Group</source>
+        <translation>Uredi skupino</translation>
+    </message>
+</context>
+<context>
+    <name>GroupListModel</name>
+    <message>
+        <source>Group</source>
+        <translation>Skupina</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>Spremeni čas</translation>
+    </message>
+</context>
+<context>
+    <name>GroupsController</name>
+    <message>
+        <source>Group Configuration Error</source>
+        <translation>Napaka nastavitev skupine</translation>
+    </message>
+    <message>
+        <source>Cannot edit Group</source>
+        <translation>Skupine ni mogoče urejati</translation>
+    </message>
+    <message>
+        <source>Cannot delete Group</source>
+        <translation>Skupine ni mogoče izbrisati</translation>
+    </message>
+    <message>
+        <source>Cannot update Group&apos;s name</source>
+        <translation>Imena skupine ni mogoče posodobiti</translation>
+    </message>
+</context>
+<context>
+    <name>GroupsSelector</name>
+    <message>
+        <source>Select Groups.
+A program is enabled only if ANY of its exclusive groups is enabled, or, without exclusive groups, ANY of its groups is enabled.</source>
+        <translation>Izberi skupine.
+Program je omogočen samo, če je omogočena KATERAKOLI od njegovih ekskluzivnih skupin ali, brez ekskluzivnih skupin, KATERAKOLI od njegovih skupin.</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>Skupine</translation>
+    </message>
+    <message>
+        <source>(exclusive)</source>
+        <translation>(ekskluzivna)</translation>
+    </message>
+</context>
+<context>
+    <name>GroupsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Uredi</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Dodaj</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Odstrani</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>Skupine</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected group?</source>
+        <translation>Ali ste prepričani, da želite odstraniti izbrano skupino?</translation>
+    </message>
+</context>
+<context>
+    <name>HostRange</name>
+    <message>
+        <source>Bad host name</source>
+        <translation>Napačno ime gostitelja</translation>
+    </message>
+    <message>
+        <source>Too many host name masks</source>
+        <translation>Preveč mask imen gostiteljev</translation>
+    </message>
+</context>
+<context>
+    <name>HostZonesSelector</name>
+    <message>
+        <source>Select Hosts Zones</source>
+        <translation>Izberi področja gostiteljev</translation>
+    </message>
+</context>
+<context>
+    <name>IcmpSelector</name>
+    <message>
+        <source>Echo Reply</source>
+        <translation>Odgovor na odmev</translation>
+    </message>
+    <message>
+        <source>Destination Unreachable</source>
+        <translation>Cilj ni dosegljiv</translation>
+    </message>
+    <message>
+        <source>Network Unreachable</source>
+        <translation>Omrežje ni dosegljivo</translation>
+    </message>
+    <message>
+        <source>Host Unreachable</source>
+        <translation>Gostitelj ni dosegljiv</translation>
+    </message>
+    <message>
+        <source>Protocol Unreachable</source>
+        <translation>Protokol ni dosegljiv</translation>
+    </message>
+    <message>
+        <source>Port Unreachable</source>
+        <translation>Vrata niso dosegljiva</translation>
+    </message>
+    <message>
+        <source>Fragmentation Needed</source>
+        <translation>Potrebna je fragmentacija</translation>
+    </message>
+    <message>
+        <source>Source Route Failed</source>
+        <translation>Izvorna pot ni uspela</translation>
+    </message>
+    <message>
+        <source>Administratively Prohibited</source>
+        <translation>Administrativno prepovedano</translation>
+    </message>
+    <message>
+        <source>Redirect</source>
+        <translation>Preusmeritev</translation>
+    </message>
+    <message>
+        <source>Redirect for Network</source>
+        <translation>Preusmeritev za omrežje</translation>
+    </message>
+    <message>
+        <source>Redirect for Host</source>
+        <translation>Preusmeritev za gostitelja</translation>
+    </message>
+    <message>
+        <source>Echo Request</source>
+        <translation>Zahteva za odmev</translation>
+    </message>
+    <message>
+        <source>Router Advertisement</source>
+        <translation>Oglas usmerjevalnika</translation>
+    </message>
+    <message>
+        <source>Router Solicitation</source>
+        <translation>Poizvedba usmerjevalnika</translation>
+    </message>
+    <message>
+        <source>Time Exceeded</source>
+        <translation>Čas presežen</translation>
+    </message>
+    <message>
+        <source>TTL Exceeded in Transit</source>
+        <translation>TTL presežen med prenosom</translation>
+    </message>
+    <message>
+        <source>Fragment Reassembly Time Exceeded</source>
+        <translation>Čas sestavljanja fragmentov presežen</translation>
+    </message>
+    <message>
+        <source>Parameter Problem</source>
+        <translation>Težava s parametrom</translation>
+    </message>
+    <message>
+        <source>Pointer Indicates the Error</source>
+        <translation>Kazalec kaže na napako</translation>
+    </message>
+    <message>
+        <source>Missing a Required Option</source>
+        <translation>Manjka zahtevana možnost</translation>
+    </message>
+    <message>
+        <source>Bad Length</source>
+        <translation>Napačna dolžina</translation>
+    </message>
+    <message>
+        <source>Timestamp Request</source>
+        <translation>Zahteva za časovni žig</translation>
+    </message>
+    <message>
+        <source>Timestamp Reply</source>
+        <translation>Odgovor s časovnim žigom</translation>
+    </message>
+    <message>
+        <source>No Route</source>
+        <translation>Ni poti</translation>
+    </message>
+    <message>
+        <source>Address Unreachable</source>
+        <translation>Naslov ni dosegljiv</translation>
+    </message>
+    <message>
+        <source>Packet Too Big</source>
+        <translation>Paket je prevelik</translation>
+    </message>
+    <message>
+        <source>Hop Limit Exceeded in Transit</source>
+        <translation>Omejitev skokov presežena med prenosom</translation>
+    </message>
+    <message>
+        <source>Erroneous Header Field</source>
+        <translation>Napačno polje glave</translation>
+    </message>
+    <message>
+        <source>Unrecognized Next Header</source>
+        <translation>Neprepoznana naslednja glava</translation>
+    </message>
+    <message>
+        <source>Unrecognized IPv6 Option</source>
+        <translation>Neprepoznana možnost IPv6</translation>
+    </message>
+    <message>
+        <source>Multicast Listener Query</source>
+        <translation>Poizvedba poslušalca multicast</translation>
+    </message>
+    <message>
+        <source>Multicast Listener Report</source>
+        <translation>Poročilo poslušalca multicast</translation>
+    </message>
+    <message>
+        <source>Multicast Listener Done</source>
+        <translation>Konec poslušalca multicast</translation>
+    </message>
+    <message>
+        <source>Neighbor Solicitation</source>
+        <translation>Poizvedba soseda</translation>
+    </message>
+    <message>
+        <source>Neighbor Advertisement</source>
+        <translation>Oglas soseda</translation>
+    </message>
+    <message>
+        <source>Multicast Listener Report v2</source>
+        <translation>Poročilo poslušalca multicast v2</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Po meri</translation>
+    </message>
+</context>
+<context>
+    <name>IfacePage</name>
+    <message>
+        <source>Global</source>
+        <translation>Splošno</translation>
+    </message>
+    <message>
+        <source>Hot Keys</source>
+        <translation>Vroče tipke</translation>
+    </message>
+    <message>
+        <source>ZeroWall</source>
+        <translation>Moja trdnjava</translation>
+    </message>
+    <message>
+        <source>Tray</source>
+        <translation>Programska vrstica</translation>
+    </message>
+    <message>
+        <source>Action Confirmations</source>
+        <translation>Potrditve akcij</translation>
+    </message>
+    <message>
+        <source>Use System Regional Settings</source>
+        <translation>Uporabi sistemske področne nastavitve</translation>
+    </message>
+    <message>
+        <source>Language:</source>
+        <translation>Jezik:</translation>
+    </message>
+    <message>
+        <source>Theme:</source>
+        <translation>Tema:</translation>
+    </message>
+    <message>
+        <source>Style Sheet:</source>
+        <translation>Slogovna datoteka:</translation>
+    </message>
+    <message>
+        <source>Select File</source>
+        <translation>Izberi datoteko</translation>
+    </message>
+    <message>
+        <source>Font:</source>
+        <translation>Pisava:</translation>
+    </message>
+    <message>
+        <source>Icon Size in Lists:</source>
+        <translation>Velikost ikon na seznamih:</translation>
+    </message>
+    <message>
+        <source>Hide the windows from screenshots and screen recordings</source>
+        <translation>Skrij okna na posnetkih in snemanjih zaslona</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>Omogočeno</translation>
+    </message>
+    <message>
+        <source>Hot Key:</source>
+        <translation>Vroče tipke:</translation>
+    </message>
+    <message>
+        <source>Shortcut:</source>
+        <translation>Bližnjica:</translation>
+    </message>
+    <message>
+        <source>Show Splash screen on startup</source>
+        <translation>Prikaži začetni zaslon ob zagonu</translation>
+    </message>
+    <message>
+        <source>Auto-focus Alert Window</source>
+        <translation>Samodejno fokusiraj opozorilno okno</translation>
+    </message>
+    <message>
+        <source>Clear the alert marks, when the Programs window is closed</source>
+        <translation>Počisti oznake opozoril, ko se okno Programi zapre</translation>
+    </message>
+    <message>
+        <source>Like turning off Auto-Show Alert Window for New Programs, but quick to switch back</source>
+        <translation>Kot izklop samodejnega prikaza opozorilnega okna za nove programe, vendar ga je mogoče hitro spet vklopiti</translation>
+    </message>
+    <message>
+        <source>Show Icon</source>
+        <translation>Prikaži ikono</translation>
+    </message>
+    <message>
+        <source>Animate Alert Icon</source>
+        <translation>Ikona animirane ure</translation>
+    </message>
+    <message>
+        <source>Maximum count of Groups in menu:</source>
+        <translation>Največje število skupin v meniju:</translation>
+    </message>
+    <message>
+        <source>Event:</source>
+        <translation>Dogodek:</translation>
+    </message>
+    <message>
+        <source>Action:</source>
+        <translation>Akcija:</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Končaj</translation>
+    </message>
+    <message>
+        <source>System</source>
+        <translation>Sistem</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Svetla</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Temna</translation>
+    </message>
+    <message>
+        <source>Block Traffic:</source>
+        <translation>Blokiraj promet:</translation>
+    </message>
+    <message>
+        <source>Filter Mode:</source>
+        <translation>Način filtra:</translation>
+    </message>
+    <message>
+        <source>Single Click</source>
+        <translation>En klik</translation>
+    </message>
+    <message>
+        <source>Ctrl + Single Click</source>
+        <translation>Ctrl + En klik</translation>
+    </message>
+    <message>
+        <source>Alt + Single Click</source>
+        <translation>Alt + En klik</translation>
+    </message>
+    <message>
+        <source>Double Click</source>
+        <translation>Dvojni klik</translation>
+    </message>
+    <message>
+        <source>Middle Click</source>
+        <translation>Srednji klik</translation>
+    </message>
+    <message>
+        <source>Right Click</source>
+        <translation>Desni klik</translation>
+    </message>
+    <message>
+        <source>Show ZeroWall</source>
+        <translation>Prikaži Mojo trdnjavo</translation>
+    </message>
+    <message>
+        <source>Show Programs</source>
+        <translation>Prikaži programe</translation>
+    </message>
+    <message>
+        <source>Show Programs Or Alert Window</source>
+        <translation>Prikaži programe ali opozorilno okno</translation>
+    </message>
+    <message>
+        <source>Show Options</source>
+        <translation>Prikaži možnosti</translation>
+    </message>
+    <message>
+        <source>Show/Hide Traffic Graph</source>
+        <translation>Prikaži/skrij graf prometa</translation>
+    </message>
+    <message>
+        <source>Show Activity</source>
+        <translation>Prikaži dejavnost</translation>
+    </message>
+    <message>
+        <source>Switch Filter Enabled</source>
+        <translation>Preklop filtra omogočen</translation>
+    </message>
+    <message>
+        <source>Show Block Traffic Menu</source>
+        <translation>Pokaži meni Blokiraj promet</translation>
+    </message>
+    <message>
+        <source>Show Filter Mode Menu</source>
+        <translation>Prikaži meni Način filtra</translation>
+    </message>
+    <message>
+        <source>Show Tray Menu</source>
+        <translation>Prikaži meni programske vrstice</translation>
+    </message>
+    <message>
+        <source>Ignore</source>
+        <translation>Prezri</translation>
+    </message>
+    <message>
+        <source>Style Sheets (*.qss);;All files (*.*)</source>
+        <translation>Slogovne datoteke (*.qss);;Vse datoteke (*.*)</translation>
+    </message>
+    <message>
+        <source>Exclude from screen capture</source>
+        <translation>Izključi iz zajema zaslona&gt;</translation>
+    </message>
+    <message>
+        <source>Show Alert Icon</source>
+        <translation>Pokaži opozorilno ikono</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>Programi</translation>
+    </message>
+    <message>
+        <source>Show the current state in the windows&apos; icons</source>
+        <translation>Pokaži trenutno stanje v ikonah oken</translation>
+    </message>
+    <message>
+        <source>Fort&apos;s windows&apos; icons follow the tray icon&apos;s state (Filter Mode, alerts)</source>
+        <translation>Ikone oken programa Fort sledijo stanju ikone v pladnju (način filtra, opozorila)</translation>
+    </message>
+    <message>
+        <source>Use System Notifications for New Programs</source>
+        <translation>Uporabi sistemska obvestila za nove programe</translation>
+    </message>
+    <message>
+        <source>Auto-Show Alert Window for New Programs</source>
+        <translation>Samodejno prikaži opozorilno okno za nove programe</translation>
+    </message>
+    <message>
+        <source>Alert Modes</source>
+        <translation>Načini opozoril</translation>
+    </message>
+    <message>
+        <source>Alert Window is Always on top</source>
+        <translation>Opozorilno okno je vedno na zaslonu</translation>
+    </message>
+    <message>
+        <source>Operations from Tray Menu</source>
+        <translation>Delovanje menija pladnja</translation>
+    </message>
+    <message>
+        <source>Sound Alert</source>
+        <translation>Zvočno opozorilo</translation>
+    </message>
+    <message>
+        <source>Style:</source>
+        <translation>Slog:</translation>
+    </message>
+    <message>
+        <source>Auto-Clear alerts on window close</source>
+        <translation>Samodejno počisti opozorila ob zaprtju okna</translation>
+    </message>
+    <message>
+        <source>Snooze Alerts</source>
+        <translation>Dremež opozoril</translation>
+    </message>
+    <message>
+        <source>Show Traffic</source>
+        <translation>Prikaži promet</translation>
+    </message>
+    <message>
+        <source>Show Connections</source>
+        <translation>Prikaži povezave</translation>
+    </message>
+    <message>
+        <source>Switch Snooze Alerts</source>
+        <translation>Preklopite opozorila na dremež</translation>
+    </message>
+    <message>
+        <source>Auto-Show Window</source>
+        <translation>Samodejni prikaz okna</translation>
+    </message>
+    <message>
+        <source>Auto-Show Window, when Tray Icon is hidden</source>
+        <translation>Samodejni prikaz okna, ko je ikona v sistemski vrstici skrita</translation>
+    </message>
+    <message>
+        <source>Auto-focus the alert window, when it&apos;s shown</source>
+        <translation>Samodejno ostrenje okna z opozorili, ko je prikazano</translation>
+    </message>
+    <message>
+        <source>Switch Window visibility</source>
+        <translation>Preklop vidnosti okna</translation>
+    </message>
+</context>
+<context>
+    <name>InstallationButton</name>
+    <message>
+        <source>Installation</source>
+        <translation>Namestitev</translation>
+    </message>
+</context>
+<context>
+    <name>InstallationWindow</name>
+    <message>
+        <source>Driver</source>
+        <translation>Gonilnik</translation>
+    </message>
+    <message>
+        <source>Reinstall</source>
+        <translation>Znova namesti</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Odstrani</translation>
+    </message>
+    <message>
+        <source>Are you sure to reinstall the Driver?</source>
+        <translation>Ali ste prepričani, da želite znova namestiti gonilnik?</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the Driver?</source>
+        <translation>Ali ste prepričani, da želite izbrisati gonilnik?</translation>
+    </message>
+    <message>
+        <source>Portable</source>
+        <translation>Prenosljiv</translation>
+    </message>
+    <message>
+        <source>Uninstall</source>
+        <translation>Odstrani</translation>
+    </message>
+    <message>
+        <source>Are you sure to uninstall the ZeroWall?</source>
+        <translation>Ali ste prepričani, da želite odstraniti ZeroWall?</translation>
+    </message>
+    <message>
+        <source>Windows Service</source>
+        <translation>Windows storitev</translation>
+    </message>
+    <message>
+        <source>Install</source>
+        <translation>Namesti</translation>
+    </message>
+    <message>
+        <source>Run ZeroWall as a Service in background</source>
+        <translation>Zaženi &apos;ZeroWall&apos; kot storitev v ozadju</translation>
+    </message>
+    <message>
+        <source>Installation</source>
+        <translation>Namestitev</translation>
+    </message>
+    <message>
+        <source>Driver Installed</source>
+        <translation>Gonilnik nameščen</translation>
+    </message>
+    <message>
+        <source>Driver Not Installed</source>
+        <translation>Gonilnik ni nameščen</translation>
+    </message>
+    <message>
+        <source>Service Installed</source>
+        <translation>Nameščena storitev</translation>
+    </message>
+    <message>
+        <source>Service Not Installed</source>
+        <translation>Storitev ni nameščena</translation>
+    </message>
+    <message>
+        <source>Are you sure to install the Service?</source>
+        <translation>Ali ste prepričani, da želite namestiti storitev?</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the Service?</source>
+        <translation>Ali ste prepričani, da želite odstraniti storitev?</translation>
+    </message>
+    <message>
+        <source>Windows Service installation changed.</source>
+        <translation>Namestitev storitve Windows je spremenjena.</translation>
+    </message>
+    <message>
+        <source>Integration</source>
+        <translation>Integracija</translation>
+    </message>
+    <message>
+        <source>Windows Explorer integration</source>
+        <translation>Vključitev Windows Raziskovalca</translation>
+    </message>
+    <message>
+        <source>Control Panel: Sounds integration</source>
+        <translation>Integracija z nadzorno ploščo: Zvoki</translation>
+    </message>
+    <message>
+        <source>Auto-run:</source>
+        <translation>Samodejno zaženi:</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>Onemogočeno</translation>
+    </message>
+    <message>
+        <source>For current user</source>
+        <translation>Za trenutnega uporabnika</translation>
+    </message>
+    <message>
+        <source>For all users</source>
+        <translation>Za vse uporabnike</translation>
+    </message>
+    <message>
+        <source>Portable Installed</source>
+        <translation>Prenosni nameščeni</translation>
+    </message>
+</context>
+<context>
+    <name>IpRange</name>
+    <message>
+        <source>Bad format</source>
+        <translation>Napačna oblika</translation>
+    </message>
+    <message>
+        <source>Bad mask</source>
+        <translation>Napačna maska</translation>
+    </message>
+    <message>
+        <source>Bad IP address</source>
+        <translation>Napačen naslov IP</translation>
+    </message>
+    <message>
+        <source>Bad second IP address</source>
+        <translation>Napačen drugi naslov IP</translation>
+    </message>
+    <message>
+        <source>Bad range</source>
+        <translation>Napačen razpon</translation>
+    </message>
+</context>
+<context>
+    <name>LabelColor</name>
+    <message>
+        <source>Select color for %1</source>
+        <translation>Izberi barvo za %1</translation>
+    </message>
+    <message>
+        <source>Select dark color for %1</source>
+        <translation>Izberite temno barvo za %1</translation>
+    </message>
+</context>
+<context>
+    <name>MainMenuBar</name>
+    <message>
+        <source>File</source>
+        <translation>Datoteka</translation>
+    </message>
+    <message>
+        <source>Tools</source>
+        <translation>Orodja</translation>
+    </message>
+    <message>
+        <source>Review Alerts</source>
+        <translation>Pregled opozoril</translation>
+    </message>
+    <message>
+        <source>Installation</source>
+        <translation>Namestitev</translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation>Okno</translation>
+    </message>
+    <message>
+        <source>Backup</source>
+        <translation>Varnostna kopija</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Izvozi</translation>
+    </message>
+    <message>
+        <source>Import</source>
+        <translation>Uvozi</translation>
+    </message>
+    <message>
+        <source>Import new programs</source>
+        <translation>Uvozite nove programe</translation>
+    </message>
+    <message>
+        <source>Reset Layout</source>
+        <translation>Ponastavi postavitev</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Pomoč</translation>
+    </message>
+    <message>
+        <source>Check for Updates</source>
+        <translation>Preveri obstoj posodobitev</translation>
+    </message>
+    <message>
+        <source>About</source>
+        <translation>O programu</translation>
+    </message>
+</context>
+<context>
+    <name>MainWindow</name>
+    <message>
+        <source>No Password</source>
+        <translation>Brez gesla</translation>
+    </message>
+    <message>
+        <source>Open a panel from the tool bar&apos;s menus.
+Or move a window here by its menu&apos;s &quot;Dock to ZeroWall&quot; item.</source>
+        <translation>Odprite podokno iz menijev orodne vrstice.
+Ali premaknite okno sem z elementom &quot;Zasidraj v Mojo trdnjavo&quot; njegovega menija.</translation>
+    </message>
+    <message>
+        <source>Lock</source>
+        <translation>Zakleni</translation>
+    </message>
+    <message>
+        <source>Unlock</source>
+        <translation>Odkleni</translation>
+    </message>
+</context>
+<context>
+    <name>MenuButton</name>
+    <message>
+        <source>Menu</source>
+        <translation>Meni</translation>
+    </message>
+</context>
+<context>
+    <name>OptMainPage</name>
+    <message>
+        <source>Options</source>
+        <translation>Možnosti</translation>
+    </message>
+    <message>
+        <source>IP Addresses</source>
+        <translation>Naslovi IP</translation>
+    </message>
+    <message>
+        <source>DNS</source>
+        <translation>DNS</translation>
+    </message>
+    <message>
+        <source>Statistics</source>
+        <translation>Statistika</translation>
+    </message>
+    <message>
+        <source>Schedule</source>
+        <translation>Načrtuj</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Vredu</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Uporabi</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Prekliči</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Privzeto</translation>
+    </message>
+    <message>
+        <source>Reset to default all options</source>
+        <translation>Ponastavi vse možnosti na privzete</translation>
+    </message>
+    <message>
+        <source>Reset to default current tab</source>
+        <translation>Ponastavi na privzeti trenutni zavihek</translation>
+    </message>
+    <message>
+        <source>Interface</source>
+        <translation>Vmesnik</translation>
+    </message>
+</context>
+<context>
+    <name>OptionsButton</name>
+    <message>
+        <source>Options</source>
+        <translation>Možnosti</translation>
+    </message>
+</context>
+<context>
+    <name>OptionsController</name>
+    <message>
+        <source>Cannot save the options</source>
+        <translation>Možnosti ni mogoče shraniti</translation>
+    </message>
+</context>
+<context>
+    <name>OptionsPage</name>
+    <message>
+        <source>Traffic</source>
+        <translation>Promet</translation>
+    </message>
+    <message>
+        <source>Filter Enabled</source>
+        <translation>Filter je omogočen</translation>
+    </message>
+    <message>
+        <source>Block the traffic of programs in a disabled Group</source>
+        <translation>Blokiraj promet programov v onemogočeni skupini</translation>
+    </message>
+    <message>
+        <source>Filter Off duration:</source>
+        <translation>Trajanje izklopa filtra:</translation>
+    </message>
+    <message>
+        <source>How long the filter stays disabled, then it is enabled again (Disabled: no limit)</source>
+        <translation>Kako dolgo filter ostane onemogočen, nato se spet omogoči (Onemogočeno: brez omejitve)</translation>
+    </message>
+    <message>
+        <source>Auto-learn duration:</source>
+        <translation>Trajanje samodejnega učenja:</translation>
+    </message>
+    <message>
+        <source>How long the Auto-Learn Filter Mode lasts, then it switches to &quot;Ask to Connect&quot; (Disabled: no limit)</source>
+        <translation>Kako dolgo traja način filtra Samodejno učenje, nato preklopi na »Vprašaj za povezavo« (Onemogočeno: brez omejitve)</translation>
+    </message>
+    <message>
+        <source>Ask to Connect timeout:</source>
+        <translation>Časovna omejitev za Vprašaj za povezavo:</translation>
+    </message>
+    <message>
+        <source>How long a connection waits for your decision, then it is blocked</source>
+        <translation>Kako dolgo povezava čaka na vašo odločitev, nato je blokirana</translation>
+    </message>
+    <message>
+        <source>Keep the boot-time filter, so the traffic is blocked before the firewall starts and while it is stopped</source>
+        <translation>Ohrani filter ob zagonu, da je promet blokiran pred zagonom požarnega zidu in medtem ko je ustavljen</translation>
+    </message>
+    <message>
+        <source>Don&apos;t answer the incoming connection attempts to the closed ports</source>
+        <translation>Ne odgovarjaj na dohodne poskuse povezave na zaprta vrata</translation>
+    </message>
+    <message>
+        <source>Don&apos;t allow to stop or pause the Service</source>
+        <translation>Ne dovoli ustavitve ali premora storitve</translation>
+    </message>
+    <message>
+        <source>Reject the control commands from the command line</source>
+        <translation>Zavrni kontrolne ukaze iz ukazne vrstice</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>Geslo:</translation>
+    </message>
+    <message>
+        <source>Add unknown programs which try to connect to the alerted ones</source>
+        <translation>Dodaj neznane programe, ki se poskušajo povezati, med opozorjene</translation>
+    </message>
+    <message>
+        <source>Remove learnt programs on Auto-Learn Off</source>
+        <translation>Odstrani naučene programe ob izklopu samodejnega učenja</translation>
+    </message>
+    <message>
+        <source>Delete the alerted programs, when the Auto-Learn Filter Mode is left</source>
+        <translation>Izbriši opozorjene programe ob izhodu iz načina filtra Samodejno učenje</translation>
+    </message>
+    <message>
+        <source>Don&apos;t delete the programs of the drives which are not mounted now</source>
+        <translation>Ne briši programov z pogonov, ki trenutno niso priklopljeni</translation>
+    </message>
+    <message>
+        <source>Write the driver&apos;s configuration changes to the System event log</source>
+        <translation>Zapiši spremembe konfiguracije gonilnika v sistemski dnevnik dogodkov</translation>
+    </message>
+    <message>
+        <source>10 seconds</source>
+        <translation>10 sekund</translation>
+    </message>
+    <message>
+        <source>30 seconds</source>
+        <translation>30 sekund</translation>
+    </message>
+    <message>
+        <source>Lock the password (unlocked till &quot;%1&quot;)</source>
+        <translation>Zakleni geslo (odklenjeno do &quot;%1&quot;)</translation>
+    </message>
+    <message>
+        <source>Installed</source>
+        <translation>Nameščen</translation>
+    </message>
+    <message>
+        <source>Not Installed</source>
+        <translation>Ni nameščeno</translation>
+    </message>
+    <message>
+        <source>Logs</source>
+        <translation>Dnevniki</translation>
+    </message>
+    <message>
+        <source>Log debug messages</source>
+        <translation>Zapiši sporočila za odpravljanje napak</translation>
+    </message>
+    <message>
+        <source>Show log messages in console</source>
+        <translation>Prikaži sporočila dnevnika v konzoli</translation>
+    </message>
+    <message>
+        <source>Filter Mode:</source>
+        <translation>Način filtra:</translation>
+    </message>
+    <message>
+        <source>Self Protection</source>
+        <translation>Samozaščita</translation>
+    </message>
+    <message>
+        <source>Disable Service controls</source>
+        <translation>Onemogoči nadzor storitve</translation>
+    </message>
+    <message>
+        <source>Check password on Uninstall</source>
+        <translation>Preveri geslo ob odstranitvi</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>Programi</translation>
+    </message>
+    <message>
+        <source>Block traffic when ZeroWall is not running</source>
+        <translation>Onemogoči promet, ko ZeroWall ne deluje</translation>
+    </message>
+    <message>
+        <source>Collect New Programs</source>
+        <translation>Zberi nove programe</translation>
+    </message>
+    <message>
+        <source>Purge Obsolete only on mounted drives</source>
+        <translation>Počisti Zastarelo samo na nameščenih pogonih</translation>
+    </message>
+    <message>
+        <source>Block Traffic:</source>
+        <translation>Blokiraj promet:</translation>
+    </message>
+    <message>
+        <source>Auto Update</source>
+        <translation>Samodejna posodobitev</translation>
+    </message>
+    <message>
+        <source>Keep current version</source>
+        <translation>Ohrani trenutno različico</translation>
+    </message>
+    <message>
+        <source>Auto-download new version</source>
+        <translation>Samodejni prenos nove različice</translation>
+    </message>
+    <message>
+        <source>Auto-install after download</source>
+        <translation>Samodejna namestitev po prenosu</translation>
+    </message>
+    <message>
+        <source>Stealth mode (Prevent port scanning)</source>
+        <translation>Prikriti način (prepreči skeniranje vrat)</translation>
+    </message>
+    <message>
+        <source>Block traffic for disabled Groups</source>
+        <translation>Blokiraj promet za onemogočene skupine</translation>
+    </message>
+    <message>
+        <source>Speed Limiter Enabled</source>
+        <translation>Omejevalnik hitrosti omogočen</translation>
+    </message>
+    <message>
+        <source>Disable command line management</source>
+        <translation>Onemogoči upravljanje ukazne vrstice</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Po meri</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>Onemogočeno</translation>
+    </message>
+    <message>
+        <source>20 seconds</source>
+        <translation>20 sekund</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 minuta</translation>
+    </message>
+    <message>
+        <source>2 minutes</source>
+        <translation>2 minuti</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 minut</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 minut</translation>
+    </message>
+    <message>
+        <source> second(s)</source>
+        <translation> sekundo(i)</translation>
+    </message>
+    <message>
+        <source>Trace Driver Events</source>
+        <translation>Sledenje dogodkom gonilnikov</translation>
+    </message>
+    <message>
+        <source>Don&apos;t delete the last downloaded installer after installation</source>
+        <translation>Po namestitvi ne izbrišite zadnjega prenesenega namestitvenega programa</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 uro</translation>
+    </message>
+    <message>
+        <source>1 day</source>
+        <translation>1 dan</translation>
+    </message>
+</context>
+<context>
+    <name>OptionsWindow</name>
+    <message>
+        <source>Options</source>
+        <translation>Možnosti</translation>
+    </message>
+</context>
+<context>
+    <name>PanelDock</name>
+    <message>
+        <source>Close</source>
+        <translation>Zapri</translation>
+    </message>
+</context>
+<context>
+    <name>PasswordDialog</name>
+    <message>
+        <source>Please enter the password:</source>
+        <translation>Prosimo, vnesite geslo:</translation>
+    </message>
+    <message>
+        <source>Unlock till:</source>
+        <translation>Odkleni do:</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Vredu</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Prekliči</translation>
+    </message>
+    <message>
+        <source>Password input</source>
+        <translation>Vnos gesla</translation>
+    </message>
+</context>
+<context>
+    <name>PortRange</name>
+    <message>
+        <source>Bad format</source>
+        <translation>Napačna oblika</translation>
+    </message>
+    <message>
+        <source>Bad range</source>
+        <translation>Napačen razpon</translation>
+    </message>
+    <message>
+        <source>Bad Port</source>
+        <translation>Slabo pristanišče</translation>
+    </message>
+</context>
+<context>
+    <name>ProfileRange</name>
+    <message>
+        <source>Public</source>
+        <translation>Javno</translation>
+    </message>
+    <message>
+        <source>Private</source>
+        <translation>Zasebno</translation>
+    </message>
+    <message>
+        <source>Domain</source>
+        <translation>Domena</translation>
+    </message>
+</context>
+<context>
+    <name>ProgGeneralPage</name>
+    <message>
+        <source>Wildcard Paths:</source>
+        <translation>Poti z nadomestnimi znaki:</translation>
+    </message>
+    <message>
+        <source>File Path:</source>
+        <translation>Pot do datoteke:</translation>
+    </message>
+    <message>
+        <source>Select File</source>
+        <translation>Izberi datoteko</translation>
+    </message>
+    <message>
+        <source>Switch Wildcard</source>
+        <translation>Preklopi način nadomestnih znakov</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>Ime:</translation>
+    </message>
+    <message>
+        <source>Get Program Name</source>
+        <translation>Dobi ime programa</translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation>Opombe</translation>
+    </message>
+    <message>
+        <source>Set Icon</source>
+        <translation>Nastavi ikono</translation>
+    </message>
+    <message>
+        <source>Delete Icon</source>
+        <translation>Ikona za brisanje</translation>
+    </message>
+    <message>
+        <source>Rules inheritance:</source>
+        <translation>Pravila dedovanja:</translation>
+    </message>
+    <message>
+        <source>Ask to Connect: pause the connection till the user&apos;s decision</source>
+        <translation>Vprašaj za povezavo: začasno ustavi povezavo do odločitve uporabnika</translation>
+    </message>
+    <message>
+        <source>Kill Process</source>
+        <translation>Uniči proces</translation>
+    </message>
+    <message>
+        <source>Schedule</source>
+        <translation>Načrtuj</translation>
+    </message>
+    <message>
+        <source>Allow and Save</source>
+        <translation>Dovoli in shrani</translation>
+    </message>
+    <message>
+        <source>Block and Save</source>
+        <translation>Blokiraj in shrani</translation>
+    </message>
+    <message>
+        <source>Remove Later</source>
+        <translation>Odstrani pozneje</translation>
+    </message>
+    <message>
+        <source># Examples:</source>
+        <translation>#Primeri:</translation>
+    </message>
+    <message>
+        <source># All programs in the sub-path:</source>
+        <translation># Vsi programi v podpoti:</translation>
+    </message>
+    <message>
+        <source># Name wildcard:</source>
+        <translation># Nadomestni znak imena:</translation>
+    </message>
+    <message>
+        <source># Environment Variable:</source>
+        <translation># Spremenljivka okolja:</translation>
+    </message>
+    <message>
+        <source>Propagate to all child processes</source>
+        <translation>Razširi na vse podrejene procese</translation>
+    </message>
+    <message>
+        <source>Propagate to designated child processes</source>
+        <translation>Razširi na določene podrejene procese</translation>
+    </message>
+    <message>
+        <source>Receive from the parent process</source>
+        <translation>Prejmi iz nadrejenega procesa</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Odstrani</translation>
+    </message>
+    <message>
+        <source>In:</source>
+        <translation>V:</translation>
+    </message>
+    <message>
+        <source>At:</source>
+        <translation>Ob:</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Po meri</translation>
+    </message>
+    <message>
+        <source>1 second</source>
+        <translation>1 sekunda</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 minuta</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 minut</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 minut</translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation>30 minut</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 uro</translation>
+    </message>
+    <message>
+        <source>3 hours</source>
+        <translation>3 ure</translation>
+    </message>
+    <message>
+        <source>6 hours</source>
+        <translation>6 ur</translation>
+    </message>
+    <message>
+        <source>12 hours</source>
+        <translation>12 ur</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>Dan</translation>
+    </message>
+    <message>
+        <source>Week</source>
+        <translation>Teden</translation>
+    </message>
+    <message>
+        <source>Month</source>
+        <translation>Mesec</translation>
+    </message>
+    <message>
+        <source> minute(s)</source>
+        <translation> minut</translation>
+    </message>
+    <message>
+        <source>%1 minute(s)</source>
+        <translation>%1 minut(a)</translation>
+    </message>
+    <message>
+        <source>Programs (*.exe);;All files (*.*)</source>
+        <translation>Programi (*.exe);;Vse datoteke (*.*)</translation>
+    </message>
+    <message>
+        <source>Icon for program</source>
+        <translation>Ikona za program</translation>
+    </message>
+    <message>
+        <source>Icons (*.ico; *.png; *.exe)</source>
+        <translation>Ikone (*.ico; *.png; *.exe)</translation>
+    </message>
+    <message>
+        <source>Allow Temporarily</source>
+        <translation>Začasno dovoli</translation>
+    </message>
+    <message>
+        <source>Block Temporarily</source>
+        <translation>Začasno blokiraj</translation>
+    </message>
+</context>
+<context>
+    <name>ProgMainPage</name>
+    <message>
+        <source>General</source>
+        <translation>Splošno</translation>
+    </message>
+    <message>
+        <source>Network Filters</source>
+        <translation>Omrežni filtri</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <translation>Več</translation>
+    </message>
+    <message>
+        <source>Paused Connections</source>
+        <translation>Začasno ustavljene povezave</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>Povezave</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Storitev</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Vredu</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Prekliči</translation>
+    </message>
+    <message>
+        <source>Rules</source>
+        <translation>Pravila</translation>
+    </message>
+</context>
+<context>
+    <name>ProgMorePage</name>
+    <message>
+        <source>Kill child processes</source>
+        <translation>Uniči podrejene procese</translation>
+    </message>
+    <message>
+        <source>Stop the program from starting new child processes (restart the program after changing this option)</source>
+        <translation>Programu prepreči zagon novih podrejenih procesov (po spremembi te možnosti znova zaženite program)</translation>
+    </message>
+    <message>
+        <source>Parked</source>
+        <translation>Parkirano</translation>
+    </message>
+    <message>
+        <source>Don&apos;t purge as obsolete</source>
+        <translation>Ne počisti kot zastarelo</translation>
+    </message>
+    <message>
+        <source>Collect allowed connections</source>
+        <translation>Zberi dovoljene povezave</translation>
+    </message>
+    <message>
+        <source>Collect blocked connections</source>
+        <translation>Zberi blokirane povezave</translation>
+    </message>
+    <message>
+        <source>Collect Traffic Statistics</source>
+        <translation>Zberi statistiko prometa</translation>
+    </message>
+</context>
+<context>
+    <name>ProgNetworkPage</name>
+    <message>
+        <source>Block:</source>
+        <translation>Blokiraj:</translation>
+    </message>
+    <message>
+        <source>In</source>
+        <translation>V</translation>
+    </message>
+    <message>
+        <source>Block Inbound Connections</source>
+        <translation>Blokiraj dohodne povezave</translation>
+    </message>
+    <message>
+        <source>Out</source>
+        <translation>Ven</translation>
+    </message>
+    <message>
+        <source>Block Outbound Connections</source>
+        <translation>Blokiraj odhodne povezave</translation>
+    </message>
+    <message>
+        <source>Internet</source>
+        <translation>Internet</translation>
+    </message>
+    <message>
+        <source>Block Internet Traffic</source>
+        <translation>Onemogoči internetni promet</translation>
+    </message>
+    <message>
+        <source>Download:</source>
+        <translation>Prenos:</translation>
+    </message>
+    <message>
+        <source>Upload:</source>
+        <translation>Nalaganje:</translation>
+    </message>
+    <message>
+        <source>No Limit</source>
+        <translation>Brez omejitve</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>Dodaj filter</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Odstrani</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>Uredi</translation>
+    </message>
+    <message>
+        <source>Move Up</source>
+        <translation>Premakni gor</translation>
+    </message>
+    <message>
+        <source>Move Down</source>
+        <translation>Premik navzdol</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramAlertWindow</name>
+    <message>
+        <source>Alert Program</source>
+        <translation>Opozorilni program</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramEditController</name>
+    <message>
+        <source>Attention: This option is very dangerous!!!
+
+Be careful when killing a system services or other important programs!
+It can cause a Windows malfunction or totally unusable.</source>
+        <translation>Pozor: Ta možnost je zelo nevarna!!!
+
+Bodite previdni pri uničevanju sistemskih storitev ali drugih pomembnih programov!
+To lahko povzroči okvaro sistema Windows ali njegovo popolno neuporabnost.</translation>
+    </message>
+    <message>
+        <source>Attention: This option only affects new processes!
+
+Please restart the running program to take effect of this option.</source>
+        <translation>Upozornenie: Táto možnosť ovplyvňuje iba nové procesy!
+
+Reštartujte spustený program, aby sa táto možnosť prejavila.</translation>
+    </message>
+    <message>
+        <source>Failed to save the program!
+Please check other program with the same path.</source>
+        <translation>Shranjevanje programa ni uspelo!
+Preverite drug program z isto potjo.</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramEditDialog</name>
+    <message>
+        <source>Edit Wildcard</source>
+        <translation>Uredi nadomestni znak</translation>
+    </message>
+    <message>
+        <source>Edit Program</source>
+        <translation>Uredi program</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramsController</name>
+    <message>
+        <source>App Configuration Error</source>
+        <translation>Napaka nastavitev aplikacije</translation>
+    </message>
+    <message>
+        <source>Cannot update program&apos;s state</source>
+        <translation>Ni mogoče posodobiti stanja programa</translation>
+    </message>
+    <message>
+        <source>Cannot delete program</source>
+        <translation>Programa ni mogoče izbrisati</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Uredi</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Dodaj</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Odstrani</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>Programi</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected program(s)?</source>
+        <translation>Ali ste prepričani, da želite odstraniti izbrane programe?</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove all non-existent programs?</source>
+        <translation>Ali ste prepričani, da želite odstraniti neobstoječe programe?</translation>
+    </message>
+    <message>
+        <source>Purge Obsolete</source>
+        <translation>Počistiti zastarelo</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Poišči</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>Poišči</translation>
+    </message>
+    <message>
+        <source>Kill Process</source>
+        <translation>Uniči proces</translation>
+    </message>
+    <message>
+        <source>Add Wildcard</source>
+        <translation>Dodaj nadomestni znak</translation>
+    </message>
+    <message>
+        <source>Review Alerts</source>
+        <translation>Pregled opozoril</translation>
+    </message>
+    <message>
+        <source>Filters</source>
+        <translation>Filtri</translation>
+    </message>
+    <message>
+        <source>Clear Filters</source>
+        <translation>Počisti filtre</translation>
+    </message>
+    <message>
+        <source>Wildcard Paths</source>
+        <translation>Poti z nadomestnimi znaki</translation>
+    </message>
+    <message>
+        <source>Parked</source>
+        <translation>Parkirano</translation>
+    </message>
+    <message>
+        <source>Clear Alerts</source>
+        <translation>Počisti opozorila</translation>
+    </message>
+    <message>
+        <source>Are you sure to clear alerts?</source>
+        <translation>Ali ste prepričani, da želite počistiti opozorila?</translation>
+    </message>
+    <message>
+        <source>Alerts</source>
+        <translation>Opozorila</translation>
+    </message>
+    <message>
+        <source>Stretch last column</source>
+        <translation>Raztegnite zadnji stolpec</translation>
+    </message>
+    <message>
+        <source>Remove Alerted Programs</source>
+        <translation>Odstranite opozorilne programe</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove alerted programs?</source>
+        <translation>Odstraniti opozorilne programe?</translation>
+    </message>
+    <message>
+        <source>Copy Path</source>
+        <translation>Kopiraj pot</translation>
+    </message>
+    <message>
+        <source>Open Folder</source>
+        <translation>Odpri mapo</translation>
+    </message>
+    <message>
+        <source>Timer</source>
+        <translation>Časovnik</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>Povezave</translation>
+    </message>
+    <message>
+        <source>Obsolete</source>
+        <translation>Zastarelo</translation>
+    </message>
+    <message>
+        <source>Filter by Groups</source>
+        <translation>Filtriraj po skupinah</translation>
+    </message>
+    <message>
+        <source>Disable</source>
+        <translation>Onemogoči</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 minuta</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 minut</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 minut</translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation>30 minut</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 uro</translation>
+    </message>
+    <message>
+        <source>3 hours</source>
+        <translation>3 ure</translation>
+    </message>
+    <message>
+        <source>6 hours</source>
+        <translation>6 ur</translation>
+    </message>
+</context>
+<context>
+    <name>ProtoRange</name>
+    <message>
+        <source>Bad format</source>
+        <translation>Napačna oblika</translation>
+    </message>
+    <message>
+        <source>Bad range</source>
+        <translation>Napačen razpon</translation>
+    </message>
+    <message>
+        <source>Bad Protocol</source>
+        <translation>Napačen protokol</translation>
+    </message>
+</context>
+<context>
+    <name>ProtocolSelector</name>
+    <message>
+        <source>Custom</source>
+        <translation>Po meri</translation>
+    </message>
+</context>
+<context>
+    <name>QuotaManager</name>
+    <message>
+        <source>Day traffic quota exceeded!</source>
+        <translation>Dnevna prometna kvota je presežena!</translation>
+    </message>
+    <message>
+        <source>Month traffic quota exceeded!</source>
+        <translation>Mesečna prometna kvota je presežena!</translation>
+    </message>
+</context>
+<context>
+    <name>RpcManager</name>
+    <message>
+        <source>Service isn&apos;t available.</source>
+        <translation>Storitev ni na voljo.</translation>
+    </message>
+    <message>
+        <source>Service isn&apos;t responding.</source>
+        <translation>Storitev se ne odziva.</translation>
+    </message>
+</context>
+<context>
+    <name>RuleEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>Ime:</translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation>Opombe</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>Omogočeno</translation>
+    </message>
+    <message>
+        <source>Show the Rule in the tray menu to switch it on and off</source>
+        <translation>Pokaži pravilo v meniju pladnja za njegov vklop in izklop</translation>
+    </message>
+    <message>
+        <source>Ask to Connect: pause the connection till the user&apos;s decision</source>
+        <translation>Vprašaj za povezavo: začasno ustavi povezavo do odločitve uporabnika</translation>
+    </message>
+    <message>
+        <source>Exclusive</source>
+        <translation>Izključno</translation>
+    </message>
+    <message>
+        <source>Allow Rule: its Preset Rules are checked only when its own zones and text match</source>
+        <translation>Pravilo dovoljenja: njegova pravila prednastavitve se preverijo samo, ko se ujemajo njegova lastna področja in besedilo</translation>
+    </message>
+    <message>
+        <source>Test the zones only by the &quot;zones&quot; filter of the Rule&apos;s text, not as the Rule&apos;s own condition</source>
+        <translation>Preizkusi področja samo s filtrom »zones« v besedilu pravila, ne kot lasten pogoj pravila</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>Dodaj filter</translation>
+    </message>
+    <message>
+        <source>The Rule is active only in this Time Period.</source>
+        <translation>Pravilo je aktivno samo v tem časovnem obdobju.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Vredu</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Prekliči</translation>
+    </message>
+    <message>
+        <source>Edit Rule</source>
+        <translation>Uredi pravilo</translation>
+    </message>
+    <message>
+        <source>Type:</source>
+        <translation>Vrsta:</translation>
+    </message>
+    <message>
+        <source># Examples:</source>
+        <translation># Primeri:</translation>
+    </message>
+    <message>
+        <source># IP address and port:</source>
+        <translation># Naslov-IP in vrata:</translation>
+    </message>
+    <message>
+        <source>General</source>
+        <translation>Splošno</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Prednastavitve</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <translation>Več</translation>
+    </message>
+    <message>
+        <source>The default Preset Rule is updated by the program&apos;s new versions: your changes will be lost, except the Enabled and Tray Menu flags. Duplicate it to keep them.
+
+Save the changes?</source>
+        <translation>Privzeto prednastavljeno pravilo posodobijo nove različice programa: vaše spremembe bodo izgubljene, razen zastavic Omogočeno in Meni pladnja. Podvojite ga, da jih ohranite.
+
+Shraniti spremembe?</translation>
+    </message>
+    <message>
+        <source>Global rules count exceeded!</source>
+        <translation>Število globalnih pravil je preseženo!</translation>
+    </message>
+    <message>
+        <source>Tray Menu</source>
+        <translation>Meni pladnja</translation>
+    </message>
+    <message>
+        <source>Usages</source>
+        <translation>Uporabe</translation>
+    </message>
+    <message>
+        <source>Inline Zones</source>
+        <translation>Vključite cone</translation>
+    </message>
+    <message>
+        <source>Collect allowed connections</source>
+        <translation>Zberi dovoljene povezave</translation>
+    </message>
+    <message>
+        <source>Collect blocked connections</source>
+        <translation>Zberi blokirane povezave</translation>
+    </message>
+</context>
+<context>
+    <name>RuleListModel</name>
+    <message>
+        <source>Terminating Rule:</source>
+        <translation>Končno pravilo:</translation>
+    </message>
+    <message>
+        <source>Rule</source>
+        <translation>Pravilo</translation>
+    </message>
+    <message>
+        <source>Terminating Rule</source>
+        <translation>Končno pravilo</translation>
+    </message>
+    <message>
+        <source>Time Period</source>
+        <translation>Časovno obdobje</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>Spremeni čas</translation>
+    </message>
+    <message>
+        <source>Application Rules</source>
+        <translation>Pravila aplikacije</translation>
+    </message>
+    <message>
+        <source>Global Rules, applied before App Rules</source>
+        <translation>Globalna pravila, uporabljena pred pravili aplikacije</translation>
+    </message>
+    <message>
+        <source>Global Rules, applied after App Rules</source>
+        <translation>Globalna pravila, uporabljena po pravili aplikacije</translation>
+    </message>
+    <message>
+        <source>Preset Rules</source>
+        <translation>Pravila prednastavitve</translation>
+    </message>
+</context>
+<context>
+    <name>RuleSelector</name>
+    <message>
+        <source>Rule</source>
+        <translation>Pravilo</translation>
+    </message>
+    <message>
+        <source>Select Rule</source>
+        <translation>Izberite Pravilo</translation>
+    </message>
+</context>
+<context>
+    <name>RuleSetArea</name>
+    <message>
+        <source>Add Preset Rule</source>
+        <translation>Dodajte prednastavljeno pravilo</translation>
+    </message>
+    <message>
+        <source>Add Rule</source>
+        <translation>Dodajte pravilo</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Odstrani</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>Uredi</translation>
+    </message>
+    <message>
+        <source>Move Up</source>
+        <translation>Premakni gor</translation>
+    </message>
+    <message>
+        <source>Move Down</source>
+        <translation>Premik navzdol</translation>
+    </message>
+</context>
+<context>
+    <name>RuleTextParser</name>
+    <message>
+        <source>Bad symbol: %1</source>
+        <translation>Slab simbol: %1</translation>
+    </message>
+    <message>
+        <source>Unexpected start of line</source>
+        <translation>Nepričakovan začetek vrstice</translation>
+    </message>
+    <message>
+        <source>Unexpected end of list</source>
+        <translation>Nepričakovan konec seznama</translation>
+    </message>
+    <message>
+        <source>Max list depth exceeded: %1</source>
+        <translation>Največja globina seznama je presežena: %1</translation>
+    </message>
+    <message>
+        <source>Unexpected symbol of list end</source>
+        <translation>Nepričakovan simbol konca seznama</translation>
+    </message>
+    <message>
+        <source>Extra filter name: %1</source>
+        <translation>Ime dodatnega filtra: %1</translation>
+    </message>
+    <message>
+        <source>Bad filter name: %1</source>
+        <translation>Napačno ime filtra: %1</translation>
+    </message>
+    <message>
+        <source>Unexpected end of values list</source>
+        <translation>Nepričakovan konec seznama vrednosti</translation>
+    </message>
+    <message>
+        <source>Unexpected end of value</source>
+        <translation>Nepričakovan konec vrednosti</translation>
+    </message>
+    <message>
+        <source>No filter name</source>
+        <translation>Brez imena filtra</translation>
+    </message>
+</context>
+<context>
+    <name>RulesController</name>
+    <message>
+        <source>Rule Configuration Error</source>
+        <translation>Napaka nastavitev pravila</translation>
+    </message>
+    <message>
+        <source>Cannot edit Rule</source>
+        <translation>Pravila ni mogoče urejati</translation>
+    </message>
+    <message>
+        <source>Cannot delete Rule</source>
+        <translation>Pravila ni mogoče izbrisati</translation>
+    </message>
+    <message>
+        <source>Cannot update Rule&apos;s name</source>
+        <translation>Imena pravila ni mogoče posodobiti</translation>
+    </message>
+    <message>
+        <source>Cannot add the default Preset Rules</source>
+        <translation>Privzetih prednastavljenih pravil ni mogoče dodati</translation>
+    </message>
+</context>
+<context>
+    <name>RulesWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Uredi</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Dodaj</translation>
+    </message>
+    <message>
+        <source>Duplicate</source>
+        <translation>Podvoji</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Odstrani</translation>
+    </message>
+    <message>
+        <source>Add Default Preset Rules</source>
+        <translation>Dodaj privzeta prednastavljena pravila</translation>
+    </message>
+    <message>
+        <source>Rules</source>
+        <translation>Pravila</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected rule?</source>
+        <translation>Ali ste prepričani, da želite odstraniti izbranega pravila?</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Poišči</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Vredu</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Prekliči</translation>
+    </message>
+    <message>
+        <source>Select Rule</source>
+        <translation>Izberite Pravilo</translation>
+    </message>
+</context>
+<context>
+    <name>SchedulePage</name>
+    <message>
+        <source>Run</source>
+        <translation>Zaženi</translation>
+    </message>
+    <message>
+        <source>Abort</source>
+        <translation>Prekini</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Po meri</translation>
+    </message>
+    <message>
+        <source>Hourly</source>
+        <translation>Urno</translation>
+    </message>
+    <message>
+        <source>Each 6 hours</source>
+        <translation>Vsakih 6 ur</translation>
+    </message>
+    <message>
+        <source>Each 12 hours</source>
+        <translation>Vsakih 12 ur</translation>
+    </message>
+    <message>
+        <source>Daily</source>
+        <translation>Dnevno</translation>
+    </message>
+    <message>
+        <source>Weekly</source>
+        <translation>Tedensko</translation>
+    </message>
+    <message>
+        <source>Monthly</source>
+        <translation>Mesečno</translation>
+    </message>
+    <message>
+        <source>Run On Startup</source>
+        <translation>Zaženi ob zagonu</translation>
+    </message>
+    <message>
+        <source>Options</source>
+        <translation>Možnosti</translation>
+    </message>
+    <message>
+        <source>Maximum retries count:</source>
+        <translation>Največje število ponovnih poskusov:</translation>
+    </message>
+    <message>
+        <source>Delay startup by the retry delay</source>
+        <translation>Zakasni zagon za zakasnitev ponovnega poskusa</translation>
+    </message>
+    <message>
+        <source>Run the task on startup after the delay to retry, not at once</source>
+        <translation>Zaženi opravilo ob zagonu po zakasnitvi ponovnega poskusa, ne takoj</translation>
+    </message>
+    <message>
+        <source>Retry delay:</source>
+        <translation>Zakasnitev ponovnega poskusa:</translation>
+    </message>
+    <message>
+        <source>Each 5 minutes</source>
+        <translation>Vsakih 5 minut</translation>
+    </message>
+    <message>
+        <source>Each 15 minutes</source>
+        <translation>Vsakih 15 minut</translation>
+    </message>
+    <message>
+        <source>Each 30 minutes</source>
+        <translation>Vsakih 30 minut</translation>
+    </message>
+    <message>
+        <source> minute(s)</source>
+        <translation> minut</translation>
+    </message>
+    <message>
+        <source>20 seconds</source>
+        <translation>20 sekund</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 minuta</translation>
+    </message>
+    <message>
+        <source>2 minutes</source>
+        <translation>2 minuti</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 minut</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 minut</translation>
+    </message>
+    <message>
+        <source> second(s)</source>
+        <translation> sekundo(i)</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>Onemogočeno</translation>
+    </message>
+</context>
+<context>
+    <name>ServiceListModel</name>
+    <message>
+        <source>Service Name</source>
+        <translation>Ime storitve</translation>
+    </message>
+    <message>
+        <source>Display Name</source>
+        <translation>Prikazno ime</translation>
+    </message>
+    <message>
+        <source>Command Line</source>
+        <translation>Ukazna vrstica</translation>
+    </message>
+    <message>
+        <source>The changes were reset by the system. Make the service trackable again.</source>
+        <translation>Spremembe je ponastavil sistem. Storitev znova nastavite kot sledljivo.</translation>
+    </message>
+    <message>
+        <source>Please restart the service to apply the changes.</source>
+        <translation>Znova zaženite storitev, da se spremembe uveljavijo.</translation>
+    </message>
+    <message>
+        <source>Please restart the computer to apply the changes.</source>
+        <translation>Znova zaženite računalnik, da se spremembe uveljavijo.</translation>
+    </message>
+</context>
+<context>
+    <name>ServicesWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Uredi</translation>
+    </message>
+    <message>
+        <source>Make Trackable</source>
+        <translation>Naredi sledljivo</translation>
+    </message>
+    <message>
+        <source>Revert Changes</source>
+        <translation>Obrni spremembe</translation>
+    </message>
+    <message>
+        <source>Restart Service</source>
+        <translation>Znova zaženi storitev</translation>
+    </message>
+    <message>
+        <source>Add Program</source>
+        <translation>Dodaj program</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>Poišči</translation>
+    </message>
+    <message>
+        <source>Run the service in its own process, so Fort can see it separately from the other services</source>
+        <translation>Zaženi storitev v lastnem procesu, da jo Fort vidi ločeno od drugih storitev</translation>
+    </message>
+    <message>
+        <source>Restore the original configuration of the service</source>
+        <translation>Obnovi izvirno konfiguracijo storitve</translation>
+    </message>
+    <message>
+        <source>Restart the service to apply the changes</source>
+        <translation>Znova zaženi storitev za uveljavitev sprememb</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Osveži</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Poišči</translation>
+    </message>
+    <message>
+        <source>Services</source>
+        <translation>Storitve</translation>
+    </message>
+    <message>
+        <source>Restart the service &quot;%1&quot;?</source>
+        <translation>Želite znova zagnati storitev &quot;%1&quot;?</translation>
+    </message>
+    <message>
+        <source>Restart the service &quot;%1&quot; to apply the changes?</source>
+        <translation>Želite znova zagnati storitev &quot;%1&quot;, da se spremembe uveljavijo?</translation>
+    </message>
+    <message>
+        <source>Please restart the computer to apply the changes.</source>
+        <translation>Znova zaženite računalnik, da se spremembe uveljavijo.</translation>
+    </message>
+    <message>
+        <source>Cannot restart the service &quot;%1&quot;.</source>
+        <translation>Storitve &quot;%1&quot; ni mogoče znova zagnati.</translation>
+    </message>
+</context>
+<context>
+    <name>SpeedLimitEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>Ime:</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>Opombe:</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>Omogočeno</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>Prenos</translation>
+    </message>
+    <message>
+        <source>Upload</source>
+        <translation>Nalaganje</translation>
+    </message>
+    <message>
+        <source>Speed:</source>
+        <translation>Hitrost:</translation>
+    </message>
+    <message>
+        <source>Latency:</source>
+        <translation>Zakasnitev:</translation>
+    </message>
+    <message>
+        <source>Optional delay of the packets</source>
+        <translation>Neobvezna zakasnitev paketov</translation>
+    </message>
+    <message>
+        <source>Packet Loss:</source>
+        <translation>Izguba paketa:</translation>
+    </message>
+    <message>
+        <source>Optional share of the packets to drop (simulated)</source>
+        <translation>Neobvezen delež paketov za zavrženje (simulirano)</translation>
+    </message>
+    <message>
+        <source>Buffer Size:</source>
+        <translation>Velikost medpomnilnika:</translation>
+    </message>
+    <message>
+        <source>Size of the packets&apos; queue; the overflowing packets are dropped (0: unlimited)</source>
+        <translation>Velikost čakalne vrste paketov; preseženi paketi so zavrženi (0: neomejeno)</translation>
+    </message>
+    <message>
+        <source>The Speed Limit is active only in this Time Period.</source>
+        <translation>Omejitev hitrosti je aktivna samo v tem časovnem obdobju.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Vredu</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Prekliči</translation>
+    </message>
+    <message>
+        <source>Edit Speed Limit</source>
+        <translation>Uredi omejitev hitrosti</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Po meri</translation>
+    </message>
+</context>
+<context>
+    <name>SpeedLimitListModel</name>
+    <message>
+        <source>Buffer overflow: %1
+Packet loss: %2</source>
+        <translation>Prekoračitev medpomnilnika: %1
+Izguba paketov: %2</translation>
+    </message>
+    <message>
+        <source>Speed Limit</source>
+        <translation>Omejitev hitrosti</translation>
+    </message>
+    <message>
+        <source>Queue</source>
+        <translation>Čakalna vrsta</translation>
+    </message>
+    <message>
+        <source>Dropped</source>
+        <translation>Zavrženo</translation>
+    </message>
+    <message>
+        <source>Direction</source>
+        <translation>Smer</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>Spremeni čas</translation>
+    </message>
+</context>
+<context>
+    <name>SpeedLimitsController</name>
+    <message>
+        <source>Speed Limit Configuration Error</source>
+        <translation>Napaka nastavitev omejitve hitrosti</translation>
+    </message>
+    <message>
+        <source>Cannot edit Speed Limit</source>
+        <translation>Omejitve hitrosti ni mogoče urejati</translation>
+    </message>
+    <message>
+        <source>Cannot delete Speed Limit</source>
+        <translation>Omejitve hitrosti ni mogoče izbrisati</translation>
+    </message>
+    <message>
+        <source>Cannot update Speed Limit&apos;s name</source>
+        <translation>Imena omejitve hitrosti ni mogoče posodobiti</translation>
+    </message>
+</context>
+<context>
+    <name>SpeedLimitsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Uredi</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Dodaj</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Odstrani</translation>
+    </message>
+    <message>
+        <source>Speed Limits</source>
+        <translation>Omejitve hitrosti</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected speed limit?</source>
+        <translation>Ali ste prepričani, da želite odstraniti izbrano omejitev hitrosti?</translation>
+    </message>
+</context>
+<context>
+    <name>StatisticsButton</name>
+    <message>
+        <source>Statistics</source>
+        <translation>Statistika</translation>
+    </message>
+</context>
+<context>
+    <name>StatisticsPage</name>
+    <message>
+        <source>Collect Traffic Statistics</source>
+        <translation>Zberi statistiko prometa</translation>
+    </message>
+    <message>
+        <source>Collect Traffic, when Filter Disabled</source>
+        <translation>Zberi promet, ko je filter onemogočen</translation>
+    </message>
+    <message>
+        <source>Keep counting the traffic while the filter is off</source>
+        <translation>Nadaljuj štetje prometa, ko je filter izklopljen</translation>
+    </message>
+    <message>
+        <source>Count the packets which other drivers send again through the firewall</source>
+        <translation>Štej pakete, ki jih drugi gonilniki znova pošljejo skozi požarni zid</translation>
+    </message>
+    <message>
+        <source>Month starts on:</source>
+        <translation>Mesec se začne na:</translation>
+    </message>
+    <message>
+        <source>Keep data for &apos;Hourly&apos;:</source>
+        <translation>Ohrani podatke za &apos;Urno&apos;:</translation>
+    </message>
+    <message>
+        <source> day(s)</source>
+        <translation> dni</translation>
+    </message>
+    <message>
+        <source>Keep data for &apos;Daily&apos;:</source>
+        <translation>Ohrani podatke za &apos;Dnevno&apos;:</translation>
+    </message>
+    <message>
+        <source>Keep data for &apos;Monthly&apos;:</source>
+        <translation>Ohrani podatke za &apos;Mesečno&apos;:</translation>
+    </message>
+    <message>
+        <source> month(s)</source>
+        <translation> mesecev</translation>
+    </message>
+    <message>
+        <source>Day&apos;s Quota:</source>
+        <translation>Dnevna kvota:</translation>
+    </message>
+    <message>
+        <source>Month&apos;s Quota:</source>
+        <translation>Mesečna kvota:</translation>
+    </message>
+    <message>
+        <source>Collect only the connections of alerted programs or marked by the Alert action</source>
+        <translation>Zbiraj samo povezave opozorjenih programov ali označenih z dejanjem Opozorilo</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Po meri</translation>
+    </message>
+    <message>
+        <source>Forever</source>
+        <translation>Za vedno</translation>
+    </message>
+    <message>
+        <source>3 months</source>
+        <translation>3 mesece</translation>
+    </message>
+    <message>
+        <source>6 months</source>
+        <translation>6 mesecev</translation>
+    </message>
+    <message>
+        <source>1 year</source>
+        <translation>1 leto</translation>
+    </message>
+    <message>
+        <source>3 years</source>
+        <translation>3 leta</translation>
+    </message>
+    <message>
+        <source>5 years</source>
+        <translation>5 let</translation>
+    </message>
+    <message>
+        <source>10 years</source>
+        <translation>10 let</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>Onemogočeno</translation>
+    </message>
+    <message>
+        <source>Traffic</source>
+        <translation>Promet</translation>
+    </message>
+    <message>
+        <source>Collect Traffic re-injected by other drivers</source>
+        <translation>Zberi promet, ki so ga ponovno vstavili drugi gonilniki</translation>
+    </message>
+    <message>
+        <source>The Traffic is collected only in this Time Period.</source>
+        <translation>Promet se zbira samo v tem časovnem obdobju.</translation>
+    </message>
+    <message>
+        <source>Collect allowed connections</source>
+        <translation>Zberi dovoljene povezave</translation>
+    </message>
+    <message>
+        <source>Collect blocked connections</source>
+        <translation>Zberi blokirane povezave</translation>
+    </message>
+    <message>
+        <source>Alerted only</source>
+        <translation>Samo opozorjeno</translation>
+    </message>
+    <message>
+        <source>Block Internet traffic when quota exceeds</source>
+        <translation>Onemogoči internetni promet, ko je kvota presežena</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>Povezave</translation>
+    </message>
+    <message>
+        <source>Keep count for connections:</source>
+        <translation>Štejte povezave:</translation>
+    </message>
+    <message>
+        <source>Clear connections on exit (reduce disk writes)</source>
+        <translation>Očistite povezave ob izhodu (zmanjšajte število zapisov na disk)</translation>
+    </message>
+</context>
+<context>
+    <name>TaskInfo</name>
+    <message>
+        <source>ZeroWall Update Checker</source>
+        <translation>Preverjevalnik posodobitev ZeroWalla</translation>
+    </message>
+    <message>
+        <source>Zones Downloader</source>
+        <translation>Prenašalnik področij</translation>
+    </message>
+    <message>
+        <source>Purge Obsolete Programs</source>
+        <translation>Očistite zastarele programe</translation>
+    </message>
+</context>
+<context>
+    <name>TaskListModel</name>
+    <message>
+        <source>Name</source>
+        <translation>Ime</translation>
+    </message>
+    <message>
+        <source>Last Run</source>
+        <translation>Zadnji zagon</translation>
+    </message>
+    <message>
+        <source>Last Success</source>
+        <translation>Zadnji uspeh</translation>
+    </message>
+    <message>
+        <source>Run On Startup</source>
+        <translation>Zaženi ob zagonu</translation>
+    </message>
+    <message>
+        <source>Interval, minutes</source>
+        <translation>Interval, minute</translation>
+    </message>
+    <message>
+        <source>Maximum retries count</source>
+        <translation>Največje število ponovnih poskusov</translation>
+    </message>
+</context>
+<context>
+    <name>TerminatingRuleSelector</name>
+    <message>
+        <source>Terminating Rule:</source>
+        <translation>Končno pravilo:</translation>
+    </message>
+    <message>
+        <source>Alert</source>
+        <translation>Opozorilo</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>Ime:</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>Opombe:</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>Omogočeno</translation>
+    </message>
+    <message>
+        <source>The disabled Time Period doesn&apos;t restrict its Groups and Speed Limits.</source>
+        <translation>Onemogočeno časovno obdobje ne omejuje svojih skupin in omejitev hitrosti.</translation>
+    </message>
+    <message>
+        <source>Intervals:</source>
+        <translation>Intervali:</translation>
+    </message>
+    <message>
+        <source>The Time Period is active in ANY of its intervals.</source>
+        <translation>Časovno obdobje je aktivno v KATEREMKOLI od svojih intervalov.</translation>
+    </message>
+    <message>
+        <source>Add Interval</source>
+        <translation>Dodaj interval</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Vredu</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Prekliči</translation>
+    </message>
+    <message>
+        <source>Edit Time Period</source>
+        <translation>Uredi časovno obdobje</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodIntervalEdit</name>
+    <message>
+        <source>From</source>
+        <translation>Od</translation>
+    </message>
+    <message>
+        <source>To (the same time means the whole 24 hours)</source>
+        <translation>Do (isti čas pomeni celih 24 ur)</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Odstrani</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodListModel</name>
+    <message>
+        <source>Time Period</source>
+        <translation>Časovno obdobje</translation>
+    </message>
+    <message>
+        <source>Intervals</source>
+        <translation>Intervali</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>Spremeni čas</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodSelector</name>
+    <message>
+        <source>Time Period:</source>
+        <translation>Časovno obdobje:</translation>
+    </message>
+    <message>
+        <source>No Period</source>
+        <translation>Brez obdobja</translation>
+    </message>
+    <message>
+        <source>Time Periods</source>
+        <translation>Časovna obdobja</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodsController</name>
+    <message>
+        <source>Time Period Configuration Error</source>
+        <translation>Napaka nastavitev časovnega obdobja</translation>
+    </message>
+    <message>
+        <source>Cannot edit Time Period</source>
+        <translation>Časovnega obdobja ni mogoče urejati</translation>
+    </message>
+    <message>
+        <source>Cannot delete Time Period</source>
+        <translation>Časovnega obdobja ni mogoče izbrisati</translation>
+    </message>
+    <message>
+        <source>Cannot update Time Period&apos;s name</source>
+        <translation>Imena časovnega obdobja ni mogoče posodobiti</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Uredi</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Dodaj</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Odstrani</translation>
+    </message>
+    <message>
+        <source>Time Periods</source>
+        <translation>Časovna obdobja</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected time period?</source>
+        <translation>Ali ste prepričani, da želite odstraniti izbrano časovno obdobje?</translation>
+    </message>
+</context>
+<context>
+    <name>TrafListModel</name>
+    <message>
+        <source>Date</source>
+        <translation>Datum</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>Prenos</translation>
+    </message>
+    <message>
+        <source>Upload</source>
+        <translation>Nalaganje</translation>
+    </message>
+    <message>
+        <source>Sum</source>
+        <translation>Vsota</translation>
+    </message>
+</context>
+<context>
+    <name>TrafficWindow</name>
+    <message>
+        <source>Refresh</source>
+        <translation>Osveži</translation>
+    </message>
+    <message>
+        <source>Reset Total</source>
+        <translation>Ponastavi skupno</translation>
+    </message>
+    <message>
+        <source>Clear All</source>
+        <translation>Počisti vse</translation>
+    </message>
+    <message>
+        <source>Units:</source>
+        <translation>Enote:</translation>
+    </message>
+    <message>
+        <source>Adaptive</source>
+        <translation>Prilagodljivo</translation>
+    </message>
+    <message>
+        <source>Bytes</source>
+        <translation>Bajtov</translation>
+    </message>
+    <message>
+        <source>Hourly</source>
+        <translation>Urno</translation>
+    </message>
+    <message>
+        <source>Daily</source>
+        <translation>Dnevno</translation>
+    </message>
+    <message>
+        <source>Monthly</source>
+        <translation>Mesečno</translation>
+    </message>
+    <message>
+        <source>Total</source>
+        <translation>Skupno</translation>
+    </message>
+    <message>
+        <source>Are you sure to reset total statistics?</source>
+        <translation>Ali ste prepričani, da želite ponastaviti skupno statistiko?</translation>
+    </message>
+    <message>
+        <source>Are you sure to clear all statistics?</source>
+        <translation>Ali ste prepričani, da želite počistiti vso statistiko?</translation>
+    </message>
+    <message>
+        <source>Make Active When Window Opens</source>
+        <translation>Aktiviraj ob odprtju okna</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>Uredi</translation>
+    </message>
+    <message>
+        <source>Add Program</source>
+        <translation>Dodaj program</translation>
+    </message>
+    <message>
+        <source>Remove Program</source>
+        <translation>Odstrani program</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>Poišči</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Poišči</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove statistics for selected program?</source>
+        <translation>Ali ste prepričani, da želite odstraniti statistiko izbranega programa?</translation>
+    </message>
+    <message>
+        <source>Traffic</source>
+        <translation>Promet</translation>
+    </message>
+</context>
+<context>
+    <name>TranslationManager</name>
+    <message>
+        <source>System Language</source>
+        <translation>Sistemski jezik</translation>
+    </message>
+</context>
+<context>
+    <name>TrayIcon</name>
+    <message>
+        <source>Programs</source>
+        <translation>Programi</translation>
+    </message>
+    <message>
+        <source>Options</source>
+        <translation>Možnosti</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>Področja</translation>
+    </message>
+    <message>
+        <source>Speed Limits</source>
+        <translation>Omejitve hitrosti</translation>
+    </message>
+    <message>
+        <source>Time Periods</source>
+        <translation>Časovna obdobja</translation>
+    </message>
+    <message>
+        <source>Activity</source>
+        <translation>Dejavnost</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>Simulator filtra</translation>
+    </message>
+    <message>
+        <source>Traffic Graph</source>
+        <translation>Graf prometa</translation>
+    </message>
+    <message>
+        <source>Filter Enabled</source>
+        <translation>Filter je omogočen</translation>
+    </message>
+    <message>
+        <source>Group Modifier</source>
+        <translation>Spreminjevalec skupin</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Končaj</translation>
+    </message>
+    <message>
+        <source>Statistics</source>
+        <translation>Statistika</translation>
+    </message>
+    <message>
+        <source>Graphs</source>
+        <translation>Grafi</translation>
+    </message>
+    <message>
+        <source>New program(s) request network access</source>
+        <translation>Novi programi zahtevajo dostop do omrežja</translation>
+    </message>
+    <message>
+        <source>Are you sure to switch the &quot;%1&quot;?</source>
+        <translation>Ali ste prepričani, da želite preklopiti &quot;%1&quot;?</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>Način filtra</translation>
+    </message>
+    <message>
+        <source>Are you sure to select the &quot;%1&quot;?</source>
+        <translation>Ali ste prepričani, da želite izbrati &quot;%1&quot;?</translation>
+    </message>
+    <message>
+        <source>ZeroWall</source>
+        <translation>Moja trdnjava</translation>
+    </message>
+    <message>
+        <source>Rules</source>
+        <translation>Pravila</translation>
+    </message>
+    <message>
+        <source>Block Traffic</source>
+        <translation>Blokiraj promet</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>Skupine</translation>
+    </message>
+    <message>
+        <source>Services</source>
+        <translation>Storitve</translation>
+    </message>
+    <message>
+        <source>Snooze Alerts</source>
+        <translation>Dremež opozoril</translation>
+    </message>
+    <message>
+        <source>Rule Modifier</source>
+        <translation>Spreminjevalec pravil</translation>
+    </message>
+    <message>
+        <source>Traffic</source>
+        <translation>Promet</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>Povezave</translation>
+    </message>
+</context>
+<context>
+    <name>UpdatesWindow</name>
+    <message>
+        <source>New Version</source>
+        <translation>Nova različica</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>Prenesi</translation>
+    </message>
+    <message>
+        <source>Updates</source>
+        <translation>Posodobitve</translation>
+    </message>
+    <message>
+        <source>No Update</source>
+        <translation>Ni posodobitev</translation>
+    </message>
+    <message>
+        <source>Install</source>
+        <translation>Namesti</translation>
+    </message>
+    <message>
+        <source>Check for Updates</source>
+        <translation>Preveri obstoj posodobitev</translation>
+    </message>
+    <message>
+        <source>Current Version</source>
+        <translation>Trenutna različica</translation>
+    </message>
+</context>
+<context>
+    <name>UsagesModel</name>
+    <message>
+        <source>IP Addresses</source>
+        <translation>Naslovi IP</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>Programi</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>Skupine</translation>
+    </message>
+</context>
+<context>
+    <name>ValueRange</name>
+    <message>
+        <source>Error at line %1: %2 (%3)</source>
+        <translation>Napaka v vrstici %1: %2 (%3)</translation>
+    </message>
+</context>
+<context>
+    <name>WeekDaysSelector</name>
+    <message>
+        <source>All</source>
+        <translation>Vse</translation>
+    </message>
+    <message>
+        <source>Week Days</source>
+        <translation>Dnevi v tednu</translation>
+    </message>
+    <message>
+        <source>No Days</source>
+        <translation>Brez dni</translation>
+    </message>
+</context>
+<context>
+    <name>WindowManager</name>
+    <message>
+        <source>About</source>
+        <translation>O programu</translation>
+    </message>
+    <message>
+        <source>Restart Now?</source>
+        <translation>Želite zdaj znova zagnati?</translation>
+    </message>
+    <message>
+        <source>Restart Required</source>
+        <translation>Potreben je ponovni zagon</translation>
+    </message>
+</context>
+<context>
+    <name>WindowMenuButton</name>
+    <message>
+        <source>Window Menu</source>
+        <translation>Meni okna</translation>
+    </message>
+    <message>
+        <source>Undock from ZeroWall</source>
+        <translation>Odsidraj iz Moje trdnjave</translation>
+    </message>
+    <message>
+        <source>Dock to ZeroWall</source>
+        <translation>Zasidraj v Mojo trdnjavo</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Pomoč</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Zapri</translation>
+    </message>
+</context>
+<context>
+    <name>ZoneEditDialog</name>
+    <message>
+        <source>General</source>
+        <translation>Splošno</translation>
+    </message>
+    <message>
+        <source>Usages</source>
+        <translation>Uporabe</translation>
+    </message>
+    <message>
+        <source>Source:</source>
+        <translation>Vir:</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>Omogočeno</translation>
+    </message>
+    <message>
+        <source>Custom URL</source>
+        <translation>URL po meri</translation>
+    </message>
+    <message>
+        <source>Use own URL and Form Data instead of the Source&apos;s ones</source>
+        <translation>Uporabi lasten URL in podatke obrazca namesto tistih iz vira</translation>
+    </message>
+    <message>
+        <source>URL:</source>
+        <translation>URL naslov:</translation>
+    </message>
+    <message>
+        <source>Form Data:</source>
+        <translation>Oblika podatkov:</translation>
+    </message>
+    <message>
+        <source>The data sent with the download request</source>
+        <translation>Podatki, poslani z zahtevo za prenos</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Vredu</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Prekliči</translation>
+    </message>
+    <message>
+        <source>Edit Zone</source>
+        <translation>Uredi področje</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>Ime:</translation>
+    </message>
+</context>
+<context>
+    <name>ZoneListModel</name>
+    <message>
+        <source>Zone</source>
+        <translation>Področje</translation>
+    </message>
+    <message>
+        <source>Source</source>
+        <translation>Vir</translation>
+    </message>
+    <message>
+        <source>Last Success</source>
+        <translation>Zadnji uspeh</translation>
+    </message>
+    <message>
+        <source>Addresses</source>
+        <translation>Naslovi</translation>
+    </message>
+    <message>
+        <source>Last Download</source>
+        <translation>Zadnji prenos</translation>
+    </message>
+    <message>
+        <source>Addresses from Inline Text</source>
+        <translation>Naslovi iz besedila v vrstici</translation>
+    </message>
+    <message>
+        <source>Addresses from Local File</source>
+        <translation>Naslovi iz lokalne datoteke</translation>
+    </message>
+    <message>
+        <source>Hosts from Inline Text</source>
+        <translation>Gostitelji iz besedila v vrstici</translation>
+    </message>
+    <message>
+        <source>Hosts from Local File</source>
+        <translation>Gostitelji iz lokalne datoteke</translation>
+    </message>
+    <message>
+        <source>Hosts with Subdomains from Local File</source>
+        <translation>Gostitelji s poddomenami iz lokalne datoteke</translation>
+    </message>
+    <message>
+        <source>Hosts with Subdomains from Hosts File</source>
+        <translation>Gostitelji s poddomenami iz datoteke hosts</translation>
+    </message>
+    <message>
+        <source>WindowsSpyBlocker</source>
+        <translation>WindowsSpyBlocker</translation>
+    </message>
+    <message>
+        <source>FireHOL Level-1</source>
+        <translation>FireHOL Stopnja-1</translation>
+    </message>
+    <message>
+        <source>TAS-IX Addresses</source>
+        <translation>Naslovi TAS-IX</translation>
+    </message>
+    <message>
+        <source>NetAPI Honeypot Attackers</source>
+        <translation>Napadalci honeypotov NetAPI</translation>
+    </message>
+    <message>
+        <source>OISD Big</source>
+        <translation>OISD Big</translation>
+    </message>
+    <message>
+        <source>StevenBlack Hosts</source>
+        <translation>StevenBlack Hosts</translation>
+    </message>
+</context>
+<context>
+    <name>ZonesController</name>
+    <message>
+        <source>Cannot edit Zone</source>
+        <translation>Področja ni mogoče urejati</translation>
+    </message>
+    <message>
+        <source>Cannot delete Zone</source>
+        <translation>Področja ni mogoče izbrisati</translation>
+    </message>
+    <message>
+        <source>Cannot update Zone&apos;s name</source>
+        <translation>Imena področja ni mogoče posodobiti</translation>
+    </message>
+    <message>
+        <source>Zone Configuration Error</source>
+        <translation>Napaka nastavitev področja</translation>
+    </message>
+</context>
+<context>
+    <name>ZonesSelector</name>
+    <message>
+        <source>Select Zones</source>
+        <translation>Izberi področja</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>Področja</translation>
+    </message>
+</context>
+<context>
+    <name>ZonesWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Uredi</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Dodaj</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Odstrani</translation>
+    </message>
+    <message>
+        <source>Save As Text</source>
+        <translation>Shrani kot besedilo</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>Področja</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected zone?</source>
+        <translation>Ste prepričani, da želite odstraniti izbrana področja?</translation>
+    </message>
+    <message>
+        <source>Text files (*.txt);;All files (*.*)</source>
+        <translation>Besedilne datoteke (*.txt);;Vse datoteke (*.*)</translation>
+    </message>
+    <message>
+        <source>Cannot save Zone addresses as text file</source>
+        <translation>Naslovov področij ni mogoče shraniti kot besedilno datoteko</translation>
+    </message>
+    <message>
+        <source>Download the Zone?</source>
+        <translation>Ali želite prenesti Področje?</translation>
+    </message>
+    <message>
+        <source>Update Zones</source>
+        <translation>Posodobi področja</translation>
+    </message>
+</context>
+</TS>

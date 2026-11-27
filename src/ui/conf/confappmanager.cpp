@@ -1,0 +1,1016 @@
+#include "confappmanager.h"
+
+#include <QLoggingCategory>
+
+#include <sqlite/dbquery.h>
+#include <sqlite/dbvar.h>
+#include <sqlite/sqlitedb.h>
+#include <sqlite/sqlitestmt.h>
+
+#include <appinfo/appinfocache.h>
+#include <appinfo/appinfoutil.h>
+#include <conf/app.h>
+#include <driver/drivermanager.h>
+#include <fortglobal.h>
+#include <fortsettings.h>
+#include <log/logentryapp.h>
+#include <log/logmanager.h>
+#include <manager/envmanager.h>
+#include <util/conf/confbuffer.h>
+#include <util/conf/confutil.h>
+#include <util/dateutil.h>
+#include <util/fileutil.h>
+#include <util/variantutil.h>
+
+#include "confmanager.h"
+#include "firewallconf.h"
+
+using namespace Fort;
+
+namespace {
+
+const QLoggingCategory LC("confApp");
+
+inline constexpr int APP_END_TIMER_INTERVAL_MIN = 100;
+inline constexpr int APP_END_TIMER_INTERVAL_MAX = 24 * 60 * 60 * 1000; // 1 day
+
+inline constexpr const char *appBackupColumns[] = { "origin_path", "path", "name", "notes",
+    "is_wildcard", "apply_parent", "apply_child", "apply_spec_child", "kill_child", "block_inbound",
+    "block_outbound", "lan_only", "parked", "log_stat", "log_allowed_conn", "log_blocked_conn",
+    "blocked", "ask", "kill_process", "end_action", "end_time", "creat_time" };
+
+/* An older backup may have less columns */
+QString appBackupColumnNames(SqliteDb *sqliteDb, const QString &schemaName)
+{
+    const QStringList backupColumns = sqliteDb->columnNames("app", schemaName);
+
+    QStringList columns;
+    for (const char *name : appBackupColumns) {
+        const QLatin1String column(name);
+
+        if (backupColumns.contains(column)) {
+            columns.append(column);
+        }
+    }
+
+    return columns.join(", ");
+}
+
+#define SELECT_APP_FIELDS                                                                          \
+    "    t.app_id,"                                                                                \
+    "    t.origin_path,"                                                                           \
+    "    t.path,"                                                                                  \
+    "    t.icon_path,"                                                                             \
+    "    t.name,"                                                                                  \
+    "    t.notes,"                                                                                 \
+    "    t.is_wildcard,"                                                                           \
+    "    t.apply_parent,"                                                                          \
+    "    t.apply_child,"                                                                           \
+    "    t.apply_spec_child,"                                                                      \
+    "    t.kill_child,"                                                                            \
+    "    t.block_inbound,"                                                                         \
+    "    t.block_outbound,"                                                                        \
+    "    t.lan_only,"                                                                              \
+    "    t.parked,"                                                                                \
+    "    t.log_stat,"                                                                              \
+    "    t.log_allowed_conn,"                                                                      \
+    "    t.log_blocked_conn,"                                                                      \
+    "    t.blocked,"                                                                               \
+    "    t.ask,"                                                                                   \
+    "    t.kill_process,"                                                                          \
+    "    t.groups_mask,"                                                                           \
+    "    t.in_limit_enabled,"                                                                      \
+    "    t.out_limit_enabled,"                                                                     \
+    "    t.in_limit_id,"                                                                           \
+    "    t.out_limit_id,"                                                                          \
+    "    t.accept_zones,"                                                                          \
+    "    t.reject_zones,"                                                                          \
+    "    t.filters_text,"                                                                          \
+    "    (SELECT group_concat(r.rule_id ORDER BY r.order_index)"                                   \
+    "      FROM app_rule r WHERE r.app_id = t.app_id) AS rule_ids,"                                \
+    "    t.end_action,"                                                                            \
+    "    t.end_time,"                                                                              \
+    "    (alert.app_id IS NOT NULL) as alerted"
+
+const char *const sqlSelectAppById = "SELECT" SELECT_APP_FIELDS "  FROM app t"
+                                     "    LEFT JOIN app_alert alert ON alert.app_id = t.app_id"
+                                     "    WHERE t.app_id = ?1;";
+
+const char *const sqlSelectApps = "SELECT" SELECT_APP_FIELDS "  FROM app t"
+                                  "    LEFT JOIN app_alert alert ON alert.app_id = t.app_id"
+                                  "  ORDER BY t.is_wildcard, t.path;";
+
+const char *const sqlSelectAppsToPurge = "SELECT app_id, path FROM app"
+                                         "  WHERE is_wildcard = 0 AND parked = 0;";
+
+const char *const sqlSelectAppsWithParked = "SELECT app_id, path FROM app"
+                                            "  WHERE is_wildcard = 0;";
+
+const char *const sqlSelectMinEndApp = "SELECT MIN(end_time) FROM app"
+                                       "  WHERE end_time != 0;";
+
+const char *const sqlSelectMaxAlertAppId = "SELECT MAX(app_id) FROM app_alert;";
+
+const char *const sqlSelectEndedApps = "SELECT" SELECT_APP_FIELDS "  FROM app t"
+                                       "    LEFT JOIN app_alert alert ON alert.app_id = t.app_id"
+                                       "  WHERE end_time <= ?1;";
+
+const char *const sqlSelectAppIdByPath = "SELECT app_id FROM app WHERE path = ?1;";
+
+const char *const sqlUpsertApp = "INSERT INTO app(origin_path, path,"
+                                 "    icon_path, name, notes, is_wildcard,"
+                                 "    apply_parent, apply_child, apply_spec_child, kill_child,"
+                                 "    block_inbound, block_outbound, lan_only, parked, log_stat,"
+                                 "    log_allowed_conn, log_blocked_conn, blocked, ask,"
+                                 "    kill_process, groups_mask, in_limit_enabled,"
+                                 "    out_limit_enabled, in_limit_id, out_limit_id,"
+                                 "    accept_zones, reject_zones, filters_text,"
+                                 "    end_action, end_time, creat_time)"
+                                 "  VALUES(?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13,"
+                                 "    ?14, ?15, ?16, ?17, ?18, ?19, ?20, ?21, ?22, ?23, ?24, ?25,"
+                                 "    ?26, ?27, ?28, ?29, ?30, ?31, ?32)"
+                                 "  ON CONFLICT(path) DO UPDATE"
+                                 "  SET origin_path = ?2, icon_path = ?4,"
+                                 "    name = ?5, notes = ?6, is_wildcard = ?7,"
+                                 "    apply_parent = ?8, apply_child = ?9, apply_spec_child = ?10,"
+                                 "    kill_child = ?11, block_inbound = ?12, block_outbound = ?13,"
+                                 "    lan_only = ?14, parked = ?15,"
+                                 "    log_stat = ?16, log_allowed_conn = ?17,"
+                                 "    log_blocked_conn = ?18, blocked = ?19, ask = ?20,"
+                                 "    kill_process = ?21, groups_mask = ?22,"
+                                 "    in_limit_enabled = ?23, out_limit_enabled = ?24,"
+                                 "    in_limit_id = ?25, out_limit_id = ?26,"
+                                 "    accept_zones = ?27, reject_zones = ?28,"
+                                 "    filters_text = ?29,"
+                                 "    end_action = ?30, end_time = ?31"
+                                 "  RETURNING app_id;";
+
+const char *const sqlUpdateApp = "UPDATE app"
+                                 "  SET origin_path = ?2, path = ?3,"
+                                 "    icon_path = ?4, name = ?5, notes = ?6, is_wildcard = ?7,"
+                                 "    apply_parent = ?8, apply_child = ?9, apply_spec_child = ?10,"
+                                 "    kill_child = ?11, block_inbound = ?12, block_outbound = ?13,"
+                                 "    lan_only = ?14, parked = ?15,"
+                                 "    log_stat = ?16, log_allowed_conn = ?17,"
+                                 "    log_blocked_conn = ?18, blocked = ?19, ask = ?20,"
+                                 "    kill_process = ?21, groups_mask = ?22,"
+                                 "    in_limit_enabled = ?23, out_limit_enabled = ?24,"
+                                 "    in_limit_id = ?25, out_limit_id = ?26,"
+                                 "    accept_zones = ?27, reject_zones = ?28,"
+                                 "    filters_text = ?29,"
+                                 "    end_action = ?30, end_time = ?31"
+                                 "  WHERE app_id = ?1"
+                                 "  RETURNING app_id;";
+
+const char *const sqlUpdateAppName = "UPDATE app SET name = ?2 WHERE app_id = ?1;";
+
+const char *const sqlDeleteApp = "DELETE FROM app WHERE app_id = ?1 RETURNING is_wildcard, path;";
+
+const char *const sqlInsertAppRule = "INSERT INTO app_rule(app_id, rule_id, order_index)"
+                                     "  VALUES(?1, ?2, ?3);";
+
+const char *const sqlDeleteAppRules = "DELETE FROM app_rule WHERE app_id = ?1;";
+
+const char *const sqlInsertAppAlert = "INSERT OR IGNORE INTO app_alert(app_id) VALUES(?1);";
+
+const char *const sqlDeleteAppAlert = "DELETE FROM app_alert WHERE app_id = ?1;";
+
+const char *const sqlSelectAppAlertIds = "SELECT app_id FROM app_alert"
+                                         "  ORDER BY app_id DESC;";
+
+const char *const sqlDeleteAppAlerts = "DELETE FROM app_alert;";
+
+const char *const sqlUpdateAppBlocked = "UPDATE app SET blocked = ?2, ask = ?3, kill_process = ?4"
+                                        "  WHERE app_id = ?1;";
+
+const char *const sqlUpdateAppTimer = "UPDATE app SET blocked = ?2, ask = ?3, kill_process = ?4,"
+                                      "    end_action = ?5, end_time = ?6"
+                                      "  WHERE app_id = ?1;";
+
+using AppsMap = QHash<qint64, QString>;
+using AppIdsArray = QVector<qint64>;
+
+quint32 obsoleteAppsDriveMask()
+{
+    if (!ini().progPurgeOnMounted())
+        return -1;
+
+    return FileUtil::mountedDriveMask(FileUtil::driveMask());
+}
+
+}
+
+ConfAppManager::ConfAppManager(QObject *parent) : ConfManagerBase(parent)
+{
+    connect(&m_appAlertedTimer, &QTimer::timeout, this, [&] { emit appAlerted(m_alerted); });
+    connect(&m_appsChangedTimer, &QTimer::timeout, this, &ConfAppManager::appsChanged);
+    connect(&m_appUpdatedTimer, &QTimer::timeout, this, &ConfAppManager::appUpdated);
+
+    m_appEndTimer.setSingleShot(true);
+    connect(&m_appEndTimer, &QTimer::timeout, this, &ConfAppManager::updateAppEndTimes);
+}
+
+void ConfAppManager::setUp()
+{
+    setupConfManager();
+    setupAppEndTimer();
+
+    checkAppAlerted();
+}
+
+void ConfAppManager::setupConfManager()
+{
+    auto confManager = Fort::dependency<ConfManager>();
+
+    connect(
+            confManager, &ConfManager::confChanged, this,
+            [&](bool /*onlyFlags*/, uint editedFlags) {
+                if ((editedFlags & FirewallConf::AutoLearnOff) != 0
+                        && ini().progRemoveLearntApps()) {
+                    deleteAlertedApps();
+                }
+            },
+            Qt::QueuedConnection);
+
+    connect(confManager, &ConfManager::imported, this, [&] {
+        updateAppEndTimer();
+
+        emitAppAlerted(getAlertAppId() != 0);
+    });
+}
+
+void ConfAppManager::setupAppEndTimer()
+{
+    connect(logManager(), &LogManager::systemTimeChanged, this, &ConfAppManager::updateAppEndTimer);
+
+    updateAppEndTimer();
+}
+
+void ConfAppManager::updateAppEndTimer()
+{
+    m_appEndTimer.stop();
+
+    const qint64 endTimeMsecs = DbQuery(sqliteDb()).sql(sqlSelectMinEndApp).execute().toLongLong();
+    if (endTimeMsecs == 0)
+        return;
+
+    const qint64 currentMsecs = QDateTime::currentMSecsSinceEpoch();
+    const qint64 deltaMsecs = endTimeMsecs - currentMsecs;
+    const int interval = qBound(
+            qint64(APP_END_TIMER_INTERVAL_MIN), deltaMsecs, qint64(APP_END_TIMER_INTERVAL_MAX));
+
+    m_appEndTimer.start(interval);
+}
+
+void ConfAppManager::checkAppAlerted()
+{
+    if (getAlertAppId() != 0) {
+        emitAppAlerted();
+    }
+}
+
+bool ConfAppManager::addApp(App &app)
+{
+    app.appId = appIdByPath(app.appOriginPath, app.appPath);
+
+    if (app.isValid())
+        return false; // already exists
+
+    app.appName = appInfoCache()->appName(app.appPath);
+
+    const bool ok = addOrUpdateApp(app);
+
+    if (ok && app.alerted) {
+        emitAppAlerted();
+    }
+
+    return ok;
+}
+
+void ConfAppManager::beginAddOrUpdateApp(App &app, bool onlyUpdate, bool &ok)
+{
+    const QVariantList vars = {
+        app.appId,
+        app.appOriginPath,
+        DbVar::nullable(app.appPath),
+        DbVar::nullable(app.iconPath),
+        app.appName,
+        app.notes,
+        app.isWildcard,
+        app.applyParent,
+        app.applyChild,
+        app.applySpecChild,
+        app.killChild,
+        app.blockInbound,
+        app.blockOutbound,
+        app.lanOnly,
+        app.parked,
+        app.logStat,
+        app.logAllowedConn,
+        app.logBlockedConn,
+        app.blocked,
+        app.ask,
+        app.killProcess,
+        app.groups,
+        app.inLimitEnabled,
+        app.outLimitEnabled,
+        DbVar::nullable(app.speedLimits.in_limit_id),
+        DbVar::nullable(app.speedLimits.out_limit_id),
+        app.zones.accept_mask,
+        app.zones.reject_mask,
+        DbVar::nullable(app.filtersText),
+        app.scheduleAction,
+        DbVar::nullable(app.scheduleTime),
+        DbVar::nullable(DateUtil::now(), onlyUpdate),
+    };
+
+    const char *sql = onlyUpdate ? sqlUpdateApp : sqlUpsertApp;
+    const auto appIdVar = DbQuery(sqliteDb(), &ok).sql(sql).vars(vars).execute();
+
+    if (!onlyUpdate) {
+        app.appId = appIdVar.toLongLong();
+    }
+}
+
+void ConfAppManager::endAddOrUpdateApp(const App &app, bool onlyUpdate)
+{
+    if (!app.scheduleTime.isNull()) {
+        updateAppEndTimer();
+    }
+
+    if (onlyUpdate) {
+        emitAppUpdated();
+    } else {
+        emitAppsChanged();
+    }
+
+    updateDriverUpdateAppConf(app);
+
+    emit appsDriverUpdated({ app.appId });
+}
+
+void ConfAppManager::emitAppAlerted(bool alerted)
+{
+    m_alerted = alerted;
+
+    m_appAlertedTimer.startTrigger();
+}
+
+void ConfAppManager::emitAppsChanged()
+{
+    m_appsChangedTimer.startTrigger();
+}
+
+void ConfAppManager::emitAppUpdated()
+{
+    m_appUpdatedTimer.startTrigger();
+}
+
+void ConfAppManager::logApp(const LogEntryApp &logEntry)
+{
+    App app;
+    app.blocked = logEntry.blocked();
+    app.alerted = logEntry.alerted();
+    app.appOriginPath = FileUtil::realPath(logEntry.path());
+    app.notes = logEntry.notes();
+    app.scheduleAction = App::ActionRemove; // default action for alert
+
+    addApp(app);
+}
+
+App ConfAppManager::appById(qint64 appId)
+{
+    App app;
+    loadAppById(app, appId);
+    return app;
+}
+
+App ConfAppManager::appByPath(const QString &appPath)
+{
+    QString normPath;
+    const qint64 appId = appIdByPath(appPath, normPath);
+
+    App app;
+    if (!loadAppById(app, appId)) {
+        app.appOriginPath = appPath;
+        app.appPath = normPath;
+
+        app.isWildcard = ConfUtil::hasWildcard(appPath);
+    }
+    return app;
+}
+
+qint64 ConfAppManager::appIdByPath(const QString &appOriginPath, QString &normPath)
+{
+    normPath = FileUtil::normalizePath(appOriginPath);
+
+    return DbQuery(sqliteDb()).sql(sqlSelectAppIdByPath).vars({ normPath }).execute().toLongLong();
+}
+
+bool ConfAppManager::addOrUpdateAppPath(const QString &appOriginPath, App::Action action)
+{
+    App app;
+    app.isWildcard = ConfUtil::hasWildcard(appOriginPath);
+    app.setAction(action);
+    app.appOriginPath = appOriginPath;
+
+    bool ok = addApp(app);
+
+    if (!ok && app.isValid()) {
+        ok = updateAppsBlocked({ app.appId }, action);
+    }
+
+    return ok;
+}
+
+bool ConfAppManager::addOrUpdateApp(App &app, bool onlyUpdate)
+{
+    bool ok = false;
+
+    beginWriteTransaction();
+
+    beginAddOrUpdateApp(app, onlyUpdate, ok);
+
+    if (ok) {
+        // Alert
+        const char *sql = (app.alerted && !onlyUpdate) ? sqlInsertAppAlert : sqlDeleteAppAlert;
+
+        DbQuery(sqliteDb()).sql(sql).vars({ app.appId }).executeOk();
+
+        // Rules
+        saveRuleSetIds(sqlDeleteAppRules, sqlInsertAppRule, app.appId, app.ruleSet);
+    }
+
+    endTransaction(ok);
+
+    if (ok) {
+        endAddOrUpdateApp(app, onlyUpdate);
+    }
+
+    return ok;
+}
+
+bool ConfAppManager::updateApp(App &app)
+{
+    return addOrUpdateApp(app, /*onlyUpdate=*/true);
+}
+
+bool ConfAppManager::updateAppName(qint64 appId, const QString &appName)
+{
+    if (!executeWrite(sqlUpdateAppName, { appId, appName }))
+        return false;
+
+    emitAppUpdated();
+
+    return true;
+}
+
+bool ConfAppManager::deleteApps(const QVector<qint64> &appIdList)
+{
+    bool ok = true;
+    bool isWildcard = false;
+
+    for (const qint64 appId : appIdList) {
+        if (!deleteApp(appId, isWildcard)) {
+            ok = false;
+            break;
+        }
+    }
+
+    if (isWildcard) {
+        updateDriverConf();
+    }
+
+    return ok;
+}
+
+bool ConfAppManager::addAlertedApp(qint64 appId)
+{
+    const bool ok = DbQuery(sqliteDb()).sql(sqlInsertAppAlert).vars({ appId }).executeOk();
+
+    // The already alerted app isn't alerted again
+    if (ok && sqliteDb()->changes() != 0) {
+        emitAppAlerted();
+    }
+
+    return ok;
+}
+
+bool ConfAppManager::deleteAlertedApps()
+{
+    const auto appIdList = alertedAppIds();
+    if (appIdList.isEmpty())
+        return true;
+
+    if (!deleteApps(appIdList))
+        return false;
+
+    emitAppAlerted(/*alerted=*/false);
+
+    return true;
+}
+
+bool ConfAppManager::clearAlerts()
+{
+    const auto appIdList = alertedAppIds();
+
+    const bool ok = DbQuery(sqliteDb()).sql(sqlDeleteAppAlerts).executeOk();
+
+    if (ok) {
+        // Reset the driver's alerted flags
+        updateDriverApps(appIdList);
+
+        emitAppUpdated();
+    }
+
+    return ok;
+}
+
+bool ConfAppManager::deleteApp(qint64 appId, bool &isWildcard)
+{
+    bool ok = false;
+
+    beginWriteTransaction();
+
+    const QVariantList vars = { appId };
+
+    const auto resList = DbQuery(sqliteDb(), &ok).sql(sqlDeleteApp).vars(vars).execute(2).toList();
+
+    if (ok) {
+        DbQuery(sqliteDb(), &ok).sql(sqlDeleteAppAlert).vars(vars).executeOk();
+    }
+
+    if (ok) {
+        DbQuery(sqliteDb(), &ok).sql(sqlDeleteAppRules).vars(vars).executeOk();
+    }
+
+    endTransaction(ok);
+
+    if (ok && !resList.isEmpty()) {
+        const bool appIsWildcard = resList.at(0).toBool();
+        const QString appPath = resList.at(1).toString();
+
+        // The driver keeps the path listed by a wildcard app: update the full config
+        if (appIsWildcard || !updateDriverDeleteApp(appPath)) {
+            isWildcard = true;
+        }
+
+        emitAppsChanged();
+
+        emit appDeleted(appId);
+    }
+
+    return ok;
+}
+
+bool ConfAppManager::purgeApps()
+{
+    const auto appIdList = collectObsoleteApps();
+    if (appIdList.isEmpty())
+        return true;
+
+    // Delete obsolete apps
+    return deleteApps(appIdList);
+}
+
+bool ConfAppManager::updateAppsBlocked(const QVector<qint64> &appIdList, App::Action action)
+{
+    bool ok = true;
+    bool isWildcard = (appIdList.size() > 7);
+
+    for (const qint64 appId : appIdList) {
+        if (!updateAppBlocked(appId, action, isWildcard)) {
+            ok = false;
+            break;
+        }
+    }
+
+    if (isWildcard) {
+        updateDriverConf();
+    }
+
+    emit appsDriverUpdated(appIdList);
+
+    return ok;
+}
+
+bool ConfAppManager::updateAppsTimer(const QVector<qint64> &appIdList, int minutes)
+{
+    bool ok = true;
+    bool isWildcard = false;
+
+    const auto scheduleTime = (minutes > 0) ? DateUtil::now().addSecs(minutes * 60) : QDateTime();
+
+    for (const qint64 appId : appIdList) {
+        if (!updateAppTimer(appId, scheduleTime, isWildcard)) {
+            ok = false;
+            break;
+        }
+    }
+
+    updateAppEndTimer();
+
+    if (isWildcard) {
+        updateDriverConf();
+    }
+
+    emit appsDriverUpdated(appIdList);
+
+    return ok;
+}
+
+bool ConfAppManager::updateAppBlocked(qint64 appId, App::Action action, bool &isWildcard)
+{
+    App app;
+    if (!loadAppById(app, appId))
+        return false;
+
+    if (!checkAppBlockedChanged(app, action))
+        return true;
+
+    if (!saveAppBlocked(app))
+        return false;
+
+    updateDriverUpdateAppOrConf(app, isWildcard);
+
+    return true;
+}
+
+bool ConfAppManager::checkAppBlockedChanged(App &app, App::Action action)
+{
+    const bool wasAlerted = app.alerted;
+    app.alerted = false;
+
+    if (!wasAlerted) {
+        if (app.action() == action)
+            return false;
+    }
+
+    app.setAction(action);
+
+    return true;
+}
+
+bool ConfAppManager::updateAppTimer(qint64 appId, QDateTime scheduleTime, bool &isWildcard)
+{
+    App app;
+    if (!loadAppById(app, appId))
+        return false;
+
+    const bool timerDisabled = scheduleTime.isNull();
+
+    app.alerted = false;
+    app.setAction(timerDisabled ? App::ActionBlock : App::ActionAllow);
+    app.scheduleAction = timerDisabled ? App::ActionAllow : App::ActionBlock;
+    app.scheduleTime = scheduleTime;
+
+    if (!saveAppTimer(app))
+        return false;
+
+    updateDriverUpdateAppOrConf(app, isWildcard);
+
+    return true;
+}
+
+QVector<qint64> ConfAppManager::alertedAppIds()
+{
+    QVector<qint64> appIdList;
+
+    SqliteStmt stmt;
+    if (!DbQuery(sqliteDb()).sql(sqlSelectAppAlertIds).prepare(stmt))
+        return appIdList;
+
+    while (stmt.step() == SqliteStmt::StepRow) {
+        const qint64 appId = stmt.columnInt64(0);
+        appIdList.append(appId);
+    }
+
+    return appIdList;
+}
+
+QVector<qint64> ConfAppManager::collectObsoleteApps(bool withParked)
+{
+    QVector<qint64> appIdList;
+
+    const char *sql = withParked ? sqlSelectAppsWithParked : sqlSelectAppsToPurge;
+
+    SqliteStmt stmt;
+    if (!DbQuery(sqliteDb()).sql(sql).prepare(stmt))
+        return {};
+
+    const quint32 driveMask = obsoleteAppsDriveMask();
+
+    while (stmt.step() == SqliteStmt::StepRow) {
+        const QString appPath = stmt.columnText(1);
+
+        const quint32 mask = FileUtil::driveMaskByPath(appPath);
+        if ((mask & driveMask) == 0)
+            continue; // skip non-path or not-mounted
+
+        if (!AppInfoUtil::fileExists(appPath)) {
+            const qint64 appId = stmt.columnInt64(0);
+            appIdList.append(appId);
+
+            qCInfo(LC) << "Obsolete app:" << appId << appPath;
+        }
+    }
+
+    return appIdList;
+}
+
+bool ConfAppManager::walkApps(const std::function<walkAppsCallback> &func) const
+{
+    SqliteStmt stmt;
+    if (!DbQuery(sqliteDb()).sql(sqlSelectApps).prepare(stmt))
+        return false;
+
+    while (stmt.step() == SqliteStmt::StepRow) {
+        App app;
+        fillApp(app, stmt);
+
+        if (!func(app))
+            return false;
+    }
+
+    return true;
+}
+
+bool ConfAppManager::saveAppBlocked(const App &app)
+{
+    bool ok = true;
+
+    beginWriteTransaction();
+
+    const QVariantList vars = { app.appId, app.blocked, app.ask, app.killProcess };
+
+    DbQuery(sqliteDb(), &ok).sql(sqlUpdateAppBlocked).vars(vars).executeOk();
+
+    if (ok) {
+        DbQuery(sqliteDb(), &ok).sql(sqlDeleteAppAlert).vars({ app.appId }).executeOk();
+    }
+
+    endTransaction(ok);
+
+    if (ok) {
+        emitAppUpdated();
+    }
+
+    return ok;
+}
+
+bool ConfAppManager::saveAppTimer(const App &app)
+{
+    bool ok = true;
+
+    const QVariantList vars = {
+        app.appId,
+        app.blocked,
+        app.ask,
+        app.killProcess,
+        app.scheduleAction,
+        DbVar::nullable(app.scheduleTime),
+    };
+
+    beginWriteTransaction();
+
+    DbQuery(sqliteDb(), &ok).sql(sqlUpdateAppTimer).vars(vars).executeOk();
+
+    if (ok) {
+        DbQuery(sqliteDb(), &ok).sql(sqlDeleteAppAlert).vars({ app.appId }).executeOk();
+    }
+
+    endTransaction(ok);
+
+    if (ok) {
+        emitAppUpdated();
+    }
+
+    return ok;
+}
+
+void ConfAppManager::updateAppEndTimes()
+{
+    QVector<qint64> appIdListToRemove;
+
+    SqliteStmt stmt;
+    if (!stmt.prepare(sqliteDb(), sqlSelectEndedApps))
+        return;
+
+    stmt.bindDateTime(1, DateUtil::now());
+
+    while (stmt.step() == SqliteStmt::StepRow) {
+        App app;
+        fillApp(app, stmt);
+
+        if (app.scheduleAction == App::ActionRemove) {
+            appIdListToRemove.append(app.appId);
+        } else {
+            app.setAction(App::Action(app.scheduleAction));
+            app.scheduleTime = {};
+
+            updateApp(app);
+        }
+    }
+
+    if (!appIdListToRemove.isEmpty()) {
+        deleteApps(appIdListToRemove);
+    }
+
+    updateAppEndTimer();
+}
+
+qint64 ConfAppManager::getAlertAppId()
+{
+    return DbQuery(sqliteDb()).sql(sqlSelectMaxAlertAppId).execute().toLongLong();
+}
+
+bool ConfAppManager::importAppsBackup(const QString &path)
+{
+    const auto backupFilePath =
+            FileUtil::pathSlash(path) + FileUtil::fileName(sqliteDb()->filePath());
+
+    const QLatin1String schemaName("backup");
+
+    if (!sqliteDb()->attach(schemaName, backupFilePath)) {
+        qCWarning(LC) << "Open backup error:" << sqliteDb()->errorMessage() << backupFilePath;
+        return false;
+    }
+
+    const QString schemaApp = SqliteDb::entityName(schemaName, "app");
+
+    const QString columnNames = appBackupColumnNames(sqliteDb(), schemaName);
+
+    const QString sql = "INSERT INTO app(" + columnNames + ") SELECT " + columnNames + " FROM "
+            + schemaApp + " ba WHERE NOT EXISTS (SELECT 1 FROM app WHERE path = ba.path);";
+
+    beginWriteTransaction();
+
+    const qint64 oldMaxAppId =
+            DbQuery(sqliteDb()).sql("SELECT MAX(app_id) FROM app;").execute().toLongLong();
+
+    // Import apps
+    bool ok = DbQuery(sqliteDb()).sql(sql).executeOk();
+
+    // Add alerts
+    if (ok) {
+        DbQuery(sqliteDb(), &ok)
+                .sql("INSERT INTO app_alert(app_id) SELECT app_id FROM app WHERE app_id > ?1;")
+                .vars({ oldMaxAppId })
+                .executeOk();
+    }
+
+    endTransaction(ok);
+
+    if (!ok) {
+        qCWarning(LC) << "Import apps backup error:" << sqliteDb()->errorMessage();
+    }
+
+    sqliteDb()->detach(schemaName);
+
+    if (ok) {
+        emitAppsChanged();
+    }
+
+    return ok;
+}
+
+bool ConfAppManager::updateDriverConf(bool onlyFlags)
+{
+    ConfBuffer confBuf;
+
+    const auto &conf = Fort::conf();
+    const ConfDriverState state = Fort::confManager()->driverConfState();
+
+    const bool ok = onlyFlags ? (confBuf.writeFlags(conf, state), true)
+                              : Fort::confManager()->writeConfBuffer(confBuf, [&] {
+                                    return confBuf.writeConf(conf, this, envManager(), state);
+                                });
+
+    if (!ok) {
+        qCWarning(LC) << "Driver config error:" << confBuf.errorMessage();
+        return false;
+    }
+
+    auto driverManager = Fort::driverManager();
+
+    if (!driverManager->writeConf(confBuf.buffer(), onlyFlags)) {
+        qCWarning(LC) << "Update driver error:" << driverManager->errorMessage();
+        return false;
+    }
+
+    return true;
+}
+
+bool ConfAppManager::loadAppById(App &app, qint64 appId)
+{
+    SqliteStmt stmt;
+    if (!DbQuery(sqliteDb()).sql(sqlSelectAppById).vars({ appId }).prepareRow(stmt))
+        return false;
+
+    fillApp(app, stmt);
+
+    return true;
+}
+
+void ConfAppManager::fillApp(App &app, const SqliteStmt &stmt)
+{
+    app.appId = stmt.columnInt64(0);
+    app.appOriginPath = stmt.columnText(1);
+    app.appPath = stmt.columnText(2);
+    app.iconPath = stmt.columnText(3);
+    app.appName = stmt.columnText(4);
+    app.notes = stmt.columnText(5);
+    app.isWildcard = stmt.columnBool(6);
+    app.applyParent = stmt.columnBool(7);
+    app.applyChild = stmt.columnBool(8);
+    app.applySpecChild = stmt.columnBool(9);
+    app.killChild = stmt.columnBool(10);
+    app.blockInbound = stmt.columnBool(11);
+    app.blockOutbound = stmt.columnBool(12);
+    app.lanOnly = stmt.columnBool(13);
+    app.parked = stmt.columnBool(14);
+    app.logStat = stmt.columnBool(15);
+    app.logAllowedConn = stmt.columnBool(16);
+    app.logBlockedConn = stmt.columnBool(17);
+    app.blocked = stmt.columnBool(18);
+    app.ask = stmt.columnBool(19);
+    app.killProcess = stmt.columnBool(20);
+    app.groups = stmt.columnUInt(21);
+    app.inLimitEnabled = stmt.columnBool(22);
+    app.outLimitEnabled = stmt.columnBool(23);
+    app.speedLimits.in_limit_id = stmt.columnUInt(24);
+    app.speedLimits.out_limit_id = stmt.columnUInt(25);
+    app.zones.accept_mask = stmt.columnUInt(26);
+    app.zones.reject_mask = stmt.columnUInt(27);
+    app.filtersText = stmt.columnText(28);
+    app.ruleSet = ConfUtil::parseRuleSetIds(stmt.columnText(29));
+    app.scheduleAction = stmt.columnInt(30);
+    app.scheduleTime = stmt.columnDateTime(31);
+    app.alerted = stmt.columnBool(32);
+}
+
+bool ConfAppManager::updateDriverDeleteApp(const QString &appPath)
+{
+    App app;
+    app.appPath = appPath;
+
+    return updateDriverUpdateApp(app, /*remove=*/true);
+}
+
+bool ConfAppManager::updateDriverUpdateApp(const App &app, bool remove)
+{
+    ConfBuffer confBuf;
+
+    const bool ok = Fort::confManager()->writeConfBuffer(
+            confBuf, [&] { return confBuf.writeAppEntry(app); });
+
+    if (!ok) {
+        qCWarning(LC) << "Driver config error:" << confBuf.errorMessage();
+        return false;
+    }
+
+    auto driverManager = Fort::driverManager();
+
+    if (!driverManager->writeApp(confBuf.buffer(), remove)) {
+        if (driverManager->isDeviceError()) {
+            qCWarning(LC) << "Update driver error:" << driverManager->errorMessage();
+        }
+        return false;
+    }
+
+    return true;
+}
+
+bool ConfAppManager::updateDriverUpdateAppConf(const App &app)
+{
+    return app.isWildcard ? updateDriverConf() : updateDriverUpdateApp(app);
+}
+
+void ConfAppManager::updateDriverUpdateAppOrConf(const App &app, bool &isWildcard)
+{
+    // The wildcard app is updated by the full config later
+    if (isWildcard || app.isWildcard) {
+        isWildcard = true;
+    } else {
+        updateDriverUpdateApp(app);
+    }
+}
+
+void ConfAppManager::updateDriverApps(const QVector<qint64> &appIdList)
+{
+    bool isWildcard = (appIdList.size() > 7);
+
+    for (const qint64 appId : appIdList) {
+        if (isWildcard)
+            break;
+
+        App app;
+        if (loadAppById(app, appId)) {
+            updateDriverUpdateAppOrConf(app, isWildcard);
+        }
+    }
+
+    if (isWildcard) {
+        updateDriverConf();
+    }
+}

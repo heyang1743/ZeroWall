@@ -1,0 +1,633 @@
+#include "filtersimwindow.h"
+
+#include <QCheckBox>
+#include <QComboBox>
+#include <QFormLayout>
+#include <QGroupBox>
+#include <QLabel>
+#include <QPushButton>
+#include <QSpinBox>
+#include <QTimer>
+#include <QToolButton>
+#include <QVBoxLayout>
+
+#include <conf/app.h>
+#include <conf/confappmanager.h>
+#include <conf/confmanager.h>
+#include <conf/confrulemanager.h>
+#include <conf/confzonemanager.h>
+#include <form/controls/controlutil.h>
+#include <form/controls/lineedit.h>
+#include <form/controls/selector/protocolselector.h>
+#include <form/dialog/dialogutil.h>
+#include <fortglobal.h>
+#include <manager/windowmanager.h>
+#include <model/connlistmodel.h>
+#include <user/iniuser.h>
+#include <util/fileutil.h>
+#include <util/guiutil.h>
+#include <util/iconcache.h>
+#include <util/net/actionrange.h>
+#include <util/net/netformatutil.h>
+#include <util/net/profilerange.h>
+#include <util/stringutil.h>
+#include <util/window/widgetwindowstatewatcher.h>
+
+#include "filtersimcontroller.h"
+
+using namespace Fort;
+
+namespace {
+
+inline constexpr int PORT_MAX = 65535;
+
+inline constexpr int SIMULATE_DELAY_MSEC = 150;
+
+const QSize resultIconSize(16, 16);
+
+QComboBox *createFixedComboBox()
+{
+    auto c = ControlUtil::createComboBox();
+    c->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
+    return c;
+}
+
+QSpinBox *createPortSpinBox()
+{
+    auto c = ControlUtil::createSpinBox();
+    c->setRange(0, PORT_MAX);
+    return c;
+}
+
+QLayout *createIpPortLayout(QWidget *editIp, QWidget *labelPort, QWidget *spinPort)
+{
+    editIp->setMaximumWidth(200);
+
+    auto layout = new QHBoxLayout();
+    layout->addWidget(editIp, 1);
+    layout->addSpacing(10);
+    layout->addWidget(labelPort);
+    layout->addSpacing(10);
+    layout->addWidget(spinPort);
+    layout->addStretch();
+
+    return layout;
+}
+
+QLabel *createResultLabel()
+{
+    auto c = ControlUtil::createLabel();
+    c->setTextInteractionFlags(Qt::TextSelectableByMouse);
+    return c;
+}
+
+QString resultIconPath(DriverCommon::ConnFilterResult result)
+{
+    // Sync with enum DriverCommon::ConnFilterResult
+    const QStringList iconPaths = {
+        ActionRange::actionTypeIconPath(FORT_RULE_FILTER_ACTION_ALLOW),
+        ActionRange::actionTypeIconPath(FORT_RULE_FILTER_ACTION_BLOCK),
+        ActionRange::actionTypeIconPath(FORT_RULE_FILTER_ACTION_ASK),
+        ":/icons/road_sign.png",
+    };
+
+    return iconPaths.value(result);
+}
+
+QString resultText(DriverCommon::ConnFilterResult result)
+{
+    // Sync with enum DriverCommon::ConnFilterResult
+    const QStringList texts = {
+        ConnListModel::actionText(/*blocked=*/false),
+        ConnListModel::actionText(/*blocked=*/true),
+        FilterSimWindow::tr("Ask to Connect"),
+        FilterSimWindow::tr("Ignored: other firewalls decide"),
+    };
+
+    return texts.value(result);
+}
+
+// E.g. "Rule (Terminating Rule)"
+QString reasonText(const FilterSimConn &simConn)
+{
+    if (simConn.hostNameResult == FilterSimConn::HostNameBlocked) {
+        return FilterSimWindow::tr("Block Zone of the DNS Forwarder");
+    }
+
+    const FORT_CONF_META_CONN &conn = simConn.conn;
+
+    const QString reason = ConnListModel::reasonText(FortConnReason(conn.reason));
+
+    return StringUtil::textWithDetails(
+            reason, conn.act.terminated ? ConnListModel::terminatedText() : QString());
+}
+
+QString ruleText(quint16 ruleId)
+{
+    return (ruleId != 0) ? confRuleManager()->ruleNameById(ruleId) : QString();
+}
+
+QString zoneText(quint8 zoneId)
+{
+    return (zoneId != 0) ? confZoneManager()->zoneNameById(zoneId) : QString();
+}
+
+QString hostNameNoteText(FilterSimConn::HostNameResult hostNameResult)
+{
+    switch (hostNameResult) {
+    case FilterSimConn::HostNameMatched:
+        return FilterSimWindow::tr("The IP is of the names, which the DNS Forwarder matches the"
+                                   " host name by now. The canonical names and the HTTPS records'"
+                                   " targets of its answer aren't known here.");
+    case FilterSimConn::HostNameBlocked:
+        return FilterSimWindow::tr("The DNS Forwarder doesn't resolve the host name.");
+    case FilterSimConn::HostNameNoForwarder:
+        return FilterSimWindow::tr("The system's DNS queries aren't sent to the DNS Forwarder: the"
+                                   " driver doesn't get the names' addresses.");
+    default:
+        return {};
+    }
+}
+
+QString hostNoteText(const FilterSimConn &simConn)
+{
+    if (simConn.hostDependent) {
+        return FilterSimWindow::tr("The driver's result may differ: it depends on the host names of"
+                                   " the remote IP (the host() filters and the Hosts Zones). Enter"
+                                   " the Host Name to simulate them.");
+    }
+
+    return hostNameNoteText(simConn.hostNameResult);
+}
+
+QString appText(const FORT_APP_DATA &appData)
+{
+    if (!appData.flags.found)
+        return FilterSimWindow::tr("Not found");
+
+    const App app = confAppManager()->appById(appData.app_id);
+
+    // The name may be empty, e.g. till the App's info is looked up
+    return !app.appName.isEmpty() ? app.appName : StringUtil::firstLine(app.appOriginPath);
+}
+
+}
+
+FilterSimWindow::FilterSimWindow(QWidget *parent) :
+    FormWindow(parent), m_ctrl(new FilterSimController(this))
+{
+    setupUi();
+    setupController();
+
+    setupFormWindow(iniUser());
+}
+
+QString FilterSimWindow::iniGroup() const
+{
+    return IniUser::filterSimWindowGroup();
+}
+
+void FilterSimWindow::initialize(const FilterSimConn &simConn)
+{
+    const FORT_CONF_META_CONN &conn = simConn.conn;
+
+    m_editAppPath->setText(simConn.appPath);
+    m_comboDirection->setCurrentIndex(conn.inbound ? 0 : 1);
+    m_protocolSelector->setProtocol(conn.ip_proto);
+    m_editRemoteIp->setText(NetFormatUtil::ipToText(conn.remote_ip, conn.isIPv6));
+    m_spinRemotePort->setValue(conn.remote_port);
+    m_editHostName->setText(simConn.hostName);
+    m_editLocalIp->setText(NetFormatUtil::ipToText(conn.local_ip, conn.isIPv6));
+    m_spinLocalPort->setValue(conn.local_port);
+    m_cbLoopback->setChecked(conn.is_loopback);
+    m_cbDnsForwarder->setChecked(conn.is_fort_service);
+
+    simulateConn();
+}
+
+void FilterSimWindow::saveWindowState(bool /*wasVisible*/)
+{
+    saveIniWindowGeometry();
+
+    confManager()->saveIniUser();
+}
+
+void FilterSimWindow::restoreWindowState()
+{
+    restoreIniWindowGeometry(QSize(600, 500));
+}
+
+void FilterSimWindow::setupController()
+{
+    connect(ctrl(), &FilterSimController::retranslateUi, this, &FilterSimWindow::retranslateUi);
+
+    emit ctrl()->retranslateUi();
+}
+
+void FilterSimWindow::retranslateUi()
+{
+    this->unsetLocale();
+
+    m_gbConn->setTitle(tr("Connection"));
+    m_labelAppPath->setText(tr("Program Path:"));
+    m_btSelectFile->setToolTip(tr("Select File"));
+    m_labelDirection->setText(tr("Direction:"));
+    retranslateComboDirection();
+    m_labelProtocol->setText(tr("Protocol:"));
+    m_protocolSelector->retranslateUi();
+    m_labelRemoteIp->setText(tr("Remote IP:"));
+    m_labelRemotePort->setText(tr("Port:"));
+    m_labelHostName->setText(tr("Host Name:"));
+    m_editHostName->setPlaceholderText(tr("Unknown"));
+    m_editHostName->setToolTip(tr("The name, which the program resolved to the remote IP: the IP is"
+                                  " of the host() filters' and the Hosts Zones' names, which the"
+                                  " DNS Forwarder matches the name by."));
+    m_labelLocalIp->setText(tr("Local IP:"));
+    m_editLocalIp->setPlaceholderText(tr("Any"));
+    m_labelLocalPort->setText(tr("Port:"));
+    m_cbLoopback->setText(tr("Loopback"));
+    m_cbLoopback->setToolTip(tr("The connection to an address of this computer."
+                                " The addresses 127.0.0.0/8 and ::1 are always loopback."));
+    m_cbDnsForwarder->setText(tr("DNS Forwarder"));
+    m_cbDnsForwarder->setToolTip(tr("The connection of ZeroWall's Service, allowed while DNS"
+                                    " is filtered. Without the Service it's filtered as the other"
+                                    " programs' ones."));
+    m_labelProfile->setText(tr("Network Profile:"));
+    retranslateComboProfile();
+    m_btSimulate->setText(tr("Simulate"));
+    m_gbResult->setTitle(tr("Result"));
+    m_labelAction->setText(tr("Action:"));
+    m_labelReason->setText(tr("Reason:"));
+    m_labelRule->setText(tr("Rule:"));
+    m_labelZone->setText(tr("Zone:"));
+    m_labelProgram->setText(tr("Program:"));
+    m_labelNote->setText(tr("The program is checked by its path: the settings propagated from"
+                            " a parent process aren't taken into account."));
+
+    updateResult();
+
+    this->setWindowTitle(tr("Filter Simulator"));
+}
+
+void FilterSimWindow::retranslateComboDirection()
+{
+    const QStringList list = { tr("Inbound"), tr("Outbound") };
+
+    // Outbound by default
+    const int index = m_comboDirection->currentIndex();
+    const int currentIndex = (index < 0) ? 1 : index;
+
+    ControlUtil::setComboBoxTexts(m_comboDirection, list, currentIndex);
+
+    ControlUtil::setComboBoxIcons(m_comboDirection,
+            { ConnListModel::directionIconPath(/*inbound=*/true),
+                    ConnListModel::directionIconPath(/*inbound=*/false) });
+}
+
+void FilterSimWindow::retranslateComboProfile()
+{
+    const int currentIndex = qMax(m_comboProfile->currentIndex(), 0);
+
+    ControlUtil::setComboBoxTexts(m_comboProfile, ProfileRange::profileTexts(), currentIndex);
+}
+
+void FilterSimWindow::setupUi()
+{
+    // Connection
+    m_gbConn = new QGroupBox();
+    m_gbConn->setLayout(setupConnLayout());
+
+    // Simulate
+    m_btSimulate = ControlUtil::createButton(":/icons/play.png", [&] { simulateConn(); });
+    m_btSimulate->setObjectName("btSimulate");
+
+    // Result
+    m_gbResult = new QGroupBox();
+    m_gbResult->setLayout(setupResultLayout());
+
+    // Note
+    m_labelNote = ControlUtil::createLabel();
+    m_labelNote->setWordWrap(true);
+    m_labelNote->setForegroundRole(QPalette::PlaceholderText);
+
+    auto layout = ControlUtil::createVLayout(/*margin=*/6);
+    layout->addWidget(m_gbConn);
+    layout->addWidget(m_btSimulate, 0, Qt::AlignCenter);
+    layout->addWidget(m_gbResult);
+    layout->addStretch();
+    layout->addWidget(m_labelNote);
+
+    this->setLayout(layout);
+
+    // Font
+    this->setFont(WindowManager::defaultFont());
+
+    // Size
+    this->setMinimumSize(500, 400);
+}
+
+QLayout *FilterSimWindow::setupConnLayout()
+{
+    auto layout = new QFormLayout();
+    layout->setHorizontalSpacing(10);
+
+    // Program Path
+    auto appPathLayout = setupAppPathLayout();
+
+    layout->addRow("Program Path:", appPathLayout);
+    m_labelAppPath = ControlUtil::formRowLabel(layout, appPathLayout);
+
+    // Direction
+    m_comboDirection = createFixedComboBox();
+    m_comboDirection->setObjectName("comboDirection");
+    m_comboDirection->setFixedWidth(110); // as the Protocol's combo
+
+    layout->addRow("Direction:", m_comboDirection);
+    m_labelDirection = ControlUtil::formRowLabel(layout, m_comboDirection);
+
+    // Protocol
+    m_protocolSelector = new ProtocolSelector();
+    m_protocolSelector->setObjectName("protocolSelector");
+    m_protocolSelector->setProtocol(6); // TCP
+
+    layout->addRow("Protocol:", m_protocolSelector);
+    m_labelProtocol = ControlUtil::formRowLabel(layout, m_protocolSelector);
+
+    // Remote IP & Port
+    auto remoteLayout = setupRemoteLayout();
+
+    layout->addRow("Remote IP:", remoteLayout);
+    m_labelRemoteIp = ControlUtil::formRowLabel(layout, remoteLayout);
+
+    // Host Name
+    setupHostName();
+
+    layout->addRow("Host Name:", m_editHostName);
+    m_labelHostName = ControlUtil::formRowLabel(layout, m_editHostName);
+
+    // Local IP & Port
+    auto localLayout = setupLocalLayout();
+
+    layout->addRow("Local IP:", localLayout);
+    m_labelLocalIp = ControlUtil::formRowLabel(layout, localLayout);
+
+    // Loopback
+    m_cbLoopback = new QCheckBox();
+    m_cbLoopback->setObjectName("cbLoopback");
+
+    layout->addRow(QString(), m_cbLoopback);
+
+    // DNS Forwarder
+    m_cbDnsForwarder = new QCheckBox();
+    m_cbDnsForwarder->setObjectName("cbDnsForwarder");
+
+    layout->addRow(QString(), m_cbDnsForwarder);
+
+    // Network Profile
+    m_comboProfile = createFixedComboBox();
+    m_comboProfile->setObjectName("comboProfile");
+    m_comboProfile->setMinimumWidth(110);
+
+    layout->addRow("Network Profile:", m_comboProfile);
+    m_labelProfile = ControlUtil::formRowLabel(layout, m_comboProfile);
+
+    return layout;
+}
+
+QLayout *FilterSimWindow::setupAppPathLayout()
+{
+    // Path
+    m_editAppPath = new LineEdit();
+    m_editAppPath->setObjectName("editAppPath");
+    m_editAppPath->setMaxLength(1024);
+
+    connect(m_editAppPath, &QLineEdit::returnPressed, this, &FilterSimWindow::simulateConn);
+
+    // Select File
+    m_btSelectFile = ControlUtil::createIconToolButton(":/icons/folder.png", [&] {
+        const auto filePath = DialogUtil::getOpenFileName(m_labelAppPath->text(),
+                m_editAppPath->text(), tr("Programs (*.exe);;All files (*.*)"));
+
+        if (!filePath.isEmpty()) {
+            m_editAppPath->setText(FileUtil::toNativeSeparators(filePath));
+        }
+    });
+    m_btSelectFile->setObjectName("btSelectFile");
+
+    auto layout = new QHBoxLayout();
+    layout->addWidget(m_editAppPath);
+    layout->addWidget(m_btSelectFile);
+
+    return layout;
+}
+
+QLayout *FilterSimWindow::setupRemoteLayout()
+{
+    // IP
+    m_editRemoteIp = new LineEdit();
+    m_editRemoteIp->setObjectName("editRemoteIp");
+    m_editRemoteIp->setMaxLength(64);
+    m_editRemoteIp->setClearButtonEnabled(true);
+
+    connect(m_editRemoteIp, &QLineEdit::returnPressed, this, &FilterSimWindow::simulateConn);
+
+    // Port
+    m_labelRemotePort = ControlUtil::createLabel();
+
+    m_spinRemotePort = createPortSpinBox();
+    m_spinRemotePort->setObjectName("spinRemotePort");
+    m_spinRemotePort->setValue(443);
+
+    return createIpPortLayout(m_editRemoteIp, m_labelRemotePort, m_spinRemotePort);
+}
+
+void FilterSimWindow::setupHostName()
+{
+    m_editHostName = new LineEdit();
+    m_editHostName->setObjectName("editHostName");
+    m_editHostName->setMaxLength(253);
+    m_editHostName->setMaximumWidth(200); // as the IPs' fields
+    m_editHostName->setClearButtonEnabled(true);
+
+    connect(m_editHostName, &QLineEdit::returnPressed, this, &FilterSimWindow::simulateConn);
+}
+
+QLayout *FilterSimWindow::setupLocalLayout()
+{
+    // IP
+    m_editLocalIp = new LineEdit();
+    m_editLocalIp->setObjectName("editLocalIp");
+    m_editLocalIp->setMaxLength(64);
+    m_editLocalIp->setClearButtonEnabled(true);
+
+    connect(m_editLocalIp, &QLineEdit::returnPressed, this, &FilterSimWindow::simulateConn);
+
+    // Port
+    m_labelLocalPort = ControlUtil::createLabel();
+
+    m_spinLocalPort = createPortSpinBox();
+    m_spinLocalPort->setObjectName("spinLocalPort");
+
+    return createIpPortLayout(m_editLocalIp, m_labelLocalPort, m_spinLocalPort);
+}
+
+QLayout *FilterSimWindow::setupResultLayout()
+{
+    auto layout = new QFormLayout();
+    layout->setHorizontalSpacing(10);
+
+    // Action
+    auto actionLayout = setupResultActionLayout();
+
+    layout->addRow("Action:", actionLayout);
+    m_labelAction = ControlUtil::formRowLabel(layout, actionLayout);
+
+    // Reason
+    m_resultReason = createResultLabel();
+
+    layout->addRow("Reason:", m_resultReason);
+    m_labelReason = ControlUtil::formRowLabel(layout, m_resultReason);
+
+    // Rule
+    m_resultRule = createResultLabel();
+
+    layout->addRow("Rule:", m_resultRule);
+    m_labelRule = ControlUtil::formRowLabel(layout, m_resultRule);
+
+    // Zone
+    m_resultZone = createResultLabel();
+
+    layout->addRow("Zone:", m_resultZone);
+    m_labelZone = ControlUtil::formRowLabel(layout, m_resultZone);
+
+    // Program
+    m_resultProgram = createResultLabel();
+
+    layout->addRow("Program:", m_resultProgram);
+    m_labelProgram = ControlUtil::formRowLabel(layout, m_resultProgram);
+
+    // Host Note
+    m_resultHostNote = ControlUtil::createLabel();
+    m_resultHostNote->setWordWrap(true);
+    m_resultHostNote->setVisible(false);
+
+    layout->addRow(m_resultHostNote);
+
+    return layout;
+}
+
+QLayout *FilterSimWindow::setupResultActionLayout()
+{
+    m_iconAction = ControlUtil::createLabel();
+    m_iconAction->setFixedSize(resultIconSize);
+
+    m_resultAction = createResultLabel();
+    m_resultAction->setFont(GuiUtil::fontBold());
+
+    auto layout = new QHBoxLayout();
+    layout->addWidget(m_iconAction);
+    layout->addWidget(m_resultAction, 1);
+
+    return layout;
+}
+
+void FilterSimWindow::simulateConn()
+{
+    // Clear the result for a moment to show that the simulation is run again
+    m_simulated = false;
+    clearResult();
+
+    QTimer::singleShot(SIMULATE_DELAY_MSEC, this, &FilterSimWindow::simulateConnNow);
+}
+
+void FilterSimWindow::simulateConnNow()
+{
+    FilterSimConn simConn;
+
+    m_simulated = fillSimConn(simConn) && ctrl()->simulateConn(simConn);
+    m_simConn = simConn;
+
+    updateResult();
+}
+
+bool FilterSimWindow::fillSimConn(FilterSimConn &simConn) const
+{
+    FORT_CONF_META_CONN &conn = simConn.conn;
+
+    if (!fillConnAddresses(simConn))
+        return false;
+
+    conn.ip_proto = m_protocolSelector->protocol();
+    conn.inbound = (m_comboDirection->currentIndex() == 0);
+    conn.profile_id = m_comboProfile->currentIndex() + 1;
+    conn.is_fort_service = m_cbDnsForwarder->isChecked();
+    conn.local_port = m_spinLocalPort->value();
+    conn.remote_port = m_spinRemotePort->value();
+
+    simConn.appPath = m_editAppPath->text().trimmed();
+
+    return true;
+}
+
+bool FilterSimWindow::fillConnAddresses(FilterSimConn &simConn) const
+{
+    if (!simConn.setRemoteIp(m_editRemoteIp->text(), m_cbLoopback->isChecked())) {
+        showInputError(tr("Invalid remote IP address"));
+        return false;
+    }
+
+    if (!simConn.setHostName(m_editHostName->text())) {
+        showInputError(tr("Invalid host name"));
+        return false;
+    }
+
+    if (!simConn.setLocalIp(m_editLocalIp->text())) {
+        showInputError(tr("Invalid local IP address"));
+        return false;
+    }
+
+    return true;
+}
+
+void FilterSimWindow::updateResult()
+{
+    if (!m_simulated) {
+        clearResult();
+        return;
+    }
+
+    const FORT_CONF_META_CONN &conn = m_simConn.conn;
+
+    m_iconAction->setPixmap(IconCache::pixmap(resultIconPath(m_simConn.result), resultIconSize));
+    m_resultAction->setText(resultText(m_simConn.result));
+    m_resultReason->setText(reasonText(m_simConn));
+    m_resultRule->setText(ruleText(conn.rule_id));
+    m_resultZone->setText(zoneText(conn.act.zone_id));
+    m_resultProgram->setText(appText(conn.app.data));
+
+    updateResultHostNote();
+}
+
+void FilterSimWindow::updateResultHostNote()
+{
+    const QString text = hostNoteText(m_simConn);
+
+    m_resultHostNote->setText(text);
+    m_resultHostNote->setVisible(!text.isEmpty());
+}
+
+void FilterSimWindow::clearResult()
+{
+    m_iconAction->clear();
+    m_resultAction->clear();
+    m_resultReason->clear();
+    m_resultRule->clear();
+    m_resultZone->clear();
+    m_resultProgram->clear();
+    m_resultHostNote->setVisible(false);
+}
+
+void FilterSimWindow::showInputError(const QString &text) const
+{
+    windowManager()->showErrorBox(text, tr("Filter Simulator"));
+}

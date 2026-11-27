@@ -1,0 +1,4933 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="ar_SA" sourcelanguage="en_US">
+<context>
+    <name>ActionRange</name>
+    <message>
+        <source>Allow</source>
+        <translation>سماح</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>حظر</translation>
+    </message>
+    <message>
+        <source>Ask</source>
+        <translation>اسأل</translation>
+    </message>
+    <message>
+        <source>Drop</source>
+        <translation>إسقاط</translation>
+    </message>
+</context>
+<context>
+    <name>ActivityTreeModel</name>
+    <message>
+        <source>Process %1</source>
+        <translation>العملية %1</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>البرنامج</translation>
+    </message>
+    <message>
+        <source>PID</source>
+        <translation>PID</translation>
+    </message>
+    <message>
+        <source>Parent</source>
+        <translation>العملية الأم</translation>
+    </message>
+    <message>
+        <source>Protocol</source>
+        <translation>البروتوكول</translation>
+    </message>
+    <message>
+        <source>Local Address</source>
+        <translation>العنوان المحلي</translation>
+    </message>
+    <message>
+        <source>Local Port</source>
+        <translation>المنفذ المحلي</translation>
+    </message>
+    <message>
+        <source>Remote Address</source>
+        <translation>العنوان البعيد</translation>
+    </message>
+    <message>
+        <source>Remote Port</source>
+        <translation>المنفذ البعيد</translation>
+    </message>
+    <message>
+        <source>Host Name</source>
+        <translation>اسم المضيف</translation>
+    </message>
+    <message>
+        <source>Direction</source>
+        <translation>الاتجاه</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>السبب</translation>
+    </message>
+    <message>
+        <source>DL Speed</source>
+        <translation>سرعة التنزيل</translation>
+    </message>
+    <message>
+        <source>UL Speed</source>
+        <translation>سرعة الرفع</translation>
+    </message>
+    <message>
+        <source>DL Total</source>
+        <translation>إجمالي التنزيل</translation>
+    </message>
+    <message>
+        <source>UL Total</source>
+        <translation>إجمالي الرفع</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>الاتصالات</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>الوقت</translation>
+    </message>
+</context>
+<context>
+    <name>ActivityWindow</name>
+    <message>
+        <source>Search</source>
+        <translation>البحث</translation>
+    </message>
+    <message>
+        <source>Copy as Filter</source>
+        <translation>نسخ كمرشّح</translation>
+    </message>
+    <message>
+        <source>Lookup IP</source>
+        <translation>البحث عن عنوان IP</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>محاكي المرشّح</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>بحث</translation>
+    </message>
+    <message>
+        <source>Activity</source>
+        <translation>النشاط</translation>
+    </message>
+    <message>
+        <source>Stretch last column</source>
+        <translation>توسيع العمود الأخير</translation>
+    </message>
+</context>
+<context>
+    <name>AddressesPage</name>
+    <message>
+        <source>Add Local Networks</source>
+        <translation>إضافة شبكة محلية</translation>
+    </message>
+    <message>
+        <source># Examples:</source>
+        <translation># أمثلة:</translation>
+    </message>
+    <message>
+        <source>Local Area Network</source>
+        <translation>شبكة المنطقة المحلية</translation>
+    </message>
+    <message>
+        <source>Internet</source>
+        <translation>الإنترنت</translation>
+    </message>
+    <message>
+        <source>Filter Local Addresses</source>
+        <translation>تفعيل المرشّح للعناوين المحلية</translation>
+    </message>
+    <message>
+        <source>Filter Local Loopback (127.0.0.0/8) and Broadcast (255.255.255.255) Addresses</source>
+        <translation>ترشيح العنوان الداخلي (127.0.0.0/8) و عناوين البث (255.255.255.255)</translation>
+    </message>
+    <message>
+        <source>Filter Local Network</source>
+        <translation>تصفية الشبكة المحلية</translation>
+    </message>
+</context>
+<context>
+    <name>AppConnsWindow</name>
+    <message>
+        <source>Program Connections</source>
+        <translation>اتصالات البرنامج</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove all connections of the program?</source>
+        <translation>هل أنت متأكد من حذف جميع اتصالات البرنامج؟</translation>
+    </message>
+</context>
+<context>
+    <name>AppInfoRow</name>
+    <message>
+        <source>Copy Path</source>
+        <translation>نسخ المسار</translation>
+    </message>
+    <message>
+        <source>Open Folder</source>
+        <translation>فتح المجلد</translation>
+    </message>
+</context>
+<context>
+    <name>AppLinks</name>
+    <message>
+        <source>Profile</source>
+        <translation>ملفات التفضيلات</translation>
+    </message>
+    <message>
+        <source>Logs</source>
+        <translation>السجل</translation>
+    </message>
+    <message>
+        <source>Service Logs</source>
+        <translation>سجلات الخدمة</translation>
+    </message>
+    <message>
+        <source>Releases</source>
+        <translation>الإصدارات</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>مساعدة</translation>
+    </message>
+</context>
+<context>
+    <name>AppListModel</name>
+    <message>
+        <source>Creation Time</source>
+        <translation>وقت الإنشاء</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>الاسم</translation>
+    </message>
+    <message>
+        <source>Filters</source>
+        <translation>المرشحات</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>المجموعات</translation>
+    </message>
+    <message>
+        <source>Group</source>
+        <translation>مجموعة</translation>
+    </message>
+    <message>
+        <source>Speed Limits</source>
+        <translation>حدود السرعة</translation>
+    </message>
+    <message>
+        <source>File Path</source>
+        <translation>مسار الملف</translation>
+    </message>
+    <message>
+        <source>Kill Process</source>
+        <translation>إنهاء البرنامج</translation>
+    </message>
+    <message>
+        <source>Action</source>
+        <translation>إجراء</translation>
+    </message>
+    <message>
+        <source>Scheduled</source>
+        <translation>الجدولة</translation>
+    </message>
+    <message>
+        <source>Rule</source>
+        <translation>قاعدة</translation>
+    </message>
+    <message>
+        <source>Block Internet Traffic</source>
+        <translation>منع حركة المرور على الإنترنت</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>المناطق</translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation>ملاحظات</translation>
+    </message>
+    <message>
+        <source>Allowed Zones:</source>
+        <translation>المناطق المسموح بها:</translation>
+    </message>
+    <message>
+        <source>Blocked Zones:</source>
+        <translation>المناطق المحظورة:</translation>
+    </message>
+    <message>
+        <source>Time left: %1</source>
+        <translation>الوقت المتبقي: %1</translation>
+    </message>
+</context>
+<context>
+    <name>AppPendingConnSearchModel</name>
+    <message>
+        <source>No longer paused</source>
+        <translation>لم يعد متوقفًا مؤقتًا</translation>
+    </message>
+    <message>
+        <source>Blocked in %1 s</source>
+        <translation>سيُحظر خلال %1 ث</translation>
+    </message>
+</context>
+<context>
+    <name>AppPendingConnsWindow</name>
+    <message>
+        <source>Paused Connections</source>
+        <translation>الاتصالات المتوقفة مؤقتًا</translation>
+    </message>
+    <message>
+        <source>Allow the process till its exit or for the time by the menu</source>
+        <translation>السماح للعملية حتى خروجها أو للمدة المحددة من القائمة</translation>
+    </message>
+    <message>
+        <source>Continue by the current rules: the still paused ones are blocked</source>
+        <translation>المتابعة وفق القواعد الحالية: الاتصالات التي ما زالت متوقفة مؤقتًا تُحظر</translation>
+    </message>
+    <message>
+        <source>Allow once</source>
+        <translation>السماح مرة واحدة</translation>
+    </message>
+    <message>
+        <source>Allow Process</source>
+        <translation>السماح للعملية</translation>
+    </message>
+    <message>
+        <source>Block once</source>
+        <translation>الحظر مرة واحدة</translation>
+    </message>
+    <message>
+        <source>Continue</source>
+        <translation>متابعة</translation>
+    </message>
+    <message>
+        <source>10 seconds</source>
+        <translation>10 ثوانٍ</translation>
+    </message>
+    <message>
+        <source>30 seconds</source>
+        <translation>30 ثانية</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>دقيقة واحدة</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 دقائق</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 دقائق</translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation>30 دقيقة</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>ساعة واحدة</translation>
+    </message>
+    <message>
+        <source>3 hours</source>
+        <translation>3 ساعات</translation>
+    </message>
+    <message>
+        <source>6 hours</source>
+        <translation>6 ساعات</translation>
+    </message>
+</context>
+<context>
+    <name>AppStatModel</name>
+    <message>
+        <source>All</source>
+        <translation>الكل</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>البرنامج</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>تنزيل</translation>
+    </message>
+    <message>
+        <source>Upload</source>
+        <translation>الرفع</translation>
+    </message>
+</context>
+<context>
+    <name>BackupController</name>
+    <message>
+        <source>Export Backup</source>
+        <translation>تصدير النسخ الاحتياطية</translation>
+    </message>
+    <message>
+        <source>Backup Exported Successfully</source>
+        <translation>تم تصدير النسخ الاحتياطية بنجاح</translation>
+    </message>
+    <message>
+        <source>Cannot Export Backup</source>
+        <translation>لايكمن تصدير النسخ الاحتياطية</translation>
+    </message>
+    <message>
+        <source>Import Backup</source>
+        <translation>استيراد النسخ الاحتياطية</translation>
+    </message>
+    <message>
+        <source>Backup Imported Successfully</source>
+        <translation>تم استيراد النسخ الاحتياطية بنجاح</translation>
+    </message>
+    <message>
+        <source>Cannot Import Backup</source>
+        <translation>لايمكن استيراد النسخ الاحتياطية</translation>
+    </message>
+    <message>
+        <source>All Options and Programs will be replaced after successful import. Continue?
+
+Make sure that you have a fresh backup.</source>
+        <translation>جميع الخيارات والبرامج ستستبدل بعد الاستيراد الناجح. هل ترغب في المتابعة؟
+
+تأكد من أنك قد قمت بعمل نسخة احتياطية جديدة.</translation>
+    </message>
+    <message>
+        <source>Only new Programs will be added after successful import. Continue?</source>
+        <translation>سيتم إضافة برامج جديدة فقط بعد الاستيراد بنجاح. هل تريد المتابعة؟</translation>
+    </message>
+</context>
+<context>
+    <name>ConfBuffer</name>
+    <message>
+        <source>Too many application paths</source>
+        <translation>مسارات التطبيقات كثيرة جدًا</translation>
+    </message>
+    <message>
+        <source>Too many IP addresses</source>
+        <translation>عناوين الـ IP كثيرة جدًا</translation>
+    </message>
+    <message>
+        <source>Length of Application&apos;s Path must be &lt; %1</source>
+        <translation>طول مسار التطبيقات يجب أن يكون أقل من %1</translation>
+    </message>
+    <message>
+        <source>Too many values</source>
+        <translation>قيم كثيرة جداً</translation>
+    </message>
+</context>
+<context>
+    <name>ConfManager</name>
+    <message>
+        <source>Configuration Error</source>
+        <translation>خطأ في الإعدادات</translation>
+    </message>
+    <message>
+        <source>Please first install ZeroWall v%1 and save Options from it.</source>
+        <translation>يرجى تثبيت ZeroWall  v%1 وحفظ الإعدادات بواسطته أولًا.</translation>
+    </message>
+    <message>
+        <source>Cannot load Settings</source>
+        <translation>فشل قراءة الإعدادات :(</translation>
+    </message>
+</context>
+<context>
+    <name>ConnListModel</name>
+    <message>
+        <source>In</source>
+        <translation>استقبال</translation>
+    </message>
+    <message>
+        <source>Out</source>
+        <translation>إرسال</translation>
+    </message>
+    <message>
+        <source>Blocked</source>
+        <translation>محظور</translation>
+    </message>
+    <message>
+        <source>Allowed</source>
+        <translation>مسموح</translation>
+    </message>
+    <message>
+        <source>Blocked Internet address</source>
+        <translation>عنوان إنترنت محظور</translation>
+    </message>
+    <message>
+        <source>Paused by &quot;Ask to Connect&quot;</source>
+        <translation>متوقف مؤقتًا بواسطة &quot;نبهني عند محاولة الاتصال&quot;</translation>
+    </message>
+    <message>
+        <source>Allowed once by &quot;Ask to Connect&quot;</source>
+        <translation>مسموح مرة واحدة بواسطة &quot;نبهني عند محاولة الاتصال&quot;</translation>
+    </message>
+    <message>
+        <source>Blocked by &quot;Ask to Connect&quot;</source>
+        <translation>محظور بواسطة &quot;نبهني عند محاولة الاتصال&quot;</translation>
+    </message>
+    <message>
+        <source>Process allowed by &quot;Ask to Connect&quot;</source>
+        <translation>عملية مسموح بها بواسطة &quot;نبهني عند محاولة الاتصال&quot;</translation>
+    </message>
+    <message>
+        <source>DNS Forwarder</source>
+        <translation>مُعيد توجيه DNS</translation>
+    </message>
+    <message>
+        <source>Inherited</source>
+        <translation>متأثر</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>البرنامج</translation>
+    </message>
+    <message>
+        <source>Protocol</source>
+        <translation>البروتوكول</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>الوقت</translation>
+    </message>
+    <message>
+        <source>Process ID</source>
+        <translation>معرّف العملية</translation>
+    </message>
+    <message>
+        <source>Existing connection</source>
+        <translation>اتصال قائم</translation>
+    </message>
+    <message>
+        <source>Disabled Group</source>
+        <translation>مجموعة معطلة</translation>
+    </message>
+    <message>
+        <source>Block Internet</source>
+        <translation>حظر الإنترنت</translation>
+    </message>
+    <message>
+        <source>Direction</source>
+        <translation>الاتجاه</translation>
+    </message>
+    <message>
+        <source>Action</source>
+        <translation>إجراء</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>السبب</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>نمط المرشّح</translation>
+    </message>
+    <message>
+        <source>Zone</source>
+        <translation>المنطقة</translation>
+    </message>
+    <message>
+        <source>Rule</source>
+        <translation>قاعدة</translation>
+    </message>
+    <message>
+        <source>Global Rule before App Rules</source>
+        <translation>قاعدة عالمية قبل قواعد التطبيق</translation>
+    </message>
+    <message>
+        <source>Global Rule after App Rules</source>
+        <translation>قاعدة عالمية بعد قواعد التطبيق</translation>
+    </message>
+    <message>
+        <source>&quot;Ask to Connect&quot; limit reached</source>
+        <translation>تم بلوغ حد &quot;نبهني عند محاولة الاتصال&quot;</translation>
+    </message>
+    <message>
+        <source>Block Inbound</source>
+        <translation>حظر الوارد</translation>
+    </message>
+    <message>
+        <source>Program&apos;s Network Filter</source>
+        <translation>مرشّح الشبكة للبرنامج</translation>
+    </message>
+    <message>
+        <source>Block Outbound</source>
+        <translation>حظر الصادر</translation>
+    </message>
+    <message>
+        <source>Allowed Internet address</source>
+        <translation>عنوان إنترنت مسموح</translation>
+    </message>
+    <message>
+        <source>Block DNS port</source>
+        <translation>حظر منفذ DNS</translation>
+    </message>
+    <message>
+        <source>Block DNS over TLS port</source>
+        <translation>حظر منفذ DNS over TLS</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>مجهول</translation>
+    </message>
+    <message>
+        <source>Rule: %1</source>
+        <translation>قاعدة: %1</translation>
+    </message>
+    <message>
+        <source>Zone: %1</source>
+        <translation>منطقة: %1</translation>
+    </message>
+    <message>
+        <source>Loopback</source>
+        <translation>الحلقة المرتدة</translation>
+    </message>
+    <message>
+        <source>Terminating Rule</source>
+        <translation>قاعدة الإنهاء</translation>
+    </message>
+    <message>
+        <source>Inherited from: %1</source>
+        <translation>موروث من: %1</translation>
+    </message>
+    <message>
+        <source>Dropped</source>
+        <translation>مُسقَط</translation>
+    </message>
+    <message>
+        <source>Local Host Name</source>
+        <translation>اسم المضيف المحلي</translation>
+    </message>
+    <message>
+        <source>Local IP</source>
+        <translation>عنوان IP المحلي</translation>
+    </message>
+    <message>
+        <source>Local Port</source>
+        <translation>المنفذ المحلي</translation>
+    </message>
+    <message>
+        <source>Remote Host Name</source>
+        <translation>اسم المضيف البعيد</translation>
+    </message>
+    <message>
+        <source>Remote IP</source>
+        <translation>عنوان IP البعيد</translation>
+    </message>
+    <message>
+        <source>Remote Port</source>
+        <translation>المنفذ البعيد</translation>
+    </message>
+</context>
+<context>
+    <name>ConnectionsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>تعديل</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>نسخ</translation>
+    </message>
+    <message>
+        <source>Add Program</source>
+        <translation>إضافة برنامج</translation>
+    </message>
+    <message>
+        <source>Allowed connections are collected</source>
+        <translation>يتم جمع الاتصالات المسموح بها</translation>
+    </message>
+    <message>
+        <source>Allowed connections are not collected</source>
+        <translation>لا يتم جمع الاتصالات المسموح بها</translation>
+    </message>
+    <message>
+        <source>Blocked connections are collected</source>
+        <translation>يتم جمع الاتصالات المحظورة</translation>
+    </message>
+    <message>
+        <source>Blocked connections are not collected</source>
+        <translation>لا يتم جمع الاتصالات المحظورة</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>إضافة مرشّح</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>محاكي المرشّح</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>حذف</translation>
+    </message>
+    <message>
+        <source>Clear All</source>
+        <translation>حذف الكل</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>بحث</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>البحث</translation>
+    </message>
+    <message>
+        <source>List Options</source>
+        <translation>خيارات القائمة</translation>
+    </message>
+    <message>
+        <source>Auto scroll</source>
+        <translation>تمرير تلقائي</translation>
+    </message>
+    <message>
+        <source>Only the connections of alerted programs or marked by the Alert action are collected</source>
+        <translation>يتم جمع اتصالات البرامج المنبَّه عنها أو المعلَّمة بإجراء التنبيه فقط</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove connections till this row?</source>
+        <translation>هل تريد حذف عمليات الاتصال حتى هذا الصف؟</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove all connections?</source>
+        <translation>هل تريد حذف جميع عمليات الاتصال؟</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the found connections?</source>
+        <translation>هل تريد حذف الاتصالات التي تم العثور عليها؟</translation>
+    </message>
+    <message>
+        <source>Only the last connections are searched: older ones may be found after that.</source>
+        <translation>يتم البحث في آخر الاتصالات فقط: قد يتم العثور على الأقدم بعد ذلك.</translation>
+    </message>
+    <message>
+        <source>Copy as Filter</source>
+        <translation>نسخ كمرشّح</translation>
+    </message>
+    <message>
+        <source>Stretch last column</source>
+        <translation>توسيع العمود الأخير</translation>
+    </message>
+    <message>
+        <source>Lookup IP</source>
+        <translation>البحث عن عنوان IP</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>الاتصالات</translation>
+    </message>
+</context>
+<context>
+    <name>DateUtil</name>
+    <message>
+        <source>&gt;%1h</source>
+        <translation>&gt;%1 س</translation>
+    </message>
+    <message>
+        <source>%1h</source>
+        <translation>%1 س</translation>
+    </message>
+    <message>
+        <source>%1m</source>
+        <translation>%1 د</translation>
+    </message>
+    <message>
+        <source>%1s</source>
+        <translation>%1 ث</translation>
+    </message>
+    <message>
+        <source>%1d</source>
+        <translation>%1 ي</translation>
+    </message>
+</context>
+<context>
+    <name>DbErrorManager</name>
+    <message>
+        <source>Profile&apos;s drive mounted</source>
+        <translation>قرص الـProfiles متصل</translation>
+    </message>
+</context>
+<context>
+    <name>DnsPage</name>
+    <message>
+        <source>Without the Service, the DNS options don&apos;t work</source>
+        <translation>بدون الخدمة، لا تعمل خيارات DNS</translation>
+    </message>
+    <message>
+        <source>DNS Forwarder</source>
+        <translation>مُعيد توجيه DNS</translation>
+    </message>
+    <message>
+        <source>Filter DNS</source>
+        <translation>تصفية DNS</translation>
+    </message>
+    <message>
+        <source>Resolve the host names by the upstream DNS servers, adding the addresses of the Hosts Zones used by the IP Addresses, Programs and Rules and of the host() filters before answering; the names of the Block Zones are not found (only with the Service). The programs resolving the names by DNS over HTTPS themselves, e.g. the browsers with Secure DNS, bypass the DNS Forwarder</source>
+        <translation>حل أسماء المضيفين عبر خوادم DNS العليا، مع إضافة عناوين مناطق المضيفين المستخدمة في عناوين الـ IP والبرامج والقواعد وعناوين مرشّحات host() قبل الرد؛ لا يتم العثور على أسماء مناطق الحظر (مع الخدمة فقط). البرامج التي تحل الأسماء بنفسها عبر DNS over HTTPS، مثل المتصفحات ذات DNS الآمن، تتجاوز مُعيد توجيه DNS</translation>
+    </message>
+    <message>
+        <source>Ask each server for &quot;example.com&quot; and check that the system&apos;s DNS queries are sent to the DNS Forwarder (only with the Service)</source>
+        <translation>سؤال كل خادم عن &quot;example.com&quot; والتحقق من إرسال استعلامات DNS الخاصة بالنظام إلى مُعيد توجيه DNS (مع الخدمة فقط)</translation>
+    </message>
+    <message>
+        <source>Block Zones:</source>
+        <translation>مناطق الحظر:</translation>
+    </message>
+    <message>
+        <source>The names of the enabled Hosts Zones are not found, even if a host() filter lists them</source>
+        <translation>لا يتم العثور على أسماء مناطق المضيفين المفعّلة، حتى لو أدرجها مرشّح host()</translation>
+    </message>
+    <message>
+        <source>Block ports 53 and 853 for other programs</source>
+        <translation>حظر المنفذين 53 و853 للبرامج الأخرى</translation>
+    </message>
+    <message>
+        <source>Upstream DNS servers:</source>
+        <translation>خوادم DNS العليا:</translation>
+    </message>
+    <message>
+        <source>the rule of the Name Resolution Policy Table is overridden, e.g. by the Group Policy&apos;s rules, or the connections to the port 53 of the loopback are blocked, e.g. by a VPN&apos;s DNS leak protection</source>
+        <translation>قاعدة جدول نهج تحليل الأسماء مُتجاوَزة، مثلاً بقواعد نهج المجموعة، أو الاتصالات بالمنفذ 53 للحلقة المرتدة محظورة، مثلاً بحماية VPN من تسرّب DNS</translation>
+    </message>
+    <message>
+        <source>The system&apos;s DNS queries aren&apos;t sent to the DNS Forwarder: %1</source>
+        <translation>لا تُرسَل استعلامات DNS الخاصة بالنظام إلى مُعيد توجيه DNS: %1</translation>
+    </message>
+    <message>
+        <source>Adapters&apos; DNS servers</source>
+        <translation>خوادم DNS للمحولات</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>مخصص</translation>
+    </message>
+    <message>
+        <source>Block the connections of the programs other than ZeroWall&apos;s Service to the DNS servers&apos; port 53 and to the DNS over TLS and over QUIC servers&apos; port 853, while DNS is filtered: they can&apos;t resolve the names past the DNS Forwarder by these protocols. The programs using their own DNS resolver instead of the system&apos;s one can&apos;t resolve the names at all. Turn it on after checking that the names are resolved with DNS filtered: while the DNS Forwarder fails, e.g. its port is blocked by a VPN, no name is resolved. DNS over HTTPS goes to the port 443 of the web sites, which isn&apos;t blocked</source>
+        <translation>حظر اتصالات البرامج غير خدمة ZeroWall بالمنفذ 53 لخوادم DNS وبالمنفذ 853 لخوادم DNS over TLS و over QUIC أثناء تصفية DNS: لا يمكنها حل الأسماء عبر هذه البروتوكولات متجاوزةً مُعيد توجيه DNS. البرامج التي تستخدم مُحلِّل DNS خاصاً بها بدلاً من مُحلِّل النظام لا يمكنها حل الأسماء إطلاقاً. فعّله بعد التحقق من أن الأسماء تُحَل مع تصفية DNS: ما دام مُعيد توجيه DNS متعطلاً، مثلاً لأن منفذه محظور بواسطة VPN، لا يُحَل أي اسم. يذهب DNS over HTTPS إلى المنفذ 443 للمواقع، وهو غير محظور</translation>
+    </message>
+    <message>
+        <source>Test</source>
+        <translation>اختبار</translation>
+    </message>
+    <message>
+        <source>A server per line: addresses, e.g. &quot;1.1.1.1&quot;, or DNS over HTTPS URLs with the server&apos;s address, e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</source>
+        <translation>خادم في كل سطر: عناوين، مثل &quot;1.1.1.1&quot;، أو عناوين URL لـ DNS over HTTPS مع عنوان الخادم، مثل &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</translation>
+    </message>
+    <message>
+        <source>System&apos;s DNS queries</source>
+        <translation>استعلامات DNS الخاصة بالنظام</translation>
+    </message>
+    <message>
+        <source>Sent to the DNS Forwarder</source>
+        <translation>مُرسَلة إلى مُعيد توجيه DNS</translation>
+    </message>
+    <message>
+        <source>Not sent to the DNS Forwarder</source>
+        <translation>غير مُرسَلة إلى مُعيد توجيه DNS</translation>
+    </message>
+    <message>
+        <source>%1; the names aren&apos;t resolved while the ports 53 and 853 are blocked for other programs</source>
+        <translation>%1؛ لا تُحَل الأسماء ما دام المنفذان 53 و853 محظورين على البرامج الأخرى</translation>
+    </message>
+    <message>
+        <source>the rule of the Name Resolution Policy Table can&apos;t be added</source>
+        <translation>تعذّرت إضافة قاعدة جدول نهج تحليل الأسماء</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers mix plain and DNS over HTTPS ones</source>
+        <translation>مُعيد توجيه DNS غير مُشغَّل: خوادم DNS العليا المحفوظة تخلط بين خوادم عادية وخوادم DNS over HTTPS</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers are invalid</source>
+        <translation>مُعيد توجيه DNS غير مُشغَّل: خوادم DNS العليا المحفوظة غير صالحة</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder isn&apos;t started: can&apos;t listen on the port 53: %1</source>
+        <translation>مُعيد توجيه DNS غير مُشغَّل: تعذّر الاستماع على المنفذ 53: %1</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder doesn&apos;t match the Hosts Zones&apos; names or matches the outdated ones: their database can&apos;t be opened or written: %1</source>
+        <translation>مُعيد توجيه DNS لا يطابق أسماء مناطق المضيفين أو يطابق الأسماء القديمة: تعذّر فتح قاعدة بياناتها أو الكتابة فيها: %1</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder doesn&apos;t block the names of the enabled Block Zones not updated yet: update them in the Zones window</source>
+        <translation>مُعيد توجيه DNS لا يحظر أسماء مناطق الحظر المفعّلة التي لم تُحدَّث بعد: حدِّثها في نافذة المناطق</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder doesn&apos;t resolve the names: the names of the enabled Block Zones aren&apos;t loaded</source>
+        <translation>مُعيد توجيه DNS لا يحل الأسماء: أسماء مناطق الحظر المفعّلة غير محمّلة</translation>
+    </message>
+    <message>
+        <source>Error: %1</source>
+        <translation>خطأ: %1</translation>
+    </message>
+    <message>
+        <source>Testing...</source>
+        <translation>جارٍ الاختبار...</translation>
+    </message>
+    <message>
+        <source>Timeout</source>
+        <translation>انتهت المهلة</translation>
+    </message>
+    <message>
+        <source>Loop: the server is the DNS Forwarder itself</source>
+        <translation>حلقة: الخادم هو مُعيد توجيه DNS نفسه</translation>
+    </message>
+    <message>
+        <source>Invalid server</source>
+        <translation>خادم غير صالح</translation>
+    </message>
+    <message>
+        <source>%1 ms</source>
+        <translation>%1 مللي ثانية</translation>
+    </message>
+    <message>
+        <source>Plain and DNS over HTTPS servers can&apos;t be mixed</source>
+        <translation>لا يمكن الجمع بين خوادم DNS العادية وخوادم DNS over HTTPS</translation>
+    </message>
+</context>
+<context>
+    <name>FilterEditDialog</name>
+    <message>
+        <source>Action:</source>
+        <translation>الإجراء:</translation>
+    </message>
+    <message>
+        <source>The Rule&apos;s action is applied</source>
+        <translation>يُطبَّق إجراء القاعدة</translation>
+    </message>
+    <message>
+        <source>Block silently, without a response</source>
+        <translation>الحظر الصامت، دون رد</translation>
+    </message>
+    <message>
+        <source>Direction:</source>
+        <translation>الاتجاه:</translation>
+    </message>
+    <message>
+        <source>Any</source>
+        <translation>أي</translation>
+    </message>
+    <message>
+        <source>Inbound</source>
+        <translation>وارد</translation>
+    </message>
+    <message>
+        <source>Filter Configuration Error</source>
+        <translation>خطأ في إعدادات المرشّح</translation>
+    </message>
+    <message>
+        <source>By Rule</source>
+        <translation>حسب القاعدة</translation>
+    </message>
+    <message>
+        <source>Ask to Connect: pause the connection till the user&apos;s decision</source>
+        <translation>نبهني عند محاولة الاتصال: إيقاف الاتصال مؤقتًا حتى يقرر المستخدم</translation>
+    </message>
+    <message>
+        <source>Outbound</source>
+        <translation>صادر</translation>
+    </message>
+    <message>
+        <source>Protocol:</source>
+        <translation>البروتوكول:</translation>
+    </message>
+    <message>
+        <source>Area:</source>
+        <translation>النطاق:</translation>
+    </message>
+    <message>
+        <source>Localhost</source>
+        <translation>المضيف المحلي</translation>
+    </message>
+    <message>
+        <source>LAN</source>
+        <translation>LAN</translation>
+    </message>
+    <message>
+        <source>LAN: by the &quot;Local Area Network&quot; addresses in Options</source>
+        <translation>LAN: حسب عناوين &quot;شبكة المنطقة المحلية&quot; في الخيارات</translation>
+    </message>
+    <message>
+        <source>Internet</source>
+        <translation>الإنترنت</translation>
+    </message>
+    <message>
+        <source>Host:</source>
+        <translation>المضيف:</translation>
+    </message>
+    <message>
+        <source>The name only</source>
+        <translation>الاسم فقط</translation>
+    </message>
+    <message>
+        <source>Its subdomains</source>
+        <translation>نطاقاته الفرعية</translation>
+    </message>
+    <message>
+        <source>The name and its subdomains</source>
+        <translation>الاسم ونطاقاته الفرعية</translation>
+    </message>
+    <message>
+        <source>A mask in the name</source>
+        <translation>قناع في الاسم</translation>
+    </message>
+    <message>
+        <source>Remote IP:</source>
+        <translation>عنوان IP البعيد:</translation>
+    </message>
+    <message>
+        <source>Remote Port:</source>
+        <translation>المنفذ البعيد:</translation>
+    </message>
+    <message>
+        <source>Local IP:</source>
+        <translation>عنوان IP المحلي:</translation>
+    </message>
+    <message>
+        <source>Equal to the Remote IP</source>
+        <translation>مساوٍ لعنوان IP البعيد</translation>
+    </message>
+    <message>
+        <source>Local Port:</source>
+        <translation>المنفذ المحلي:</translation>
+    </message>
+    <message>
+        <source>Equal to the Remote Port</source>
+        <translation>مساوٍ للمنفذ البعيد</translation>
+    </message>
+    <message>
+        <source>ICMP Type:</source>
+        <translation>نوع ICMP:</translation>
+    </message>
+    <message>
+        <source>ICMP Code:</source>
+        <translation>رمز ICMP:</translation>
+    </message>
+    <message>
+        <source>Options:</source>
+        <translation>الخيارات:</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>تسجيل</translation>
+    </message>
+    <message>
+        <source>Collect the connection, even if the Rule doesn&apos;t</source>
+        <translation>تسجيل الاتصال، حتى لو كانت القاعدة لا تسجّله</translation>
+    </message>
+    <message>
+        <source>No Log</source>
+        <translation>بدون تسجيل</translation>
+    </message>
+    <message>
+        <source>Don&apos;t collect the connection</source>
+        <translation>عدم تسجيل الاتصال</translation>
+    </message>
+    <message>
+        <source>Alert</source>
+        <translation>تنبيه</translation>
+    </message>
+    <message>
+        <source>Collect the connection as alerted, also with &quot;Alerted only&quot;</source>
+        <translation>تسجيل الاتصال كمنبَّه عنه، حتى مع خيار &quot;التي تم التحذير عنها&quot;</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>نص</translation>
+    </message>
+    <message>
+        <source>Copy Text</source>
+        <translation>نسخ النص</translation>
+    </message>
+    <message>
+        <source>Paste Text</source>
+        <translation>لصق النص</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>موافق</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>إلغاء</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>إضافة مرشّح</translation>
+    </message>
+    <message>
+        <source>Edit Filter</source>
+        <translation>تعديل المرشّح</translation>
+    </message>
+    <message>
+        <source>All, except these</source>
+        <translation>الكل، باستثناء هذه</translation>
+    </message>
+    <message>
+        <source>The text must be one line of filters</source>
+        <translation>يجب أن يكون النص سطرًا واحدًا من المرشّحات</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>مسح</translation>
+    </message>
+</context>
+<context>
+    <name>FilterSimController</name>
+    <message>
+        <source>Cannot simulate the connection</source>
+        <translation>لا يمكن محاكاة الاتصال</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>محاكي المرشّح</translation>
+    </message>
+</context>
+<context>
+    <name>FilterSimWindow</name>
+    <message>
+        <source>Ask to Connect</source>
+        <translation>نبهني عند محاولة الاتصال</translation>
+    </message>
+    <message>
+        <source>Ignored: other firewalls decide</source>
+        <translation>متجاهَل: تقرر جدران حماية أخرى</translation>
+    </message>
+    <message>
+        <source>Block Zone of the DNS Forwarder</source>
+        <translation>منطقة الحظر لمُعيد توجيه DNS</translation>
+    </message>
+    <message>
+        <source>The IP is of the names, which the DNS Forwarder matches the host name by now. The canonical names and the HTTPS records&apos; targets of its answer aren&apos;t known here.</source>
+        <translation>يُعَدّ عنوان IP تابعاً للأسماء التي يطابق بها مُعيد توجيه DNS اسم المضيف حالياً. الأسماء القانونية وأهداف سجلات HTTPS في رده غير معروفة هنا.</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder doesn&apos;t resolve the host name.</source>
+        <translation>مُعيد توجيه DNS لا يحل اسم المضيف.</translation>
+    </message>
+    <message>
+        <source>The system&apos;s DNS queries aren&apos;t sent to the DNS Forwarder: the driver doesn&apos;t get the names&apos; addresses.</source>
+        <translation>لا تُرسَل استعلامات DNS الخاصة بالنظام إلى مُعيد توجيه DNS: لا يحصل برنامج التشغيل على عناوين الأسماء.</translation>
+    </message>
+    <message>
+        <source>The driver&apos;s result may differ: it depends on the host names of the remote IP (the host() filters and the Hosts Zones). Enter the Host Name to simulate them.</source>
+        <translation>قد تختلف نتيجة برنامج التشغيل: فهي تعتمد على أسماء المضيفين لعنوان IP البعيد (مرشّحات host() ومناطق المضيفين). أدخل اسم المضيف لمحاكاتها.</translation>
+    </message>
+    <message>
+        <source>Not found</source>
+        <translation>غير موجود</translation>
+    </message>
+    <message>
+        <source>Connection</source>
+        <translation>الاتصال</translation>
+    </message>
+    <message>
+        <source>Program Path:</source>
+        <translation>مسار البرنامج:</translation>
+    </message>
+    <message>
+        <source>Select File</source>
+        <translation>اختيار ملف برنامج</translation>
+    </message>
+    <message>
+        <source>Direction:</source>
+        <translation>الاتجاه:</translation>
+    </message>
+    <message>
+        <source>Protocol:</source>
+        <translation>البروتوكول:</translation>
+    </message>
+    <message>
+        <source>Remote IP:</source>
+        <translation>عنوان IP البعيد:</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>المنفذ:</translation>
+    </message>
+    <message>
+        <source>Host Name:</source>
+        <translation>اسم المضيف:</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>مجهول</translation>
+    </message>
+    <message>
+        <source>The name, which the program resolved to the remote IP: the IP is of the host() filters&apos; and the Hosts Zones&apos; names, which the DNS Forwarder matches the name by.</source>
+        <translation>الاسم الذي حلّه البرنامج إلى عنوان IP البعيد: يُعَدّ عنوان IP تابعاً لأسماء مرشّحات host() ومناطق المضيفين التي يطابق بها مُعيد توجيه DNS هذا الاسم.</translation>
+    </message>
+    <message>
+        <source>Local IP:</source>
+        <translation>عنوان IP المحلي:</translation>
+    </message>
+    <message>
+        <source>Any</source>
+        <translation>أي</translation>
+    </message>
+    <message>
+        <source>Loopback</source>
+        <translation>الحلقة المرتدة</translation>
+    </message>
+    <message>
+        <source>The connection to an address of this computer. The addresses 127.0.0.0/8 and ::1 are always loopback.</source>
+        <translation>الاتصال بعنوان في هذا الحاسوب. العناوين 127.0.0.0/8 و ::1 هي دائمًا حلقة مرتدة.</translation>
+    </message>
+    <message>
+        <source>DNS Forwarder</source>
+        <translation>مُعيد توجيه DNS</translation>
+    </message>
+    <message>
+        <source>The connection of ZeroWall&apos;s Service, allowed while DNS is filtered. Without the Service it&apos;s filtered as the other programs&apos; ones.</source>
+        <translation>اتصال خدمة ZeroWall، المسموح به أثناء تصفية DNS. بدون الخدمة، تتم تصفيته كاتصالات البرامج الأخرى.</translation>
+    </message>
+    <message>
+        <source>Network Profile:</source>
+        <translation>ملف تعريف الشبكة:</translation>
+    </message>
+    <message>
+        <source>Simulate</source>
+        <translation>محاكاة</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>النتيجة</translation>
+    </message>
+    <message>
+        <source>Action:</source>
+        <translation>الإجراء:</translation>
+    </message>
+    <message>
+        <source>Reason:</source>
+        <translation>السبب:</translation>
+    </message>
+    <message>
+        <source>Rule:</source>
+        <translation>القاعدة:</translation>
+    </message>
+    <message>
+        <source>Zone:</source>
+        <translation>المنطقة:</translation>
+    </message>
+    <message>
+        <source>Program:</source>
+        <translation>البرنامج:</translation>
+    </message>
+    <message>
+        <source>The program is checked by its path: the settings propagated from a parent process aren&apos;t taken into account.</source>
+        <translation>يُفحص البرنامج حسب مساره: لا تؤخذ في الحسبان الإعدادات الموروثة من العملية الأم.</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>محاكي المرشّح</translation>
+    </message>
+    <message>
+        <source>Inbound</source>
+        <translation>وارد</translation>
+    </message>
+    <message>
+        <source>Outbound</source>
+        <translation>صادر</translation>
+    </message>
+    <message>
+        <source>Programs (*.exe);;All files (*.*)</source>
+        <translation>البرامج (*.exe);;كل الملفات (*.*)</translation>
+    </message>
+    <message>
+        <source>Invalid remote IP address</source>
+        <translation>عنوان IP البعيد غير صالح</translation>
+    </message>
+    <message>
+        <source>Invalid host name</source>
+        <translation>اسم المضيف غير صالح</translation>
+    </message>
+    <message>
+        <source>Invalid local IP address</source>
+        <translation>عنوان IP المحلي غير صالح</translation>
+    </message>
+</context>
+<context>
+    <name>FirewallConf</name>
+    <message>
+        <source>Block All Traffic (incl. Localhost)</source>
+        <translation>منع كافة حركة المرور (بما في ذلك المضيف المحلي)</translation>
+    </message>
+    <message>
+        <source>Auto-Learn</source>
+        <translation>تعلم تلقائي</translation>
+    </message>
+    <message>
+        <source>Block, if not allowed</source>
+        <translation>حظر، إن لم يكن مسموح</translation>
+    </message>
+    <message>
+        <source>Allow, if not blocked</source>
+        <translation>سماح، إن لم يكن محظور</translation>
+    </message>
+    <message>
+        <source>Ignore, if not blocked or allowed</source>
+        <translation>تجاهل، إن لم يكن محظورًا أو مسموحًا</translation>
+    </message>
+    <message>
+        <source>Internet Addresses</source>
+        <translation>عناوين الإنترنت</translation>
+    </message>
+    <message>
+        <source>Local Network Addresses</source>
+        <translation>عناوين الشبكة المحلية</translation>
+    </message>
+    <message>
+        <source>Allow Addresses</source>
+        <translation>السماح بالعناوين</translation>
+    </message>
+    <message>
+        <source>Block Addresses</source>
+        <translation>حظر العناوين</translation>
+    </message>
+    <message>
+        <source>Ask to Connect</source>
+        <translation>نبهني عند محاولة الاتصال</translation>
+    </message>
+    <message>
+        <source>Block Internet Traffic</source>
+        <translation>منع حركة المرور على الإنترنت</translation>
+    </message>
+    <message>
+        <source>No Block</source>
+        <translation>إلغاء الحظر</translation>
+    </message>
+    <message>
+        <source>Block Internet and LAN Traffic</source>
+        <translation>حظر اتصال الإنترنت والشبكة المحلية</translation>
+    </message>
+    <message>
+        <source>Block LAN Traffic</source>
+        <translation>احظر حركة مرور LAN</translation>
+    </message>
+</context>
+<context>
+    <name>FontSelector</name>
+    <message>
+        <source>Select Font</source>
+        <translation>اختيار الخط</translation>
+    </message>
+</context>
+<context>
+    <name>FortManager</name>
+    <message>
+        <source>Application is already running!</source>
+        <translation>التطبيق قيد التشغيل!</translation>
+    </message>
+    <message>
+        <source>The Driver isn&apos;t started: Memory Integrity (HVCI) is enabled!</source>
+        <translation>لم يبدأ برنامج التشغيل: سلامة الذاكرة (HVCI) مفعّلة!</translation>
+    </message>
+    <message>
+        <source>Turn off the Memory Integrity in Windows Security: Device Security &gt; Core Isolation, then restart the computer.</source>
+        <translation>أوقف تشغيل سلامة الذاكرة في أمن Windows: أمان الجهاز &gt; عزل النواة، ثم أعد تشغيل الكمبيوتر.</translation>
+    </message>
+    <message>
+        <source>Install the Windows Service now?</source>
+        <translation>تثبيت خدمة Windows الآن؟</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to quit the program?</source>
+        <translation>هل تريد الخروج من البرنامج؟</translation>
+    </message>
+    <message>
+        <source>Remove the Windows Service and the Driver before quitting?</source>
+        <translation>إزالة خدمة Windows والتعريفات قبل الخروج؟</translation>
+    </message>
+    <message>
+        <source>Quota Alert</source>
+        <translation>تنبيه حصة الاستهلاك</translation>
+    </message>
+    <message>
+        <source>New version v%1 available!</source>
+        <translation>النسخة الجديدة v%1 متوفرة!</translation>
+    </message>
+    <message>
+        <source>Zone Addresses Updated: %1.</source>
+        <translation>تم تحديث عنوان المنطقة: %1.</translation>
+    </message>
+    <message>
+        <source>Run ZeroWall as Administrator or install its Windows Service to access the Driver!</source>
+        <translation>قم بتشغيل البرنامج كمسؤول أو قم بتثبيت خدمة ويندوز للوصول إلى التعريفات!</translation>
+    </message>
+</context>
+<context>
+    <name>FortSettings</name>
+    <message>
+        <source>Window closed</source>
+        <translation>تم إغلاق النافذة</translation>
+    </message>
+    <message>
+        <source>Session lockout</source>
+        <translation>تم إقفال الجلسة</translation>
+    </message>
+    <message>
+        <source>Program exit</source>
+        <translation>الخروج من البرنامج</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 دقائق</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 دقائق</translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation>30 دقيقة</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>ساعة واحدة</translation>
+    </message>
+</context>
+<context>
+    <name>GraphEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>الاسم:</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>الافتراضي</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>موافق</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>تطبيق</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>إلغاء</translation>
+    </message>
+    <message>
+        <source>Edit Graph</source>
+        <translation>تعديل المخطط</translation>
+    </message>
+</context>
+<context>
+    <name>GraphListModel</name>
+    <message>
+        <source>Graph</source>
+        <translation>المخطط</translation>
+    </message>
+    <message>
+        <source>Graph type</source>
+        <translation>نوع المخطط</translation>
+    </message>
+</context>
+<context>
+    <name>GraphOptionsArea</name>
+    <message>
+        <source>Window</source>
+        <translation>النافذة</translation>
+    </message>
+    <message>
+        <source>Window Geometry</source>
+        <translation>أبعاد النافذة</translation>
+    </message>
+    <message>
+        <source>Taskbar</source>
+        <translation>شريط المهام</translation>
+    </message>
+    <message>
+        <source>Graph</source>
+        <translation>المخطط</translation>
+    </message>
+    <message>
+        <source>Speed</source>
+        <translation>السرعة</translation>
+    </message>
+    <message>
+        <source>Colors (Light | Dark)</source>
+        <translation>الألوان (فاتح | غامق)</translation>
+    </message>
+    <message>
+        <source>Hide on close</source>
+        <translation>إخفاء عند الإغلاق</translation>
+    </message>
+    <message>
+        <source>Always on top</source>
+        <translation>دائمًا في المقدمة</translation>
+    </message>
+    <message>
+        <source>Frameless</source>
+        <translation>بدون إطار</translation>
+    </message>
+    <message>
+        <source>Click through</source>
+        <translation>يمكن النقر من خلاله</translation>
+    </message>
+    <message>
+        <source>Hide on hover</source>
+        <translation>إخفاء عند مرور المؤشر</translation>
+    </message>
+    <message>
+        <source>Opacity:</source>
+        <translation>الشفافية:</translation>
+    </message>
+    <message>
+        <source>Hover opacity:</source>
+        <translation>الشفافية عند مرور المؤشر:</translation>
+    </message>
+    <message>
+        <source>Border width:</source>
+        <translation>عرض الحد:</translation>
+    </message>
+    <message>
+        <source>Maximized</source>
+        <translation>مكبّرة</translation>
+    </message>
+    <message>
+        <source>X:</source>
+        <translation>X:</translation>
+    </message>
+    <message>
+        <source>Y:</source>
+        <translation>Y:</translation>
+    </message>
+    <message>
+        <source>Width:</source>
+        <translation>العرض:</translation>
+    </message>
+    <message>
+        <source>Height:</source>
+        <translation>الارتفاع:</translation>
+    </message>
+    <message>
+        <source>Show in taskbar</source>
+        <translation>العرض في شريط المهام</translation>
+    </message>
+    <message>
+        <source>Show graph</source>
+        <translation>إظهار المخطط</translation>
+    </message>
+    <message>
+        <source>Graph type:</source>
+        <translation>نوع المخطط:</translation>
+    </message>
+    <message>
+        <source>Show:</source>
+        <translation>عرض:</translation>
+    </message>
+    <message>
+        <source>Total</source>
+        <translation>المجموع</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>التنزيل</translation>
+    </message>
+    <message>
+        <source>Upload</source>
+        <translation>الرفع</translation>
+    </message>
+    <message>
+        <source>Bar width:</source>
+        <translation>عرض الشريط:</translation>
+    </message>
+    <message>
+        <source>History length:</source>
+        <translation>طول السجل:</translation>
+    </message>
+    <message>
+        <source>How many seconds of the traffic the graph shows</source>
+        <translation>عدد ثواني حركة المرور التي يعرضها الرسم البياني</translation>
+    </message>
+    <message>
+        <source>Fixed speed:</source>
+        <translation>السرعة الثابتة:</translation>
+    </message>
+    <message>
+        <source>The constant top of the speed scale instead of the automatic one</source>
+        <translation>حد أعلى ثابت لمقياس السرعة بدلاً من التلقائي</translation>
+    </message>
+    <message>
+        <source>Animation</source>
+        <translation>الحركة</translation>
+    </message>
+    <message>
+        <source>Axis lines:</source>
+        <translation>خطوط المحاور:</translation>
+    </message>
+    <message>
+        <source>Axis ticks</source>
+        <translation>علامات المحور</translation>
+    </message>
+    <message>
+        <source>Grid lines</source>
+        <translation>خطوط الشبكة</translation>
+    </message>
+    <message>
+        <source>Y axis scale labels</source>
+        <translation>تسميات مقياس المحور Y</translation>
+    </message>
+    <message>
+        <source>Tick label font:</source>
+        <translation>خط عنوان الانتقالات:</translation>
+    </message>
+    <message>
+        <source>Show speed</source>
+        <translation>عرض السرعة</translation>
+    </message>
+    <message>
+        <source>Speed label font:</source>
+        <translation>خط تسمية السرعة:</translation>
+    </message>
+    <message>
+        <source>Position:</source>
+        <translation>الموضع:</translation>
+    </message>
+    <message>
+        <source>Inside the graph</source>
+        <translation>داخل المخطط</translation>
+    </message>
+    <message>
+        <source>Units:</source>
+        <translation>الوحدات:</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>مخصص</translation>
+    </message>
+    <message>
+        <source>Auto-scale</source>
+        <translation>حجم تلقائي</translation>
+    </message>
+    <message>
+        <source>Background:</source>
+        <translation>الخلفية:</translation>
+    </message>
+    <message>
+        <source>Border:</source>
+        <translation>الحد:</translation>
+    </message>
+    <message>
+        <source>Download:</source>
+        <translation>التنزيل:</translation>
+    </message>
+    <message>
+        <source>Upload:</source>
+        <translation>الرفع:</translation>
+    </message>
+    <message>
+        <source>Total:</source>
+        <translation>المجموع:</translation>
+    </message>
+    <message>
+        <source>Axis:</source>
+        <translation>المحور:</translation>
+    </message>
+    <message>
+        <source>Tick label:</source>
+        <translation>عنوان الانتقالات:</translation>
+    </message>
+    <message>
+        <source>Speed label:</source>
+        <translation>تسمية السرعة:</translation>
+    </message>
+    <message>
+        <source>Grid:</source>
+        <translation>الشبكة:</translation>
+    </message>
+</context>
+<context>
+    <name>GraphTypes</name>
+    <message>
+        <source>Traffic Graph</source>
+        <translation>مخطط حركة البيانات</translation>
+    </message>
+    <message>
+        <source>Column</source>
+        <translation>أعمدة</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>خطوط</translation>
+    </message>
+    <message>
+        <source>Top</source>
+        <translation>أعلى</translation>
+    </message>
+    <message>
+        <source>Bottom</source>
+        <translation>أسفل</translation>
+    </message>
+    <message>
+        <source>Left</source>
+        <translation>يسار</translation>
+    </message>
+    <message>
+        <source>Right</source>
+        <translation>يمين</translation>
+    </message>
+</context>
+<context>
+    <name>GraphsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>تعديل</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>إضافة</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>حذف</translation>
+    </message>
+    <message>
+        <source>Graphs</source>
+        <translation>المخططات</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected graph?</source>
+        <translation>هل أنت متأكد من حذف المخطط المحدد؟</translation>
+    </message>
+</context>
+<context>
+    <name>GroupEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>الاسم:</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>ملاحظات:</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>تفعيل</translation>
+    </message>
+    <message>
+        <source>Exclusive</source>
+        <translation>استثناء</translation>
+    </message>
+    <message>
+        <source>A program is enabled only if ANY of its exclusive groups is enabled, or, without exclusive groups, ANY of its groups is enabled.</source>
+        <translation>يكون البرنامج مفعّلًا فقط إذا كانت أي من مجموعاته الحصرية مفعّلة، أو، في حال عدم وجود مجموعات حصرية، إذا كانت أي من مجموعاته مفعّلة.</translation>
+    </message>
+    <message>
+        <source>Rule:</source>
+        <translation>القاعدة:</translation>
+    </message>
+    <message>
+        <source>The Rule is applied to the Group&apos;s programs before their own Rule, while the Group is active.</source>
+        <translation>تُطبَّق القاعدة على برامج المجموعة قبل قاعدة كل منها، طالما المجموعة نشطة.</translation>
+    </message>
+    <message>
+        <source>The Group is active only in this Time Period.</source>
+        <translation>تكون المجموعة نشطة فقط في هذه الفترة الزمنية.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>موافق</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>إلغاء</translation>
+    </message>
+    <message>
+        <source>Edit Group</source>
+        <translation>تعديل المجموعة</translation>
+    </message>
+</context>
+<context>
+    <name>GroupListModel</name>
+    <message>
+        <source>Group</source>
+        <translation>مجموعة</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>تغيير الوقت</translation>
+    </message>
+</context>
+<context>
+    <name>GroupsController</name>
+    <message>
+        <source>Group Configuration Error</source>
+        <translation>خطأ في إعدادات المجموعة</translation>
+    </message>
+    <message>
+        <source>Cannot edit Group</source>
+        <translation>لا يمكن تعديل المجموعة</translation>
+    </message>
+    <message>
+        <source>Cannot delete Group</source>
+        <translation>لا يمكن حذف المجموعة</translation>
+    </message>
+    <message>
+        <source>Cannot update Group&apos;s name</source>
+        <translation>لا يمكن تحديث اسم المجموعة</translation>
+    </message>
+</context>
+<context>
+    <name>GroupsSelector</name>
+    <message>
+        <source>Select Groups.
+A program is enabled only if ANY of its exclusive groups is enabled, or, without exclusive groups, ANY of its groups is enabled.</source>
+        <translation>اختيار المجموعات.
+يكون البرنامج مفعّلًا فقط إذا كانت أي من مجموعاته الحصرية مفعّلة، أو، في حال عدم وجود مجموعات حصرية، إذا كانت أي من مجموعاته مفعّلة.</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>المجموعات</translation>
+    </message>
+    <message>
+        <source>(exclusive)</source>
+        <translation>(حصرية)</translation>
+    </message>
+</context>
+<context>
+    <name>GroupsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>تعديل</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>إضافة</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>حذف</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>المجموعات</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected group?</source>
+        <translation>هل تريد حذف المجموعة المحددة؟</translation>
+    </message>
+</context>
+<context>
+    <name>HostRange</name>
+    <message>
+        <source>Bad host name</source>
+        <translation>اسم مضيف غير صحيح</translation>
+    </message>
+    <message>
+        <source>Too many host name masks</source>
+        <translation>أقنعة أسماء المضيفين كثيرة جدًا</translation>
+    </message>
+</context>
+<context>
+    <name>HostZonesSelector</name>
+    <message>
+        <source>Select Hosts Zones</source>
+        <translation>اختيار مناطق المضيفين</translation>
+    </message>
+</context>
+<context>
+    <name>IcmpSelector</name>
+    <message>
+        <source>Echo Reply</source>
+        <translation>رد الصدى</translation>
+    </message>
+    <message>
+        <source>Destination Unreachable</source>
+        <translation>الوجهة غير قابلة للوصول</translation>
+    </message>
+    <message>
+        <source>Network Unreachable</source>
+        <translation>الشبكة غير قابلة للوصول</translation>
+    </message>
+    <message>
+        <source>Host Unreachable</source>
+        <translation>المضيف غير قابل للوصول</translation>
+    </message>
+    <message>
+        <source>Protocol Unreachable</source>
+        <translation>البروتوكول غير قابل للوصول</translation>
+    </message>
+    <message>
+        <source>Port Unreachable</source>
+        <translation>المنفذ غير قابل للوصول</translation>
+    </message>
+    <message>
+        <source>Fragmentation Needed</source>
+        <translation>التجزئة مطلوبة</translation>
+    </message>
+    <message>
+        <source>Source Route Failed</source>
+        <translation>فشل مسار المصدر</translation>
+    </message>
+    <message>
+        <source>Administratively Prohibited</source>
+        <translation>محظور إداريًا</translation>
+    </message>
+    <message>
+        <source>Redirect</source>
+        <translation>إعادة توجيه</translation>
+    </message>
+    <message>
+        <source>Redirect for Network</source>
+        <translation>إعادة توجيه للشبكة</translation>
+    </message>
+    <message>
+        <source>Redirect for Host</source>
+        <translation>إعادة توجيه للمضيف</translation>
+    </message>
+    <message>
+        <source>Echo Request</source>
+        <translation>طلب الصدى</translation>
+    </message>
+    <message>
+        <source>Router Advertisement</source>
+        <translation>إعلان الموجّه</translation>
+    </message>
+    <message>
+        <source>Router Solicitation</source>
+        <translation>طلب الموجّه</translation>
+    </message>
+    <message>
+        <source>Time Exceeded</source>
+        <translation>تم تجاوز الوقت</translation>
+    </message>
+    <message>
+        <source>TTL Exceeded in Transit</source>
+        <translation>تم تجاوز TTL أثناء النقل</translation>
+    </message>
+    <message>
+        <source>Fragment Reassembly Time Exceeded</source>
+        <translation>تم تجاوز وقت إعادة تجميع الأجزاء</translation>
+    </message>
+    <message>
+        <source>Parameter Problem</source>
+        <translation>مشكلة في المعلمة</translation>
+    </message>
+    <message>
+        <source>Pointer Indicates the Error</source>
+        <translation>المؤشر يشير إلى الخطأ</translation>
+    </message>
+    <message>
+        <source>Missing a Required Option</source>
+        <translation>خيار مطلوب مفقود</translation>
+    </message>
+    <message>
+        <source>Bad Length</source>
+        <translation>طول غير صحيح</translation>
+    </message>
+    <message>
+        <source>Timestamp Request</source>
+        <translation>طلب الطابع الزمني</translation>
+    </message>
+    <message>
+        <source>Timestamp Reply</source>
+        <translation>رد الطابع الزمني</translation>
+    </message>
+    <message>
+        <source>No Route</source>
+        <translation>لا يوجد مسار</translation>
+    </message>
+    <message>
+        <source>Address Unreachable</source>
+        <translation>العنوان غير قابل للوصول</translation>
+    </message>
+    <message>
+        <source>Packet Too Big</source>
+        <translation>الحزمة كبيرة جدًا</translation>
+    </message>
+    <message>
+        <source>Hop Limit Exceeded in Transit</source>
+        <translation>تم تجاوز حد القفزات أثناء النقل</translation>
+    </message>
+    <message>
+        <source>Erroneous Header Field</source>
+        <translation>حقل رأس خاطئ</translation>
+    </message>
+    <message>
+        <source>Unrecognized Next Header</source>
+        <translation>الرأس التالي غير معروف</translation>
+    </message>
+    <message>
+        <source>Unrecognized IPv6 Option</source>
+        <translation>خيار IPv6 غير معروف</translation>
+    </message>
+    <message>
+        <source>Multicast Listener Query</source>
+        <translation>استعلام مستمع البث المتعدد</translation>
+    </message>
+    <message>
+        <source>Multicast Listener Report</source>
+        <translation>تقرير مستمع البث المتعدد</translation>
+    </message>
+    <message>
+        <source>Multicast Listener Done</source>
+        <translation>انتهاء مستمع البث المتعدد</translation>
+    </message>
+    <message>
+        <source>Neighbor Solicitation</source>
+        <translation>طلب الجار</translation>
+    </message>
+    <message>
+        <source>Neighbor Advertisement</source>
+        <translation>إعلان الجار</translation>
+    </message>
+    <message>
+        <source>Multicast Listener Report v2</source>
+        <translation>تقرير مستمع البث المتعدد v2</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>مخصص</translation>
+    </message>
+</context>
+<context>
+    <name>IfacePage</name>
+    <message>
+        <source>Global</source>
+        <translation>شامل</translation>
+    </message>
+    <message>
+        <source>Hot Keys</source>
+        <translation>الاختصارات</translation>
+    </message>
+    <message>
+        <source>ZeroWall</source>
+        <translation>Fort الخاص بي</translation>
+    </message>
+    <message>
+        <source>Tray</source>
+        <translation>أيقونة الدُرج</translation>
+    </message>
+    <message>
+        <source>Action Confirmations</source>
+        <translation>التأكد عند تنفيذ الإجراءات:</translation>
+    </message>
+    <message>
+        <source>Use System Regional Settings</source>
+        <translation>استخدام الإعدادات وفق النظام</translation>
+    </message>
+    <message>
+        <source>Language:</source>
+        <translation>اللغة:</translation>
+    </message>
+    <message>
+        <source>Theme:</source>
+        <translation>السمة:</translation>
+    </message>
+    <message>
+        <source>Style Sheet:</source>
+        <translation>ورقة الأنماط:</translation>
+    </message>
+    <message>
+        <source>Select File</source>
+        <translation>اختيار ملف برنامج</translation>
+    </message>
+    <message>
+        <source>Font:</source>
+        <translation>الخط:</translation>
+    </message>
+    <message>
+        <source>Icon Size in Lists:</source>
+        <translation>حجم الأيقونة في القوائم:</translation>
+    </message>
+    <message>
+        <source>Hide the windows from screenshots and screen recordings</source>
+        <translation>إخفاء النوافذ من لقطات الشاشة وتسجيلاتها</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>تفعيل</translation>
+    </message>
+    <message>
+        <source>Hot Key:</source>
+        <translation>مفتاح الاختصار:</translation>
+    </message>
+    <message>
+        <source>Shortcut:</source>
+        <translation>الاختصار:</translation>
+    </message>
+    <message>
+        <source>Show Splash screen on startup</source>
+        <translation>عرض شعار البرنامج عند التشغيل</translation>
+    </message>
+    <message>
+        <source>Auto-focus Alert Window</source>
+        <translation>تركيز تلقائي على نافذة التنبيه</translation>
+    </message>
+    <message>
+        <source>Clear the alert marks, when the Programs window is closed</source>
+        <translation>مسح علامات التنبيه عند إغلاق نافذة البرامج</translation>
+    </message>
+    <message>
+        <source>Like turning off Auto-Show Alert Window for New Programs, but quick to switch back</source>
+        <translation>مثل إيقاف العرض التلقائي لنافذة التنبيه للبرامج الجديدة، لكن يمكن إعادة تشغيله بسرعة</translation>
+    </message>
+    <message>
+        <source>Show Icon</source>
+        <translation>عرض أيقونة الدُرج (بجانب الساعة)</translation>
+    </message>
+    <message>
+        <source>Animate Alert Icon</source>
+        <translation>تفعيل الحركة في أيقونة الدُرج</translation>
+    </message>
+    <message>
+        <source>Maximum count of Groups in menu:</source>
+        <translation>العدد الأقصى للمجموعات في القائمة:</translation>
+    </message>
+    <message>
+        <source>Event:</source>
+        <translation>الحدث:</translation>
+    </message>
+    <message>
+        <source>Action:</source>
+        <translation>الإجراء:</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>خروج</translation>
+    </message>
+    <message>
+        <source>System</source>
+        <translation>النظام</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>فاتح</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>داكن</translation>
+    </message>
+    <message>
+        <source>Block Traffic:</source>
+        <translation>منع حركة المرور:</translation>
+    </message>
+    <message>
+        <source>Filter Mode:</source>
+        <translation>نمط المرّشح:</translation>
+    </message>
+    <message>
+        <source>Single Click</source>
+        <translation>نقرة واحدة</translation>
+    </message>
+    <message>
+        <source>Ctrl + Single Click</source>
+        <translation>Ctrl + نقرة واحدة</translation>
+    </message>
+    <message>
+        <source>Alt + Single Click</source>
+        <translation>Alt + نقرة واحدة</translation>
+    </message>
+    <message>
+        <source>Double Click</source>
+        <translation>نقر مزدوج</translation>
+    </message>
+    <message>
+        <source>Middle Click</source>
+        <translation>نقر بالزر الأوسط</translation>
+    </message>
+    <message>
+        <source>Right Click</source>
+        <translation>نقرة بالزر الأيمن</translation>
+    </message>
+    <message>
+        <source>Show ZeroWall</source>
+        <translation>عرض نافذة ZeroWall</translation>
+    </message>
+    <message>
+        <source>Show Programs</source>
+        <translation>عرض واجهة التطبيق</translation>
+    </message>
+    <message>
+        <source>Show Programs Or Alert Window</source>
+        <translation>عرض قائمة البرامج أو نافذة التحذير</translation>
+    </message>
+    <message>
+        <source>Show Options</source>
+        <translation>عرض الإعدادات</translation>
+    </message>
+    <message>
+        <source>Show/Hide Traffic Graph</source>
+        <translation>عرض / إخفاء مخطط حركة البيانات</translation>
+    </message>
+    <message>
+        <source>Show Activity</source>
+        <translation>عرض النشاط</translation>
+    </message>
+    <message>
+        <source>Switch Filter Enabled</source>
+        <translation>تفعيل المرشّح</translation>
+    </message>
+    <message>
+        <source>Show Block Traffic Menu</source>
+        <translation>إظهار قائمة حظر حركة المرور</translation>
+    </message>
+    <message>
+        <source>Show Filter Mode Menu</source>
+        <translation>عرض قائمة أسلوب المرشّح</translation>
+    </message>
+    <message>
+        <source>Show Tray Menu</source>
+        <translation>قائمة سياق أيقونة الدُرج</translation>
+    </message>
+    <message>
+        <source>Ignore</source>
+        <translation>تجاهل</translation>
+    </message>
+    <message>
+        <source>Style Sheets (*.qss);;All files (*.*)</source>
+        <translation>أوراق الأنماط (*.qss);;كل الملفات (*.*)</translation>
+    </message>
+    <message>
+        <source>Exclude from screen capture</source>
+        <translation>استبعاد من التقاط الشاشة</translation>
+    </message>
+    <message>
+        <source>Show Alert Icon</source>
+        <translation>إظهار أيقونة التنبيه</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>البرامج</translation>
+    </message>
+    <message>
+        <source>Show the current state in the windows&apos; icons</source>
+        <translation>عرض الحالة الحالية في أيقونات النوافذ</translation>
+    </message>
+    <message>
+        <source>Fort&apos;s windows&apos; icons follow the tray icon&apos;s state (Filter Mode, alerts)</source>
+        <translation>تتبع أيقونات نوافذ Fort حالة أيقونة علبة النظام (نمط المرشّح، التنبيهات)</translation>
+    </message>
+    <message>
+        <source>Use System Notifications for New Programs</source>
+        <translation>إرسال الإشعارات إلى النظام عند محاولة برنامج الاتصال بالشبكة</translation>
+    </message>
+    <message>
+        <source>Auto-Show Alert Window for New Programs</source>
+        <translation>عرض نافذة تحذير عند محاولة برنامج جديد الاتصال بالشبكة</translation>
+    </message>
+    <message>
+        <source>Alert Modes</source>
+        <translation>أنماط التنبيه</translation>
+    </message>
+    <message>
+        <source>Alert Window is Always on top</source>
+        <translation>جعل نافذة التحذير في مقدمة النوافذ دائمًا</translation>
+    </message>
+    <message>
+        <source>Operations from Tray Menu</source>
+        <translation>الإجراءات من قائمة أيقونة الإشعارات</translation>
+    </message>
+    <message>
+        <source>Sound Alert</source>
+        <translation>تنبيه صوتي</translation>
+    </message>
+    <message>
+        <source>Style:</source>
+        <translation>الأسلوب:</translation>
+    </message>
+    <message>
+        <source>Auto-Clear alerts on window close</source>
+        <translation>تنظيف تلقائي للتنبيهات عند إغلاق النافذة</translation>
+    </message>
+    <message>
+        <source>Snooze Alerts</source>
+        <translation>تأجيل التنبيهات</translation>
+    </message>
+    <message>
+        <source>Show Traffic</source>
+        <translation>عرض حركة البيانات</translation>
+    </message>
+    <message>
+        <source>Show Connections</source>
+        <translation>عرض الاتصالات</translation>
+    </message>
+    <message>
+        <source>Switch Snooze Alerts</source>
+        <translation>تبديل تأجيل التنبيهات</translation>
+    </message>
+    <message>
+        <source>Auto-Show Window</source>
+        <translation>عرض النافذة تلقائيًا</translation>
+    </message>
+    <message>
+        <source>Auto-Show Window, when Tray Icon is hidden</source>
+        <translation>عرض النافذة تلقائيًا، عندما تكون أيقونة الدُرج مخفية</translation>
+    </message>
+    <message>
+        <source>Auto-focus the alert window, when it&apos;s shown</source>
+        <translation>تركيز نافذة التنبيه تلقائيًا عند ظهورها</translation>
+    </message>
+    <message>
+        <source>Switch Window visibility</source>
+        <translation>تبديل ظهور النافذة</translation>
+    </message>
+</context>
+<context>
+    <name>InstallationButton</name>
+    <message>
+        <source>Installation</source>
+        <translation>التثبيت</translation>
+    </message>
+</context>
+<context>
+    <name>InstallationWindow</name>
+    <message>
+        <source>Driver</source>
+        <translation>التعريفات</translation>
+    </message>
+    <message>
+        <source>Reinstall</source>
+        <translation>إعادة تثبيت</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>إزالة</translation>
+    </message>
+    <message>
+        <source>Are you sure to reinstall the Driver?</source>
+        <translation>هل تريد إعادة تثبيت التعريفات؟</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the Driver?</source>
+        <translation>هل تريد إزالة التعريفات؟</translation>
+    </message>
+    <message>
+        <source>Portable</source>
+        <translation>قابل للنقل</translation>
+    </message>
+    <message>
+        <source>Uninstall</source>
+        <translation>إزالة</translation>
+    </message>
+    <message>
+        <source>Are you sure to uninstall the ZeroWall?</source>
+        <translation>هل تريد إزالة Fort الجدار الناري؟</translation>
+    </message>
+    <message>
+        <source>Windows Service</source>
+        <translation>تفعيل خدمة نظام Windows</translation>
+    </message>
+    <message>
+        <source>Install</source>
+        <translation>تثبيت</translation>
+    </message>
+    <message>
+        <source>Run ZeroWall as a Service in background</source>
+        <translation>تشغيل ZeroWall كخدمة تعمل في الخلفية</translation>
+    </message>
+    <message>
+        <source>Installation</source>
+        <translation>التثبيت</translation>
+    </message>
+    <message>
+        <source>Driver Installed</source>
+        <translation>تم تثبيت التعريفات</translation>
+    </message>
+    <message>
+        <source>Driver Not Installed</source>
+        <translation>التعريفات غير مثبتة</translation>
+    </message>
+    <message>
+        <source>Service Installed</source>
+        <translation>تم تثبيت الخدمة</translation>
+    </message>
+    <message>
+        <source>Service Not Installed</source>
+        <translation>الخدمة غير مثبتة</translation>
+    </message>
+    <message>
+        <source>Are you sure to install the Service?</source>
+        <translation>سيتم تثبيت الخدمة، هل أنت متأكد؟</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the Service?</source>
+        <translation>سيتم إزالة الخدمة، هل أنت متأكد؟</translation>
+    </message>
+    <message>
+        <source>Windows Service installation changed.</source>
+        <translation>تم تغيير وضع تثبيت خدمة الوندوز.</translation>
+    </message>
+    <message>
+        <source>Integration</source>
+        <translation>التكامل</translation>
+    </message>
+    <message>
+        <source>Windows Explorer integration</source>
+        <translation>الاندماج مع مسكتشف Windows</translation>
+    </message>
+    <message>
+        <source>Control Panel: Sounds integration</source>
+        <translation>لوحة التحكم: دمج الأصوات</translation>
+    </message>
+    <message>
+        <source>Auto-run:</source>
+        <translation>التشغيل التلقائي:</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>معطل</translation>
+    </message>
+    <message>
+        <source>For current user</source>
+        <translation>للمستخدم الحالي فقط</translation>
+    </message>
+    <message>
+        <source>For all users</source>
+        <translation>لكل المستخدمين</translation>
+    </message>
+    <message>
+        <source>Portable Installed</source>
+        <translation>قابل للنقل، مثبّت</translation>
+    </message>
+</context>
+<context>
+    <name>IpRange</name>
+    <message>
+        <source>Bad format</source>
+        <translation>صياغة غير صحيحة</translation>
+    </message>
+    <message>
+        <source>Bad mask</source>
+        <translation>قناع غير صحيح</translation>
+    </message>
+    <message>
+        <source>Bad IP address</source>
+        <translation>عنوان IP غير صحيح</translation>
+    </message>
+    <message>
+        <source>Bad second IP address</source>
+        <translation>عنوان IP إضافي غير صحيح</translation>
+    </message>
+    <message>
+        <source>Bad range</source>
+        <translation>نطاق غير صحيح</translation>
+    </message>
+</context>
+<context>
+    <name>LabelColor</name>
+    <message>
+        <source>Select color for %1</source>
+        <translation>اختر لونًا لـ %1</translation>
+    </message>
+    <message>
+        <source>Select dark color for %1</source>
+        <translation>حدد اللون الغامق ل %1</translation>
+    </message>
+</context>
+<context>
+    <name>MainMenuBar</name>
+    <message>
+        <source>File</source>
+        <translation>ملف</translation>
+    </message>
+    <message>
+        <source>Tools</source>
+        <translation>أدوات</translation>
+    </message>
+    <message>
+        <source>Review Alerts</source>
+        <translation>عرض التحذير</translation>
+    </message>
+    <message>
+        <source>Installation</source>
+        <translation>التثبيت</translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation>النافذة</translation>
+    </message>
+    <message>
+        <source>Backup</source>
+        <translation>نسخ احتياطية</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>تصدير</translation>
+    </message>
+    <message>
+        <source>Import</source>
+        <translation>استيراد</translation>
+    </message>
+    <message>
+        <source>Import new programs</source>
+        <translation>استورد برامج جديدة</translation>
+    </message>
+    <message>
+        <source>Reset Layout</source>
+        <translation>إعادة ضبط التخطيط</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>مساعدة</translation>
+    </message>
+    <message>
+        <source>Check for Updates</source>
+        <translation>فحص التحديثات</translation>
+    </message>
+    <message>
+        <source>About</source>
+        <translation>حول</translation>
+    </message>
+</context>
+<context>
+    <name>MainWindow</name>
+    <message>
+        <source>No Password</source>
+        <translation>بدون كلمة مرور</translation>
+    </message>
+    <message>
+        <source>Open a panel from the tool bar&apos;s menus.
+Or move a window here by its menu&apos;s &quot;Dock to ZeroWall&quot; item.</source>
+        <translation>افتح لوحة من قوائم شريط الأدوات.
+أو انقل نافذة إلى هنا بعنصر قائمتها &quot;إرساء في Fort الخاص بي&quot;.</translation>
+    </message>
+    <message>
+        <source>Lock</source>
+        <translation>إقفال</translation>
+    </message>
+    <message>
+        <source>Unlock</source>
+        <translation>فك القفل</translation>
+    </message>
+</context>
+<context>
+    <name>MenuButton</name>
+    <message>
+        <source>Menu</source>
+        <translation>القائمة</translation>
+    </message>
+</context>
+<context>
+    <name>OptMainPage</name>
+    <message>
+        <source>Options</source>
+        <translation>الخيارات</translation>
+    </message>
+    <message>
+        <source>IP Addresses</source>
+        <translation>عناوين الـ IP</translation>
+    </message>
+    <message>
+        <source>DNS</source>
+        <translation>DNS</translation>
+    </message>
+    <message>
+        <source>Statistics</source>
+        <translation>الإحصائيات</translation>
+    </message>
+    <message>
+        <source>Schedule</source>
+        <translation>الجدولة</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>موافق</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>تطبيق</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>إلغاء</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>الافتراضي</translation>
+    </message>
+    <message>
+        <source>Reset to default all options</source>
+        <translation>استعادة الإعدادات الافتراضية للجميع</translation>
+    </message>
+    <message>
+        <source>Reset to default current tab</source>
+        <translation>استعادة الإعدادات الافتراضية للتبويب الحالي</translation>
+    </message>
+    <message>
+        <source>Interface</source>
+        <translation>الواجهة</translation>
+    </message>
+</context>
+<context>
+    <name>OptionsButton</name>
+    <message>
+        <source>Options</source>
+        <translation>الخيارات</translation>
+    </message>
+</context>
+<context>
+    <name>OptionsController</name>
+    <message>
+        <source>Cannot save the options</source>
+        <translation>لا يمكن حفظ الإعدادات</translation>
+    </message>
+</context>
+<context>
+    <name>OptionsPage</name>
+    <message>
+        <source>Traffic</source>
+        <translation>حركة البيانات</translation>
+    </message>
+    <message>
+        <source>Filter Enabled</source>
+        <translation>تفعيل المرشّح</translation>
+    </message>
+    <message>
+        <source>Block the traffic of programs in a disabled Group</source>
+        <translation>حظر حركة مرور البرامج في مجموعة معطلة</translation>
+    </message>
+    <message>
+        <source>Filter Off duration:</source>
+        <translation>مدة إيقاف المرشّح:</translation>
+    </message>
+    <message>
+        <source>How long the filter stays disabled, then it is enabled again (Disabled: no limit)</source>
+        <translation>المدة التي يبقى فيها المرشّح معطلاً، ثم يُفعَّل مجدداً (معطل: بلا حد)</translation>
+    </message>
+    <message>
+        <source>Auto-learn duration:</source>
+        <translation>مدة التعلم التلقائي:</translation>
+    </message>
+    <message>
+        <source>How long the Auto-Learn Filter Mode lasts, then it switches to &quot;Ask to Connect&quot; (Disabled: no limit)</source>
+        <translation>المدة التي يستمر فيها نمط المرشّح تعلم تلقائي، ثم يتحول إلى &quot;نبهني عند محاولة الاتصال&quot; (معطل: بلا حد)</translation>
+    </message>
+    <message>
+        <source>Ask to Connect timeout:</source>
+        <translation>مهلة &quot;نبهني عند محاولة الاتصال&quot;:</translation>
+    </message>
+    <message>
+        <source>How long a connection waits for your decision, then it is blocked</source>
+        <translation>المدة التي ينتظر فيها الاتصال قرارك، ثم يُحظر</translation>
+    </message>
+    <message>
+        <source>Keep the boot-time filter, so the traffic is blocked before the firewall starts and while it is stopped</source>
+        <translation>الإبقاء على مرشّح الإقلاع ليُحظر الاتصال قبل بدء جدار الحماية وأثناء إيقافه</translation>
+    </message>
+    <message>
+        <source>Don&apos;t answer the incoming connection attempts to the closed ports</source>
+        <translation>عدم الرد على محاولات الاتصال الواردة إلى المنافذ المغلقة</translation>
+    </message>
+    <message>
+        <source>Don&apos;t allow to stop or pause the Service</source>
+        <translation>عدم السماح بإيقاف الخدمة أو إيقافها مؤقتاً</translation>
+    </message>
+    <message>
+        <source>Reject the control commands from the command line</source>
+        <translation>رفض أوامر التحكم من سطر الأوامر</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>كلمة المرور:</translation>
+    </message>
+    <message>
+        <source>Add unknown programs which try to connect to the alerted ones</source>
+        <translation>إضافة البرامج المجهولة التي تحاول الاتصال إلى البرامج المنبَّه عنها</translation>
+    </message>
+    <message>
+        <source>Remove learnt programs on Auto-Learn Off</source>
+        <translation>حذف البرامج المتعلَّمة عند إيقاف التعلم التلقائي</translation>
+    </message>
+    <message>
+        <source>Delete the alerted programs, when the Auto-Learn Filter Mode is left</source>
+        <translation>حذف البرامج المنبَّه عنها عند مغادرة نمط المرشّح تعلم تلقائي</translation>
+    </message>
+    <message>
+        <source>Don&apos;t delete the programs of the drives which are not mounted now</source>
+        <translation>عدم حذف برامج الأقراص غير المثبّتة حالياً</translation>
+    </message>
+    <message>
+        <source>Write the driver&apos;s configuration changes to the System event log</source>
+        <translation>كتابة تغييرات إعدادات برنامج التشغيل في سجل أحداث النظام</translation>
+    </message>
+    <message>
+        <source>10 seconds</source>
+        <translation>10 ثوانٍ</translation>
+    </message>
+    <message>
+        <source>30 seconds</source>
+        <translation>30 ثانية</translation>
+    </message>
+    <message>
+        <source>Lock the password (unlocked till &quot;%1&quot;)</source>
+        <translation>قفل كلمة المرور (عدم الإقفال حتى &quot;%1&quot;)</translation>
+    </message>
+    <message>
+        <source>Installed</source>
+        <translation>تم التثبيت</translation>
+    </message>
+    <message>
+        <source>Not Installed</source>
+        <translation>غير مثبتة</translation>
+    </message>
+    <message>
+        <source>Logs</source>
+        <translation>السجل</translation>
+    </message>
+    <message>
+        <source>Log debug messages</source>
+        <translation>تخزين سجلات تصحيح الأخطاء</translation>
+    </message>
+    <message>
+        <source>Show log messages in console</source>
+        <translation>عرض سجلات تصحيح في مجه الأوامر</translation>
+    </message>
+    <message>
+        <source>Filter Mode:</source>
+        <translation>نمط المرّشح:</translation>
+    </message>
+    <message>
+        <source>Self Protection</source>
+        <translation>الحماية الذاتية:</translation>
+    </message>
+    <message>
+        <source>Disable Service controls</source>
+        <translation>إيقاف وظيفة خدمة البرنامج (المثبتة في الوندوز)</translation>
+    </message>
+    <message>
+        <source>Check password on Uninstall</source>
+        <translation>طلب كلمة المرور عند إزالة التثبيت</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>البرامج التي تحاول الاتصال</translation>
+    </message>
+    <message>
+        <source>Block traffic when ZeroWall is not running</source>
+        <translation>حظر اتصال الشبكة عندما يكون الجدار الناري متوقفًا</translation>
+    </message>
+    <message>
+        <source>Collect New Programs</source>
+        <translation>اكتشاف أي برنامج جديد يحاول استخدام الشبكة</translation>
+    </message>
+    <message>
+        <source>Purge Obsolete only on mounted drives</source>
+        <translation>إزالة البرامج المفقودة من الأقراص المتصلة فقط</translation>
+    </message>
+    <message>
+        <source>Block Traffic:</source>
+        <translation>منع حركة المرور:</translation>
+    </message>
+    <message>
+        <source>Auto Update</source>
+        <translation>تحديث تلقائي</translation>
+    </message>
+    <message>
+        <source>Keep current version</source>
+        <translation>الاحتفاظ بالنسخة الحالية</translation>
+    </message>
+    <message>
+        <source>Auto-download new version</source>
+        <translation>التنزيل التلقائي للإصدار الجديد</translation>
+    </message>
+    <message>
+        <source>Auto-install after download</source>
+        <translation>تثبيت تلقائي بعد التنزيل</translation>
+    </message>
+    <message>
+        <source>Stealth mode (Prevent port scanning)</source>
+        <translation>وضع الشبح (امنع فحص المنفذ)</translation>
+    </message>
+    <message>
+        <source>Block traffic for disabled Groups</source>
+        <translation>حظر حركة المرور للمجموعات المعطلة</translation>
+    </message>
+    <message>
+        <source>Speed Limiter Enabled</source>
+        <translation>تفعيل محدد السرعة</translation>
+    </message>
+    <message>
+        <source>Disable command line management</source>
+        <translation>تعطيل الإدارة عبر سطر الأوامر</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>مخصص</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>عدم التفعيل</translation>
+    </message>
+    <message>
+        <source>20 seconds</source>
+        <translation>20 ثانية</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>دقيقة واحدة</translation>
+    </message>
+    <message>
+        <source>2 minutes</source>
+        <translation>دقيقتان</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 دقائق</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 دقائق</translation>
+    </message>
+    <message>
+        <source> second(s)</source>
+        <translation> ثوانٍ</translation>
+    </message>
+    <message>
+        <source>Trace Driver Events</source>
+        <translation>تتبع أحداث التعريفات</translation>
+    </message>
+    <message>
+        <source>Don&apos;t delete the last downloaded installer after installation</source>
+        <translation>عدم حذف آخر مثبّت تم تنزيله بعد التثبيت</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>ساعة واحدة</translation>
+    </message>
+    <message>
+        <source>1 day</source>
+        <translation>يوم واحد</translation>
+    </message>
+</context>
+<context>
+    <name>OptionsWindow</name>
+    <message>
+        <source>Options</source>
+        <translation>الخيارات</translation>
+    </message>
+</context>
+<context>
+    <name>PanelDock</name>
+    <message>
+        <source>Close</source>
+        <translation>إغلاق</translation>
+    </message>
+</context>
+<context>
+    <name>PasswordDialog</name>
+    <message>
+        <source>Please enter the password:</source>
+        <translation>أدخل كلمة المرور:</translation>
+    </message>
+    <message>
+        <source>Unlock till:</source>
+        <translation>فك القفل حتى:</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>موافق</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>إلغاء</translation>
+    </message>
+    <message>
+        <source>Password input</source>
+        <translation>كلمة المرور</translation>
+    </message>
+</context>
+<context>
+    <name>PortRange</name>
+    <message>
+        <source>Bad format</source>
+        <translation>صياغة غير صحيحة</translation>
+    </message>
+    <message>
+        <source>Bad range</source>
+        <translation>نطاق غير صحيح</translation>
+    </message>
+    <message>
+        <source>Bad Port</source>
+        <translation>منفذ خاطئ</translation>
+    </message>
+</context>
+<context>
+    <name>ProfileRange</name>
+    <message>
+        <source>Public</source>
+        <translation>عامة</translation>
+    </message>
+    <message>
+        <source>Private</source>
+        <translation>خاصة</translation>
+    </message>
+    <message>
+        <source>Domain</source>
+        <translation>النطاق</translation>
+    </message>
+</context>
+<context>
+    <name>ProgGeneralPage</name>
+    <message>
+        <source>Wildcard Paths:</source>
+        <translation>مسار حرف الاستبدال (Wildcard):</translation>
+    </message>
+    <message>
+        <source>File Path:</source>
+        <translation>مسار الملف:</translation>
+    </message>
+    <message>
+        <source>Select File</source>
+        <translation>اختيار ملف برنامج</translation>
+    </message>
+    <message>
+        <source>Switch Wildcard</source>
+        <translation>تبديل حرف الاستبدال (Wildcard)</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>الاسم:</translation>
+    </message>
+    <message>
+        <source>Get Program Name</source>
+        <translation>الحصول على اسم البرنامج</translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation>ملاحظات</translation>
+    </message>
+    <message>
+        <source>Set Icon</source>
+        <translation>تعيين الأيقونة</translation>
+    </message>
+    <message>
+        <source>Delete Icon</source>
+        <translation>حذف الأيقونة</translation>
+    </message>
+    <message>
+        <source>Rules inheritance:</source>
+        <translation>قواعد التوريث:</translation>
+    </message>
+    <message>
+        <source>Ask to Connect: pause the connection till the user&apos;s decision</source>
+        <translation>نبهني عند محاولة الاتصال: إيقاف الاتصال مؤقتًا حتى يقرر المستخدم</translation>
+    </message>
+    <message>
+        <source>Kill Process</source>
+        <translation>إنهاء العملية</translation>
+    </message>
+    <message>
+        <source>Schedule</source>
+        <translation>الجدول</translation>
+    </message>
+    <message>
+        <source>Allow and Save</source>
+        <translation>السماح والحفظ</translation>
+    </message>
+    <message>
+        <source>Block and Save</source>
+        <translation>الحظر والحفظ</translation>
+    </message>
+    <message>
+        <source>Remove Later</source>
+        <translation>الحذف لاحقًا</translation>
+    </message>
+    <message>
+        <source># Examples:</source>
+        <translation># أمثلة:</translation>
+    </message>
+    <message>
+        <source># All programs in the sub-path:</source>
+        <translation># عدد البرامج الموجودة في المجلدات الفرعية:</translation>
+    </message>
+    <message>
+        <source># Name wildcard:</source>
+        <translation># اسم حرف الاستبدال (Wildcard):</translation>
+    </message>
+    <message>
+        <source># Environment Variable:</source>
+        <translation># متغيرات البيئة:</translation>
+    </message>
+    <message>
+        <source>Propagate to all child processes</source>
+        <translation>نشر إلى جميع العمليات الفرعية</translation>
+    </message>
+    <message>
+        <source>Propagate to designated child processes</source>
+        <translation>نشر إلى العمليات الفرعية المعينة</translation>
+    </message>
+    <message>
+        <source>Receive from the parent process</source>
+        <translation>تلقي من العملية الأصلية</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>حذف</translation>
+    </message>
+    <message>
+        <source>In:</source>
+        <translation>خلال:</translation>
+    </message>
+    <message>
+        <source>At:</source>
+        <translation>عند:</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>مخصص</translation>
+    </message>
+    <message>
+        <source>1 second</source>
+        <translation>ثانية واحدة</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>دقيقة واحدة</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 دقائق</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 دقائق</translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation>30 دقيقة</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>ساعة واحدة</translation>
+    </message>
+    <message>
+        <source>3 hours</source>
+        <translation>3 ساعات</translation>
+    </message>
+    <message>
+        <source>6 hours</source>
+        <translation>6 ساعات</translation>
+    </message>
+    <message>
+        <source>12 hours</source>
+        <translation>12 ساعة</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>اليوم</translation>
+    </message>
+    <message>
+        <source>Week</source>
+        <translation>الاسبوع</translation>
+    </message>
+    <message>
+        <source>Month</source>
+        <translation>الشهر</translation>
+    </message>
+    <message>
+        <source> minute(s)</source>
+        <translation>دقائق</translation>
+    </message>
+    <message>
+        <source>%1 minute(s)</source>
+        <translation>%1 دقيقة</translation>
+    </message>
+    <message>
+        <source>Programs (*.exe);;All files (*.*)</source>
+        <translation>البرامج (*.exe);;كل الملفات (*.*)</translation>
+    </message>
+    <message>
+        <source>Icon for program</source>
+        <translation>أيقونة البرنامج</translation>
+    </message>
+    <message>
+        <source>Icons (*.ico; *.png; *.exe)</source>
+        <translation>الأيقونات (*.ico; *.png; *.exe)</translation>
+    </message>
+    <message>
+        <source>Allow Temporarily</source>
+        <translation>السماح مؤقتًا</translation>
+    </message>
+    <message>
+        <source>Block Temporarily</source>
+        <translation>الحظر مؤقتًا</translation>
+    </message>
+</context>
+<context>
+    <name>ProgMainPage</name>
+    <message>
+        <source>General</source>
+        <translation>عام</translation>
+    </message>
+    <message>
+        <source>Network Filters</source>
+        <translation>مرشّحات الشبكة</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <translation>المزيد</translation>
+    </message>
+    <message>
+        <source>Paused Connections</source>
+        <translation>الاتصالات المتوقفة مؤقتًا</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>الاتصالات</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>الخدمة</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>موافق</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>إلغاء</translation>
+    </message>
+    <message>
+        <source>Rules</source>
+        <translation>القواعد</translation>
+    </message>
+</context>
+<context>
+    <name>ProgMorePage</name>
+    <message>
+        <source>Kill child processes</source>
+        <translation>انهاء العمليات الفرعية</translation>
+    </message>
+    <message>
+        <source>Stop the program from starting new child processes (restart the program after changing this option)</source>
+        <translation>منع البرنامج من بدء عمليات فرعية جديدة (أعد تشغيل البرنامج بعد تغيير هذا الخيار)</translation>
+    </message>
+    <message>
+        <source>Parked</source>
+        <translation>تأجيل</translation>
+    </message>
+    <message>
+        <source>Don&apos;t purge as obsolete</source>
+        <translation>لا تتخلص كبرنامج مفقود</translation>
+    </message>
+    <message>
+        <source>Collect allowed connections</source>
+        <translation>تسجيل عمليات الاتصال المسموح لها</translation>
+    </message>
+    <message>
+        <source>Collect blocked connections</source>
+        <translation>تسجيل محاولات الاتصال المحظورة</translation>
+    </message>
+    <message>
+        <source>Collect Traffic Statistics</source>
+        <translation>تسجيل إحصائيات حركة البيانات</translation>
+    </message>
+</context>
+<context>
+    <name>ProgNetworkPage</name>
+    <message>
+        <source>Block:</source>
+        <translation>حظر:</translation>
+    </message>
+    <message>
+        <source>In</source>
+        <translation>استقبال</translation>
+    </message>
+    <message>
+        <source>Block Inbound Connections</source>
+        <translation>حظر الاتصالات الواردة</translation>
+    </message>
+    <message>
+        <source>Out</source>
+        <translation>إرسال</translation>
+    </message>
+    <message>
+        <source>Block Outbound Connections</source>
+        <translation>حظر الاتصالات الصادرة</translation>
+    </message>
+    <message>
+        <source>Internet</source>
+        <translation>الإنترنت</translation>
+    </message>
+    <message>
+        <source>Block Internet Traffic</source>
+        <translation>إيقاف حركة الإنترنت</translation>
+    </message>
+    <message>
+        <source>Download:</source>
+        <translation>التنزيل:</translation>
+    </message>
+    <message>
+        <source>Upload:</source>
+        <translation>الرفع:</translation>
+    </message>
+    <message>
+        <source>No Limit</source>
+        <translation>بدون حد</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>إضافة مرشّح</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>حذف</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>تعديل</translation>
+    </message>
+    <message>
+        <source>Move Up</source>
+        <translation>تحريك لأعلى</translation>
+    </message>
+    <message>
+        <source>Move Down</source>
+        <translation>تحريك لأسفل</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramAlertWindow</name>
+    <message>
+        <source>Alert Program</source>
+        <translation>تحذير محاولة اتصال</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramEditController</name>
+    <message>
+        <source>Attention: This option is very dangerous!!!
+
+Be careful when killing a system services or other important programs!
+It can cause a Windows malfunction or totally unusable.</source>
+        <translation>تحذير: هذا الخيار قد يكون غير آمن!
+
+            كن حذرًا عند إنهاء عملية من عمليات نظام التشغيل أو أي برنامج مهم بالنسبة لك!
+        قد يسبب هذا عدم استقرار نظام التشغيل، أو عدم استجابته إطلاقًا.</translation>
+    </message>
+    <message>
+        <source>Attention: This option only affects new processes!
+
+Please restart the running program to take effect of this option.</source>
+        <translation>تنبيه: هذا الخيار يؤثر فقط على العمليات الجديدة!
+
+الرجاء إعادة تشغيل البرنامج لتفعيل هذا الخيار.</translation>
+    </message>
+    <message>
+        <source>Failed to save the program!
+Please check other program with the same path.</source>
+        <translation>فشل حفظ البرنامج!
+يرجى التحقق من برنامج آخر بالمسار نفسه.</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramEditDialog</name>
+    <message>
+        <source>Edit Wildcard</source>
+        <translation>تعديل حرف الاستبدال (Wildcard)</translation>
+    </message>
+    <message>
+        <source>Edit Program</source>
+        <translation>تعديل البرنامج</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramsController</name>
+    <message>
+        <source>App Configuration Error</source>
+        <translation>خطأ في إعدادات التطبيق</translation>
+    </message>
+    <message>
+        <source>Cannot update program&apos;s state</source>
+        <translation>لا يمكن معرفة حالة البرنامج</translation>
+    </message>
+    <message>
+        <source>Cannot delete program</source>
+        <translation>لا يمكن حذف البرنامج</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>تعديل</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>إضافة</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>حذف</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>برامج</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected program(s)?</source>
+        <translation>هل تريد حذف البرامج المحددة؟</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove all non-existent programs?</source>
+        <translation>هل تريد حذف البرامج غير الموجودة؟</translation>
+    </message>
+    <message>
+        <source>Purge Obsolete</source>
+        <translation>التخلص من البرامج المفقودة</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>البحث</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>بحث</translation>
+    </message>
+    <message>
+        <source>Kill Process</source>
+        <translation>انهاء العملية</translation>
+    </message>
+    <message>
+        <source>Add Wildcard</source>
+        <translation>إضافة حرف استبدال (Wildcard)</translation>
+    </message>
+    <message>
+        <source>Review Alerts</source>
+        <translation>عرض التحذير</translation>
+    </message>
+    <message>
+        <source>Filters</source>
+        <translation>المرشحات</translation>
+    </message>
+    <message>
+        <source>Clear Filters</source>
+        <translation>مسح المرشحات</translation>
+    </message>
+    <message>
+        <source>Wildcard Paths</source>
+        <translation>مسارات البدل</translation>
+    </message>
+    <message>
+        <source>Parked</source>
+        <translation>تأجيل</translation>
+    </message>
+    <message>
+        <source>Clear Alerts</source>
+        <translation>مسح التنبيهات</translation>
+    </message>
+    <message>
+        <source>Are you sure to clear alerts?</source>
+        <translation>هل أنت متأكد من مسح التنبيهات؟</translation>
+    </message>
+    <message>
+        <source>Alerts</source>
+        <translation>التنبيهات</translation>
+    </message>
+    <message>
+        <source>Stretch last column</source>
+        <translation>توسيع العمود الأخير</translation>
+    </message>
+    <message>
+        <source>Remove Alerted Programs</source>
+        <translation>حذف البرامج المنبَّه عنها</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove alerted programs?</source>
+        <translation>هل تريد حذف البرامج المنبَّه عنها؟</translation>
+    </message>
+    <message>
+        <source>Copy Path</source>
+        <translation>نسخ المسار</translation>
+    </message>
+    <message>
+        <source>Open Folder</source>
+        <translation>فتح المجلد</translation>
+    </message>
+    <message>
+        <source>Timer</source>
+        <translation>المؤقت</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>الاتصالات</translation>
+    </message>
+    <message>
+        <source>Obsolete</source>
+        <translation>مفقود</translation>
+    </message>
+    <message>
+        <source>Filter by Groups</source>
+        <translation>تصفية حسب المجموعات</translation>
+    </message>
+    <message>
+        <source>Disable</source>
+        <translation>تعطيل</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>دقيقة واحدة</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 دقائق</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 دقائق</translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation>30 دقيقة</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>ساعة واحدة</translation>
+    </message>
+    <message>
+        <source>3 hours</source>
+        <translation>3 ساعات</translation>
+    </message>
+    <message>
+        <source>6 hours</source>
+        <translation>6 ساعات</translation>
+    </message>
+</context>
+<context>
+    <name>ProtoRange</name>
+    <message>
+        <source>Bad format</source>
+        <translation>صياغة غير صحيحة</translation>
+    </message>
+    <message>
+        <source>Bad range</source>
+        <translation>نطاق غير صحيح</translation>
+    </message>
+    <message>
+        <source>Bad Protocol</source>
+        <translation>البروتوكول غير صالح</translation>
+    </message>
+</context>
+<context>
+    <name>ProtocolSelector</name>
+    <message>
+        <source>Custom</source>
+        <translation>مخصص</translation>
+    </message>
+</context>
+<context>
+    <name>QuotaManager</name>
+    <message>
+        <source>Day traffic quota exceeded!</source>
+        <translation>الحصة اليومية من البيانات تم تجاوزها!</translation>
+    </message>
+    <message>
+        <source>Month traffic quota exceeded!</source>
+        <translation>الحصة الشهرية من البيانات تم تجاوزها!</translation>
+    </message>
+</context>
+<context>
+    <name>RpcManager</name>
+    <message>
+        <source>Service isn&apos;t available.</source>
+        <translation>الخدمة غير متاحة.</translation>
+    </message>
+    <message>
+        <source>Service isn&apos;t responding.</source>
+        <translation>الخدمة لاتستجيب.</translation>
+    </message>
+</context>
+<context>
+    <name>RuleEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>الاسم:</translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation>ملاحظات</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>تفعيل</translation>
+    </message>
+    <message>
+        <source>Show the Rule in the tray menu to switch it on and off</source>
+        <translation>إظهار القاعدة في قائمة علبة النظام لتشغيلها وإيقافها</translation>
+    </message>
+    <message>
+        <source>Ask to Connect: pause the connection till the user&apos;s decision</source>
+        <translation>نبهني عند محاولة الاتصال: إيقاف الاتصال مؤقتًا حتى يقرر المستخدم</translation>
+    </message>
+    <message>
+        <source>Exclusive</source>
+        <translation>استثناء</translation>
+    </message>
+    <message>
+        <source>Allow Rule: its Preset Rules are checked only when its own zones and text match</source>
+        <translation>قاعدة سماح: تُفحص قواعدها الأساسية فقط عند تطابق مناطقها ونصها</translation>
+    </message>
+    <message>
+        <source>Test the zones only by the &quot;zones&quot; filter of the Rule&apos;s text, not as the Rule&apos;s own condition</source>
+        <translation>اختبار المناطق فقط بواسطة مرشّح &quot;zones&quot; في نص القاعدة، وليس كشرط للقاعدة نفسها</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>إضافة مرشّح</translation>
+    </message>
+    <message>
+        <source>The Rule is active only in this Time Period.</source>
+        <translation>تكون القاعدة نشطة فقط في هذه الفترة الزمنية.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>موافق</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>إلغاء</translation>
+    </message>
+    <message>
+        <source>Edit Rule</source>
+        <translation>تعديل القواعد</translation>
+    </message>
+    <message>
+        <source>Type:</source>
+        <translation>النوع:</translation>
+    </message>
+    <message>
+        <source># Examples:</source>
+        <translation># أمثلة:</translation>
+    </message>
+    <message>
+        <source># IP address and port:</source>
+        <translation># عنوان الـ IP ورقم المنفذ:</translation>
+    </message>
+    <message>
+        <source>General</source>
+        <translation>عام</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>المعدّة مسبقًا</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <translation>المزيد</translation>
+    </message>
+    <message>
+        <source>The default Preset Rule is updated by the program&apos;s new versions: your changes will be lost, except the Enabled and Tray Menu flags. Duplicate it to keep them.
+
+Save the changes?</source>
+        <translation>تُحدَّث القاعدة المعدّة مسبقًا الافتراضية مع الإصدارات الجديدة للبرنامج: ستفقد تغييراتك، باستثناء علامتي التفعيل وقائمة الدُرج. كرّرها للاحتفاظ بها.
+
+حفظ التغييرات؟</translation>
+    </message>
+    <message>
+        <source>Global rules count exceeded!</source>
+        <translation>عدد القواعد العامة تجاوز الحد الأقصى!</translation>
+    </message>
+    <message>
+        <source>Tray Menu</source>
+        <translation>قائمة الدُرج</translation>
+    </message>
+    <message>
+        <source>Usages</source>
+        <translation>الاستخدامات</translation>
+    </message>
+    <message>
+        <source>Inline Zones</source>
+        <translation>مناطق نصية</translation>
+    </message>
+    <message>
+        <source>Collect allowed connections</source>
+        <translation>تسجيل عمليات الاتصال المسموح لها</translation>
+    </message>
+    <message>
+        <source>Collect blocked connections</source>
+        <translation>عمليات الاتصال المحظورة</translation>
+    </message>
+</context>
+<context>
+    <name>RuleListModel</name>
+    <message>
+        <source>Terminating Rule:</source>
+        <translation>قاعدة الإنهاء:</translation>
+    </message>
+    <message>
+        <source>Rule</source>
+        <translation>قاعدة</translation>
+    </message>
+    <message>
+        <source>Terminating Rule</source>
+        <translation>قاعدة الإنهاء</translation>
+    </message>
+    <message>
+        <source>Time Period</source>
+        <translation>الفترة الزمنية</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>تغيير الوقت</translation>
+    </message>
+    <message>
+        <source>Application Rules</source>
+        <translation>قواعد التطبيقات</translation>
+    </message>
+    <message>
+        <source>Global Rules, applied before App Rules</source>
+        <translation>جعل الأولوية للقواعد العامة قبل قواعد التطبيقات</translation>
+    </message>
+    <message>
+        <source>Global Rules, applied after App Rules</source>
+        <translation>جعل الأولوية لقواعد التطبيقات قبل القواعد العامة</translation>
+    </message>
+    <message>
+        <source>Preset Rules</source>
+        <translation>القواعد الأساسية</translation>
+    </message>
+</context>
+<context>
+    <name>RuleSelector</name>
+    <message>
+        <source>Rule</source>
+        <translation>قاعدة</translation>
+    </message>
+    <message>
+        <source>Select Rule</source>
+        <translation>تحديد القواعد</translation>
+    </message>
+</context>
+<context>
+    <name>RuleSetArea</name>
+    <message>
+        <source>Add Preset Rule</source>
+        <translation>إضافة قاعدة معدة مسبقًا</translation>
+    </message>
+    <message>
+        <source>Add Rule</source>
+        <translation>إضافة قاعدة</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>حذف</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>تعديل</translation>
+    </message>
+    <message>
+        <source>Move Up</source>
+        <translation>تحريك لأعلى</translation>
+    </message>
+    <message>
+        <source>Move Down</source>
+        <translation>تحريك لأسفل</translation>
+    </message>
+</context>
+<context>
+    <name>RuleTextParser</name>
+    <message>
+        <source>Bad symbol: %1</source>
+        <translation>رمز سيئ: %1</translation>
+    </message>
+    <message>
+        <source>Unexpected start of line</source>
+        <translation>رمز غير متوقع في بداية القائمة</translation>
+    </message>
+    <message>
+        <source>Unexpected end of list</source>
+        <translation>نهاية غير متوقعة للقائمة</translation>
+    </message>
+    <message>
+        <source>Max list depth exceeded: %1</source>
+        <translation>تم تجاوز الحد الأقصى لعمق القائمة: %1</translation>
+    </message>
+    <message>
+        <source>Unexpected symbol of list end</source>
+        <translation>رمز غير متوقع في نهاية القائمة</translation>
+    </message>
+    <message>
+        <source>Extra filter name: %1</source>
+        <translation>اسم المرشّح الإضافي: %1</translation>
+    </message>
+    <message>
+        <source>Bad filter name: %1</source>
+        <translation>اسم المرشّح غير صالح: %1</translation>
+    </message>
+    <message>
+        <source>Unexpected end of values list</source>
+        <translation>نهاية غير متوقعة لقائمة القيم</translation>
+    </message>
+    <message>
+        <source>Unexpected end of value</source>
+        <translation>نهاية غير متوقعة للقيمة</translation>
+    </message>
+    <message>
+        <source>No filter name</source>
+        <translation>مرشّح بلا اسم</translation>
+    </message>
+</context>
+<context>
+    <name>RulesController</name>
+    <message>
+        <source>Rule Configuration Error</source>
+        <translation>خطأ في إعداد القاعدة</translation>
+    </message>
+    <message>
+        <source>Cannot edit Rule</source>
+        <translation>لا يمكن تعديل القاعدة</translation>
+    </message>
+    <message>
+        <source>Cannot delete Rule</source>
+        <translation>لا يمكن حذف القاعدة</translation>
+    </message>
+    <message>
+        <source>Cannot update Rule&apos;s name</source>
+        <translation>لا يمكن تحديث اسم القاعدة</translation>
+    </message>
+    <message>
+        <source>Cannot add the default Preset Rules</source>
+        <translation>لا يمكن إضافة القواعد المعدّة مسبقًا الافتراضية</translation>
+    </message>
+</context>
+<context>
+    <name>RulesWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>تعديل</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>إضافة</translation>
+    </message>
+    <message>
+        <source>Duplicate</source>
+        <translation>تكرار</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>حذف</translation>
+    </message>
+    <message>
+        <source>Add Default Preset Rules</source>
+        <translation>إضافة القواعد المعدّة مسبقًا الافتراضية</translation>
+    </message>
+    <message>
+        <source>Rules</source>
+        <translation>القواعد</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected rule?</source>
+        <translation>هل تريد حذف جميع القواعد المحددة؟</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>البحث</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>موافق</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>إلغاء</translation>
+    </message>
+    <message>
+        <source>Select Rule</source>
+        <translation>تحديد القواعد</translation>
+    </message>
+</context>
+<context>
+    <name>SchedulePage</name>
+    <message>
+        <source>Run</source>
+        <translation>تشغيل</translation>
+    </message>
+    <message>
+        <source>Abort</source>
+        <translation>إيقاف</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>مخصص</translation>
+    </message>
+    <message>
+        <source>Hourly</source>
+        <translation>كل ساعة</translation>
+    </message>
+    <message>
+        <source>Each 6 hours</source>
+        <translation>كل 6 ساعات</translation>
+    </message>
+    <message>
+        <source>Each 12 hours</source>
+        <translation>كل 12 ساعات</translation>
+    </message>
+    <message>
+        <source>Daily</source>
+        <translation>كل يوم</translation>
+    </message>
+    <message>
+        <source>Weekly</source>
+        <translation>كل أسبوع</translation>
+    </message>
+    <message>
+        <source>Monthly</source>
+        <translation>كل شهر</translation>
+    </message>
+    <message>
+        <source>Run On Startup</source>
+        <translation>تشغيل عند البدء</translation>
+    </message>
+    <message>
+        <source>Options</source>
+        <translation>الخيارات</translation>
+    </message>
+    <message>
+        <source>Maximum retries count:</source>
+        <translation>الحد الأقصى لعدد المحاولات:</translation>
+    </message>
+    <message>
+        <source>Delay startup by the retry delay</source>
+        <translation>تأخير بدء التشغيل بمقدار تأخير إعادة المحاولة</translation>
+    </message>
+    <message>
+        <source>Run the task on startup after the delay to retry, not at once</source>
+        <translation>تشغيل المهمة عند بدء التشغيل بعد تأخير إعادة المحاولة، وليس فوراً</translation>
+    </message>
+    <message>
+        <source>Retry delay:</source>
+        <translation>تأخير إعادة المحاولة:</translation>
+    </message>
+    <message>
+        <source>Each 5 minutes</source>
+        <translation>كل 5 دقائق</translation>
+    </message>
+    <message>
+        <source>Each 15 minutes</source>
+        <translation>كل 15 دقيقة</translation>
+    </message>
+    <message>
+        <source>Each 30 minutes</source>
+        <translation>كل 30 دقيقة</translation>
+    </message>
+    <message>
+        <source> minute(s)</source>
+        <translation>دقائق</translation>
+    </message>
+    <message>
+        <source>20 seconds</source>
+        <translation>20 ثانية</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>دقيقة واحدة</translation>
+    </message>
+    <message>
+        <source>2 minutes</source>
+        <translation>دقيقتان</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 دقائق</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 دقائق</translation>
+    </message>
+    <message>
+        <source> second(s)</source>
+        <translation> ثوانٍ</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>عدم التفعيل</translation>
+    </message>
+</context>
+<context>
+    <name>ServiceListModel</name>
+    <message>
+        <source>Service Name</source>
+        <translation>اسم الخدمة</translation>
+    </message>
+    <message>
+        <source>Display Name</source>
+        <translation>الاسم الظاهر</translation>
+    </message>
+    <message>
+        <source>Command Line</source>
+        <translation>سطر الأوامر</translation>
+    </message>
+    <message>
+        <source>The changes were reset by the system. Make the service trackable again.</source>
+        <translation>تمت إعادة ضبط التغييرات بواسطة النظام. اجعل الخدمة قابلة للتتبع مرة أخرى.</translation>
+    </message>
+    <message>
+        <source>Please restart the service to apply the changes.</source>
+        <translation>يرجى إعادة تشغيل الخدمة لتطبيق التغييرات.</translation>
+    </message>
+    <message>
+        <source>Please restart the computer to apply the changes.</source>
+        <translation>يرجى إعادة تشغيل الحاسوب لتطبيق التغييرات.</translation>
+    </message>
+</context>
+<context>
+    <name>ServicesWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>تعديل</translation>
+    </message>
+    <message>
+        <source>Make Trackable</source>
+        <translation>قابلة للتتبع</translation>
+    </message>
+    <message>
+        <source>Revert Changes</source>
+        <translation>تراجع عن التعديلات</translation>
+    </message>
+    <message>
+        <source>Restart Service</source>
+        <translation>إعادة تشغيل الخدمة</translation>
+    </message>
+    <message>
+        <source>Add Program</source>
+        <translation>إضافة برنامج</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>بحث</translation>
+    </message>
+    <message>
+        <source>Run the service in its own process, so Fort can see it separately from the other services</source>
+        <translation>تشغيل الخدمة في عمليتها الخاصة ليراها Fort بمعزل عن الخدمات الأخرى</translation>
+    </message>
+    <message>
+        <source>Restore the original configuration of the service</source>
+        <translation>استعادة الإعدادات الأصلية للخدمة</translation>
+    </message>
+    <message>
+        <source>Restart the service to apply the changes</source>
+        <translation>إعادة تشغيل الخدمة لتطبيق التغييرات</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>تحديث</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>البحث</translation>
+    </message>
+    <message>
+        <source>Services</source>
+        <translation>الخدمات</translation>
+    </message>
+    <message>
+        <source>Restart the service &quot;%1&quot;?</source>
+        <translation>إعادة تشغيل الخدمة &quot;%1&quot;؟</translation>
+    </message>
+    <message>
+        <source>Restart the service &quot;%1&quot; to apply the changes?</source>
+        <translation>إعادة تشغيل الخدمة &quot;%1&quot; لتطبيق التغييرات؟</translation>
+    </message>
+    <message>
+        <source>Please restart the computer to apply the changes.</source>
+        <translation>يرجى إعادة تشغيل الحاسوب لتطبيق التغييرات.</translation>
+    </message>
+    <message>
+        <source>Cannot restart the service &quot;%1&quot;.</source>
+        <translation>لا يمكن إعادة تشغيل الخدمة &quot;%1&quot;.</translation>
+    </message>
+</context>
+<context>
+    <name>SpeedLimitEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>الاسم:</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>ملاحظات:</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>تفعيل</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>تنزيل</translation>
+    </message>
+    <message>
+        <source>Upload</source>
+        <translation>الرفع</translation>
+    </message>
+    <message>
+        <source>Speed:</source>
+        <translation>السرعة:</translation>
+    </message>
+    <message>
+        <source>Latency:</source>
+        <translation>التأخير:</translation>
+    </message>
+    <message>
+        <source>Optional delay of the packets</source>
+        <translation>تأخير اختياري للحزم</translation>
+    </message>
+    <message>
+        <source>Packet Loss:</source>
+        <translation>الحزم الضائعة:</translation>
+    </message>
+    <message>
+        <source>Optional share of the packets to drop (simulated)</source>
+        <translation>نسبة اختيارية من الحزم التي تُسقَط (محاكاة)</translation>
+    </message>
+    <message>
+        <source>Buffer Size:</source>
+        <translation>حجم المخزن المؤقت:</translation>
+    </message>
+    <message>
+        <source>Size of the packets&apos; queue; the overflowing packets are dropped (0: unlimited)</source>
+        <translation>حجم قائمة انتظار الحزم؛ تُسقَط الحزم الفائضة (0: غير محدود)</translation>
+    </message>
+    <message>
+        <source>The Speed Limit is active only in this Time Period.</source>
+        <translation>يكون حد السرعة نشطًا فقط في هذه الفترة الزمنية.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>موافق</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>إلغاء</translation>
+    </message>
+    <message>
+        <source>Edit Speed Limit</source>
+        <translation>تعديل حد السرعة</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>مخصص</translation>
+    </message>
+</context>
+<context>
+    <name>SpeedLimitListModel</name>
+    <message>
+        <source>Buffer overflow: %1
+Packet loss: %2</source>
+        <translation>امتلاء المخزن المؤقت: %1
+الحزم الضائعة: %2</translation>
+    </message>
+    <message>
+        <source>Speed Limit</source>
+        <translation>حد السرعة</translation>
+    </message>
+    <message>
+        <source>Queue</source>
+        <translation>قائمة الانتظار</translation>
+    </message>
+    <message>
+        <source>Dropped</source>
+        <translation>مُسقَط</translation>
+    </message>
+    <message>
+        <source>Direction</source>
+        <translation>الاتجاه</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>تغيير الوقت</translation>
+    </message>
+</context>
+<context>
+    <name>SpeedLimitsController</name>
+    <message>
+        <source>Speed Limit Configuration Error</source>
+        <translation>خطأ في إعدادات حد السرعة</translation>
+    </message>
+    <message>
+        <source>Cannot edit Speed Limit</source>
+        <translation>لا يمكن تعديل حد السرعة</translation>
+    </message>
+    <message>
+        <source>Cannot delete Speed Limit</source>
+        <translation>لا يمكن حذف حد السرعة</translation>
+    </message>
+    <message>
+        <source>Cannot update Speed Limit&apos;s name</source>
+        <translation>لا يمكن تحديث اسم حد السرعة</translation>
+    </message>
+</context>
+<context>
+    <name>SpeedLimitsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>تعديل</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>إضافة</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>حذف</translation>
+    </message>
+    <message>
+        <source>Speed Limits</source>
+        <translation>حدود السرعة</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected speed limit?</source>
+        <translation>هل تريد حذف حد السرعة المحدد؟</translation>
+    </message>
+</context>
+<context>
+    <name>StatisticsButton</name>
+    <message>
+        <source>Statistics</source>
+        <translation>الإحصائيات</translation>
+    </message>
+</context>
+<context>
+    <name>StatisticsPage</name>
+    <message>
+        <source>Collect Traffic Statistics</source>
+        <translation>تسجيل إحصائيات حركة البيانات</translation>
+    </message>
+    <message>
+        <source>Collect Traffic, when Filter Disabled</source>
+        <translation>تسجيل حركة البيانات عند إيقاف المرشّح</translation>
+    </message>
+    <message>
+        <source>Keep counting the traffic while the filter is off</source>
+        <translation>مواصلة احتساب حركة المرور أثناء إيقاف المرشّح</translation>
+    </message>
+    <message>
+        <source>Count the packets which other drivers send again through the firewall</source>
+        <translation>احتساب الحزم التي ترسلها برامج تشغيل أخرى مجدداً عبر جدار الحماية</translation>
+    </message>
+    <message>
+        <source>Month starts on:</source>
+        <translation>الشهر يبدأ عند:</translation>
+    </message>
+    <message>
+        <source>Keep data for &apos;Hourly&apos;:</source>
+        <translation>الاحتفاظ بالبيانات لـ &apos;كل ساعة&apos;</translation>
+    </message>
+    <message>
+        <source> day(s)</source>
+        <translation> أيام</translation>
+    </message>
+    <message>
+        <source>Keep data for &apos;Daily&apos;:</source>
+        <translation>الاحتفاظ بالبيانات لـ &apos;كل يوم&apos;</translation>
+    </message>
+    <message>
+        <source>Keep data for &apos;Monthly&apos;:</source>
+        <translation>الاحتفاظ بالبيانات لـ &apos;كل شهر&apos;</translation>
+    </message>
+    <message>
+        <source> month(s)</source>
+        <translation> أشهر</translation>
+    </message>
+    <message>
+        <source>Day&apos;s Quota:</source>
+        <translation>الحصة اليومية:</translation>
+    </message>
+    <message>
+        <source>Month&apos;s Quota:</source>
+        <translation>الحصة الشهرية:</translation>
+    </message>
+    <message>
+        <source>Collect only the connections of alerted programs or marked by the Alert action</source>
+        <translation>جمع اتصالات البرامج المنبَّه عنها أو المعلَّمة بإجراء التنبيه فقط</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>مخصص</translation>
+    </message>
+    <message>
+        <source>Forever</source>
+        <translation>دائمًا</translation>
+    </message>
+    <message>
+        <source>3 months</source>
+        <translation>3 أشهر</translation>
+    </message>
+    <message>
+        <source>6 months</source>
+        <translation>6 أشهر</translation>
+    </message>
+    <message>
+        <source>1 year</source>
+        <translation>سنة واحدة</translation>
+    </message>
+    <message>
+        <source>3 years</source>
+        <translation>3 سنوات</translation>
+    </message>
+    <message>
+        <source>5 years</source>
+        <translation>5 سنوات</translation>
+    </message>
+    <message>
+        <source>10 years</source>
+        <translation>10 سنوات</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>عدم التفعيل</translation>
+    </message>
+    <message>
+        <source>Traffic</source>
+        <translation>حركة البيانات</translation>
+    </message>
+    <message>
+        <source>Collect Traffic re-injected by other drivers</source>
+        <translation>تسجيل حركة البيانات المعاد حقنها بواسطة تعريفات أخرى</translation>
+    </message>
+    <message>
+        <source>The Traffic is collected only in this Time Period.</source>
+        <translation>تُسجَّل حركة البيانات فقط في هذه الفترة الزمنية.</translation>
+    </message>
+    <message>
+        <source>Collect allowed connections</source>
+        <translation>تسجيل عمليات الاتصال المسموح لها</translation>
+    </message>
+    <message>
+        <source>Collect blocked connections</source>
+        <translation>تسجيل محاولات الاتصال المحظورة</translation>
+    </message>
+    <message>
+        <source>Alerted only</source>
+        <translation>التي تم التحذير عنها</translation>
+    </message>
+    <message>
+        <source>Block Internet traffic when quota exceeds</source>
+        <translation>إيقاف اتصال الإنترنت عند تجاوز الحصة</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>الاتصالات</translation>
+    </message>
+    <message>
+        <source>Keep count for connections:</source>
+        <translation>احتفظ بالعد للاتصالات:</translation>
+    </message>
+    <message>
+        <source>Clear connections on exit (reduce disk writes)</source>
+        <translation>مسح الاتصالات عند الخروج (لتقليل الكتابة على القرص)</translation>
+    </message>
+</context>
+<context>
+    <name>TaskInfo</name>
+    <message>
+        <source>ZeroWall Update Checker</source>
+        <translation>البحث عن تحديثات</translation>
+    </message>
+    <message>
+        <source>Zones Downloader</source>
+        <translation>منزّل المناطق</translation>
+    </message>
+    <message>
+        <source>Purge Obsolete Programs</source>
+        <translation>التخلص من البرامج المفقودة</translation>
+    </message>
+</context>
+<context>
+    <name>TaskListModel</name>
+    <message>
+        <source>Name</source>
+        <translation>الاسم</translation>
+    </message>
+    <message>
+        <source>Last Run</source>
+        <translation>آخر تشغيل</translation>
+    </message>
+    <message>
+        <source>Last Success</source>
+        <translation>آخر إكمال بنجاح</translation>
+    </message>
+    <message>
+        <source>Run On Startup</source>
+        <translation>تشغيل عند البدء</translation>
+    </message>
+    <message>
+        <source>Interval, minutes</source>
+        <translation>الفاصل، بالدقائق</translation>
+    </message>
+    <message>
+        <source>Maximum retries count</source>
+        <translation>الحد الأقصى لعدد المحاولات</translation>
+    </message>
+</context>
+<context>
+    <name>TerminatingRuleSelector</name>
+    <message>
+        <source>Terminating Rule:</source>
+        <translation>قاعدة الإنهاء:</translation>
+    </message>
+    <message>
+        <source>Alert</source>
+        <translation>تنبيه</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>الاسم:</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>ملاحظات:</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>تفعيل</translation>
+    </message>
+    <message>
+        <source>The disabled Time Period doesn&apos;t restrict its Groups and Speed Limits.</source>
+        <translation>الفترة الزمنية المعطلة لا تقيّد مجموعاتها وحدود السرعة الخاصة بها.</translation>
+    </message>
+    <message>
+        <source>Intervals:</source>
+        <translation>الفواصل:</translation>
+    </message>
+    <message>
+        <source>The Time Period is active in ANY of its intervals.</source>
+        <translation>تكون الفترة الزمنية نشطة في أي من فواصلها.</translation>
+    </message>
+    <message>
+        <source>Add Interval</source>
+        <translation>إضافة فاصل</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>موافق</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>إلغاء</translation>
+    </message>
+    <message>
+        <source>Edit Time Period</source>
+        <translation>تعديل الفترة الزمنية</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodIntervalEdit</name>
+    <message>
+        <source>From</source>
+        <translation>من</translation>
+    </message>
+    <message>
+        <source>To (the same time means the whole 24 hours)</source>
+        <translation>إلى (الوقت نفسه يعني 24 ساعة كاملة)</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>حذف</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodListModel</name>
+    <message>
+        <source>Time Period</source>
+        <translation>الفترة الزمنية</translation>
+    </message>
+    <message>
+        <source>Intervals</source>
+        <translation>الفواصل</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>تغيير الوقت</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodSelector</name>
+    <message>
+        <source>Time Period:</source>
+        <translation>الفترة الزمنية:</translation>
+    </message>
+    <message>
+        <source>No Period</source>
+        <translation>بدون فترة</translation>
+    </message>
+    <message>
+        <source>Time Periods</source>
+        <translation>الفترات الزمنية</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodsController</name>
+    <message>
+        <source>Time Period Configuration Error</source>
+        <translation>خطأ في إعدادات الفترة الزمنية</translation>
+    </message>
+    <message>
+        <source>Cannot edit Time Period</source>
+        <translation>لا يمكن تعديل الفترة الزمنية</translation>
+    </message>
+    <message>
+        <source>Cannot delete Time Period</source>
+        <translation>لا يمكن حذف الفترة الزمنية</translation>
+    </message>
+    <message>
+        <source>Cannot update Time Period&apos;s name</source>
+        <translation>لا يمكن تحديث اسم الفترة الزمنية</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>تعديل</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>إضافة</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>حذف</translation>
+    </message>
+    <message>
+        <source>Time Periods</source>
+        <translation>الفترات الزمنية</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected time period?</source>
+        <translation>هل تريد حذف الفترة الزمنية المحددة؟</translation>
+    </message>
+</context>
+<context>
+    <name>TrafListModel</name>
+    <message>
+        <source>Date</source>
+        <translation>البيانات</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>التنزيل</translation>
+    </message>
+    <message>
+        <source>Upload</source>
+        <translation>الرفع</translation>
+    </message>
+    <message>
+        <source>Sum</source>
+        <translation>المجموع</translation>
+    </message>
+</context>
+<context>
+    <name>TrafficWindow</name>
+    <message>
+        <source>Refresh</source>
+        <translation>تحديث</translation>
+    </message>
+    <message>
+        <source>Reset Total</source>
+        <translation>إعادة ضبط المجموع</translation>
+    </message>
+    <message>
+        <source>Clear All</source>
+        <translation>مسح الكل</translation>
+    </message>
+    <message>
+        <source>Units:</source>
+        <translation>الوحدة:</translation>
+    </message>
+    <message>
+        <source>Adaptive</source>
+        <translation>تلقائي</translation>
+    </message>
+    <message>
+        <source>Bytes</source>
+        <translation>بايت</translation>
+    </message>
+    <message>
+        <source>Hourly</source>
+        <translation>كل ساعة</translation>
+    </message>
+    <message>
+        <source>Daily</source>
+        <translation>كل يوم</translation>
+    </message>
+    <message>
+        <source>Monthly</source>
+        <translation>كل شهر</translation>
+    </message>
+    <message>
+        <source>Total</source>
+        <translation>المجموع</translation>
+    </message>
+    <message>
+        <source>Are you sure to reset total statistics?</source>
+        <translation>هل تريد إعادة ضبط مجموع الإحصائيات؟</translation>
+    </message>
+    <message>
+        <source>Are you sure to clear all statistics?</source>
+        <translation>هل تريد مسح جميع الإحصائيات؟</translation>
+    </message>
+    <message>
+        <source>Make Active When Window Opens</source>
+        <translation>التنشيط عند فتح النافذة</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>تعديل</translation>
+    </message>
+    <message>
+        <source>Add Program</source>
+        <translation>إضافة برنامج</translation>
+    </message>
+    <message>
+        <source>Remove Program</source>
+        <translation>حذف البرنامج</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>بحث</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>البحث</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove statistics for selected program?</source>
+        <translation>هل تريد حذف الإحصائيات للبرنامج المحدد؟</translation>
+    </message>
+    <message>
+        <source>Traffic</source>
+        <translation>حركة الشبكة</translation>
+    </message>
+</context>
+<context>
+    <name>TranslationManager</name>
+    <message>
+        <source>System Language</source>
+        <translation>لغة النظام</translation>
+    </message>
+</context>
+<context>
+    <name>TrayIcon</name>
+    <message>
+        <source>Programs</source>
+        <translation>قائمة البرامج</translation>
+    </message>
+    <message>
+        <source>Options</source>
+        <translation>الخيارات</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>المناطق</translation>
+    </message>
+    <message>
+        <source>Speed Limits</source>
+        <translation>حدود السرعة</translation>
+    </message>
+    <message>
+        <source>Time Periods</source>
+        <translation>الفترات الزمنية</translation>
+    </message>
+    <message>
+        <source>Activity</source>
+        <translation>النشاط</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>محاكي المرشّح</translation>
+    </message>
+    <message>
+        <source>Traffic Graph</source>
+        <translation>مخطط حركة البيانات</translation>
+    </message>
+    <message>
+        <source>Filter Enabled</source>
+        <translation>تفعيل المرشّح</translation>
+    </message>
+    <message>
+        <source>Group Modifier</source>
+        <translation>معدّل المجموعات</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>خروج</translation>
+    </message>
+    <message>
+        <source>Statistics</source>
+        <translation>الإحصائيات</translation>
+    </message>
+    <message>
+        <source>Graphs</source>
+        <translation>المخططات</translation>
+    </message>
+    <message>
+        <source>New program(s) request network access</source>
+        <translation>برامج جديدة تطلب الوصول إلى الشبكة</translation>
+    </message>
+    <message>
+        <source>Are you sure to switch the &quot;%1&quot;?</source>
+        <translation>هل تريد تبديل &quot;%1&quot;؟</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>نمط المرشّح</translation>
+    </message>
+    <message>
+        <source>Are you sure to select the &quot;%1&quot;?</source>
+        <translation>هل تريد تحديد &quot;%1&quot;؟</translation>
+    </message>
+    <message>
+        <source>ZeroWall</source>
+        <translation>Fort الخاص بي</translation>
+    </message>
+    <message>
+        <source>Rules</source>
+        <translation>القواعد</translation>
+    </message>
+    <message>
+        <source>Block Traffic</source>
+        <translation>منع حركة المرور</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>المجموعات</translation>
+    </message>
+    <message>
+        <source>Services</source>
+        <translation>الخدمات</translation>
+    </message>
+    <message>
+        <source>Snooze Alerts</source>
+        <translation>تأجيل التنبيهات</translation>
+    </message>
+    <message>
+        <source>Rule Modifier</source>
+        <translation>معدّل القواعد</translation>
+    </message>
+    <message>
+        <source>Traffic</source>
+        <translation>حركة الشبكة</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>الاتصالات</translation>
+    </message>
+</context>
+<context>
+    <name>UpdatesWindow</name>
+    <message>
+        <source>New Version</source>
+        <translation>إصدار جديد</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>تنزيل</translation>
+    </message>
+    <message>
+        <source>Updates</source>
+        <translation>التحديثات</translation>
+    </message>
+    <message>
+        <source>No Update</source>
+        <translation>ليست هناك تحديثات</translation>
+    </message>
+    <message>
+        <source>Install</source>
+        <translation>تثبيت</translation>
+    </message>
+    <message>
+        <source>Check for Updates</source>
+        <translation>فحص التحديثات</translation>
+    </message>
+    <message>
+        <source>Current Version</source>
+        <translation>النسخة الحالية</translation>
+    </message>
+</context>
+<context>
+    <name>UsagesModel</name>
+    <message>
+        <source>IP Addresses</source>
+        <translation>عناوين الـ IP</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>البرامج</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>المجموعات</translation>
+    </message>
+</context>
+<context>
+    <name>ValueRange</name>
+    <message>
+        <source>Error at line %1: %2 (%3)</source>
+        <translation>خطأ في الأسطر %1: %2 (%3)</translation>
+    </message>
+</context>
+<context>
+    <name>WeekDaysSelector</name>
+    <message>
+        <source>All</source>
+        <translation>الكل</translation>
+    </message>
+    <message>
+        <source>Week Days</source>
+        <translation>أيام الأسبوع</translation>
+    </message>
+    <message>
+        <source>No Days</source>
+        <translation>بدون أيام</translation>
+    </message>
+</context>
+<context>
+    <name>WindowManager</name>
+    <message>
+        <source>About</source>
+        <translation>حول</translation>
+    </message>
+    <message>
+        <source>Restart Now?</source>
+        <translation>هل تريد إعادة التشغيل الآن؟</translation>
+    </message>
+    <message>
+        <source>Restart Required</source>
+        <translation>يجب إعادة التشغيل.</translation>
+    </message>
+</context>
+<context>
+    <name>WindowMenuButton</name>
+    <message>
+        <source>Window Menu</source>
+        <translation>قائمة النافذة</translation>
+    </message>
+    <message>
+        <source>Undock from ZeroWall</source>
+        <translation>فك الإرساء من Fort الخاص بي</translation>
+    </message>
+    <message>
+        <source>Dock to ZeroWall</source>
+        <translation>إرساء في Fort الخاص بي</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>مساعدة</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>إغلاق</translation>
+    </message>
+</context>
+<context>
+    <name>ZoneEditDialog</name>
+    <message>
+        <source>General</source>
+        <translation>عام</translation>
+    </message>
+    <message>
+        <source>Usages</source>
+        <translation>الاستخدامات</translation>
+    </message>
+    <message>
+        <source>Source:</source>
+        <translation>المصدر:</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>تفعيل</translation>
+    </message>
+    <message>
+        <source>Custom URL</source>
+        <translation>رابط مخصص</translation>
+    </message>
+    <message>
+        <source>Use own URL and Form Data instead of the Source&apos;s ones</source>
+        <translation>استخدام عنوان URL وبيانات النموذج الخاصة بدلاً من الخاصة بالمصدر</translation>
+    </message>
+    <message>
+        <source>URL:</source>
+        <translation>الرابط:</translation>
+    </message>
+    <message>
+        <source>Form Data:</source>
+        <translation>من البيانات:</translation>
+    </message>
+    <message>
+        <source>The data sent with the download request</source>
+        <translation>البيانات المرسلة مع طلب التنزيل</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>موافق</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>إلغاء</translation>
+    </message>
+    <message>
+        <source>Edit Zone</source>
+        <translation>تعديل المنطقة</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>الاسم:</translation>
+    </message>
+</context>
+<context>
+    <name>ZoneListModel</name>
+    <message>
+        <source>Zone</source>
+        <translation>المنطقة</translation>
+    </message>
+    <message>
+        <source>Source</source>
+        <translation>المصدر</translation>
+    </message>
+    <message>
+        <source>Last Success</source>
+        <translation>آخر إكمال بنجاح</translation>
+    </message>
+    <message>
+        <source>Addresses</source>
+        <translation>العناوين</translation>
+    </message>
+    <message>
+        <source>Last Download</source>
+        <translation>آخر تنزيل</translation>
+    </message>
+    <message>
+        <source>Addresses from Inline Text</source>
+        <translation>عناوين من النص</translation>
+    </message>
+    <message>
+        <source>Addresses from Local File</source>
+        <translation>عناوين من الملف</translation>
+    </message>
+    <message>
+        <source>Hosts from Inline Text</source>
+        <translation>مضيفون من النص</translation>
+    </message>
+    <message>
+        <source>Hosts from Local File</source>
+        <translation>مضيفون من الملف</translation>
+    </message>
+    <message>
+        <source>Hosts with Subdomains from Local File</source>
+        <translation>مضيفون مع النطاقات الفرعية من الملف</translation>
+    </message>
+    <message>
+        <source>Hosts with Subdomains from Hosts File</source>
+        <translation>مضيفون مع النطاقات الفرعية من ملف hosts</translation>
+    </message>
+    <message>
+        <source>WindowsSpyBlocker</source>
+        <translation>WindowsSpyBlocker</translation>
+    </message>
+    <message>
+        <source>FireHOL Level-1</source>
+        <translation>FireHOL Level-1</translation>
+    </message>
+    <message>
+        <source>TAS-IX Addresses</source>
+        <translation>TAS-IX Addresses</translation>
+    </message>
+    <message>
+        <source>NetAPI Honeypot Attackers</source>
+        <translation>NetAPI Honeypot Attackers</translation>
+    </message>
+    <message>
+        <source>OISD Big</source>
+        <translation>OISD Big</translation>
+    </message>
+    <message>
+        <source>StevenBlack Hosts</source>
+        <translation>StevenBlack Hosts</translation>
+    </message>
+</context>
+<context>
+    <name>ZonesController</name>
+    <message>
+        <source>Cannot edit Zone</source>
+        <translation>لا يمكن تعديل المنطقة</translation>
+    </message>
+    <message>
+        <source>Cannot delete Zone</source>
+        <translation>لا يمكن حذف المنطقة</translation>
+    </message>
+    <message>
+        <source>Cannot update Zone&apos;s name</source>
+        <translation>لا يمكن تعيديل اسم المنطقة</translation>
+    </message>
+    <message>
+        <source>Zone Configuration Error</source>
+        <translation>خطأ في إعدادات المنطقة</translation>
+    </message>
+</context>
+<context>
+    <name>ZonesSelector</name>
+    <message>
+        <source>Select Zones</source>
+        <translation>اختيار المناطق</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>المناطق</translation>
+    </message>
+</context>
+<context>
+    <name>ZonesWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>تعديل</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>إضافة</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>حذف</translation>
+    </message>
+    <message>
+        <source>Save As Text</source>
+        <translation>حفظ كملف نصي</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>المناطق</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected zone?</source>
+        <translation>هل تريد حذف المناطق المحددة؟</translation>
+    </message>
+    <message>
+        <source>Text files (*.txt);;All files (*.*)</source>
+        <translation>البرامج (*.exe);;كل الملفات (*.*)</translation>
+    </message>
+    <message>
+        <source>Cannot save Zone addresses as text file</source>
+        <translation>لا يمكن حفظ عناوين المناطق كملف نصي</translation>
+    </message>
+    <message>
+        <source>Download the Zone?</source>
+        <translation>هل تريد تنزيل المنطقة؟</translation>
+    </message>
+    <message>
+        <source>Update Zones</source>
+        <translation>تحديث المناطق</translation>
+    </message>
+</context>
+</TS>

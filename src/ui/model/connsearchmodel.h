@@ -1,0 +1,99 @@
+#ifndef CONNSEARCHMODEL_H
+#define CONNSEARCHMODEL_H
+
+#include <QHash>
+#include <QVector>
+
+#include <util/textmatcher.h>
+#include <util/triggertimer.h>
+
+#include "connlistmodel.h"
+
+class ConnSearchModel : public ConnListModel
+{
+    Q_OBJECT
+
+public:
+    explicit ConnSearchModel(QObject *parent = nullptr);
+
+    const QString &textFilter() const { return m_textFilter; }
+    void setTextFilter(const QString &filter);
+
+    /* The search is applied */
+    bool isFiltering() const { return !m_textMatcher.isEmpty(); }
+
+    /* The first of the last connections to search */
+    qint64 searchConnIdMin(int count = searchConnsMax);
+
+    /* The not matched rows too */
+    void loadConnRows(qint64 connIdFrom, QVector<ConnRow> &connRows, int count = searchConnsMax);
+
+    /* The matched rows' ids */
+    QVector<qint64> connIds() const;
+
+    using AppTextHash = QHash<QString, QString>; // by app path
+
+    /* The programs' texts are cached in appTexts */
+    static bool isConnMatched(
+            const TextMatcher &textMatcher, const Conn &conn, AppTextHash &appTexts);
+
+public slots:
+    void updateSearchLater();
+
+protected slots:
+    void updateConnIdRange() override;
+    void clearConnRows() override;
+    void reloadConnRows() override;
+    void updateConnHosts(qint64 connIdMin) override;
+
+    virtual void updateSearch();
+
+protected:
+    static constexpr int searchConnsMax = 5000;
+
+    qint64 lastConnId() const { return m_lastConnId; }
+
+    const QVector<ConnRow> &connRows() const { return m_connRows; }
+
+    bool updateTableRow(const QVariantHash &vars, int row) const override;
+
+    int doSqlCount() const override;
+
+    /* The rows are searched and loaded */
+    virtual bool isSearching() const { return isFiltering(); }
+
+    /* The first of the last connections to search */
+    virtual qint64 lastConnsIdMin(qint64 idMax, int count) const;
+
+    virtual QString sqlSearchWhere() const;
+    virtual void fillSearchVars(QVariantList & /*vars*/) const { }
+
+    void applyTextFilter();
+
+    /* The rows matched by the text filter */
+    QVector<ConnRow> matchedConnRows(const QVector<ConnRow> &connRows) const;
+
+    void setConnRows(const QVector<ConnRow> &connRows);
+    void removeConnRowsAt(int index, int count);
+    void appendConnRows(qint64 connIdFrom);
+    void appendMatchedConnRows(const QVector<ConnRow> &connRows);
+
+    /* The host names of the loaded rows after the id, set after their loading */
+    void loadConnHosts(QVector<ConnRow> &connRows, qint64 connIdMin) const;
+
+private:
+    void removeConnRowsBefore(qint64 idMin);
+
+private:
+    qint64 m_lastConnId = 0; // the last loaded conn_id
+
+    QString m_textFilter;
+
+    TextMatcher m_textMatcher;
+
+    QVector<ConnRow> m_connRows; // matched, ascending by conn_id
+
+    TriggerTimer m_searchTimer;
+};
+
+#endif // CONNSEARCHMODEL_H

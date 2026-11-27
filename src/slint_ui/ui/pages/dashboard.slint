@@ -1,0 +1,384 @@
+import { Theme, Card, PillBadge, SoftButton, ToggleSwitch } from "../theme.slint";
+import { TrafficSample } from "../types.slint";
+
+component ModeOption inherits Rectangle {
+    in property <string> title;
+    in property <string> subtitle;
+    in property <bool> active: false;
+    callback clicked;
+
+    height: 62px;
+    border-radius: 8px;
+    border-width: active ? 2px : 1px;
+    border-color: active ? Theme.accent : Theme.border;
+    background: active ? Theme.accent-soft : (ta.has-hover ? Theme.bg-elevated : Theme.bg-surface);
+
+    ta := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.clicked(); }
+    }
+
+    VerticalLayout {
+        padding: 10px;
+        spacing: 2px;
+        alignment: center;
+        Text {
+            text: root.title;
+            color: root.active ? Theme.accent : Theme.text-primary;
+            font-size: 13px;
+            font-weight: 700;
+            overflow: elide;
+        }
+        Text {
+            text: root.subtitle;
+            color: Theme.text-secondary;
+            font-size: 11px;
+            overflow: elide;
+        }
+    }
+}
+
+component StatCard inherits Card {
+    in property <string> label;
+    in property <string> value;
+    in property <string> sub;
+    in property <color> value-color: Theme.text-primary;
+
+    height: 92px;
+
+    VerticalLayout {
+        padding: 14px;
+        spacing: 4px;
+        alignment: center;
+
+        Text {
+            text: root.label;
+            color: Theme.text-secondary;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        Text {
+            text: root.value;
+            color: root.value-color;
+            font-size: 20px;
+            font-weight: 700;
+            overflow: elide;
+        }
+        Text {
+            text: root.sub;
+            color: Theme.text-muted;
+            font-size: 11px;
+            overflow: elide;
+        }
+    }
+}
+
+export component DashboardPage inherits VerticalLayout {
+    in property <bool> connected: false;
+    in property <bool> filter-enabled: true;
+    in property <int> filter-mode: 3;
+    in property <bool> wfp-active: false;
+    in property <bool> smart-risk-guard: true;
+    in property <bool> trust-all-signed: true;
+    in property <bool> winfw-enabled: false;
+
+    in property <int> total-apps: 0;
+    in property <int> allowed-apps: 0;
+    in property <int> blocked-apps: 0;
+    in property <int> alerted-apps: 0;
+
+    in property <string> in-speed-text: "0 B/s";
+    in property <string> out-speed-text: "0 B/s";
+    in property <int> active-flows: 0;
+    in property <int> active-procs: 0;
+    in property <[TrafficSample]> traffic-history: [];
+
+    callback set-filter-enabled(bool);
+    callback set-filter-mode(int);
+    callback open-whitelist-dialog();
+    callback open-programs-alerts();
+    callback update-threat-zones();
+
+    spacing: 14px;
+    padding: 20px;
+
+    // Header
+    HorizontalLayout {
+        alignment: space-between;
+        VerticalLayout {
+            spacing: 2px;
+            Text {
+                text: "Security Dashboard";
+                color: Theme.text-primary;
+                font-size: 20px;
+                font-weight: 700;
+            }
+            Text {
+                text: "Pure user-mode WFP firewall with Smart Risk Guard & Authenticode verification";
+                color: Theme.text-secondary;
+                font-size: 12px;
+            }
+        }
+
+        HorizontalLayout {
+            spacing: 8px;
+            alignment: end;
+            SoftButton {
+                text: "+ Import Whitelist";
+                primary: true;
+                clicked => { root.open-whitelist-dialog(); }
+            }
+            SoftButton {
+                text: "Update Feeds";
+                clicked => { root.update-threat-zones(); }
+            }
+        }
+    }
+
+    // Master Protection Card
+    Card {
+        height: 84px;
+        HorizontalLayout {
+            padding: 16px;
+            spacing: 16px;
+            alignment: space-between;
+
+            HorizontalLayout {
+                spacing: 14px;
+                alignment: start;
+
+                Rectangle {
+                    width: 46px;
+                    height: 46px;
+                    y: (parent.height - self.height) / 2;
+                    border-radius: 23px;
+                    background: !root.connected ? Theme.warning-soft
+                        : root.filter-enabled ? Theme.success-soft : Theme.danger-soft;
+
+                    Text {
+                        text: !root.connected ? "!" : root.filter-enabled ? "ON" : "OFF";
+                        color: !root.connected ? Theme.warning
+                            : root.filter-enabled ? Theme.success : Theme.danger;
+                        font-size: 13px;
+                        font-weight: 800;
+                        horizontal-alignment: center;
+                        vertical-alignment: center;
+                    }
+                }
+
+                VerticalLayout {
+                    spacing: 4px;
+                    alignment: center;
+                    Text {
+                        text: !root.connected ? "Waiting for ZeroWall Service"
+                            : root.filter-enabled ? "ZeroWall Protection Active" : "Firewall Protection Paused";
+                        color: Theme.text-primary;
+                        font-size: 16px;
+                        font-weight: 700;
+                    }
+                    HorizontalLayout {
+                        spacing: 6px;
+                        PillBadge {
+                            text: root.wfp-active ? "WFP Engine Active" : "WFP Offline";
+                            fg: root.wfp-active ? Theme.success : Theme.warning;
+                            bg: root.wfp-active ? Theme.success-soft : Theme.warning-soft;
+                        }
+                        if root.smart-risk-guard : PillBadge {
+                            text: "Smart Risk Guard";
+                            fg: Theme.accent;
+                            bg: Theme.accent-soft;
+                        }
+                        if root.trust-all-signed : PillBadge {
+                            text: "CA-Signed Auto-Trust";
+                            fg: Theme.success;
+                            bg: Theme.success-soft;
+                        }
+                        if root.winfw-enabled : PillBadge {
+                            text: "WinFW Sync ON";
+                            fg: Theme.warning;
+                            bg: Theme.warning-soft;
+                        }
+                    }
+                }
+            }
+
+            HorizontalLayout {
+                spacing: 10px;
+                alignment: end;
+                Text {
+                    text: root.filter-enabled ? "Protected" : "Paused";
+                    color: root.filter-enabled ? Theme.success : Theme.text-muted;
+                    font-size: 12px;
+                    font-weight: 600;
+                    vertical-alignment: center;
+                }
+                Rectangle {
+                    width: 44px;
+                    height: 24px;
+                    y: (parent.height - self.height) / 2;
+                    ToggleSwitch {
+                        checked: root.filter-enabled;
+                        enabled: root.connected;
+                        toggled(v) => { root.set-filter-enabled(v); }
+                    }
+                }
+            }
+        }
+    }
+
+    // Filter Mode Selector
+    VerticalLayout {
+        spacing: 8px;
+        Text {
+            text: "Filter Mode";
+            color: Theme.text-secondary;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        HorizontalLayout {
+            spacing: 10px;
+            ModeOption {
+                horizontal-stretch: 1;
+                title: "Allow (Smart Default)";
+                subtitle: "Allow normal apps, block & alert risks";
+                active: root.filter-mode == 3;
+                clicked => { root.set-filter-mode(3); }
+            }
+            ModeOption {
+                horizontal-stretch: 1;
+                title: "Block Unknown";
+                subtitle: "Strict whitelist — block unless allowed";
+                active: root.filter-mode == 2;
+                clicked => { root.set-filter-mode(2); }
+            }
+            ModeOption {
+                horizontal-stretch: 1;
+                title: "Ask to Connect";
+                subtitle: "Prompt on new outbound connections";
+                active: root.filter-mode == 1;
+                clicked => { root.set-filter-mode(1); }
+            }
+            ModeOption {
+                horizontal-stretch: 1;
+                title: "Auto-Learn";
+                subtitle: "Automatically allow & record programs";
+                active: root.filter-mode == 0;
+                clicked => { root.set-filter-mode(0); }
+            }
+        }
+    }
+
+    // KPI Row
+    HorizontalLayout {
+        spacing: 12px;
+        StatCard {
+            horizontal-stretch: 1;
+            label: "DOWNLOAD SPEED";
+            value: root.in-speed-text;
+            sub: root.active-procs + " active processes";
+            value-color: Theme.accent;
+        }
+        StatCard {
+            horizontal-stretch: 1;
+            label: "UPLOAD SPEED";
+            value: root.out-speed-text;
+            sub: root.active-flows + " live flows";
+            value-color: Theme.upload-color;
+        }
+        StatCard {
+            horizontal-stretch: 1;
+            label: "PROGRAM RULES";
+            value: root.total-apps;
+            sub: root.allowed-apps + " allowed  ·  " + root.blocked-apps + " blocked";
+            value-color: Theme.text-primary;
+        }
+        StatCard {
+            horizontal-stretch: 1;
+            label: "RISK ALERTS";
+            value: root.alerted-apps;
+            sub: root.alerted-apps > 0 ? "Review flagged binaries" : "No threats detected";
+            value-color: root.alerted-apps > 0 ? Theme.danger : Theme.success;
+
+            TouchArea {
+                mouse-cursor: root.alerted-apps > 0 ? pointer : default;
+                clicked => {
+                    if (root.alerted-apps > 0) {
+                        root.open-programs-alerts();
+                    }
+                }
+            }
+        }
+    }
+
+    // Real-Time Traffic Graph Card
+    Card {
+        vertical-stretch: 1;
+        min-height: 150px;
+
+        VerticalLayout {
+            padding: 16px;
+            spacing: 10px;
+
+            HorizontalLayout {
+                alignment: space-between;
+                Text {
+                    text: "Live Network Throughput (Last 40s)";
+                    color: Theme.text-primary;
+                    font-size: 13px;
+                    font-weight: 600;
+                }
+                HorizontalLayout {
+                    spacing: 14px;
+                    HorizontalLayout {
+                        spacing: 5px;
+                        Rectangle { width: 10px; height: 10px; y: 3px; border-radius: 3px; background: Theme.accent; }
+                        Text { text: "Download"; color: Theme.text-secondary; font-size: 11px; }
+                    }
+                    HorizontalLayout {
+                        spacing: 5px;
+                        Rectangle { width: 10px; height: 10px; y: 3px; border-radius: 3px; background: Theme.upload-color; }
+                        Text { text: "Upload"; color: Theme.text-secondary; font-size: 11px; }
+                    }
+                }
+            }
+
+            Rectangle {
+                vertical-stretch: 1;
+                border-radius: 6px;
+                background: Theme.bg-canvas;
+                border-width: 1px;
+                border-color: Theme.border;
+                clip: true;
+
+                HorizontalLayout {
+                    padding: 8px;
+                    spacing: 3px;
+                    alignment: end;
+
+                    for sample in root.traffic-history : Rectangle {
+                        horizontal-stretch: 1;
+
+                        // Download bar
+                        Rectangle {
+                            x: 0px;
+                            width: parent.width * 0.52;
+                            height: max(2px, parent.height * sample.in-ratio);
+                            y: parent.height - self.height;
+                            border-radius: 2px;
+                            background: Theme.accent;
+                        }
+                        // Upload bar
+                        Rectangle {
+                            x: parent.width * 0.54;
+                            width: parent.width * 0.46;
+                            height: max(2px, parent.height * sample.out-ratio);
+                            y: parent.height - self.height;
+                            border-radius: 2px;
+                            background: Theme.upload-color;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

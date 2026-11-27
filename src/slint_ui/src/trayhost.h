@@ -1,0 +1,56 @@
+#pragma once
+
+#include <atomic>
+#include <functional>
+#include <string>
+#include <thread>
+
+// Native Win32 system tray host (Shell_NotifyIconW) running on its own ultra-lightweight
+// hidden message window thread. Loads the full-bleed ZeroWall.ico at exact system tray DPI
+// so the tray icon is crisp and full-sized on 100%-250% displays.
+class TrayHost
+{
+public:
+    struct Callbacks
+    {
+        std::function<void()> onShowWindow;
+        std::function<void(bool enabled)> onToggleFilter;
+        std::function<void(int mode)> onSetFilterMode;
+        std::function<void()> onQuit;
+    };
+
+    TrayHost();
+    ~TrayHost();
+
+    TrayHost(const TrayHost &) = delete;
+    TrayHost &operator=(const TrayHost &) = delete;
+
+    void start(Callbacks callbacks);
+    void stop();
+
+    void updateStatus(bool connected, bool filterEnabled, int filterMode, int alertCount);
+    void showBalloon(const std::wstring &title, const std::wstring &text);
+
+    // Utility to apply Win11 Dark/Light titlebar & icon to any visible ZeroWall top-level HWND.
+    static void styleTopLevelWindow(bool darkMode);
+
+private:
+    void threadMain();
+    void addTrayIcon();
+    void removeTrayIcon();
+    void showContextMenu();
+
+    static long long __stdcall wndProc(void *hwnd, unsigned int msg, unsigned long long wParam,
+            long long lParam);
+
+    Callbacks m_callbacks;
+    std::atomic<bool> m_connected { false };
+    std::atomic<bool> m_filterEnabled { true };
+    std::atomic<int> m_filterMode { 3 };
+    std::atomic<int> m_alertCount { 0 };
+
+    void *m_hwnd = nullptr; // HWND
+    void *m_icon = nullptr; // HICON
+    unsigned int m_taskbarCreatedMsg = 0;
+    std::thread m_thread;
+};

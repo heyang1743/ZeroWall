@@ -1,0 +1,4933 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="de_DE" sourcelanguage="en_US">
+<context>
+    <name>ActionRange</name>
+    <message>
+        <source>Allow</source>
+        <translation>Zulassen</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>Blockieren</translation>
+    </message>
+    <message>
+        <source>Ask</source>
+        <translation>Fragen</translation>
+    </message>
+    <message>
+        <source>Drop</source>
+        <translation>Verwerfen</translation>
+    </message>
+</context>
+<context>
+    <name>ActivityTreeModel</name>
+    <message>
+        <source>Process %1</source>
+        <translation>Prozess %1</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Programm</translation>
+    </message>
+    <message>
+        <source>PID</source>
+        <translation>PID</translation>
+    </message>
+    <message>
+        <source>Parent</source>
+        <translation>Übergeordnet</translation>
+    </message>
+    <message>
+        <source>Protocol</source>
+        <translation>Protokoll</translation>
+    </message>
+    <message>
+        <source>Local Address</source>
+        <translation>Lokale Adresse</translation>
+    </message>
+    <message>
+        <source>Local Port</source>
+        <translation>Lokaler Port</translation>
+    </message>
+    <message>
+        <source>Remote Address</source>
+        <translation>Entfernte Adresse</translation>
+    </message>
+    <message>
+        <source>Remote Port</source>
+        <translation>Entfernter Port</translation>
+    </message>
+    <message>
+        <source>Host Name</source>
+        <translation>Hostname</translation>
+    </message>
+    <message>
+        <source>Direction</source>
+        <translation>Richtung</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>Grund</translation>
+    </message>
+    <message>
+        <source>DL Speed</source>
+        <translation>DL-Geschwindigkeit</translation>
+    </message>
+    <message>
+        <source>UL Speed</source>
+        <translation>UL-Geschwindigkeit</translation>
+    </message>
+    <message>
+        <source>DL Total</source>
+        <translation>DL gesamt</translation>
+    </message>
+    <message>
+        <source>UL Total</source>
+        <translation>UL gesamt</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>Verbindungen</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Zeit</translation>
+    </message>
+</context>
+<context>
+    <name>ActivityWindow</name>
+    <message>
+        <source>Search</source>
+        <translation>Suche</translation>
+    </message>
+    <message>
+        <source>Copy as Filter</source>
+        <translation>Als Filter kopieren</translation>
+    </message>
+    <message>
+        <source>Lookup IP</source>
+        <translation>IP nachschlagen</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>Filtersimulator</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>Suchen</translation>
+    </message>
+    <message>
+        <source>Activity</source>
+        <translation>Aktivität</translation>
+    </message>
+    <message>
+        <source>Stretch last column</source>
+        <translation>Letzte Spalte strecken</translation>
+    </message>
+</context>
+<context>
+    <name>AddressesPage</name>
+    <message>
+        <source>Add Local Networks</source>
+        <translation>Lokale Netzwerke hinzufügen</translation>
+    </message>
+    <message>
+        <source># Examples:</source>
+        <translation># Beispiele:</translation>
+    </message>
+    <message>
+        <source>Local Area Network</source>
+        <translation>Lokales Netzwerk</translation>
+    </message>
+    <message>
+        <source>Internet</source>
+        <translation>Internet</translation>
+    </message>
+    <message>
+        <source>Filter Local Addresses</source>
+        <translation>Lokale Adressen filtern</translation>
+    </message>
+    <message>
+        <source>Filter Local Loopback (127.0.0.0/8) and Broadcast (255.255.255.255) Addresses</source>
+        <translation>Lokalen Loopback (127.0.0.0/8) und Broadcast-Adressen (255.255.255.255) filtern</translation>
+    </message>
+    <message>
+        <source>Filter Local Network</source>
+        <translation>Lokale Netzwerke filtern</translation>
+    </message>
+</context>
+<context>
+    <name>AppConnsWindow</name>
+    <message>
+        <source>Program Connections</source>
+        <translation>Programmverbindungen</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove all connections of the program?</source>
+        <translation>Sind Sie sicher, alle Verbindungen des Programms zu entfernen?</translation>
+    </message>
+</context>
+<context>
+    <name>AppInfoRow</name>
+    <message>
+        <source>Copy Path</source>
+        <translation>Pfad kopieren</translation>
+    </message>
+    <message>
+        <source>Open Folder</source>
+        <translation>Ordner öffnen</translation>
+    </message>
+</context>
+<context>
+    <name>AppLinks</name>
+    <message>
+        <source>Profile</source>
+        <translation>Profil</translation>
+    </message>
+    <message>
+        <source>Logs</source>
+        <translation>Protokolle</translation>
+    </message>
+    <message>
+        <source>Service Logs</source>
+        <translation>Dienstprotokolle</translation>
+    </message>
+    <message>
+        <source>Releases</source>
+        <translation>Versionen</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Hilfe</translation>
+    </message>
+</context>
+<context>
+    <name>AppListModel</name>
+    <message>
+        <source>Creation Time</source>
+        <translation>Zeitpunkt der Erstellung</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Name</translation>
+    </message>
+    <message>
+        <source>Filters</source>
+        <translation>Filter</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>Gruppen</translation>
+    </message>
+    <message>
+        <source>Group</source>
+        <translation>Gruppe</translation>
+    </message>
+    <message>
+        <source>Speed Limits</source>
+        <translation>Geschwindigkeitsbegrenzungen</translation>
+    </message>
+    <message>
+        <source>File Path</source>
+        <translation>Dateipfad</translation>
+    </message>
+    <message>
+        <source>Kill Process</source>
+        <translation>Prozess beenden</translation>
+    </message>
+    <message>
+        <source>Action</source>
+        <translation>Aktion</translation>
+    </message>
+    <message>
+        <source>Scheduled</source>
+        <translation>Geplant</translation>
+    </message>
+    <message>
+        <source>Rule</source>
+        <translation>Regel</translation>
+    </message>
+    <message>
+        <source>Block Internet Traffic</source>
+        <translation>Internetdatenverkehr blockieren</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>Zonen</translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation>Hinweise</translation>
+    </message>
+    <message>
+        <source>Allowed Zones:</source>
+        <translation>Erlaubte Zonen:</translation>
+    </message>
+    <message>
+        <source>Blocked Zones:</source>
+        <translation>Gesperrte Zonen:</translation>
+    </message>
+    <message>
+        <source>Time left: %1</source>
+        <translation>Verbleibende Zeit: %1</translation>
+    </message>
+</context>
+<context>
+    <name>AppPendingConnSearchModel</name>
+    <message>
+        <source>No longer paused</source>
+        <translation>Nicht mehr angehalten</translation>
+    </message>
+    <message>
+        <source>Blocked in %1 s</source>
+        <translation>Blockiert in %1 s</translation>
+    </message>
+</context>
+<context>
+    <name>AppPendingConnsWindow</name>
+    <message>
+        <source>Paused Connections</source>
+        <translation>Angehaltene Verbindungen</translation>
+    </message>
+    <message>
+        <source>Allow the process till its exit or for the time by the menu</source>
+        <translation>Den Prozess bis zu seinem Ende oder für die im Menü gewählte Zeit zulassen</translation>
+    </message>
+    <message>
+        <source>Continue by the current rules: the still paused ones are blocked</source>
+        <translation>Mit den aktuellen Regeln fortfahren: die noch angehaltenen werden blockiert</translation>
+    </message>
+    <message>
+        <source>Allow once</source>
+        <translation>Einmal zulassen</translation>
+    </message>
+    <message>
+        <source>Allow Process</source>
+        <translation>Prozess zulassen</translation>
+    </message>
+    <message>
+        <source>Block once</source>
+        <translation>Einmal blockieren</translation>
+    </message>
+    <message>
+        <source>Continue</source>
+        <translation>Fortfahren</translation>
+    </message>
+    <message>
+        <source>10 seconds</source>
+        <translation>10 Sekunden</translation>
+    </message>
+    <message>
+        <source>30 seconds</source>
+        <translation>30 Sekunden</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 Minute</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 Minuten</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 Minuten</translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation>30 Minuten</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 Stunde</translation>
+    </message>
+    <message>
+        <source>3 hours</source>
+        <translation>3 Stunden</translation>
+    </message>
+    <message>
+        <source>6 hours</source>
+        <translation>6 Stunden</translation>
+    </message>
+</context>
+<context>
+    <name>AppStatModel</name>
+    <message>
+        <source>All</source>
+        <translation>Alle</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Programm</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>Download</translation>
+    </message>
+    <message>
+        <source>Upload</source>
+        <translation>Upload</translation>
+    </message>
+</context>
+<context>
+    <name>BackupController</name>
+    <message>
+        <source>Export Backup</source>
+        <translation>Sicherung exportieren</translation>
+    </message>
+    <message>
+        <source>Backup Exported Successfully</source>
+        <translation>Sicherung erfolgreich exportiert</translation>
+    </message>
+    <message>
+        <source>Cannot Export Backup</source>
+        <translation>Sicherung konnte nicht exportiert werden</translation>
+    </message>
+    <message>
+        <source>Import Backup</source>
+        <translation>Sicherung importieren</translation>
+    </message>
+    <message>
+        <source>Backup Imported Successfully</source>
+        <translation>Sicherung erfolgreich importiert</translation>
+    </message>
+    <message>
+        <source>Cannot Import Backup</source>
+        <translation>Sicherung konnte nicht importiert werden</translation>
+    </message>
+    <message>
+        <source>All Options and Programs will be replaced after successful import. Continue?
+
+Make sure that you have a fresh backup.</source>
+        <translation>Alle Einstellungen und Programme werden mit erfolgreichem Import ersetzt. Fortfahren?
+
+Stellen Sie sicher, dass Sie eine neue Sicherung haben.</translation>
+    </message>
+    <message>
+        <source>Only new Programs will be added after successful import. Continue?</source>
+        <translation>Nach erfolgreichem Importieren werden nur neue Programme hinzugefügt. Fortfahren?</translation>
+    </message>
+</context>
+<context>
+    <name>ConfBuffer</name>
+    <message>
+        <source>Too many application paths</source>
+        <translation>Zu viele Anwendungspfade</translation>
+    </message>
+    <message>
+        <source>Too many IP addresses</source>
+        <translation>Zu viele IP-Adressen</translation>
+    </message>
+    <message>
+        <source>Length of Application&apos;s Path must be &lt; %1</source>
+        <translation>Länge des Anwendungspfads muss &lt; %1 sein</translation>
+    </message>
+    <message>
+        <source>Too many values</source>
+        <translation>Zu viele Werte</translation>
+    </message>
+</context>
+<context>
+    <name>ConfManager</name>
+    <message>
+        <source>Configuration Error</source>
+        <translation>Konfigurationsfehler</translation>
+    </message>
+    <message>
+        <source>Please first install ZeroWall v%1 and save Options from it.</source>
+        <translation>Bitte installieren Sie zuerst ZeroWall v%1 und speichern Sie die Optionen darin.</translation>
+    </message>
+    <message>
+        <source>Cannot load Settings</source>
+        <translation>Einstellungen können nicht geladen werden</translation>
+    </message>
+</context>
+<context>
+    <name>ConnListModel</name>
+    <message>
+        <source>In</source>
+        <translation>Eingehend</translation>
+    </message>
+    <message>
+        <source>Out</source>
+        <translation>Ausgehend</translation>
+    </message>
+    <message>
+        <source>Blocked</source>
+        <translation>Blockiert</translation>
+    </message>
+    <message>
+        <source>Allowed</source>
+        <translation>Zugelassen</translation>
+    </message>
+    <message>
+        <source>Blocked Internet address</source>
+        <translation>Blockierte Internetadresse</translation>
+    </message>
+    <message>
+        <source>Paused by &quot;Ask to Connect&quot;</source>
+        <translation>Angehalten durch &quot;Nach Verbindung fragen&quot;</translation>
+    </message>
+    <message>
+        <source>Allowed once by &quot;Ask to Connect&quot;</source>
+        <translation>Einmal zugelassen durch &quot;Nach Verbindung fragen&quot;</translation>
+    </message>
+    <message>
+        <source>Blocked by &quot;Ask to Connect&quot;</source>
+        <translation>Blockiert durch &quot;Nach Verbindung fragen&quot;</translation>
+    </message>
+    <message>
+        <source>Process allowed by &quot;Ask to Connect&quot;</source>
+        <translation>Prozess zugelassen durch &quot;Nach Verbindung fragen&quot;</translation>
+    </message>
+    <message>
+        <source>DNS Forwarder</source>
+        <translation>DNS-Weiterleitung</translation>
+    </message>
+    <message>
+        <source>Inherited</source>
+        <translation>Vererbt</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Programm</translation>
+    </message>
+    <message>
+        <source>Protocol</source>
+        <translation>Protokoll</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Zeit</translation>
+    </message>
+    <message>
+        <source>Process ID</source>
+        <translation>Prozess-ID</translation>
+    </message>
+    <message>
+        <source>Existing connection</source>
+        <translation>Bestehende Verbindung</translation>
+    </message>
+    <message>
+        <source>Disabled Group</source>
+        <translation>Deaktivierte Gruppe</translation>
+    </message>
+    <message>
+        <source>Block Internet</source>
+        <translation>Internet blockieren</translation>
+    </message>
+    <message>
+        <source>Direction</source>
+        <translation>Richtung</translation>
+    </message>
+    <message>
+        <source>Action</source>
+        <translation>Aktion</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>Grund</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>Filter-Modus</translation>
+    </message>
+    <message>
+        <source>Zone</source>
+        <translation>Zone</translation>
+    </message>
+    <message>
+        <source>Rule</source>
+        <translation>Regel</translation>
+    </message>
+    <message>
+        <source>Global Rule before App Rules</source>
+        <translation>Globale Regel vor App-Regeln</translation>
+    </message>
+    <message>
+        <source>Global Rule after App Rules</source>
+        <translation>Globale Regel nach App-Regeln</translation>
+    </message>
+    <message>
+        <source>&quot;Ask to Connect&quot; limit reached</source>
+        <translation>Limit von &quot;Nach Verbindung fragen&quot; erreicht</translation>
+    </message>
+    <message>
+        <source>Block Inbound</source>
+        <translation>Eingehend blockieren</translation>
+    </message>
+    <message>
+        <source>Program&apos;s Network Filter</source>
+        <translation>Netzwerkfilter des Programms</translation>
+    </message>
+    <message>
+        <source>Block Outbound</source>
+        <translation>Ausgehend blockieren</translation>
+    </message>
+    <message>
+        <source>Allowed Internet address</source>
+        <translation>Zugelassene Internetadresse</translation>
+    </message>
+    <message>
+        <source>Block DNS port</source>
+        <translation>DNS-Port blockieren</translation>
+    </message>
+    <message>
+        <source>Block DNS over TLS port</source>
+        <translation>DNS-over-TLS-Port blockieren</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Unbekannt</translation>
+    </message>
+    <message>
+        <source>Rule: %1</source>
+        <translation>Regel: %1</translation>
+    </message>
+    <message>
+        <source>Zone: %1</source>
+        <translation>Zone: %1</translation>
+    </message>
+    <message>
+        <source>Loopback</source>
+        <translation>Loopback</translation>
+    </message>
+    <message>
+        <source>Terminating Rule</source>
+        <translation>Terminierungsregel</translation>
+    </message>
+    <message>
+        <source>Inherited from: %1</source>
+        <translation>Geerbt von: %1</translation>
+    </message>
+    <message>
+        <source>Dropped</source>
+        <translation>Verworfen</translation>
+    </message>
+    <message>
+        <source>Local Host Name</source>
+        <translation>Lokaler Hostname</translation>
+    </message>
+    <message>
+        <source>Local IP</source>
+        <translation>Lokale IP</translation>
+    </message>
+    <message>
+        <source>Local Port</source>
+        <translation>Lokaler Port</translation>
+    </message>
+    <message>
+        <source>Remote Host Name</source>
+        <translation>Name des entfernten Hosts</translation>
+    </message>
+    <message>
+        <source>Remote IP</source>
+        <translation>Entfernte IP</translation>
+    </message>
+    <message>
+        <source>Remote Port</source>
+        <translation>Entfernter Port</translation>
+    </message>
+</context>
+<context>
+    <name>ConnectionsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Bearbeiten</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Kopieren</translation>
+    </message>
+    <message>
+        <source>Add Program</source>
+        <translation>Programm hinzufügen</translation>
+    </message>
+    <message>
+        <source>Allowed connections are collected</source>
+        <translation>Erlaubte Verbindungen werden gesammelt</translation>
+    </message>
+    <message>
+        <source>Allowed connections are not collected</source>
+        <translation>Erlaubte Verbindungen werden nicht gesammelt</translation>
+    </message>
+    <message>
+        <source>Blocked connections are collected</source>
+        <translation>Blockierte Verbindungen werden gesammelt</translation>
+    </message>
+    <message>
+        <source>Blocked connections are not collected</source>
+        <translation>Blockierte Verbindungen werden nicht gesammelt</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>Filter hinzufügen</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>Filtersimulator</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Entfernen</translation>
+    </message>
+    <message>
+        <source>Clear All</source>
+        <translation>Alle säubern</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>Suchen</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Suche</translation>
+    </message>
+    <message>
+        <source>List Options</source>
+        <translation>Listenoptionen</translation>
+    </message>
+    <message>
+        <source>Auto scroll</source>
+        <translation>Auto Scroll</translation>
+    </message>
+    <message>
+        <source>Only the connections of alerted programs or marked by the Alert action are collected</source>
+        <translation>Nur Verbindungen alarmierter Programme oder durch die Aktion „Alarm“ markierte werden gesammelt</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove connections till this row?</source>
+        <translation>Sind Sie sicher, Verbindungen bis zu dieser Zeile zu entfernen?</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove all connections?</source>
+        <translation>Sind Sie sicher, alle Verbindungen zu entfernen?</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the found connections?</source>
+        <translation>Sind Sie sicher, die gefundenen Verbindungen zu entfernen?</translation>
+    </message>
+    <message>
+        <source>Only the last connections are searched: older ones may be found after that.</source>
+        <translation>Nur die letzten Verbindungen werden durchsucht: ältere können danach gefunden werden.</translation>
+    </message>
+    <message>
+        <source>Copy as Filter</source>
+        <translation>Als Filter kopieren</translation>
+    </message>
+    <message>
+        <source>Stretch last column</source>
+        <translation>Letzte Spalte strecken</translation>
+    </message>
+    <message>
+        <source>Lookup IP</source>
+        <translation>IP nachschlagen</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>Verbindungen</translation>
+    </message>
+</context>
+<context>
+    <name>DateUtil</name>
+    <message>
+        <source>&gt;%1h</source>
+        <translation>&gt;%1 Std.</translation>
+    </message>
+    <message>
+        <source>%1h</source>
+        <translation>%1 Std.</translation>
+    </message>
+    <message>
+        <source>%1m</source>
+        <translation>%1 Min.</translation>
+    </message>
+    <message>
+        <source>%1s</source>
+        <translation>%1 Sek.</translation>
+    </message>
+    <message>
+        <source>%1d</source>
+        <translation>%1 T.</translation>
+    </message>
+</context>
+<context>
+    <name>DbErrorManager</name>
+    <message>
+        <source>Profile&apos;s drive mounted</source>
+        <translation>Laufwerk des Profils eingebunden</translation>
+    </message>
+</context>
+<context>
+    <name>DnsPage</name>
+    <message>
+        <source>Without the Service, the DNS options don&apos;t work</source>
+        <translation>Ohne den Dienst funktionieren die DNS-Optionen nicht</translation>
+    </message>
+    <message>
+        <source>DNS Forwarder</source>
+        <translation>DNS-Weiterleitung</translation>
+    </message>
+    <message>
+        <source>Filter DNS</source>
+        <translation>DNS filtern</translation>
+    </message>
+    <message>
+        <source>Resolve the host names by the upstream DNS servers, adding the addresses of the Hosts Zones used by the IP Addresses, Programs and Rules and of the host() filters before answering; the names of the Block Zones are not found (only with the Service). The programs resolving the names by DNS over HTTPS themselves, e.g. the browsers with Secure DNS, bypass the DNS Forwarder</source>
+        <translation>Die Hostnamen über die Upstream-DNS-Server auflösen und vor der Antwort die Adressen der von den IP-Adressen, Programmen und Regeln verwendeten Hosts-Zonen und der host()-Filter hinzufügen; die Namen der Sperrzonen werden nicht gefunden (nur mit dem Dienst). Programme, die die Namen selbst über DNS over HTTPS auflösen, z. B. Browser mit sicherem DNS, umgehen die DNS-Weiterleitung</translation>
+    </message>
+    <message>
+        <source>Ask each server for &quot;example.com&quot; and check that the system&apos;s DNS queries are sent to the DNS Forwarder (only with the Service)</source>
+        <translation>Jeden Server nach „example.com“ fragen und prüfen, ob die DNS-Anfragen des Systems an die DNS-Weiterleitung gesendet werden (nur mit dem Dienst)</translation>
+    </message>
+    <message>
+        <source>Block Zones:</source>
+        <translation>Sperrzonen:</translation>
+    </message>
+    <message>
+        <source>The names of the enabled Hosts Zones are not found, even if a host() filter lists them</source>
+        <translation>Die Namen der aktivierten Hosts-Zonen werden nicht gefunden, auch wenn ein host()-Filter sie aufführt</translation>
+    </message>
+    <message>
+        <source>Block ports 53 and 853 for other programs</source>
+        <translation>Ports 53 und 853 für andere Programme blockieren</translation>
+    </message>
+    <message>
+        <source>Upstream DNS servers:</source>
+        <translation>Upstream-DNS-Server:</translation>
+    </message>
+    <message>
+        <source>the rule of the Name Resolution Policy Table is overridden, e.g. by the Group Policy&apos;s rules, or the connections to the port 53 of the loopback are blocked, e.g. by a VPN&apos;s DNS leak protection</source>
+        <translation>die Regel der Richtlinientabelle für die Namensauflösung wird überschrieben, z. B. durch die Regeln der Gruppenrichtlinie, oder die Verbindungen zum Port 53 des Loopbacks werden blockiert, z. B. durch den DNS-Leckschutz eines VPN</translation>
+    </message>
+    <message>
+        <source>The system&apos;s DNS queries aren&apos;t sent to the DNS Forwarder: %1</source>
+        <translation>Die DNS-Anfragen des Systems werden nicht an die DNS-Weiterleitung gesendet: %1</translation>
+    </message>
+    <message>
+        <source>Adapters&apos; DNS servers</source>
+        <translation>DNS-Server der Adapter</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Benutzerdefiniert</translation>
+    </message>
+    <message>
+        <source>Block the connections of the programs other than ZeroWall&apos;s Service to the DNS servers&apos; port 53 and to the DNS over TLS and over QUIC servers&apos; port 853, while DNS is filtered: they can&apos;t resolve the names past the DNS Forwarder by these protocols. The programs using their own DNS resolver instead of the system&apos;s one can&apos;t resolve the names at all. Turn it on after checking that the names are resolved with DNS filtered: while the DNS Forwarder fails, e.g. its port is blocked by a VPN, no name is resolved. DNS over HTTPS goes to the port 443 of the web sites, which isn&apos;t blocked</source>
+        <translation>Die Verbindungen der Programme außer dem Dienst von ZeroWall zum Port 53 der DNS-Server und zum Port 853 der DNS-over-TLS- und DNS-over-QUIC-Server blockieren, während DNS gefiltert wird: Sie können die Namen über diese Protokolle nicht an der DNS-Weiterleitung vorbei auflösen. Programme mit einem eigenen DNS-Resolver statt dem des Systems können die Namen überhaupt nicht auflösen. Schalten Sie es ein, nachdem Sie geprüft haben, dass die Namen bei gefiltertem DNS aufgelöst werden: Solange die DNS-Weiterleitung ausfällt, z. B. weil ihr Port durch ein VPN blockiert wird, wird kein Name aufgelöst. DNS over HTTPS geht an den Port 443 der Websites, der nicht blockiert wird</translation>
+    </message>
+    <message>
+        <source>Test</source>
+        <translation>Testen</translation>
+    </message>
+    <message>
+        <source>A server per line: addresses, e.g. &quot;1.1.1.1&quot;, or DNS over HTTPS URLs with the server&apos;s address, e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</source>
+        <translation>Ein Server pro Zeile: Adressen, z. B. &quot;1.1.1.1&quot;, oder DNS-over-HTTPS-URLs mit der Adresse des Servers, z. B. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</translation>
+    </message>
+    <message>
+        <source>System&apos;s DNS queries</source>
+        <translation>DNS-Anfragen des Systems</translation>
+    </message>
+    <message>
+        <source>Sent to the DNS Forwarder</source>
+        <translation>An die DNS-Weiterleitung gesendet</translation>
+    </message>
+    <message>
+        <source>Not sent to the DNS Forwarder</source>
+        <translation>Nicht an die DNS-Weiterleitung gesendet</translation>
+    </message>
+    <message>
+        <source>%1; the names aren&apos;t resolved while the ports 53 and 853 are blocked for other programs</source>
+        <translation>%1; die Namen werden nicht aufgelöst, solange die Ports 53 und 853 für andere Programme blockiert werden</translation>
+    </message>
+    <message>
+        <source>the rule of the Name Resolution Policy Table can&apos;t be added</source>
+        <translation>die Regel der Richtlinientabelle für die Namensauflösung kann nicht hinzugefügt werden</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers mix plain and DNS over HTTPS ones</source>
+        <translation>Die DNS-Weiterleitung ist nicht gestartet: Die gespeicherten Upstream-DNS-Server mischen normale und DNS-over-HTTPS-Server</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers are invalid</source>
+        <translation>Die DNS-Weiterleitung ist nicht gestartet: Die gespeicherten Upstream-DNS-Server sind ungültig</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder isn&apos;t started: can&apos;t listen on the port 53: %1</source>
+        <translation>Die DNS-Weiterleitung ist nicht gestartet: Port 53 kann nicht abgehört werden: %1</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder doesn&apos;t match the Hosts Zones&apos; names or matches the outdated ones: their database can&apos;t be opened or written: %1</source>
+        <translation>Die DNS-Weiterleitung gleicht die Namen nicht mit den Hosts-Zonen ab oder mit veralteten: Deren Datenbank kann nicht geöffnet oder beschrieben werden: %1</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder doesn&apos;t block the names of the enabled Block Zones not updated yet: update them in the Zones window</source>
+        <translation>Die DNS-Weiterleitung sperrt die Namen der aktivierten, noch nicht aktualisierten Sperrzonen nicht: Aktualisieren Sie sie im Zonen-Fenster</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder doesn&apos;t resolve the names: the names of the enabled Block Zones aren&apos;t loaded</source>
+        <translation>Die DNS-Weiterleitung löst die Namen nicht auf: Die Namen der aktivierten Sperrzonen sind nicht geladen</translation>
+    </message>
+    <message>
+        <source>Error: %1</source>
+        <translation>Fehler: %1</translation>
+    </message>
+    <message>
+        <source>Testing...</source>
+        <translation>Teste...</translation>
+    </message>
+    <message>
+        <source>Timeout</source>
+        <translation>Zeitüberschreitung</translation>
+    </message>
+    <message>
+        <source>Loop: the server is the DNS Forwarder itself</source>
+        <translation>Schleife: Der Server ist die DNS-Weiterleitung selbst</translation>
+    </message>
+    <message>
+        <source>Invalid server</source>
+        <translation>Ungültiger Server</translation>
+    </message>
+    <message>
+        <source>%1 ms</source>
+        <translation>%1 ms</translation>
+    </message>
+    <message>
+        <source>Plain and DNS over HTTPS servers can&apos;t be mixed</source>
+        <translation>Einfache und DNS-over-HTTPS-Server können nicht gemischt werden</translation>
+    </message>
+</context>
+<context>
+    <name>FilterEditDialog</name>
+    <message>
+        <source>Action:</source>
+        <translation>Aktion:</translation>
+    </message>
+    <message>
+        <source>The Rule&apos;s action is applied</source>
+        <translation>Die Aktion der Regel wird angewendet</translation>
+    </message>
+    <message>
+        <source>Block silently, without a response</source>
+        <translation>Stillschweigend blockieren, ohne Antwort</translation>
+    </message>
+    <message>
+        <source>Direction:</source>
+        <translation>Richtung:</translation>
+    </message>
+    <message>
+        <source>Any</source>
+        <translation>Beliebig</translation>
+    </message>
+    <message>
+        <source>Inbound</source>
+        <translation>Eingehend</translation>
+    </message>
+    <message>
+        <source>Filter Configuration Error</source>
+        <translation>Filter-Konfigurationsfehler</translation>
+    </message>
+    <message>
+        <source>By Rule</source>
+        <translation>Nach Regel</translation>
+    </message>
+    <message>
+        <source>Ask to Connect: pause the connection till the user&apos;s decision</source>
+        <translation>Nach Verbindung fragen: Verbindung bis zur Entscheidung des Benutzers anhalten</translation>
+    </message>
+    <message>
+        <source>Outbound</source>
+        <translation>Ausgehend</translation>
+    </message>
+    <message>
+        <source>Protocol:</source>
+        <translation>Protokoll:</translation>
+    </message>
+    <message>
+        <source>Area:</source>
+        <translation>Bereich:</translation>
+    </message>
+    <message>
+        <source>Localhost</source>
+        <translation>Localhost</translation>
+    </message>
+    <message>
+        <source>LAN</source>
+        <translation>LAN</translation>
+    </message>
+    <message>
+        <source>LAN: by the &quot;Local Area Network&quot; addresses in Options</source>
+        <translation>LAN: nach den Adressen des &quot;Lokalen Netzwerks&quot; in den Optionen</translation>
+    </message>
+    <message>
+        <source>Internet</source>
+        <translation>Internet</translation>
+    </message>
+    <message>
+        <source>Host:</source>
+        <translation>Host:</translation>
+    </message>
+    <message>
+        <source>The name only</source>
+        <translation>Nur der Name</translation>
+    </message>
+    <message>
+        <source>Its subdomains</source>
+        <translation>Seine Subdomains</translation>
+    </message>
+    <message>
+        <source>The name and its subdomains</source>
+        <translation>Der Name und seine Subdomains</translation>
+    </message>
+    <message>
+        <source>A mask in the name</source>
+        <translation>Eine Maske im Namen</translation>
+    </message>
+    <message>
+        <source>Remote IP:</source>
+        <translation>Entfernte IP:</translation>
+    </message>
+    <message>
+        <source>Remote Port:</source>
+        <translation>Entfernter Port:</translation>
+    </message>
+    <message>
+        <source>Local IP:</source>
+        <translation>Lokale IP:</translation>
+    </message>
+    <message>
+        <source>Equal to the Remote IP</source>
+        <translation>Gleich der entfernten IP</translation>
+    </message>
+    <message>
+        <source>Local Port:</source>
+        <translation>Lokaler Port:</translation>
+    </message>
+    <message>
+        <source>Equal to the Remote Port</source>
+        <translation>Gleich dem entfernten Port</translation>
+    </message>
+    <message>
+        <source>ICMP Type:</source>
+        <translation>ICMP-Typ:</translation>
+    </message>
+    <message>
+        <source>ICMP Code:</source>
+        <translation>ICMP-Code:</translation>
+    </message>
+    <message>
+        <source>Options:</source>
+        <translation>Optionen:</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Protokollieren</translation>
+    </message>
+    <message>
+        <source>Collect the connection, even if the Rule doesn&apos;t</source>
+        <translation>Die Verbindung sammeln, auch wenn die Regel es nicht tut</translation>
+    </message>
+    <message>
+        <source>No Log</source>
+        <translation>Nicht protokollieren</translation>
+    </message>
+    <message>
+        <source>Don&apos;t collect the connection</source>
+        <translation>Die Verbindung nicht sammeln</translation>
+    </message>
+    <message>
+        <source>Alert</source>
+        <translation>Alarm</translation>
+    </message>
+    <message>
+        <source>Collect the connection as alerted, also with &quot;Alerted only&quot;</source>
+        <translation>Die Verbindung als alarmiert sammeln, auch bei &quot;Nur gewarnt&quot;</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>Text</translation>
+    </message>
+    <message>
+        <source>Copy Text</source>
+        <translation>Text kopieren</translation>
+    </message>
+    <message>
+        <source>Paste Text</source>
+        <translation>Text einfügen</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Abbrechen</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>Filter hinzufügen</translation>
+    </message>
+    <message>
+        <source>Edit Filter</source>
+        <translation>Filter bearbeiten</translation>
+    </message>
+    <message>
+        <source>All, except these</source>
+        <translation>Alle außer diesen</translation>
+    </message>
+    <message>
+        <source>The text must be one line of filters</source>
+        <translation>Der Text muss aus einer Zeile von Filtern bestehen</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Leeren</translation>
+    </message>
+</context>
+<context>
+    <name>FilterSimController</name>
+    <message>
+        <source>Cannot simulate the connection</source>
+        <translation>Die Verbindung kann nicht simuliert werden</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>Filtersimulator</translation>
+    </message>
+</context>
+<context>
+    <name>FilterSimWindow</name>
+    <message>
+        <source>Ask to Connect</source>
+        <translation>Nach Verbindung fragen</translation>
+    </message>
+    <message>
+        <source>Ignored: other firewalls decide</source>
+        <translation>Ignoriert: andere Firewalls entscheiden</translation>
+    </message>
+    <message>
+        <source>Block Zone of the DNS Forwarder</source>
+        <translation>Sperrzone der DNS-Weiterleitung</translation>
+    </message>
+    <message>
+        <source>The IP is of the names, which the DNS Forwarder matches the host name by now. The canonical names and the HTTPS records&apos; targets of its answer aren&apos;t known here.</source>
+        <translation>Die IP gilt als Adresse der Namen, mit denen die DNS-Weiterleitung den Hostnamen derzeit abgleicht. Die kanonischen Namen und die Ziele der HTTPS-Einträge ihrer Antwort sind hier nicht bekannt.</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder doesn&apos;t resolve the host name.</source>
+        <translation>Die DNS-Weiterleitung löst den Hostnamen nicht auf.</translation>
+    </message>
+    <message>
+        <source>The system&apos;s DNS queries aren&apos;t sent to the DNS Forwarder: the driver doesn&apos;t get the names&apos; addresses.</source>
+        <translation>Die DNS-Anfragen des Systems werden nicht an die DNS-Weiterleitung gesendet: Der Treiber erhält die Adressen der Namen nicht.</translation>
+    </message>
+    <message>
+        <source>The driver&apos;s result may differ: it depends on the host names of the remote IP (the host() filters and the Hosts Zones). Enter the Host Name to simulate them.</source>
+        <translation>Das Ergebnis des Treibers kann abweichen: Es hängt von den Hostnamen der entfernten IP ab (den host()-Filtern und den Hosts-Zonen). Geben Sie den Hostnamen ein, um sie zu simulieren.</translation>
+    </message>
+    <message>
+        <source>Not found</source>
+        <translation>Nicht gefunden</translation>
+    </message>
+    <message>
+        <source>Connection</source>
+        <translation>Verbindung</translation>
+    </message>
+    <message>
+        <source>Program Path:</source>
+        <translation>Programmpfad:</translation>
+    </message>
+    <message>
+        <source>Select File</source>
+        <translation>Datei auswählen</translation>
+    </message>
+    <message>
+        <source>Direction:</source>
+        <translation>Richtung:</translation>
+    </message>
+    <message>
+        <source>Protocol:</source>
+        <translation>Protokoll:</translation>
+    </message>
+    <message>
+        <source>Remote IP:</source>
+        <translation>Entfernte IP:</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Port:</translation>
+    </message>
+    <message>
+        <source>Host Name:</source>
+        <translation>Hostname:</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Unbekannt</translation>
+    </message>
+    <message>
+        <source>The name, which the program resolved to the remote IP: the IP is of the host() filters&apos; and the Hosts Zones&apos; names, which the DNS Forwarder matches the name by.</source>
+        <translation>Der Name, den das Programm in die entfernte IP aufgelöst hat: Die IP gilt als Adresse der Namen der host()-Filter und der Hosts-Zonen, mit denen die DNS-Weiterleitung diesen Namen abgleicht.</translation>
+    </message>
+    <message>
+        <source>Local IP:</source>
+        <translation>Lokale IP:</translation>
+    </message>
+    <message>
+        <source>Any</source>
+        <translation>Beliebig</translation>
+    </message>
+    <message>
+        <source>Loopback</source>
+        <translation>Loopback</translation>
+    </message>
+    <message>
+        <source>The connection to an address of this computer. The addresses 127.0.0.0/8 and ::1 are always loopback.</source>
+        <translation>Die Verbindung zu einer Adresse dieses Computers. Die Adressen 127.0.0.0/8 und ::1 sind immer Loopback.</translation>
+    </message>
+    <message>
+        <source>DNS Forwarder</source>
+        <translation>DNS-Weiterleitung</translation>
+    </message>
+    <message>
+        <source>The connection of ZeroWall&apos;s Service, allowed while DNS is filtered. Without the Service it&apos;s filtered as the other programs&apos; ones.</source>
+        <translation>Die Verbindung des Dienstes von ZeroWall, erlaubt, solange DNS gefiltert wird. Ohne den Dienst wird sie wie die anderer Programme gefiltert.</translation>
+    </message>
+    <message>
+        <source>Network Profile:</source>
+        <translation>Netzwerkprofil:</translation>
+    </message>
+    <message>
+        <source>Simulate</source>
+        <translation>Simulieren</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Ergebnis</translation>
+    </message>
+    <message>
+        <source>Action:</source>
+        <translation>Aktion:</translation>
+    </message>
+    <message>
+        <source>Reason:</source>
+        <translation>Grund:</translation>
+    </message>
+    <message>
+        <source>Rule:</source>
+        <translation>Regel:</translation>
+    </message>
+    <message>
+        <source>Zone:</source>
+        <translation>Zone:</translation>
+    </message>
+    <message>
+        <source>Program:</source>
+        <translation>Programm:</translation>
+    </message>
+    <message>
+        <source>The program is checked by its path: the settings propagated from a parent process aren&apos;t taken into account.</source>
+        <translation>Das Programm wird anhand seines Pfades geprüft: die von einem übergeordneten Prozess vererbten Einstellungen werden nicht berücksichtigt.</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>Filtersimulator</translation>
+    </message>
+    <message>
+        <source>Inbound</source>
+        <translation>Eingehend</translation>
+    </message>
+    <message>
+        <source>Outbound</source>
+        <translation>Ausgehend</translation>
+    </message>
+    <message>
+        <source>Programs (*.exe);;All files (*.*)</source>
+        <translation>Programme (*.exe);;Alle Dateien (*.*)</translation>
+    </message>
+    <message>
+        <source>Invalid remote IP address</source>
+        <translation>Ungültige entfernte IP-Adresse</translation>
+    </message>
+    <message>
+        <source>Invalid host name</source>
+        <translation>Ungültiger Hostname</translation>
+    </message>
+    <message>
+        <source>Invalid local IP address</source>
+        <translation>Ungültige lokale IP-Adresse</translation>
+    </message>
+</context>
+<context>
+    <name>FirewallConf</name>
+    <message>
+        <source>Block All Traffic (incl. Localhost)</source>
+        <translation>Gesamten Datenverkehr blockieren (inkl. Localhost)</translation>
+    </message>
+    <message>
+        <source>Auto-Learn</source>
+        <translation>Automatisches lernen</translation>
+    </message>
+    <message>
+        <source>Block, if not allowed</source>
+        <translation>Blockieren, falls nicht erlaubt</translation>
+    </message>
+    <message>
+        <source>Allow, if not blocked</source>
+        <translation>Zulassen, falls nicht blockiert</translation>
+    </message>
+    <message>
+        <source>Ignore, if not blocked or allowed</source>
+        <translation>Ignorieren, wenn nicht blockiert oder zugelassen</translation>
+    </message>
+    <message>
+        <source>Internet Addresses</source>
+        <translation>Internetadressen</translation>
+    </message>
+    <message>
+        <source>Local Network Addresses</source>
+        <translation>Adressen des lokalen Netzwerks</translation>
+    </message>
+    <message>
+        <source>Allow Addresses</source>
+        <translation>Adressen zulassen</translation>
+    </message>
+    <message>
+        <source>Block Addresses</source>
+        <translation>Adressen blockieren</translation>
+    </message>
+    <message>
+        <source>Ask to Connect</source>
+        <translation>Nach Verbindung fragen</translation>
+    </message>
+    <message>
+        <source>Block Internet Traffic</source>
+        <translation>Internetdatenverkehr blockieren</translation>
+    </message>
+    <message>
+        <source>No Block</source>
+        <translation>Keine Blockierung</translation>
+    </message>
+    <message>
+        <source>Block Internet and LAN Traffic</source>
+        <translation>Internet- und LAN-Verkehr blockieren</translation>
+    </message>
+    <message>
+        <source>Block LAN Traffic</source>
+        <translation>LAN-Verkehr blockieren</translation>
+    </message>
+</context>
+<context>
+    <name>FontSelector</name>
+    <message>
+        <source>Select Font</source>
+        <translation>Schriftart auswählen</translation>
+    </message>
+</context>
+<context>
+    <name>FortManager</name>
+    <message>
+        <source>Application is already running!</source>
+        <translation>Anwendung läuft bereits!</translation>
+    </message>
+    <message>
+        <source>The Driver isn&apos;t started: Memory Integrity (HVCI) is enabled!</source>
+        <translation>Der Treiber ist nicht gestartet: Speicher-Integrität (HVCI) ist aktiviert!</translation>
+    </message>
+    <message>
+        <source>Turn off the Memory Integrity in Windows Security: Device Security &gt; Core Isolation, then restart the computer.</source>
+        <translation>Deaktivieren Sie die Speicher-Integrität in der Windows-Sicherheit: Gerätesicherheit &gt; Kernisolierung, und starten Sie dann den Computer neu.</translation>
+    </message>
+    <message>
+        <source>Install the Windows Service now?</source>
+        <translation>Den Windows-Dienst jetzt installieren?</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to quit the program?</source>
+        <translation>Sind Sie sicher, dass Sie das Programm beenden möchten?</translation>
+    </message>
+    <message>
+        <source>Remove the Windows Service and the Driver before quitting?</source>
+        <translation>Den Windows-Dienst und den Treiber vor dem Beenden entfernen?</translation>
+    </message>
+    <message>
+        <source>Quota Alert</source>
+        <translation>Kontingentalarm</translation>
+    </message>
+    <message>
+        <source>New version v%1 available!</source>
+        <translation>Neue Version v%1 verfügbar!</translation>
+    </message>
+    <message>
+        <source>Zone Addresses Updated: %1.</source>
+        <translation>Zonen-Adressen aktualisiert: %1.</translation>
+    </message>
+    <message>
+        <source>Run ZeroWall as Administrator or install its Windows Service to access the Driver!</source>
+        <translation>ZeroWall als Administrator ausführen oder den Windowsdienst installieren, um auf den Treiber zuzugreifen!</translation>
+    </message>
+</context>
+<context>
+    <name>FortSettings</name>
+    <message>
+        <source>Window closed</source>
+        <translation>Fenster geschlossen</translation>
+    </message>
+    <message>
+        <source>Session lockout</source>
+        <translation>Sitzungssperre</translation>
+    </message>
+    <message>
+        <source>Program exit</source>
+        <translation>Programm beenden</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 Minuten</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 Minuten</translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation>30 Minuten</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 Stunde</translation>
+    </message>
+</context>
+<context>
+    <name>GraphEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>Name:</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Standard</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Übernehmen</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Abbrechen</translation>
+    </message>
+    <message>
+        <source>Edit Graph</source>
+        <translation>Diagramm bearbeiten</translation>
+    </message>
+</context>
+<context>
+    <name>GraphListModel</name>
+    <message>
+        <source>Graph</source>
+        <translation>Diagramm</translation>
+    </message>
+    <message>
+        <source>Graph type</source>
+        <translation>Diagrammtyp</translation>
+    </message>
+</context>
+<context>
+    <name>GraphOptionsArea</name>
+    <message>
+        <source>Window</source>
+        <translation>Fenster</translation>
+    </message>
+    <message>
+        <source>Window Geometry</source>
+        <translation>Fenstergeometrie</translation>
+    </message>
+    <message>
+        <source>Taskbar</source>
+        <translation>Taskleiste</translation>
+    </message>
+    <message>
+        <source>Graph</source>
+        <translation>Diagramm</translation>
+    </message>
+    <message>
+        <source>Speed</source>
+        <translation>Geschwindigkeit</translation>
+    </message>
+    <message>
+        <source>Colors (Light | Dark)</source>
+        <translation>Farben (Hell | Dunkel)</translation>
+    </message>
+    <message>
+        <source>Hide on close</source>
+        <translation>Beim Schließen ausblenden</translation>
+    </message>
+    <message>
+        <source>Always on top</source>
+        <translation>Immer im Vordergrund</translation>
+    </message>
+    <message>
+        <source>Frameless</source>
+        <translation>Rahmenlos</translation>
+    </message>
+    <message>
+        <source>Click through</source>
+        <translation>Durchklicken</translation>
+    </message>
+    <message>
+        <source>Hide on hover</source>
+        <translation>Ausblenden beim Darüberfahren</translation>
+    </message>
+    <message>
+        <source>Opacity:</source>
+        <translation>Opazität:</translation>
+    </message>
+    <message>
+        <source>Hover opacity:</source>
+        <translation>Schwebeopazität:</translation>
+    </message>
+    <message>
+        <source>Border width:</source>
+        <translation>Rahmenbreite:</translation>
+    </message>
+    <message>
+        <source>Maximized</source>
+        <translation>Maximiert</translation>
+    </message>
+    <message>
+        <source>X:</source>
+        <translation>X:</translation>
+    </message>
+    <message>
+        <source>Y:</source>
+        <translation>Y:</translation>
+    </message>
+    <message>
+        <source>Width:</source>
+        <translation>Breite:</translation>
+    </message>
+    <message>
+        <source>Height:</source>
+        <translation>Höhe:</translation>
+    </message>
+    <message>
+        <source>Show in taskbar</source>
+        <translation>In der Taskleiste anzeigen</translation>
+    </message>
+    <message>
+        <source>Show graph</source>
+        <translation>Diagramm anzeigen</translation>
+    </message>
+    <message>
+        <source>Graph type:</source>
+        <translation>Diagrammtyp:</translation>
+    </message>
+    <message>
+        <source>Show:</source>
+        <translation>Anzeigen:</translation>
+    </message>
+    <message>
+        <source>Total</source>
+        <translation>Gesamt</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>Download</translation>
+    </message>
+    <message>
+        <source>Upload</source>
+        <translation>Upload</translation>
+    </message>
+    <message>
+        <source>Bar width:</source>
+        <translation>Balkenbreite:</translation>
+    </message>
+    <message>
+        <source>History length:</source>
+        <translation>Verlaufslänge:</translation>
+    </message>
+    <message>
+        <source>How many seconds of the traffic the graph shows</source>
+        <translation>Wie viele Sekunden des Datenverkehrs das Diagramm anzeigt</translation>
+    </message>
+    <message>
+        <source>Fixed speed:</source>
+        <translation>Feste Geschwindigkeit:</translation>
+    </message>
+    <message>
+        <source>The constant top of the speed scale instead of the automatic one</source>
+        <translation>Feste Obergrenze der Geschwindigkeitsskala statt der automatischen</translation>
+    </message>
+    <message>
+        <source>Animation</source>
+        <translation>Animation</translation>
+    </message>
+    <message>
+        <source>Axis lines:</source>
+        <translation>Achsenlinien:</translation>
+    </message>
+    <message>
+        <source>Axis ticks</source>
+        <translation>Achsenmarkierungen</translation>
+    </message>
+    <message>
+        <source>Grid lines</source>
+        <translation>Gitterlinien</translation>
+    </message>
+    <message>
+        <source>Y axis scale labels</source>
+        <translation>Skalenbeschriftungen der Y-Achse</translation>
+    </message>
+    <message>
+        <source>Tick label font:</source>
+        <translation>Schriftart der Tick-Bezeichnung:</translation>
+    </message>
+    <message>
+        <source>Show speed</source>
+        <translation>Geschwindigkeit anzeigen</translation>
+    </message>
+    <message>
+        <source>Speed label font:</source>
+        <translation>Schriftart der Geschwindigkeitsbezeichnung:</translation>
+    </message>
+    <message>
+        <source>Position:</source>
+        <translation>Position:</translation>
+    </message>
+    <message>
+        <source>Inside the graph</source>
+        <translation>Innerhalb des Diagramms</translation>
+    </message>
+    <message>
+        <source>Units:</source>
+        <translation>Einheiten:</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Benutzerdefiniert</translation>
+    </message>
+    <message>
+        <source>Auto-scale</source>
+        <translation>Auto-Skalierung</translation>
+    </message>
+    <message>
+        <source>Background:</source>
+        <translation>Hintergrund:</translation>
+    </message>
+    <message>
+        <source>Border:</source>
+        <translation>Rahmen:</translation>
+    </message>
+    <message>
+        <source>Download:</source>
+        <translation>Download:</translation>
+    </message>
+    <message>
+        <source>Upload:</source>
+        <translation>Upload:</translation>
+    </message>
+    <message>
+        <source>Total:</source>
+        <translation>Gesamt:</translation>
+    </message>
+    <message>
+        <source>Axis:</source>
+        <translation>Achsen:</translation>
+    </message>
+    <message>
+        <source>Tick label:</source>
+        <translation>Tick-Bezeichnung:</translation>
+    </message>
+    <message>
+        <source>Speed label:</source>
+        <translation>Geschwindigkeitsbezeichnung:</translation>
+    </message>
+    <message>
+        <source>Grid:</source>
+        <translation>Raster:</translation>
+    </message>
+</context>
+<context>
+    <name>GraphTypes</name>
+    <message>
+        <source>Traffic Graph</source>
+        <translation>Datenverkehrsdiagramm</translation>
+    </message>
+    <message>
+        <source>Column</source>
+        <translation>Säule</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Linie</translation>
+    </message>
+    <message>
+        <source>Top</source>
+        <translation>Oben</translation>
+    </message>
+    <message>
+        <source>Bottom</source>
+        <translation>Unten</translation>
+    </message>
+    <message>
+        <source>Left</source>
+        <translation>Links</translation>
+    </message>
+    <message>
+        <source>Right</source>
+        <translation>Rechts</translation>
+    </message>
+</context>
+<context>
+    <name>GraphsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Bearbeiten</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Hinzufügen</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Entfernen</translation>
+    </message>
+    <message>
+        <source>Graphs</source>
+        <translation>Diagramme</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected graph?</source>
+        <translation>Sind Sie sicher, das ausgewählte Diagramm zu entfernen?</translation>
+    </message>
+</context>
+<context>
+    <name>GroupEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>Name:</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>Hinweise:</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>Aktiviert</translation>
+    </message>
+    <message>
+        <source>Exclusive</source>
+        <translation>Exklusiv</translation>
+    </message>
+    <message>
+        <source>A program is enabled only if ANY of its exclusive groups is enabled, or, without exclusive groups, ANY of its groups is enabled.</source>
+        <translation>Ein Programm ist nur aktiviert, wenn IRGENDEINE seiner exklusiven Gruppen aktiviert ist, oder, ohne exklusive Gruppen, IRGENDEINE seiner Gruppen aktiviert ist.</translation>
+    </message>
+    <message>
+        <source>Rule:</source>
+        <translation>Regel:</translation>
+    </message>
+    <message>
+        <source>The Rule is applied to the Group&apos;s programs before their own Rule, while the Group is active.</source>
+        <translation>Die Regel wird auf die Programme der Gruppe vor deren eigener Regel angewendet, solange die Gruppe aktiv ist.</translation>
+    </message>
+    <message>
+        <source>The Group is active only in this Time Period.</source>
+        <translation>Die Gruppe ist nur in diesem Zeitraum aktiv.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Abbrechen</translation>
+    </message>
+    <message>
+        <source>Edit Group</source>
+        <translation>Gruppe bearbeiten</translation>
+    </message>
+</context>
+<context>
+    <name>GroupListModel</name>
+    <message>
+        <source>Group</source>
+        <translation>Gruppe</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>Zeit ändern</translation>
+    </message>
+</context>
+<context>
+    <name>GroupsController</name>
+    <message>
+        <source>Group Configuration Error</source>
+        <translation>Gruppen-Konfigurationsfehler</translation>
+    </message>
+    <message>
+        <source>Cannot edit Group</source>
+        <translation>Gruppe kann nicht bearbeitet werden</translation>
+    </message>
+    <message>
+        <source>Cannot delete Group</source>
+        <translation>Gruppe kann nicht gelöscht werden</translation>
+    </message>
+    <message>
+        <source>Cannot update Group&apos;s name</source>
+        <translation>Name der Gruppe kann nicht aktualisiert werden</translation>
+    </message>
+</context>
+<context>
+    <name>GroupsSelector</name>
+    <message>
+        <source>Select Groups.
+A program is enabled only if ANY of its exclusive groups is enabled, or, without exclusive groups, ANY of its groups is enabled.</source>
+        <translation>Gruppen auswählen.
+Ein Programm ist nur aktiviert, wenn IRGENDEINE seiner exklusiven Gruppen aktiviert ist, oder, ohne exklusive Gruppen, IRGENDEINE seiner Gruppen aktiviert ist.</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>Gruppen</translation>
+    </message>
+    <message>
+        <source>(exclusive)</source>
+        <translation>(exklusiv)</translation>
+    </message>
+</context>
+<context>
+    <name>GroupsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Bearbeiten</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Hinzufügen</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Entfernen</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>Gruppen</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected group?</source>
+        <translation>Sind Sie sicher, dass die ausgewählte Gruppe entfernt werden soll?</translation>
+    </message>
+</context>
+<context>
+    <name>HostRange</name>
+    <message>
+        <source>Bad host name</source>
+        <translation>Ungültiger Hostname</translation>
+    </message>
+    <message>
+        <source>Too many host name masks</source>
+        <translation>Zu viele Hostnamen-Masken</translation>
+    </message>
+</context>
+<context>
+    <name>HostZonesSelector</name>
+    <message>
+        <source>Select Hosts Zones</source>
+        <translation>Hosts-Zonen auswählen</translation>
+    </message>
+</context>
+<context>
+    <name>IcmpSelector</name>
+    <message>
+        <source>Echo Reply</source>
+        <translation>Echo-Antwort</translation>
+    </message>
+    <message>
+        <source>Destination Unreachable</source>
+        <translation>Ziel nicht erreichbar</translation>
+    </message>
+    <message>
+        <source>Network Unreachable</source>
+        <translation>Netzwerk nicht erreichbar</translation>
+    </message>
+    <message>
+        <source>Host Unreachable</source>
+        <translation>Host nicht erreichbar</translation>
+    </message>
+    <message>
+        <source>Protocol Unreachable</source>
+        <translation>Protokoll nicht erreichbar</translation>
+    </message>
+    <message>
+        <source>Port Unreachable</source>
+        <translation>Port nicht erreichbar</translation>
+    </message>
+    <message>
+        <source>Fragmentation Needed</source>
+        <translation>Fragmentierung erforderlich</translation>
+    </message>
+    <message>
+        <source>Source Route Failed</source>
+        <translation>Quellroute fehlgeschlagen</translation>
+    </message>
+    <message>
+        <source>Administratively Prohibited</source>
+        <translation>Administrativ verboten</translation>
+    </message>
+    <message>
+        <source>Redirect</source>
+        <translation>Umleitung</translation>
+    </message>
+    <message>
+        <source>Redirect for Network</source>
+        <translation>Umleitung für Netzwerk</translation>
+    </message>
+    <message>
+        <source>Redirect for Host</source>
+        <translation>Umleitung für Host</translation>
+    </message>
+    <message>
+        <source>Echo Request</source>
+        <translation>Echo-Anforderung</translation>
+    </message>
+    <message>
+        <source>Router Advertisement</source>
+        <translation>Router-Ankündigung</translation>
+    </message>
+    <message>
+        <source>Router Solicitation</source>
+        <translation>Router-Anfrage</translation>
+    </message>
+    <message>
+        <source>Time Exceeded</source>
+        <translation>Zeit überschritten</translation>
+    </message>
+    <message>
+        <source>TTL Exceeded in Transit</source>
+        <translation>TTL beim Transport überschritten</translation>
+    </message>
+    <message>
+        <source>Fragment Reassembly Time Exceeded</source>
+        <translation>Zeit für Fragment-Zusammensetzung überschritten</translation>
+    </message>
+    <message>
+        <source>Parameter Problem</source>
+        <translation>Parameterproblem</translation>
+    </message>
+    <message>
+        <source>Pointer Indicates the Error</source>
+        <translation>Zeiger zeigt auf den Fehler</translation>
+    </message>
+    <message>
+        <source>Missing a Required Option</source>
+        <translation>Erforderliche Option fehlt</translation>
+    </message>
+    <message>
+        <source>Bad Length</source>
+        <translation>Ungültige Länge</translation>
+    </message>
+    <message>
+        <source>Timestamp Request</source>
+        <translation>Zeitstempel-Anforderung</translation>
+    </message>
+    <message>
+        <source>Timestamp Reply</source>
+        <translation>Zeitstempel-Antwort</translation>
+    </message>
+    <message>
+        <source>No Route</source>
+        <translation>Keine Route</translation>
+    </message>
+    <message>
+        <source>Address Unreachable</source>
+        <translation>Adresse nicht erreichbar</translation>
+    </message>
+    <message>
+        <source>Packet Too Big</source>
+        <translation>Paket zu groß</translation>
+    </message>
+    <message>
+        <source>Hop Limit Exceeded in Transit</source>
+        <translation>Hop-Limit beim Transport überschritten</translation>
+    </message>
+    <message>
+        <source>Erroneous Header Field</source>
+        <translation>Fehlerhaftes Header-Feld</translation>
+    </message>
+    <message>
+        <source>Unrecognized Next Header</source>
+        <translation>Unbekannter nächster Header</translation>
+    </message>
+    <message>
+        <source>Unrecognized IPv6 Option</source>
+        <translation>Unbekannte IPv6-Option</translation>
+    </message>
+    <message>
+        <source>Multicast Listener Query</source>
+        <translation>Multicast-Listener-Abfrage</translation>
+    </message>
+    <message>
+        <source>Multicast Listener Report</source>
+        <translation>Multicast-Listener-Bericht</translation>
+    </message>
+    <message>
+        <source>Multicast Listener Done</source>
+        <translation>Multicast-Listener-Abmeldung</translation>
+    </message>
+    <message>
+        <source>Neighbor Solicitation</source>
+        <translation>Nachbaranfrage</translation>
+    </message>
+    <message>
+        <source>Neighbor Advertisement</source>
+        <translation>Nachbarankündigung</translation>
+    </message>
+    <message>
+        <source>Multicast Listener Report v2</source>
+        <translation>Multicast-Listener-Bericht v2</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Benutzerdefiniert</translation>
+    </message>
+</context>
+<context>
+    <name>IfacePage</name>
+    <message>
+        <source>Global</source>
+        <translation>Allgemein</translation>
+    </message>
+    <message>
+        <source>Hot Keys</source>
+        <translation>Tastenkombinationen</translation>
+    </message>
+    <message>
+        <source>ZeroWall</source>
+        <translation>Mein Fort</translation>
+    </message>
+    <message>
+        <source>Tray</source>
+        <translation>Tray</translation>
+    </message>
+    <message>
+        <source>Action Confirmations</source>
+        <translation>Aktionsbestätigungen</translation>
+    </message>
+    <message>
+        <source>Use System Regional Settings</source>
+        <translation>Regionale Systemeinstellungen verwenden</translation>
+    </message>
+    <message>
+        <source>Language:</source>
+        <translation>Sprache:</translation>
+    </message>
+    <message>
+        <source>Theme:</source>
+        <translation>Thema:</translation>
+    </message>
+    <message>
+        <source>Style Sheet:</source>
+        <translation>Stylesheet:</translation>
+    </message>
+    <message>
+        <source>Select File</source>
+        <translation>Datei auswählen</translation>
+    </message>
+    <message>
+        <source>Font:</source>
+        <translation>Schriftart:</translation>
+    </message>
+    <message>
+        <source>Icon Size in Lists:</source>
+        <translation>Symbolgröße in Listen:</translation>
+    </message>
+    <message>
+        <source>Hide the windows from screenshots and screen recordings</source>
+        <translation>Fenster in Screenshots und Bildschirmaufnahmen ausblenden</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>Aktiviert</translation>
+    </message>
+    <message>
+        <source>Hot Key:</source>
+        <translation>Tastenkombination:</translation>
+    </message>
+    <message>
+        <source>Shortcut:</source>
+        <translation>Tastenkürzel:</translation>
+    </message>
+    <message>
+        <source>Show Splash screen on startup</source>
+        <translation>Begrüßungsbildschirm beim Start anzeigen</translation>
+    </message>
+    <message>
+        <source>Auto-focus Alert Window</source>
+        <translation>Alarmfenster automatisch fokussieren</translation>
+    </message>
+    <message>
+        <source>Clear the alert marks, when the Programs window is closed</source>
+        <translation>Alarmmarkierungen löschen, wenn das Programme-Fenster geschlossen wird</translation>
+    </message>
+    <message>
+        <source>Like turning off Auto-Show Alert Window for New Programs, but quick to switch back</source>
+        <translation>Wie das Ausschalten der automatischen Anzeige des Alarmfensters für neue Programme, aber schnell wieder umschaltbar</translation>
+    </message>
+    <message>
+        <source>Show Icon</source>
+        <translation>Symbol anzeigen</translation>
+    </message>
+    <message>
+        <source>Animate Alert Icon</source>
+        <translation>Alarm-Symbol animieren</translation>
+    </message>
+    <message>
+        <source>Maximum count of Groups in menu:</source>
+        <translation>Maximale Anzahl an Gruppen im Menü:</translation>
+    </message>
+    <message>
+        <source>Event:</source>
+        <translation>Ereignis:</translation>
+    </message>
+    <message>
+        <source>Action:</source>
+        <translation>Aktion:</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Beenden</translation>
+    </message>
+    <message>
+        <source>System</source>
+        <translation>System</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Hell</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Dunkel</translation>
+    </message>
+    <message>
+        <source>Block Traffic:</source>
+        <translation>Datenverkehr blockieren:</translation>
+    </message>
+    <message>
+        <source>Filter Mode:</source>
+        <translation>Filter-Modus:</translation>
+    </message>
+    <message>
+        <source>Single Click</source>
+        <translation>Einzelklick</translation>
+    </message>
+    <message>
+        <source>Ctrl + Single Click</source>
+        <translation>Ctrl + Einzelklick</translation>
+    </message>
+    <message>
+        <source>Alt + Single Click</source>
+        <translation>Alt + Einzelklick</translation>
+    </message>
+    <message>
+        <source>Double Click</source>
+        <translation>Doppelklick</translation>
+    </message>
+    <message>
+        <source>Middle Click</source>
+        <translation>Mittlerer Klick</translation>
+    </message>
+    <message>
+        <source>Right Click</source>
+        <translation>Rechtsklick</translation>
+    </message>
+    <message>
+        <source>Show ZeroWall</source>
+        <translation>Mein Fort anzeigen</translation>
+    </message>
+    <message>
+        <source>Show Programs</source>
+        <translation>Programme anzeigen</translation>
+    </message>
+    <message>
+        <source>Show Programs Or Alert Window</source>
+        <translation>Programme oder Alarmfenster anzeigen</translation>
+    </message>
+    <message>
+        <source>Show Options</source>
+        <translation>Optionen anzeigen</translation>
+    </message>
+    <message>
+        <source>Show/Hide Traffic Graph</source>
+        <translation>Datenverkehr-Diagramm ein-/ausblenden</translation>
+    </message>
+    <message>
+        <source>Show Activity</source>
+        <translation>Aktivität anzeigen</translation>
+    </message>
+    <message>
+        <source>Switch Filter Enabled</source>
+        <translation>Filter aktivieren</translation>
+    </message>
+    <message>
+        <source>Show Block Traffic Menu</source>
+        <translation>Menü für Blockieren des Datenverkehr anzeigen</translation>
+    </message>
+    <message>
+        <source>Show Filter Mode Menu</source>
+        <translation>Filtermodus-Menü anzeigen</translation>
+    </message>
+    <message>
+        <source>Show Tray Menu</source>
+        <translation>Tray-Menü anzeigen</translation>
+    </message>
+    <message>
+        <source>Ignore</source>
+        <translation>Ignorieren</translation>
+    </message>
+    <message>
+        <source>Style Sheets (*.qss);;All files (*.*)</source>
+        <translation>Stylesheets (*.qss);;Alle Dateien (*.*)</translation>
+    </message>
+    <message>
+        <source>Exclude from screen capture</source>
+        <translation>Von der Bildschirmaufnahme ausschließen</translation>
+    </message>
+    <message>
+        <source>Show Alert Icon</source>
+        <translation>Alarm-Symbol anzeigen</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>Programme</translation>
+    </message>
+    <message>
+        <source>Show the current state in the windows&apos; icons</source>
+        <translation>Den aktuellen Zustand in den Fenstersymbolen anzeigen</translation>
+    </message>
+    <message>
+        <source>Fort&apos;s windows&apos; icons follow the tray icon&apos;s state (Filter Mode, alerts)</source>
+        <translation>Die Symbole der Fenster von Fort folgen dem Zustand des Tray-Symbols (Filter-Modus, Alarme)</translation>
+    </message>
+    <message>
+        <source>Use System Notifications for New Programs</source>
+        <translation>Systembenachrichtigungen für neue Programme verwenden</translation>
+    </message>
+    <message>
+        <source>Auto-Show Alert Window for New Programs</source>
+        <translation>Alarmfenster für neue Programme automatisch anzeigen</translation>
+    </message>
+    <message>
+        <source>Alert Modes</source>
+        <translation>Alarmmodi</translation>
+    </message>
+    <message>
+        <source>Alert Window is Always on top</source>
+        <translation>Alarmfenster ist immer im Vordergrund</translation>
+    </message>
+    <message>
+        <source>Operations from Tray Menu</source>
+        <translation>Operationen aus dem Tray-Menü</translation>
+    </message>
+    <message>
+        <source>Sound Alert</source>
+        <translation>Akustischer Alarm</translation>
+    </message>
+    <message>
+        <source>Style:</source>
+        <translation>Stil:</translation>
+    </message>
+    <message>
+        <source>Auto-Clear alerts on window close</source>
+        <translation>Warnungen beim Schließen des Fensters automatisch löschen</translation>
+    </message>
+    <message>
+        <source>Snooze Alerts</source>
+        <translation>Alarm schlummern</translation>
+    </message>
+    <message>
+        <source>Show Traffic</source>
+        <translation>Datenverkehr anzeigen</translation>
+    </message>
+    <message>
+        <source>Show Connections</source>
+        <translation>Verbindungen anzeigen</translation>
+    </message>
+    <message>
+        <source>Switch Snooze Alerts</source>
+        <translation>Alarm schlummern umschalten</translation>
+    </message>
+    <message>
+        <source>Auto-Show Window</source>
+        <translation>Fenster automatisch anzeigen</translation>
+    </message>
+    <message>
+        <source>Auto-Show Window, when Tray Icon is hidden</source>
+        <translation>Fenster automatisch anzeigen, wenn Traysymbol ausgeblendet wird</translation>
+    </message>
+    <message>
+        <source>Auto-focus the alert window, when it&apos;s shown</source>
+        <translation>Automatisches Fokussieren des Alarmfensters, wenn es angezeigt wird</translation>
+    </message>
+    <message>
+        <source>Switch Window visibility</source>
+        <translation>Sichtbarkeit des Fensters umschalten</translation>
+    </message>
+</context>
+<context>
+    <name>InstallationButton</name>
+    <message>
+        <source>Installation</source>
+        <translation>Installation</translation>
+    </message>
+</context>
+<context>
+    <name>InstallationWindow</name>
+    <message>
+        <source>Driver</source>
+        <translation>Treiber</translation>
+    </message>
+    <message>
+        <source>Reinstall</source>
+        <translation>Neu installieren</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Entfernen</translation>
+    </message>
+    <message>
+        <source>Are you sure to reinstall the Driver?</source>
+        <translation>Sind Sie sicher, den Treiber neu zu installieren?</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the Driver?</source>
+        <translation>Sind Sie sicher, dass Sie den Treiber entfernen möchten?</translation>
+    </message>
+    <message>
+        <source>Portable</source>
+        <translation>Portable</translation>
+    </message>
+    <message>
+        <source>Uninstall</source>
+        <translation>Deinstallieren</translation>
+    </message>
+    <message>
+        <source>Are you sure to uninstall the ZeroWall?</source>
+        <translation>Sind Sie sicher, dass Sie ZeroWall deinstallieren möchten?</translation>
+    </message>
+    <message>
+        <source>Windows Service</source>
+        <translation>Windows-Dienst</translation>
+    </message>
+    <message>
+        <source>Install</source>
+        <translation>Installieren</translation>
+    </message>
+    <message>
+        <source>Run ZeroWall as a Service in background</source>
+        <translation>ZeroWall im Hintergrund als Dienst ausführen</translation>
+    </message>
+    <message>
+        <source>Installation</source>
+        <translation>Installation</translation>
+    </message>
+    <message>
+        <source>Driver Installed</source>
+        <translation>Treiber installiert</translation>
+    </message>
+    <message>
+        <source>Driver Not Installed</source>
+        <translation>Treiber nicht installiert</translation>
+    </message>
+    <message>
+        <source>Service Installed</source>
+        <translation>Dienst installiert</translation>
+    </message>
+    <message>
+        <source>Service Not Installed</source>
+        <translation>Dienst nicht installiert</translation>
+    </message>
+    <message>
+        <source>Are you sure to install the Service?</source>
+        <translation>Sind Sie sicher, dass Sie den Dienst installieren wollen?</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the Service?</source>
+        <translation>Sind Sie sicher, dass Sie den Dienst entfernen wollen?</translation>
+    </message>
+    <message>
+        <source>Windows Service installation changed.</source>
+        <translation>Installation des Windows-Dienst geändert.</translation>
+    </message>
+    <message>
+        <source>Integration</source>
+        <translation>Integration</translation>
+    </message>
+    <message>
+        <source>Windows Explorer integration</source>
+        <translation>Windows Explorer-Integration</translation>
+    </message>
+    <message>
+        <source>Control Panel: Sounds integration</source>
+        <translation>Kontrollbereich: Sound-Integration</translation>
+    </message>
+    <message>
+        <source>Auto-run:</source>
+        <translation>Auto-Ausführen:</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>Deaktiviert</translation>
+    </message>
+    <message>
+        <source>For current user</source>
+        <translation>Für den aktuellen Benutzer</translation>
+    </message>
+    <message>
+        <source>For all users</source>
+        <translation>Für alle Benutzer</translation>
+    </message>
+    <message>
+        <source>Portable Installed</source>
+        <translation>Portable installiert</translation>
+    </message>
+</context>
+<context>
+    <name>IpRange</name>
+    <message>
+        <source>Bad format</source>
+        <translation>Ungültiges Format</translation>
+    </message>
+    <message>
+        <source>Bad mask</source>
+        <translation>Ungültige Maske</translation>
+    </message>
+    <message>
+        <source>Bad IP address</source>
+        <translation>Ungültige IP-Adresse</translation>
+    </message>
+    <message>
+        <source>Bad second IP address</source>
+        <translation>Ungültige zweite IP-Adresse</translation>
+    </message>
+    <message>
+        <source>Bad range</source>
+        <translation>Ungültiger Bereich</translation>
+    </message>
+</context>
+<context>
+    <name>LabelColor</name>
+    <message>
+        <source>Select color for %1</source>
+        <translation>Farbe für %1 auswählen</translation>
+    </message>
+    <message>
+        <source>Select dark color for %1</source>
+        <translation>Dunkle Farbe für %1 auswählen</translation>
+    </message>
+</context>
+<context>
+    <name>MainMenuBar</name>
+    <message>
+        <source>File</source>
+        <translation>Datei</translation>
+    </message>
+    <message>
+        <source>Tools</source>
+        <translation>Extras</translation>
+    </message>
+    <message>
+        <source>Review Alerts</source>
+        <translation>Alarmmeldungen überprüfen</translation>
+    </message>
+    <message>
+        <source>Installation</source>
+        <translation>Installation</translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation>Fenster</translation>
+    </message>
+    <message>
+        <source>Backup</source>
+        <translation>Sichern</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Exportieren</translation>
+    </message>
+    <message>
+        <source>Import</source>
+        <translation>Importieren</translation>
+    </message>
+    <message>
+        <source>Import new programs</source>
+        <translation>Neue Programme importieren</translation>
+    </message>
+    <message>
+        <source>Reset Layout</source>
+        <translation>Layout zurücksetzen</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Hilfe</translation>
+    </message>
+    <message>
+        <source>Check for Updates</source>
+        <translation>Nach Updates suchen</translation>
+    </message>
+    <message>
+        <source>About</source>
+        <translation>Über</translation>
+    </message>
+</context>
+<context>
+    <name>MainWindow</name>
+    <message>
+        <source>No Password</source>
+        <translation>Kein Passwort</translation>
+    </message>
+    <message>
+        <source>Open a panel from the tool bar&apos;s menus.
+Or move a window here by its menu&apos;s &quot;Dock to ZeroWall&quot; item.</source>
+        <translation>Öffnen Sie ein Panel über die Menüs der Symbolleiste.
+Oder verschieben Sie ein Fenster mit dem Eintrag &quot;In Mein Fort andocken&quot; seines Menüs hierher.</translation>
+    </message>
+    <message>
+        <source>Lock</source>
+        <translation>Sperren</translation>
+    </message>
+    <message>
+        <source>Unlock</source>
+        <translation>Entsperren</translation>
+    </message>
+</context>
+<context>
+    <name>MenuButton</name>
+    <message>
+        <source>Menu</source>
+        <translation>Menü</translation>
+    </message>
+</context>
+<context>
+    <name>OptMainPage</name>
+    <message>
+        <source>Options</source>
+        <translation>Optionen</translation>
+    </message>
+    <message>
+        <source>IP Addresses</source>
+        <translation>IP-Adressen</translation>
+    </message>
+    <message>
+        <source>DNS</source>
+        <translation>DNS</translation>
+    </message>
+    <message>
+        <source>Statistics</source>
+        <translation>Statistiken</translation>
+    </message>
+    <message>
+        <source>Schedule</source>
+        <translation>Zeitplan</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Übernehmen</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Abbrechen</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Standard</translation>
+    </message>
+    <message>
+        <source>Reset to default all options</source>
+        <translation>Alle Optionen auf Standard zurücksetzen</translation>
+    </message>
+    <message>
+        <source>Reset to default current tab</source>
+        <translation>Aktuellen Tab auf Standard zurücksetzen</translation>
+    </message>
+    <message>
+        <source>Interface</source>
+        <translation>Oberfläche</translation>
+    </message>
+</context>
+<context>
+    <name>OptionsButton</name>
+    <message>
+        <source>Options</source>
+        <translation>Optionen</translation>
+    </message>
+</context>
+<context>
+    <name>OptionsController</name>
+    <message>
+        <source>Cannot save the options</source>
+        <translation>Optionen können nicht gespeichert werden</translation>
+    </message>
+</context>
+<context>
+    <name>OptionsPage</name>
+    <message>
+        <source>Traffic</source>
+        <translation>Datenverkehr</translation>
+    </message>
+    <message>
+        <source>Filter Enabled</source>
+        <translation>Filter aktiviert</translation>
+    </message>
+    <message>
+        <source>Block the traffic of programs in a disabled Group</source>
+        <translation>Datenverkehr der Programme in einer deaktivierten Gruppe blockieren</translation>
+    </message>
+    <message>
+        <source>Filter Off duration:</source>
+        <translation>Dauer „Filter aus“:</translation>
+    </message>
+    <message>
+        <source>How long the filter stays disabled, then it is enabled again (Disabled: no limit)</source>
+        <translation>Wie lange der Filter deaktiviert bleibt, danach wird er wieder aktiviert (Deaktiviert: unbegrenzt)</translation>
+    </message>
+    <message>
+        <source>Auto-learn duration:</source>
+        <translation>Dauer des automatischen Lernens:</translation>
+    </message>
+    <message>
+        <source>How long the Auto-Learn Filter Mode lasts, then it switches to &quot;Ask to Connect&quot; (Disabled: no limit)</source>
+        <translation>Wie lange der Filter-Modus „Automatisches lernen“ dauert, danach wechselt er zu „Nach Verbindung fragen“ (Deaktiviert: unbegrenzt)</translation>
+    </message>
+    <message>
+        <source>Ask to Connect timeout:</source>
+        <translation>Zeitlimit für „Nach Verbindung fragen“:</translation>
+    </message>
+    <message>
+        <source>How long a connection waits for your decision, then it is blocked</source>
+        <translation>Wie lange eine Verbindung auf Ihre Entscheidung wartet, danach wird sie blockiert</translation>
+    </message>
+    <message>
+        <source>Keep the boot-time filter, so the traffic is blocked before the firewall starts and while it is stopped</source>
+        <translation>Den Boot-Filter beibehalten, damit der Datenverkehr vor dem Start der Firewall und während sie gestoppt ist blockiert wird</translation>
+    </message>
+    <message>
+        <source>Don&apos;t answer the incoming connection attempts to the closed ports</source>
+        <translation>Eingehende Verbindungsversuche an geschlossene Ports nicht beantworten</translation>
+    </message>
+    <message>
+        <source>Don&apos;t allow to stop or pause the Service</source>
+        <translation>Das Beenden oder Anhalten des Dienstes nicht erlauben</translation>
+    </message>
+    <message>
+        <source>Reject the control commands from the command line</source>
+        <translation>Steuerbefehle von der Befehlszeile ablehnen</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>Passwort:</translation>
+    </message>
+    <message>
+        <source>Add unknown programs which try to connect to the alerted ones</source>
+        <translation>Unbekannte Programme, die versuchen, sich zu verbinden, zu den alarmierten hinzufügen</translation>
+    </message>
+    <message>
+        <source>Remove learnt programs on Auto-Learn Off</source>
+        <translation>Gelernte Programme bei deaktiviertem Automatischem lernen entfernen</translation>
+    </message>
+    <message>
+        <source>Delete the alerted programs, when the Auto-Learn Filter Mode is left</source>
+        <translation>Alarmierte Programme löschen, wenn der Filter-Modus „Automatisches lernen“ verlassen wird</translation>
+    </message>
+    <message>
+        <source>Don&apos;t delete the programs of the drives which are not mounted now</source>
+        <translation>Programme von Laufwerken, die gerade nicht eingebunden sind, nicht löschen</translation>
+    </message>
+    <message>
+        <source>Write the driver&apos;s configuration changes to the System event log</source>
+        <translation>Konfigurationsänderungen des Treibers in das System-Ereignisprotokoll schreiben</translation>
+    </message>
+    <message>
+        <source>10 seconds</source>
+        <translation>10 Sekunden</translation>
+    </message>
+    <message>
+        <source>30 seconds</source>
+        <translation>30 Sekunden</translation>
+    </message>
+    <message>
+        <source>Lock the password (unlocked till &quot;%1&quot;)</source>
+        <translation>Sperren Sie das Passwort (entsperrt bis &quot;%1&quot;)</translation>
+    </message>
+    <message>
+        <source>Installed</source>
+        <translation>Installiert</translation>
+    </message>
+    <message>
+        <source>Not Installed</source>
+        <translation>Nicht installiert</translation>
+    </message>
+    <message>
+        <source>Logs</source>
+        <translation>Protokolle</translation>
+    </message>
+    <message>
+        <source>Log debug messages</source>
+        <translation>Debug-Meldungen protokollieren</translation>
+    </message>
+    <message>
+        <source>Show log messages in console</source>
+        <translation>Protokollnachrichten in der Konsole anzeigen</translation>
+    </message>
+    <message>
+        <source>Filter Mode:</source>
+        <translation>Filter-Modus:</translation>
+    </message>
+    <message>
+        <source>Self Protection</source>
+        <translation>Selbstschutz</translation>
+    </message>
+    <message>
+        <source>Disable Service controls</source>
+        <translation>Dienstesteuerung deaktivieren</translation>
+    </message>
+    <message>
+        <source>Check password on Uninstall</source>
+        <translation>Passwort bei Deinstallation prüfen</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>Programme</translation>
+    </message>
+    <message>
+        <source>Block traffic when ZeroWall is not running</source>
+        <translation>Internetverkehr bei Überschreitung des Kontingents blockieren</translation>
+    </message>
+    <message>
+        <source>Collect New Programs</source>
+        <translation>Neue Programme sammeln</translation>
+    </message>
+    <message>
+        <source>Purge Obsolete only on mounted drives</source>
+        <translation>Veraltete nur auf eingebundenen Laufwerken löschen</translation>
+    </message>
+    <message>
+        <source>Block Traffic:</source>
+        <translation>Datenverkehr blockieren:</translation>
+    </message>
+    <message>
+        <source>Auto Update</source>
+        <translation>Automatisch aktualisieren</translation>
+    </message>
+    <message>
+        <source>Keep current version</source>
+        <translation>Aktuelle Version behalten</translation>
+    </message>
+    <message>
+        <source>Auto-download new version</source>
+        <translation>Neue Version automatisch herunterladen</translation>
+    </message>
+    <message>
+        <source>Auto-install after download</source>
+        <translation>Nach dem Download automatisch installieren</translation>
+    </message>
+    <message>
+        <source>Stealth mode (Prevent port scanning)</source>
+        <translation>Tarnungsmodus (Verhindere Portscannen)</translation>
+    </message>
+    <message>
+        <source>Block traffic for disabled Groups</source>
+        <translation>Datenverkehr für deaktivierte Gruppen blockieren</translation>
+    </message>
+    <message>
+        <source>Speed Limiter Enabled</source>
+        <translation>Geschwindigkeitsbegrenzer aktiviert</translation>
+    </message>
+    <message>
+        <source>Disable command line management</source>
+        <translation>Verwaltung über die Befehlszeile deaktivieren</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Benutzerdefiniert</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>Deaktiviert</translation>
+    </message>
+    <message>
+        <source>20 seconds</source>
+        <translation>20 Sekunden</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 Minute</translation>
+    </message>
+    <message>
+        <source>2 minutes</source>
+        <translation>2 Minuten</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 Minuten</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 Minuten</translation>
+    </message>
+    <message>
+        <source> second(s)</source>
+        <translation> Sekunde(n)</translation>
+    </message>
+    <message>
+        <source>Trace Driver Events</source>
+        <translation>Treiberereignisse verfolgen</translation>
+    </message>
+    <message>
+        <source>Don&apos;t delete the last downloaded installer after installation</source>
+        <translation>Den zuletzt heruntergeladenen Installer nach der Installation nicht löschen</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 Stunde</translation>
+    </message>
+    <message>
+        <source>1 day</source>
+        <translation>1 Tag</translation>
+    </message>
+</context>
+<context>
+    <name>OptionsWindow</name>
+    <message>
+        <source>Options</source>
+        <translation>Optionen</translation>
+    </message>
+</context>
+<context>
+    <name>PanelDock</name>
+    <message>
+        <source>Close</source>
+        <translation>Schließen</translation>
+    </message>
+</context>
+<context>
+    <name>PasswordDialog</name>
+    <message>
+        <source>Please enter the password:</source>
+        <translation>Bitte Passwort eingeben</translation>
+    </message>
+    <message>
+        <source>Unlock till:</source>
+        <translation>Freischalten bis:</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Abbrechen</translation>
+    </message>
+    <message>
+        <source>Password input</source>
+        <translation>Passworteingabe</translation>
+    </message>
+</context>
+<context>
+    <name>PortRange</name>
+    <message>
+        <source>Bad format</source>
+        <translation>Ungültiges Format</translation>
+    </message>
+    <message>
+        <source>Bad range</source>
+        <translation>Ungültiger Bereich</translation>
+    </message>
+    <message>
+        <source>Bad Port</source>
+        <translation>Ungültiger Port</translation>
+    </message>
+</context>
+<context>
+    <name>ProfileRange</name>
+    <message>
+        <source>Public</source>
+        <translation>Öffentlich</translation>
+    </message>
+    <message>
+        <source>Private</source>
+        <translation>Privat</translation>
+    </message>
+    <message>
+        <source>Domain</source>
+        <translation>Domäne</translation>
+    </message>
+</context>
+<context>
+    <name>ProgGeneralPage</name>
+    <message>
+        <source>Wildcard Paths:</source>
+        <translation>Platzhalter-Pfade:</translation>
+    </message>
+    <message>
+        <source>File Path:</source>
+        <translation>Dateipfad:</translation>
+    </message>
+    <message>
+        <source>Select File</source>
+        <translation>Datei auswählen</translation>
+    </message>
+    <message>
+        <source>Switch Wildcard</source>
+        <translation>Platzhalter wechseln</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>Name:</translation>
+    </message>
+    <message>
+        <source>Get Program Name</source>
+        <translation>Programmnamen abrufen</translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation>Hinweise</translation>
+    </message>
+    <message>
+        <source>Set Icon</source>
+        <translation>Symbol festlegen</translation>
+    </message>
+    <message>
+        <source>Delete Icon</source>
+        <translation>Symbol löschen</translation>
+    </message>
+    <message>
+        <source>Rules inheritance:</source>
+        <translation>Regelvererbung:</translation>
+    </message>
+    <message>
+        <source>Ask to Connect: pause the connection till the user&apos;s decision</source>
+        <translation>Nach Verbindung fragen: Verbindung bis zur Entscheidung des Benutzers anhalten</translation>
+    </message>
+    <message>
+        <source>Kill Process</source>
+        <translation>Prozess beenden</translation>
+    </message>
+    <message>
+        <source>Schedule</source>
+        <translation>Zeitplan</translation>
+    </message>
+    <message>
+        <source>Allow and Save</source>
+        <translation>Zulassen und speichern</translation>
+    </message>
+    <message>
+        <source>Block and Save</source>
+        <translation>Blockieren und speichern</translation>
+    </message>
+    <message>
+        <source>Remove Later</source>
+        <translation>Später entfernen</translation>
+    </message>
+    <message>
+        <source># Examples:</source>
+        <translation># Beispiele:</translation>
+    </message>
+    <message>
+        <source># All programs in the sub-path:</source>
+        <translation># Alle Programme im Unterpfad:</translation>
+    </message>
+    <message>
+        <source># Name wildcard:</source>
+        <translation># Platzhaltername:</translation>
+    </message>
+    <message>
+        <source># Environment Variable:</source>
+        <translation># Umgebungsvariable:</translation>
+    </message>
+    <message>
+        <source>Propagate to all child processes</source>
+        <translation>Auf alle untergeordneten Prozesse verteilen</translation>
+    </message>
+    <message>
+        <source>Propagate to designated child processes</source>
+        <translation>An bestimmte untergeordnete Prozesse verteilen</translation>
+    </message>
+    <message>
+        <source>Receive from the parent process</source>
+        <translation>Von übergeordnetem Prozess erhalten</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Entfernen</translation>
+    </message>
+    <message>
+        <source>In:</source>
+        <translation>In:</translation>
+    </message>
+    <message>
+        <source>At:</source>
+        <translation>An:</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Benutzerdefiniert</translation>
+    </message>
+    <message>
+        <source>1 second</source>
+        <translation>1 Sekunde</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 Minute</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 Minuten</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 Minuten</translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation>30 Minuten</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 Stunde</translation>
+    </message>
+    <message>
+        <source>3 hours</source>
+        <translation>3 Stunden</translation>
+    </message>
+    <message>
+        <source>6 hours</source>
+        <translation>6 Stunden</translation>
+    </message>
+    <message>
+        <source>12 hours</source>
+        <translation>12 Stunden</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>Tag</translation>
+    </message>
+    <message>
+        <source>Week</source>
+        <translation>Woche</translation>
+    </message>
+    <message>
+        <source>Month</source>
+        <translation>Monat</translation>
+    </message>
+    <message>
+        <source> minute(s)</source>
+        <translation> Minute(n)</translation>
+    </message>
+    <message>
+        <source>%1 minute(s)</source>
+        <translation>%1 Minute(n)</translation>
+    </message>
+    <message>
+        <source>Programs (*.exe);;All files (*.*)</source>
+        <translation>Programme (*.exe);;Alle Dateien (*.*)</translation>
+    </message>
+    <message>
+        <source>Icon for program</source>
+        <translation>Symbol für Programm</translation>
+    </message>
+    <message>
+        <source>Icons (*.ico; *.png; *.exe)</source>
+        <translation>Symbole (*.ico; *.png; *.exe)</translation>
+    </message>
+    <message>
+        <source>Allow Temporarily</source>
+        <translation>Vorübergehend zulassen</translation>
+    </message>
+    <message>
+        <source>Block Temporarily</source>
+        <translation>Vorübergehend blockieren</translation>
+    </message>
+</context>
+<context>
+    <name>ProgMainPage</name>
+    <message>
+        <source>General</source>
+        <translation>Allgemein</translation>
+    </message>
+    <message>
+        <source>Network Filters</source>
+        <translation>Netzwerkfilter</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <translation>Mehr</translation>
+    </message>
+    <message>
+        <source>Paused Connections</source>
+        <translation>Angehaltene Verbindungen</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>Verbindungen</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Dienst</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Abbrechen</translation>
+    </message>
+    <message>
+        <source>Rules</source>
+        <translation>Regeln</translation>
+    </message>
+</context>
+<context>
+    <name>ProgMorePage</name>
+    <message>
+        <source>Kill child processes</source>
+        <translation>Unterprozesse beenden</translation>
+    </message>
+    <message>
+        <source>Stop the program from starting new child processes (restart the program after changing this option)</source>
+        <translation>Verhindern, dass das Programm neue Kindprozesse startet (Programm nach Änderung dieser Option neu starten)</translation>
+    </message>
+    <message>
+        <source>Parked</source>
+        <translation>Geparkt</translation>
+    </message>
+    <message>
+        <source>Don&apos;t purge as obsolete</source>
+        <translation>Nicht löschen wenn veraltet</translation>
+    </message>
+    <message>
+        <source>Collect allowed connections</source>
+        <translation>Sammle erlaubte Verbindungen</translation>
+    </message>
+    <message>
+        <source>Collect blocked connections</source>
+        <translation>Sammle blockierte Verbindungen</translation>
+    </message>
+    <message>
+        <source>Collect Traffic Statistics</source>
+        <translation>Datenverkehrstatistik sammeln</translation>
+    </message>
+</context>
+<context>
+    <name>ProgNetworkPage</name>
+    <message>
+        <source>Block:</source>
+        <translation>Blockieren:</translation>
+    </message>
+    <message>
+        <source>In</source>
+        <translation>Eingehend</translation>
+    </message>
+    <message>
+        <source>Block Inbound Connections</source>
+        <translation>Eingehende Verbindungen blockieren</translation>
+    </message>
+    <message>
+        <source>Out</source>
+        <translation>Ausgehend</translation>
+    </message>
+    <message>
+        <source>Block Outbound Connections</source>
+        <translation>Ausgehende Verbindungen blockieren</translation>
+    </message>
+    <message>
+        <source>Internet</source>
+        <translation>Internet</translation>
+    </message>
+    <message>
+        <source>Block Internet Traffic</source>
+        <translation>Internetdatenverkehr blockieren</translation>
+    </message>
+    <message>
+        <source>Download:</source>
+        <translation>Download:</translation>
+    </message>
+    <message>
+        <source>Upload:</source>
+        <translation>Upload:</translation>
+    </message>
+    <message>
+        <source>No Limit</source>
+        <translation>Keine Begrenzung</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>Filter hinzufügen</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Entfernen</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>Bearbeiten</translation>
+    </message>
+    <message>
+        <source>Move Up</source>
+        <translation>Nach oben</translation>
+    </message>
+    <message>
+        <source>Move Down</source>
+        <translation>Nach unten</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramAlertWindow</name>
+    <message>
+        <source>Alert Program</source>
+        <translation>Alarmprogramm</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramEditController</name>
+    <message>
+        <source>Attention: This option is very dangerous!!!
+
+Be careful when killing a system services or other important programs!
+It can cause a Windows malfunction or totally unusable.</source>
+        <translation>Achtung: Diese Option ist sehr gefährlich!!!
+
+Seien Sie vorsichtig, wenn Sie Systemdienste oder andere wichtige Programme beenden!
+Es kann zu einer Fehlfunktion führen oder Windows völlig unbrauchbar machen.</translation>
+    </message>
+    <message>
+        <source>Attention: This option only affects new processes!
+
+Please restart the running program to take effect of this option.</source>
+        <translation>Achtung: Diese Option wirkt sich nur auf neue Prozesse aus!
+
+Bitte starten Sie das laufende Programm neu, um diese Option zu nutzen.</translation>
+    </message>
+    <message>
+        <source>Failed to save the program!
+Please check other program with the same path.</source>
+        <translation>Das Programm konnte nicht gespeichert werden!
+Bitte prüfen Sie ein anderes Programm mit demselben Pfad.</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramEditDialog</name>
+    <message>
+        <source>Edit Wildcard</source>
+        <translation>Platzhalter bearbeiten</translation>
+    </message>
+    <message>
+        <source>Edit Program</source>
+        <translation>Programm bearbeiten</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramsController</name>
+    <message>
+        <source>App Configuration Error</source>
+        <translation>Konfigurationsfehler</translation>
+    </message>
+    <message>
+        <source>Cannot update program&apos;s state</source>
+        <translation>Programmstatus kann nicht aktualisiert werden</translation>
+    </message>
+    <message>
+        <source>Cannot delete program</source>
+        <translation>Programm kann nicht gelöscht werden</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Bearbeiten</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Hinzufügen</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Entfernen</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>Programme</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected program(s)?</source>
+        <translation>Sind Sie sicher, die ausgewählten Programme zu entfernen?</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove all non-existent programs?</source>
+        <translation>Sind Sie sicher, dass Sie alle nicht existierenden Programme entfernen möchten?</translation>
+    </message>
+    <message>
+        <source>Purge Obsolete</source>
+        <translation>Veraltete löschen</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Suche</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>Suchen</translation>
+    </message>
+    <message>
+        <source>Kill Process</source>
+        <translation>Prozess beenden</translation>
+    </message>
+    <message>
+        <source>Add Wildcard</source>
+        <translation>Platzhalter hinzufügen</translation>
+    </message>
+    <message>
+        <source>Review Alerts</source>
+        <translation>Alarmmeldungen überprüfen</translation>
+    </message>
+    <message>
+        <source>Filters</source>
+        <translation>Filter</translation>
+    </message>
+    <message>
+        <source>Clear Filters</source>
+        <translation>Filter löschen</translation>
+    </message>
+    <message>
+        <source>Wildcard Paths</source>
+        <translation>Platzhalter-Pfade</translation>
+    </message>
+    <message>
+        <source>Parked</source>
+        <translation>Geparkt</translation>
+    </message>
+    <message>
+        <source>Clear Alerts</source>
+        <translation>Alarme löschen</translation>
+    </message>
+    <message>
+        <source>Are you sure to clear alerts?</source>
+        <translation>Sind Sie sicher, dass Sie Warnungen löschen möchten?</translation>
+    </message>
+    <message>
+        <source>Alerts</source>
+        <translation>Warnungen</translation>
+    </message>
+    <message>
+        <source>Stretch last column</source>
+        <translation>Letzte Spalte strecken</translation>
+    </message>
+    <message>
+        <source>Remove Alerted Programs</source>
+        <translation>Alarmierte Programme entfernen</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove alerted programs?</source>
+        <translation>Sind Sie sicher, die alarmierten Programme zu entfernen?</translation>
+    </message>
+    <message>
+        <source>Copy Path</source>
+        <translation>Pfad kopieren</translation>
+    </message>
+    <message>
+        <source>Open Folder</source>
+        <translation>Ordner öffnen</translation>
+    </message>
+    <message>
+        <source>Timer</source>
+        <translation>Timer</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>Verbindungen</translation>
+    </message>
+    <message>
+        <source>Obsolete</source>
+        <translation>Veraltet</translation>
+    </message>
+    <message>
+        <source>Filter by Groups</source>
+        <translation>Nach Gruppen filtern</translation>
+    </message>
+    <message>
+        <source>Disable</source>
+        <translation>Deaktivieren</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 Minute</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 Minuten</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 Minuten</translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation>30 Minuten</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 Stunde</translation>
+    </message>
+    <message>
+        <source>3 hours</source>
+        <translation>3 Stunden</translation>
+    </message>
+    <message>
+        <source>6 hours</source>
+        <translation>6 Stunden</translation>
+    </message>
+</context>
+<context>
+    <name>ProtoRange</name>
+    <message>
+        <source>Bad format</source>
+        <translation>Ungültiges Format</translation>
+    </message>
+    <message>
+        <source>Bad range</source>
+        <translation>Ungültiger Bereich</translation>
+    </message>
+    <message>
+        <source>Bad Protocol</source>
+        <translation>Protokoll fehlerhaft</translation>
+    </message>
+</context>
+<context>
+    <name>ProtocolSelector</name>
+    <message>
+        <source>Custom</source>
+        <translation>Benutzerdefiniert</translation>
+    </message>
+</context>
+<context>
+    <name>QuotaManager</name>
+    <message>
+        <source>Day traffic quota exceeded!</source>
+        <translation>Tages-Datenverkehr-Kontingent überschritten!</translation>
+    </message>
+    <message>
+        <source>Month traffic quota exceeded!</source>
+        <translation>Monats-Datenverkehr-Kontingent überschritten!</translation>
+    </message>
+</context>
+<context>
+    <name>RpcManager</name>
+    <message>
+        <source>Service isn&apos;t available.</source>
+        <translation>Dienst ist nicht verfügbar.</translation>
+    </message>
+    <message>
+        <source>Service isn&apos;t responding.</source>
+        <translation>Dienst antwortet nicht.</translation>
+    </message>
+</context>
+<context>
+    <name>RuleEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>Name:</translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation>Hinweise</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>Aktiviert</translation>
+    </message>
+    <message>
+        <source>Show the Rule in the tray menu to switch it on and off</source>
+        <translation>Die Regel im Tray-Menü anzeigen, um sie ein- und auszuschalten</translation>
+    </message>
+    <message>
+        <source>Ask to Connect: pause the connection till the user&apos;s decision</source>
+        <translation>Nach Verbindung fragen: Verbindung bis zur Entscheidung des Benutzers anhalten</translation>
+    </message>
+    <message>
+        <source>Exclusive</source>
+        <translation>Exklusiv</translation>
+    </message>
+    <message>
+        <source>Allow Rule: its Preset Rules are checked only when its own zones and text match</source>
+        <translation>Erlauben-Regel: Ihre voreingestellten Regeln werden nur geprüft, wenn ihre eigenen Zonen und ihr Text übereinstimmen</translation>
+    </message>
+    <message>
+        <source>Test the zones only by the &quot;zones&quot; filter of the Rule&apos;s text, not as the Rule&apos;s own condition</source>
+        <translation>Zonen nur über den Filter „zones“ im Text der Regel prüfen, nicht als eigene Bedingung der Regel</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>Filter hinzufügen</translation>
+    </message>
+    <message>
+        <source>The Rule is active only in this Time Period.</source>
+        <translation>Die Regel ist nur in diesem Zeitraum aktiv.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Abbrechen</translation>
+    </message>
+    <message>
+        <source>Edit Rule</source>
+        <translation>Regel bearbeiten</translation>
+    </message>
+    <message>
+        <source>Type:</source>
+        <translation>Typ:</translation>
+    </message>
+    <message>
+        <source># Examples:</source>
+        <translation># Beispiele:</translation>
+    </message>
+    <message>
+        <source># IP address and port:</source>
+        <translation># IP-Adresse und Port:</translation>
+    </message>
+    <message>
+        <source>General</source>
+        <translation>Allgemein</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Vorlagen</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <translation>Mehr</translation>
+    </message>
+    <message>
+        <source>The default Preset Rule is updated by the program&apos;s new versions: your changes will be lost, except the Enabled and Tray Menu flags. Duplicate it to keep them.
+
+Save the changes?</source>
+        <translation>Die voreingestellte Regel wird durch neue Versionen des Programms aktualisiert: Ihre Änderungen gehen verloren, außer den Kennzeichen „Aktiviert“ und „Tray-Menü“. Duplizieren Sie sie, um sie zu behalten.
+
+Änderungen speichern?</translation>
+    </message>
+    <message>
+        <source>Global rules count exceeded!</source>
+        <translation>Anzahl globaler Regeln überschritten!</translation>
+    </message>
+    <message>
+        <source>Tray Menu</source>
+        <translation>Tray-Menü</translation>
+    </message>
+    <message>
+        <source>Usages</source>
+        <translation>Verwendungen</translation>
+    </message>
+    <message>
+        <source>Inline Zones</source>
+        <translation>Inline-Zonen</translation>
+    </message>
+    <message>
+        <source>Collect allowed connections</source>
+        <translation>Sammle erlaubte Verbindungen</translation>
+    </message>
+    <message>
+        <source>Collect blocked connections</source>
+        <translation>Sammle blockierte Verbindungen</translation>
+    </message>
+</context>
+<context>
+    <name>RuleListModel</name>
+    <message>
+        <source>Terminating Rule:</source>
+        <translation>Terminierungsregel:</translation>
+    </message>
+    <message>
+        <source>Rule</source>
+        <translation>Regel</translation>
+    </message>
+    <message>
+        <source>Terminating Rule</source>
+        <translation>Terminierungsregel</translation>
+    </message>
+    <message>
+        <source>Time Period</source>
+        <translation>Zeitraum</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>Zeit ändern</translation>
+    </message>
+    <message>
+        <source>Application Rules</source>
+        <translation>Anwendungsregeln</translation>
+    </message>
+    <message>
+        <source>Global Rules, applied before App Rules</source>
+        <translation>Globale Regeln, angewendet vor App-Regeln</translation>
+    </message>
+    <message>
+        <source>Global Rules, applied after App Rules</source>
+        <translation>Globale Regeln, angewendet nach App-Regeln</translation>
+    </message>
+    <message>
+        <source>Preset Rules</source>
+        <translation>Voreingestellte Regeln</translation>
+    </message>
+</context>
+<context>
+    <name>RuleSelector</name>
+    <message>
+        <source>Rule</source>
+        <translation>Regel</translation>
+    </message>
+    <message>
+        <source>Select Rule</source>
+        <translation>Regel auswählen</translation>
+    </message>
+</context>
+<context>
+    <name>RuleSetArea</name>
+    <message>
+        <source>Add Preset Rule</source>
+        <translation>Vorlagenregel hinzufügen</translation>
+    </message>
+    <message>
+        <source>Add Rule</source>
+        <translation>Regel hinzufügen</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Entfernen</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>Bearbeiten</translation>
+    </message>
+    <message>
+        <source>Move Up</source>
+        <translation>Nach oben</translation>
+    </message>
+    <message>
+        <source>Move Down</source>
+        <translation>Nach unten</translation>
+    </message>
+</context>
+<context>
+    <name>RuleTextParser</name>
+    <message>
+        <source>Bad symbol: %1</source>
+        <translation>Falsches Symbol: %1</translation>
+    </message>
+    <message>
+        <source>Unexpected start of line</source>
+        <translation>Unerwarteter Zeilenbeginn</translation>
+    </message>
+    <message>
+        <source>Unexpected end of list</source>
+        <translation>Unerwartetes Ende der Liste</translation>
+    </message>
+    <message>
+        <source>Max list depth exceeded: %1</source>
+        <translation>Maximale Listentiefe überschritten: %1</translation>
+    </message>
+    <message>
+        <source>Unexpected symbol of list end</source>
+        <translation>Unerwartetes Symbol am Listenende</translation>
+    </message>
+    <message>
+        <source>Extra filter name: %1</source>
+        <translation>Zusätzlicher Filtername: %1</translation>
+    </message>
+    <message>
+        <source>Bad filter name: %1</source>
+        <translation>Fehlerhafter Filtername: %1</translation>
+    </message>
+    <message>
+        <source>Unexpected end of values list</source>
+        <translation>Unerwartetes Ende der Werteliste</translation>
+    </message>
+    <message>
+        <source>Unexpected end of value</source>
+        <translation>Unerwartetes Ende des Wertes</translation>
+    </message>
+    <message>
+        <source>No filter name</source>
+        <translation>Kein Filtername</translation>
+    </message>
+</context>
+<context>
+    <name>RulesController</name>
+    <message>
+        <source>Rule Configuration Error</source>
+        <translation>Konfigurationsfehler</translation>
+    </message>
+    <message>
+        <source>Cannot edit Rule</source>
+        <translation>Regel kann nicht bearbeitet werden</translation>
+    </message>
+    <message>
+        <source>Cannot delete Rule</source>
+        <translation>Regel kann nicht gelöscht werden</translation>
+    </message>
+    <message>
+        <source>Cannot update Rule&apos;s name</source>
+        <translation>Name der Regel kann nicht aktualisiert werden</translation>
+    </message>
+    <message>
+        <source>Cannot add the default Preset Rules</source>
+        <translation>Die voreingestellten Regeln können nicht hinzugefügt werden</translation>
+    </message>
+</context>
+<context>
+    <name>RulesWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Bearbeiten</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Hinzufügen</translation>
+    </message>
+    <message>
+        <source>Duplicate</source>
+        <translation>Duplizieren</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Entfernen</translation>
+    </message>
+    <message>
+        <source>Add Default Preset Rules</source>
+        <translation>Voreingestellte Regeln hinzufügen</translation>
+    </message>
+    <message>
+        <source>Rules</source>
+        <translation>Regeln</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected rule?</source>
+        <translation>Sind Sie sicher, dass die ausgewählte Regeln entfernt werden soll?</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Suche</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Abbrechen</translation>
+    </message>
+    <message>
+        <source>Select Rule</source>
+        <translation>Regel auswählen</translation>
+    </message>
+</context>
+<context>
+    <name>SchedulePage</name>
+    <message>
+        <source>Run</source>
+        <translation>Ausführen</translation>
+    </message>
+    <message>
+        <source>Abort</source>
+        <translation>Abbruch</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Benutzerdefiniert</translation>
+    </message>
+    <message>
+        <source>Hourly</source>
+        <translation>Stündlich</translation>
+    </message>
+    <message>
+        <source>Each 6 hours</source>
+        <translation>Alle 6 Stunden</translation>
+    </message>
+    <message>
+        <source>Each 12 hours</source>
+        <translation>Alle 12 Stunden</translation>
+    </message>
+    <message>
+        <source>Daily</source>
+        <translation>Täglich</translation>
+    </message>
+    <message>
+        <source>Weekly</source>
+        <translation>Wöchentlich</translation>
+    </message>
+    <message>
+        <source>Monthly</source>
+        <translation>Monatlich</translation>
+    </message>
+    <message>
+        <source>Run On Startup</source>
+        <translation>Beim Start ausführen</translation>
+    </message>
+    <message>
+        <source>Options</source>
+        <translation>Optionen</translation>
+    </message>
+    <message>
+        <source>Maximum retries count:</source>
+        <translation>Maximale Anzahl an Wiederholungen:</translation>
+    </message>
+    <message>
+        <source>Delay startup by the retry delay</source>
+        <translation>Start um die Wiederholungsverzögerung verzögern</translation>
+    </message>
+    <message>
+        <source>Run the task on startup after the delay to retry, not at once</source>
+        <translation>Die Aufgabe beim Start nach der Wiederholungsverzögerung ausführen, nicht sofort</translation>
+    </message>
+    <message>
+        <source>Retry delay:</source>
+        <translation>Wiederholungsverzögerung:</translation>
+    </message>
+    <message>
+        <source>Each 5 minutes</source>
+        <translation>Alle 5 Minuten</translation>
+    </message>
+    <message>
+        <source>Each 15 minutes</source>
+        <translation>Alle 15 Minuten</translation>
+    </message>
+    <message>
+        <source>Each 30 minutes</source>
+        <translation>Alle 30 Minuten</translation>
+    </message>
+    <message>
+        <source> minute(s)</source>
+        <translation> Minute(n)</translation>
+    </message>
+    <message>
+        <source>20 seconds</source>
+        <translation>20 Sekunden</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 Minute</translation>
+    </message>
+    <message>
+        <source>2 minutes</source>
+        <translation>2 Minuten</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 Minuten</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 Minuten</translation>
+    </message>
+    <message>
+        <source> second(s)</source>
+        <translation> Sekunde(n)</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>Deaktiviert</translation>
+    </message>
+</context>
+<context>
+    <name>ServiceListModel</name>
+    <message>
+        <source>Service Name</source>
+        <translation>Dienstname</translation>
+    </message>
+    <message>
+        <source>Display Name</source>
+        <translation>Anzeigename</translation>
+    </message>
+    <message>
+        <source>Command Line</source>
+        <translation>Befehlszeile</translation>
+    </message>
+    <message>
+        <source>The changes were reset by the system. Make the service trackable again.</source>
+        <translation>Die Änderungen wurden vom System zurückgesetzt. Machen Sie den Dienst wieder verfolgbar.</translation>
+    </message>
+    <message>
+        <source>Please restart the service to apply the changes.</source>
+        <translation>Bitte starten Sie den Dienst neu, um die Änderungen anzuwenden.</translation>
+    </message>
+    <message>
+        <source>Please restart the computer to apply the changes.</source>
+        <translation>Bitte starten Sie den Computer neu, um die Änderungen anzuwenden.</translation>
+    </message>
+</context>
+<context>
+    <name>ServicesWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Bearbeiten</translation>
+    </message>
+    <message>
+        <source>Make Trackable</source>
+        <translation>Verfolgbar machen</translation>
+    </message>
+    <message>
+        <source>Revert Changes</source>
+        <translation>Änderungen zurücksetzen</translation>
+    </message>
+    <message>
+        <source>Restart Service</source>
+        <translation>Dienst neu starten</translation>
+    </message>
+    <message>
+        <source>Add Program</source>
+        <translation>Programm hinzufügen</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>Suchen</translation>
+    </message>
+    <message>
+        <source>Run the service in its own process, so Fort can see it separately from the other services</source>
+        <translation>Den Dienst in einem eigenen Prozess ausführen, damit Fort ihn getrennt von den anderen Diensten sehen kann</translation>
+    </message>
+    <message>
+        <source>Restore the original configuration of the service</source>
+        <translation>Ursprüngliche Konfiguration des Dienstes wiederherstellen</translation>
+    </message>
+    <message>
+        <source>Restart the service to apply the changes</source>
+        <translation>Den Dienst neu starten, um die Änderungen anzuwenden</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>Aktualisieren</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Suche</translation>
+    </message>
+    <message>
+        <source>Services</source>
+        <translation>Dienste</translation>
+    </message>
+    <message>
+        <source>Restart the service &quot;%1&quot;?</source>
+        <translation>Den Dienst &quot;%1&quot; neu starten?</translation>
+    </message>
+    <message>
+        <source>Restart the service &quot;%1&quot; to apply the changes?</source>
+        <translation>Den Dienst &quot;%1&quot; neu starten, um die Änderungen anzuwenden?</translation>
+    </message>
+    <message>
+        <source>Please restart the computer to apply the changes.</source>
+        <translation>Bitte starten Sie den Computer neu, um die Änderungen anzuwenden.</translation>
+    </message>
+    <message>
+        <source>Cannot restart the service &quot;%1&quot;.</source>
+        <translation>Der Dienst &quot;%1&quot; kann nicht neu gestartet werden.</translation>
+    </message>
+</context>
+<context>
+    <name>SpeedLimitEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>Name:</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>Hinweise:</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>Aktiviert</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>Download</translation>
+    </message>
+    <message>
+        <source>Upload</source>
+        <translation>Upload</translation>
+    </message>
+    <message>
+        <source>Speed:</source>
+        <translation>Geschwindigkeit:</translation>
+    </message>
+    <message>
+        <source>Latency:</source>
+        <translation>Latenz:</translation>
+    </message>
+    <message>
+        <source>Optional delay of the packets</source>
+        <translation>Optionale Verzögerung der Pakete</translation>
+    </message>
+    <message>
+        <source>Packet Loss:</source>
+        <translation>Paketverlust:</translation>
+    </message>
+    <message>
+        <source>Optional share of the packets to drop (simulated)</source>
+        <translation>Optionaler Anteil der zu verwerfenden Pakete (simuliert)</translation>
+    </message>
+    <message>
+        <source>Buffer Size:</source>
+        <translation>Puffergröße:</translation>
+    </message>
+    <message>
+        <source>Size of the packets&apos; queue; the overflowing packets are dropped (0: unlimited)</source>
+        <translation>Größe der Paketwarteschlange; überlaufende Pakete werden verworfen (0: unbegrenzt)</translation>
+    </message>
+    <message>
+        <source>The Speed Limit is active only in this Time Period.</source>
+        <translation>Die Geschwindigkeitsbegrenzung ist nur in diesem Zeitraum aktiv.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Abbrechen</translation>
+    </message>
+    <message>
+        <source>Edit Speed Limit</source>
+        <translation>Geschwindigkeitsbegrenzung bearbeiten</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Benutzerdefiniert</translation>
+    </message>
+</context>
+<context>
+    <name>SpeedLimitListModel</name>
+    <message>
+        <source>Buffer overflow: %1
+Packet loss: %2</source>
+        <translation>Pufferüberlauf: %1
+Paketverlust: %2</translation>
+    </message>
+    <message>
+        <source>Speed Limit</source>
+        <translation>Geschwindigkeitsbegrenzung</translation>
+    </message>
+    <message>
+        <source>Queue</source>
+        <translation>Warteschlange</translation>
+    </message>
+    <message>
+        <source>Dropped</source>
+        <translation>Verworfen</translation>
+    </message>
+    <message>
+        <source>Direction</source>
+        <translation>Richtung</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>Zeit ändern</translation>
+    </message>
+</context>
+<context>
+    <name>SpeedLimitsController</name>
+    <message>
+        <source>Speed Limit Configuration Error</source>
+        <translation>Konfigurationsfehler der Geschwindigkeitsbegrenzung</translation>
+    </message>
+    <message>
+        <source>Cannot edit Speed Limit</source>
+        <translation>Geschwindigkeitsbegrenzung kann nicht bearbeitet werden</translation>
+    </message>
+    <message>
+        <source>Cannot delete Speed Limit</source>
+        <translation>Geschwindigkeitsbegrenzung kann nicht gelöscht werden</translation>
+    </message>
+    <message>
+        <source>Cannot update Speed Limit&apos;s name</source>
+        <translation>Name der Geschwindigkeitsbegrenzung kann nicht aktualisiert werden</translation>
+    </message>
+</context>
+<context>
+    <name>SpeedLimitsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Bearbeiten</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Hinzufügen</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Entfernen</translation>
+    </message>
+    <message>
+        <source>Speed Limits</source>
+        <translation>Geschwindigkeitsbegrenzungen</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected speed limit?</source>
+        <translation>Sind Sie sicher, dass die ausgewählte Geschwindigkeitsbegrenzung entfernt werden soll?</translation>
+    </message>
+</context>
+<context>
+    <name>StatisticsButton</name>
+    <message>
+        <source>Statistics</source>
+        <translation>Statistiken</translation>
+    </message>
+</context>
+<context>
+    <name>StatisticsPage</name>
+    <message>
+        <source>Collect Traffic Statistics</source>
+        <translation>Datenverkehrstatistik sammeln</translation>
+    </message>
+    <message>
+        <source>Collect Traffic, when Filter Disabled</source>
+        <translation>Sammeln Sie Datenverkehr, wenn Filter deaktiviert ist</translation>
+    </message>
+    <message>
+        <source>Keep counting the traffic while the filter is off</source>
+        <translation>Datenverkehr weiter zählen, solange der Filter aus ist</translation>
+    </message>
+    <message>
+        <source>Count the packets which other drivers send again through the firewall</source>
+        <translation>Pakete zählen, die andere Treiber erneut durch die Firewall senden</translation>
+    </message>
+    <message>
+        <source>Month starts on:</source>
+        <translation>Monat beginnt am:</translation>
+    </message>
+    <message>
+        <source>Keep data for &apos;Hourly&apos;:</source>
+        <translation>Daten für &apos;Stunden&apos; behalten:</translation>
+    </message>
+    <message>
+        <source> day(s)</source>
+        <translation> tag(e)</translation>
+    </message>
+    <message>
+        <source>Keep data for &apos;Daily&apos;:</source>
+        <translation>Daten für &apos;Täglich&apos; behalten:</translation>
+    </message>
+    <message>
+        <source>Keep data for &apos;Monthly&apos;:</source>
+        <translation>Daten für &apos;Monatlich&apos; behalten:</translation>
+    </message>
+    <message>
+        <source> month(s)</source>
+        <translation> monat(e)</translation>
+    </message>
+    <message>
+        <source>Day&apos;s Quota:</source>
+        <translation>Tages-Kontingent:</translation>
+    </message>
+    <message>
+        <source>Month&apos;s Quota:</source>
+        <translation>Monats-Kontingent:</translation>
+    </message>
+    <message>
+        <source>Collect only the connections of alerted programs or marked by the Alert action</source>
+        <translation>Nur Verbindungen alarmierter Programme oder durch die Aktion „Alarm“ markierter sammeln</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Benutzerdefiniert</translation>
+    </message>
+    <message>
+        <source>Forever</source>
+        <translation>Für immer</translation>
+    </message>
+    <message>
+        <source>3 months</source>
+        <translation>3 Monate</translation>
+    </message>
+    <message>
+        <source>6 months</source>
+        <translation>6 Monate</translation>
+    </message>
+    <message>
+        <source>1 year</source>
+        <translation>1 Jahr</translation>
+    </message>
+    <message>
+        <source>3 years</source>
+        <translation>3 Jahre</translation>
+    </message>
+    <message>
+        <source>5 years</source>
+        <translation>5 Jahre</translation>
+    </message>
+    <message>
+        <source>10 years</source>
+        <translation>10 Jahre</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>Deaktiviert</translation>
+    </message>
+    <message>
+        <source>Traffic</source>
+        <translation>Datenverkehr</translation>
+    </message>
+    <message>
+        <source>Collect Traffic re-injected by other drivers</source>
+        <translation>Von anderen Treibern erneut eingespeisten Datenverkehr sammeln</translation>
+    </message>
+    <message>
+        <source>The Traffic is collected only in this Time Period.</source>
+        <translation>Der Datenverkehr wird nur in diesem Zeitraum gesammelt.</translation>
+    </message>
+    <message>
+        <source>Collect allowed connections</source>
+        <translation>Sammle erlaubte Verbindungen</translation>
+    </message>
+    <message>
+        <source>Collect blocked connections</source>
+        <translation>Sammle blockierte Verbindungen</translation>
+    </message>
+    <message>
+        <source>Alerted only</source>
+        <translation>Nur gewarnt</translation>
+    </message>
+    <message>
+        <source>Block Internet traffic when quota exceeds</source>
+        <translation>Internetverkehr bei Überschreitung des Kontingents blockieren</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>Verbindungen</translation>
+    </message>
+    <message>
+        <source>Keep count for connections:</source>
+        <translation>Zähler für Verbindungen behalten:</translation>
+    </message>
+    <message>
+        <source>Clear connections on exit (reduce disk writes)</source>
+        <translation>Verbindungen beim Beenden löschen (reduziert Schreibvorgänge auf Datenträger)</translation>
+    </message>
+</context>
+<context>
+    <name>TaskInfo</name>
+    <message>
+        <source>ZeroWall Update Checker</source>
+        <translation>ZeroWall Updateprüfung</translation>
+    </message>
+    <message>
+        <source>Zones Downloader</source>
+        <translation>Zonen-Downloader</translation>
+    </message>
+    <message>
+        <source>Purge Obsolete Programs</source>
+        <translation>Veraltete Programme löschen</translation>
+    </message>
+</context>
+<context>
+    <name>TaskListModel</name>
+    <message>
+        <source>Name</source>
+        <translation>Name</translation>
+    </message>
+    <message>
+        <source>Last Run</source>
+        <translation>Zuletzt ausgeführt</translation>
+    </message>
+    <message>
+        <source>Last Success</source>
+        <translation>Zuletzt erfolgreich</translation>
+    </message>
+    <message>
+        <source>Run On Startup</source>
+        <translation>Beim Start ausführen</translation>
+    </message>
+    <message>
+        <source>Interval, minutes</source>
+        <translation>Intervall, Minuten</translation>
+    </message>
+    <message>
+        <source>Maximum retries count</source>
+        <translation>Maximale Anzahl an Wiederholungen</translation>
+    </message>
+</context>
+<context>
+    <name>TerminatingRuleSelector</name>
+    <message>
+        <source>Terminating Rule:</source>
+        <translation>Terminierungsregel:</translation>
+    </message>
+    <message>
+        <source>Alert</source>
+        <translation>Alarm</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>Name:</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>Hinweise:</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>Aktiviert</translation>
+    </message>
+    <message>
+        <source>The disabled Time Period doesn&apos;t restrict its Groups and Speed Limits.</source>
+        <translation>Ein deaktivierter Zeitraum schränkt seine Gruppen und Geschwindigkeitsbegrenzungen nicht ein.</translation>
+    </message>
+    <message>
+        <source>Intervals:</source>
+        <translation>Intervalle:</translation>
+    </message>
+    <message>
+        <source>The Time Period is active in ANY of its intervals.</source>
+        <translation>Der Zeitraum ist in IRGENDEINEM seiner Intervalle aktiv.</translation>
+    </message>
+    <message>
+        <source>Add Interval</source>
+        <translation>Intervall hinzufügen</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Abbrechen</translation>
+    </message>
+    <message>
+        <source>Edit Time Period</source>
+        <translation>Zeitraum bearbeiten</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodIntervalEdit</name>
+    <message>
+        <source>From</source>
+        <translation>Von</translation>
+    </message>
+    <message>
+        <source>To (the same time means the whole 24 hours)</source>
+        <translation>Bis (die gleiche Zeit bedeutet die vollen 24 Stunden)</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Entfernen</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodListModel</name>
+    <message>
+        <source>Time Period</source>
+        <translation>Zeitraum</translation>
+    </message>
+    <message>
+        <source>Intervals</source>
+        <translation>Intervalle</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>Zeit ändern</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodSelector</name>
+    <message>
+        <source>Time Period:</source>
+        <translation>Zeitraum:</translation>
+    </message>
+    <message>
+        <source>No Period</source>
+        <translation>Kein Zeitraum</translation>
+    </message>
+    <message>
+        <source>Time Periods</source>
+        <translation>Zeiträume</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodsController</name>
+    <message>
+        <source>Time Period Configuration Error</source>
+        <translation>Konfigurationsfehler des Zeitraums</translation>
+    </message>
+    <message>
+        <source>Cannot edit Time Period</source>
+        <translation>Zeitraum kann nicht bearbeitet werden</translation>
+    </message>
+    <message>
+        <source>Cannot delete Time Period</source>
+        <translation>Zeitraum kann nicht gelöscht werden</translation>
+    </message>
+    <message>
+        <source>Cannot update Time Period&apos;s name</source>
+        <translation>Name des Zeitraums kann nicht aktualisiert werden</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Bearbeiten</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Hinzufügen</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Entfernen</translation>
+    </message>
+    <message>
+        <source>Time Periods</source>
+        <translation>Zeiträume</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected time period?</source>
+        <translation>Sind Sie sicher, dass der ausgewählte Zeitraum entfernt werden soll?</translation>
+    </message>
+</context>
+<context>
+    <name>TrafListModel</name>
+    <message>
+        <source>Date</source>
+        <translation>Datum</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>Download</translation>
+    </message>
+    <message>
+        <source>Upload</source>
+        <translation>Upload</translation>
+    </message>
+    <message>
+        <source>Sum</source>
+        <translation>Summe</translation>
+    </message>
+</context>
+<context>
+    <name>TrafficWindow</name>
+    <message>
+        <source>Refresh</source>
+        <translation>Aktualisieren</translation>
+    </message>
+    <message>
+        <source>Reset Total</source>
+        <translation>Gesamt zurücksetzen</translation>
+    </message>
+    <message>
+        <source>Clear All</source>
+        <translation>Alles leeren</translation>
+    </message>
+    <message>
+        <source>Units:</source>
+        <translation>Einheiten:</translation>
+    </message>
+    <message>
+        <source>Adaptive</source>
+        <translation>Adaptiv</translation>
+    </message>
+    <message>
+        <source>Bytes</source>
+        <translation>Bytes</translation>
+    </message>
+    <message>
+        <source>Hourly</source>
+        <translation>Stündlich</translation>
+    </message>
+    <message>
+        <source>Daily</source>
+        <translation>Täglich</translation>
+    </message>
+    <message>
+        <source>Monthly</source>
+        <translation>Monatlich</translation>
+    </message>
+    <message>
+        <source>Total</source>
+        <translation>Gesamt</translation>
+    </message>
+    <message>
+        <source>Are you sure to reset total statistics?</source>
+        <translation>Sind Sie sicher, dass Sie die Gesamtstatistik zurücksetzen wollen?</translation>
+    </message>
+    <message>
+        <source>Are you sure to clear all statistics?</source>
+        <translation>Sind Sie sicher, alle Statistiken zu löschen?</translation>
+    </message>
+    <message>
+        <source>Make Active When Window Opens</source>
+        <translation>Beim Öffnen des Fensters aktiv machen</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>Bearbeiten</translation>
+    </message>
+    <message>
+        <source>Add Program</source>
+        <translation>Programm hinzufügen</translation>
+    </message>
+    <message>
+        <source>Remove Program</source>
+        <translation>Programm entfernen</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>Suchen</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Suche</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove statistics for selected program?</source>
+        <translation>Sind Sie sicher, die Statistiken für das ausgewählte Programm zu entfernen?</translation>
+    </message>
+    <message>
+        <source>Traffic</source>
+        <translation>Datenverkehr</translation>
+    </message>
+</context>
+<context>
+    <name>TranslationManager</name>
+    <message>
+        <source>System Language</source>
+        <translation>Systemsprache</translation>
+    </message>
+</context>
+<context>
+    <name>TrayIcon</name>
+    <message>
+        <source>Programs</source>
+        <translation>Programme</translation>
+    </message>
+    <message>
+        <source>Options</source>
+        <translation>Optionen</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>Zonen</translation>
+    </message>
+    <message>
+        <source>Speed Limits</source>
+        <translation>Geschwindigkeitsbegrenzungen</translation>
+    </message>
+    <message>
+        <source>Time Periods</source>
+        <translation>Zeiträume</translation>
+    </message>
+    <message>
+        <source>Activity</source>
+        <translation>Aktivität</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>Filtersimulator</translation>
+    </message>
+    <message>
+        <source>Traffic Graph</source>
+        <translation>Datenverkehrsdiagramm</translation>
+    </message>
+    <message>
+        <source>Filter Enabled</source>
+        <translation>Filter aktiviert</translation>
+    </message>
+    <message>
+        <source>Group Modifier</source>
+        <translation>Gruppenmodifikator</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Beenden</translation>
+    </message>
+    <message>
+        <source>Statistics</source>
+        <translation>Statistiken</translation>
+    </message>
+    <message>
+        <source>Graphs</source>
+        <translation>Diagramme</translation>
+    </message>
+    <message>
+        <source>New program(s) request network access</source>
+        <translation>Neue Programme fordern Netzwerkzugriff an</translation>
+    </message>
+    <message>
+        <source>Are you sure to switch the &quot;%1&quot;?</source>
+        <translation>Möchten Sie wirklich die &quot;%1&quot; wechseln?</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>Filter-Modus</translation>
+    </message>
+    <message>
+        <source>Are you sure to select the &quot;%1&quot;?</source>
+        <translation>Möchten Sie &quot;%1&quot; wirklich auswählen?</translation>
+    </message>
+    <message>
+        <source>ZeroWall</source>
+        <translation>Mein Fort</translation>
+    </message>
+    <message>
+        <source>Rules</source>
+        <translation>Regeln</translation>
+    </message>
+    <message>
+        <source>Block Traffic</source>
+        <translation>Datenverkehr blockieren</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>Gruppen</translation>
+    </message>
+    <message>
+        <source>Services</source>
+        <translation>Dienste</translation>
+    </message>
+    <message>
+        <source>Snooze Alerts</source>
+        <translation>Alarm schlummern</translation>
+    </message>
+    <message>
+        <source>Rule Modifier</source>
+        <translation>Regelmodifikator</translation>
+    </message>
+    <message>
+        <source>Traffic</source>
+        <translation>Datenverkehr</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>Verbindungen</translation>
+    </message>
+</context>
+<context>
+    <name>UpdatesWindow</name>
+    <message>
+        <source>New Version</source>
+        <translation>Neue Version</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>Download</translation>
+    </message>
+    <message>
+        <source>Updates</source>
+        <translation>Updates</translation>
+    </message>
+    <message>
+        <source>No Update</source>
+        <translation>Kein Update verfügbar</translation>
+    </message>
+    <message>
+        <source>Install</source>
+        <translation>Installieren</translation>
+    </message>
+    <message>
+        <source>Check for Updates</source>
+        <translation>Nach Updates suchen</translation>
+    </message>
+    <message>
+        <source>Current Version</source>
+        <translation>Aktuelle Version</translation>
+    </message>
+</context>
+<context>
+    <name>UsagesModel</name>
+    <message>
+        <source>IP Addresses</source>
+        <translation>IP-Adressen</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>Programme</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>Gruppen</translation>
+    </message>
+</context>
+<context>
+    <name>ValueRange</name>
+    <message>
+        <source>Error at line %1: %2 (%3)</source>
+        <translation>Fehler in Zeile %1: %2 (%3)</translation>
+    </message>
+</context>
+<context>
+    <name>WeekDaysSelector</name>
+    <message>
+        <source>All</source>
+        <translation>Alle</translation>
+    </message>
+    <message>
+        <source>Week Days</source>
+        <translation>Wochentage</translation>
+    </message>
+    <message>
+        <source>No Days</source>
+        <translation>Keine Tage</translation>
+    </message>
+</context>
+<context>
+    <name>WindowManager</name>
+    <message>
+        <source>About</source>
+        <translation>Über</translation>
+    </message>
+    <message>
+        <source>Restart Now?</source>
+        <translation>Jetzt neustarten?</translation>
+    </message>
+    <message>
+        <source>Restart Required</source>
+        <translation>Neustart erforderlich</translation>
+    </message>
+</context>
+<context>
+    <name>WindowMenuButton</name>
+    <message>
+        <source>Window Menu</source>
+        <translation>Fenstermenü</translation>
+    </message>
+    <message>
+        <source>Undock from ZeroWall</source>
+        <translation>Von Mein Fort abdocken</translation>
+    </message>
+    <message>
+        <source>Dock to ZeroWall</source>
+        <translation>In Mein Fort andocken</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Hilfe</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Schließen</translation>
+    </message>
+</context>
+<context>
+    <name>ZoneEditDialog</name>
+    <message>
+        <source>General</source>
+        <translation>Allgemein</translation>
+    </message>
+    <message>
+        <source>Usages</source>
+        <translation>Verwendungen</translation>
+    </message>
+    <message>
+        <source>Source:</source>
+        <translation>Quelle:</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>Aktiviert</translation>
+    </message>
+    <message>
+        <source>Custom URL</source>
+        <translation>Benutzerdefinierte URL</translation>
+    </message>
+    <message>
+        <source>Use own URL and Form Data instead of the Source&apos;s ones</source>
+        <translation>Eigene URL und Formulardaten statt der Werte der Quelle verwenden</translation>
+    </message>
+    <message>
+        <source>URL:</source>
+        <translation>URL:</translation>
+    </message>
+    <message>
+        <source>Form Data:</source>
+        <translation>Formulardaten:</translation>
+    </message>
+    <message>
+        <source>The data sent with the download request</source>
+        <translation>Die mit der Download-Anfrage gesendeten Daten</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Abbrechen</translation>
+    </message>
+    <message>
+        <source>Edit Zone</source>
+        <translation>Zone bearbeiten</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>Name:</translation>
+    </message>
+</context>
+<context>
+    <name>ZoneListModel</name>
+    <message>
+        <source>Zone</source>
+        <translation>Zone</translation>
+    </message>
+    <message>
+        <source>Source</source>
+        <translation>Quelle</translation>
+    </message>
+    <message>
+        <source>Last Success</source>
+        <translation>Zuletzt erfolgreich</translation>
+    </message>
+    <message>
+        <source>Addresses</source>
+        <translation>Adressen</translation>
+    </message>
+    <message>
+        <source>Last Download</source>
+        <translation>Letzter Download</translation>
+    </message>
+    <message>
+        <source>Addresses from Inline Text</source>
+        <translation>Adressen aus Inline-Text</translation>
+    </message>
+    <message>
+        <source>Addresses from Local File</source>
+        <translation>Adressen aus lokaler Datei</translation>
+    </message>
+    <message>
+        <source>Hosts from Inline Text</source>
+        <translation>Hosts aus Inline-Text</translation>
+    </message>
+    <message>
+        <source>Hosts from Local File</source>
+        <translation>Hosts aus lokaler Datei</translation>
+    </message>
+    <message>
+        <source>Hosts with Subdomains from Local File</source>
+        <translation>Hosts mit Subdomains aus lokaler Datei</translation>
+    </message>
+    <message>
+        <source>Hosts with Subdomains from Hosts File</source>
+        <translation>Hosts mit Subdomains aus Hosts-Datei</translation>
+    </message>
+    <message>
+        <source>WindowsSpyBlocker</source>
+        <translation>WindowsSpyBlocker</translation>
+    </message>
+    <message>
+        <source>FireHOL Level-1</source>
+        <translation>FireHOL Level-1</translation>
+    </message>
+    <message>
+        <source>TAS-IX Addresses</source>
+        <translation>TAS-IX-Adressen</translation>
+    </message>
+    <message>
+        <source>NetAPI Honeypot Attackers</source>
+        <translation>Angreifer der NetAPI-Honeypots</translation>
+    </message>
+    <message>
+        <source>OISD Big</source>
+        <translation>OISD Big</translation>
+    </message>
+    <message>
+        <source>StevenBlack Hosts</source>
+        <translation>StevenBlack Hosts</translation>
+    </message>
+</context>
+<context>
+    <name>ZonesController</name>
+    <message>
+        <source>Cannot edit Zone</source>
+        <translation>Zone kann nicht bearbeitet werden</translation>
+    </message>
+    <message>
+        <source>Cannot delete Zone</source>
+        <translation>Zone kann nicht gelöscht werden</translation>
+    </message>
+    <message>
+        <source>Cannot update Zone&apos;s name</source>
+        <translation>Zonenname kann nicht aktualisiert werden</translation>
+    </message>
+    <message>
+        <source>Zone Configuration Error</source>
+        <translation>Fehler bei der Zonen-Konfiguration</translation>
+    </message>
+</context>
+<context>
+    <name>ZonesSelector</name>
+    <message>
+        <source>Select Zones</source>
+        <translation>Zonen auswählen</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>Zonen</translation>
+    </message>
+</context>
+<context>
+    <name>ZonesWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>Bearbeiten</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Hinzufügen</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Entfernen</translation>
+    </message>
+    <message>
+        <source>Save As Text</source>
+        <translation>Als Text Speichern</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>Zonen</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected zone?</source>
+        <translation>Sind Sie sicher, die ausgewählte Zone zu entfernen?</translation>
+    </message>
+    <message>
+        <source>Text files (*.txt);;All files (*.*)</source>
+        <translation>Textdateien (*.txt);;Alle Dateien (*.*)</translation>
+    </message>
+    <message>
+        <source>Cannot save Zone addresses as text file</source>
+        <translation>Kann Zonenadressen nicht als Textdatei speichern</translation>
+    </message>
+    <message>
+        <source>Download the Zone?</source>
+        <translation>Die Zone herunterladen?</translation>
+    </message>
+    <message>
+        <source>Update Zones</source>
+        <translation>Zonen aktualisieren</translation>
+    </message>
+</context>
+</TS>

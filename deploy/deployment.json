@@ -1,0 +1,12 @@
+{
+	"files": {
+		"${TARGET}": {
+			"zerowall": [
+				"${BUILD}/build-${CONFIG}/ui_bin/ZeroWall.exe",
+				"${BUILD}/build-slint-ui/Release/ZeroWallUI.exe",
+				"${BUILD}/build-slint-ui/Release/slint_cpp.dll",
+				"${ROOT}/src/ui/i18n | *.qm |"
+			]
+		}
+	}
+}

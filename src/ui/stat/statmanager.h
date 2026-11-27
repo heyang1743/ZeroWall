@@ -1,0 +1,135 @@
+#ifndef STATMANAGER_H
+#define STATMANAGER_H
+
+#include <QHash>
+#include <QObject>
+#include <QStringList>
+#include <QVector>
+
+#include <optional>
+
+#include <sqlite/sqliteutilbase.h>
+
+#include <util/classhelpers.h>
+#include <util/ioc/iocservice.h>
+
+#include "trafbytes.h"
+
+class LogEntryProcNew;
+class LogEntryStatTraf;
+
+class StatManager : public QObject, public IocService, public SqliteUtilBase
+{
+    Q_OBJECT
+
+public:
+    // The process's data by its Process New entry
+    struct LoggedProcess
+    {
+        QString path;
+        QString kernelPath;
+        QString inheritKernelPath;
+    };
+
+    explicit StatManager(const QString &filePath, QObject *parent = nullptr, quint32 openFlags = 0);
+    CLASS_DELETE_COPY_MOVE(StatManager)
+
+    virtual void setActive(bool active);
+
+    SqliteDb *sqliteDb() const { return m_sqliteDb.data(); }
+
+    void setUp() override;
+
+    bool logProcNew(const LogEntryProcNew &entry, qint64 unixTime = 0);
+    bool logStatTraf(const LogEntryStatTraf &entry, qint64 unixTime = 0);
+
+    std::optional<LoggedProcess> loggedProcess(quint32 pid) const;
+
+    virtual bool deleteStatApp(qint64 appId);
+
+    virtual bool resetAppTrafTotals();
+
+    // The app's id by its path, -1 if not found
+    qint64 getAppId(const QString &appPath);
+
+    qint32 getTrafficTime(const char *sql, qint64 appId = 0);
+
+    TrafBytes getTraffic(const char *sql, qint32 trafTime, qint64 appId = 0);
+
+    bool exportBackup(const QString &path);
+    virtual bool exportMasterBackup(const QString &path);
+
+    bool importBackup(const QString &path);
+    virtual bool importMasterBackup(const QString &path);
+
+signals:
+    void dayChanged(); // by the first traffic of the day
+
+    void trafficCleared();
+
+    void appStatRemoved(qint64 appId);
+    void appCreated(qint64 appId, const QString &appPath);
+    void trafficAdded(qint64 unixTime, quint64 inBytes, quint64 outBytes);
+
+    void appTrafTotalsResetted();
+
+public slots:
+    virtual bool clearTraffic();
+
+private:
+    struct TrafStmts;
+    struct TrafLog;
+
+    bool setupDb();
+
+    void setupTrafDate();
+
+    bool isActivePeriod() const;
+
+    void clearQuotas(bool isNewDay, bool isNewMonth);
+    void checkQuotas(quint64 inBytes);
+
+    bool updateTrafDay(qint64 unixTime);
+
+    void logClear();
+
+    void addLoggedProcess(const QString &appPath, const LogEntryProcNew &entry);
+    void removeLoggedProcess(quint32 pid);
+
+    void addCachedAppId(const QString &appPath, qint64 appId);
+    qint64 getCachedAppId(const QString &appPath) const;
+    void removeCachedAppId(const QString &appPath);
+    void clearAppIdCache();
+
+    qint64 createAppId(const QString &appPath, quint32 confAppId, qint64 unixTime);
+    qint64 getOrCreateAppId(const QString &appPath, quint32 confAppId, qint64 unixTime = 0);
+    qint64 getOrCreateCachedAppId(const QString &appPath, quint32 confAppId, qint64 unixTime = 0);
+    bool deleteAppId(qint64 appId);
+
+    void deleteOldTraffic(qint32 trafHour);
+
+    void logTrafBytes(TrafLog &log, quint32 pid, const TrafBytes &bytes);
+    void logAppTrafBytes(TrafLog &log, const QString &appPath, const TrafBytes &bytes);
+
+    void updateTrafficList(const TrafStmts &stmts, const TrafBytes &bytes, qint64 appId = 0);
+
+    bool updateTraffic(SqliteStmt *stmt, const TrafBytes &bytes, qint64 appId = 0);
+
+    SqliteStmt *getStmt(const char *sql);
+    SqliteStmt *getTrafficStmt(const char *sql, qint32 trafTime);
+    SqliteStmt *getIdStmt(const char *sql, qint64 id);
+
+private:
+    bool m_active : 1 = false;
+
+    qint32 m_trafHour = 0;
+    qint32 m_trafDay = 0;
+    qint32 m_trafMonth = 0;
+
+    SqliteDbPtr m_sqliteDb;
+
+    QHash<quint32, LoggedProcess> m_loggedProcessMap; // pid => process
+    QHash<QString, qint64> m_appPathIdCache; // appPath => appId
+};
+
+#endif // STATMANAGER_H

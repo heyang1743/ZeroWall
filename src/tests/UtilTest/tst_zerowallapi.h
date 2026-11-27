@@ -1,0 +1,94 @@
+#pragma once
+
+#include <QCoreApplication>
+#include <QEventLoop>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QLocalSocket>
+#include <QTimer>
+
+#include <googletest.h>
+
+#include <rpc/zerowallapiserver.h>
+
+class ZeroWallApiTest : public Test
+{
+};
+
+TEST_F(ZeroWallApiTest, pingAndErrorDispatch)
+{
+    ZeroWallApiServer server;
+
+    QJsonObject pingReq;
+    pingReq.insert("id", 42);
+    pingReq.insert("method", "ping");
+
+    const QJsonObject pingResp = server.dispatchRequest(pingReq);
+    ASSERT_TRUE(pingResp.value("ok").toBool());
+    ASSERT_EQ(pingResp.value("id").toInt(), 42);
+    ASSERT_TRUE(pingResp.value("result").toObject().value("pong").toBool());
+    ASSERT_FALSE(pingResp.value("result").toObject().value("version").toString().isEmpty());
+
+    QJsonObject badReq;
+    badReq.insert("id", 7);
+    badReq.insert("method", "does.not.exist");
+    const QJsonObject badResp = server.dispatchRequest(badReq);
+    ASSERT_FALSE(badResp.value("ok").toBool());
+    ASSERT_EQ(badResp.value("id").toInt(), 7);
+    ASSERT_FALSE(badResp.value("error").toString().isEmpty());
+}
+
+TEST_F(ZeroWallApiTest, whitelistPresetsDispatch)
+{
+    ZeroWallApiServer server;
+
+    QJsonObject req;
+    req.insert("id", 2);
+    req.insert("method", "whitelist.presets");
+
+    const QJsonObject resp = server.dispatchRequest(req);
+    ASSERT_TRUE(resp.value("ok").toBool());
+    const QJsonArray cats = resp.value("result").toObject().value("categories").toArray();
+    ASSERT_GE(cats.size(), 6);
+}
+
+TEST_F(ZeroWallApiTest, pipeRoundTrip)
+{
+    ZeroWallApiServer server;
+    const QString pipeName = QStringLiteral("ZeroWallApiUnitTestPipe");
+    ASSERT_TRUE(server.listen(pipeName));
+
+    QLocalSocket client;
+    client.connectToServer(pipeName);
+    ASSERT_TRUE(client.waitForConnected(2000));
+
+    client.write("{\"id\":99,\"method\":\"ping\"}\n");
+    client.flush();
+
+    QByteArray reply;
+    QEventLoop loop;
+    QTimer timeout;
+    timeout.setSingleShot(true);
+    QObject::connect(&timeout, &QTimer::timeout, &loop, &QEventLoop::quit);
+    QObject::connect(&client, &QLocalSocket::readyRead, &loop, [&] {
+        reply.append(client.readAll());
+        if (reply.contains('\n')) {
+            loop.quit();
+        }
+    });
+    timeout.start(3000);
+    if (!reply.contains('\n')) {
+        loop.exec();
+    }
+
+    ASSERT_EQ(server.clientCount(), 1);
+    ASSERT_TRUE(reply.contains('\n'));
+    const QJsonObject resp = QJsonDocument::fromJson(reply.trimmed()).object();
+    ASSERT_TRUE(resp.value("ok").toBool());
+    ASSERT_EQ(resp.value("id").toInt(), 99);
+    ASSERT_TRUE(resp.value("result").toObject().value("pong").toBool());
+
+    client.disconnectFromServer();
+    server.close();
+}

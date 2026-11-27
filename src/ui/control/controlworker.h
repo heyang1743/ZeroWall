@@ -1,0 +1,141 @@
+#ifndef CONTROLWORKER_H
+#define CONTROLWORKER_H
+
+#include <QObject>
+#include <QVariant>
+
+#include "control.h"
+
+QT_FORWARD_DECLARE_CLASS(QLocalSocket)
+QT_FORWARD_DECLARE_CLASS(QTimer)
+
+class ControlWorker : public QObject
+{
+    Q_OBJECT
+
+public:
+    static constexpr int defaultWaitMsecs = 700;
+    static constexpr quint32 dataMaxSize = 1 * 1024 * 1024;
+
+    explicit ControlWorker(QLocalSocket *socket, QObject *parent = nullptr);
+
+    bool isServiceClient() const { return m_isServiceClient; }
+    void setIsServiceClient(bool v) { m_isServiceClient = v; }
+
+    bool isClientValidated() const { return m_isClientValidated; }
+    void setIsClientValidated(bool v) { m_isClientValidated = v; }
+
+    bool isTryReconnect() const { return m_isTryReconnect; }
+    void setIsTryReconnect(bool v) { m_isTryReconnect = v; }
+
+    quint32 id() const { return m_id; }
+
+    quint32 lastRequestId() const { return m_lastRequestId; }
+
+    QString serverName() const { return m_serverName; }
+    void setServerName(const QString &v);
+
+    QLocalSocket *socket() const { return m_socket; }
+
+    bool isConnected() const;
+    QString errorString() const;
+
+    void setupForAsync();
+    void closeForAsync();
+
+    bool connectToServer();
+    bool reconnectToServer();
+
+    static QByteArray buildCommandData(
+            Control::Command command, quint32 requestId = 0, const QVariantList &args = {});
+    bool sendCommandData(const QByteArray &commandData);
+
+    bool sendCommand(Control::Command command, const QVariantList &args = {});
+    bool postCommand(Control::Command command, const QVariantList &args = {});
+
+    bool sendResult(quint32 requestId, bool ok, const QVariantList &args = {});
+    // Waits 3 times for the msecs at most
+    bool waitResult(const Control::Command &resultCommand, int msecs = defaultWaitMsecs) const;
+
+    bool waitForSent(int msecs = defaultWaitMsecs) const;
+    bool waitForRead(int msecs = defaultWaitMsecs) const;
+
+    static QVariantList buildArgs(const QStringList &list);
+
+signals:
+    void connected();
+    void disconnected();
+    void requestReady(Control::Command command, quint32 requestId, const QVariantList &args);
+
+public slots:
+    void close();
+
+private slots:
+    void onConnected();
+    void onDisconnected();
+
+    void startReconnectTimer();
+    void stopReconnectTimer();
+
+    void processRequest();
+
+private:
+    bool sendRequest(Control::Command command, quint32 requestId, const QVariantList &args);
+
+    void clearRequest();
+    bool readRequest();
+
+    bool readRequestHeader();
+
+protected:
+    struct RequestHeader
+    {
+        RequestHeader(Control::Command command = Control::CommandNone, bool compressed = false,
+                quint32 dataSize = 0, quint32 requestId = 0) :
+            m_command(command),
+            m_compressed(compressed),
+            m_dataSize(dataSize),
+            m_requestId(requestId)
+        {
+        }
+
+        Control::Command command() const { return static_cast<Control::Command>(m_command); }
+        bool compressed() const { return m_compressed; }
+        quint32 dataSize() const { return m_dataSize; }
+        quint32 requestId() const { return m_requestId; }
+
+        void clear()
+        {
+            m_command = Control::CommandNone;
+            m_compressed = false;
+            m_dataSize = 0;
+            m_requestId = 0;
+        }
+
+    private:
+        quint32 m_command : 8;
+        quint32 m_compressed : 1;
+        quint32 m_dataSize : 23;
+        quint32 m_requestId; // the result has the request's id
+    };
+
+private:
+    bool m_isServiceClient : 1 = false;
+    bool m_isClientValidated : 1 = false;
+    bool m_isTryReconnect : 1 = false;
+    bool m_isReconnecting : 1 = false;
+
+    QAtomicInt m_processing = 0;
+
+    const quint32 m_id = 0;
+    quint32 m_lastRequestId = 0;
+
+    RequestHeader m_requestHeader;
+    QByteArray m_requestBuffer;
+
+    QString m_serverName;
+    QLocalSocket *m_socket = nullptr;
+    QTimer *m_reconnectTimer = nullptr;
+};
+
+#endif // CONTROLWORKER_H

@@ -1,0 +1,163 @@
+import { ListView } from "std-widgets.slint";
+import { Theme, Card, PillBadge, SoftButton } from "../theme.slint";
+import { ActivityProcItem } from "../types.slint";
+
+export component ActivityPage inherits VerticalLayout {
+    in property <[ActivityProcItem]> procs: [];
+    in property <string> total-in-text: "0 B/s";
+    in property <string> total-out-text: "0 B/s";
+
+    callback refresh-activity();
+    callback block-process-path(string);
+
+    spacing: 14px;
+    padding: 20px;
+
+    HorizontalLayout {
+        alignment: space-between;
+        VerticalLayout {
+            spacing: 2px;
+            Text {
+                text: "Live Network Activity";
+                color: Theme.text-primary;
+                font-size: 20px;
+                font-weight: 700;
+            }
+            Text {
+                text: "Real-time processes and active network flows via ETW & WFP telemetry";
+                color: Theme.text-secondary;
+                font-size: 12px;
+            }
+        }
+
+        HorizontalLayout {
+            spacing: 10px;
+            alignment: end;
+            PillBadge {
+                text: "Down " + root.total-in-text;
+                fg: Theme.accent;
+                bg: Theme.accent-soft;
+            }
+            PillBadge {
+                text: "Up " + root.total-out-text;
+                fg: Theme.upload-color;
+                bg: Theme.bg-elevated;
+            }
+            SoftButton {
+                text: "Refresh";
+                clicked => { root.refresh-activity(); }
+            }
+        }
+    }
+
+    Card {
+        vertical-stretch: 1;
+
+        if root.procs.length == 0 : VerticalLayout {
+            alignment: center;
+            spacing: 6px;
+            Text {
+                text: "No active network flows observed yet";
+                color: Theme.text-secondary;
+                font-size: 14px;
+                font-weight: 600;
+                horizontal-alignment: center;
+            }
+            Text {
+                text: "Active TCP/UDP connections will appear here automatically";
+                color: Theme.text-muted;
+                font-size: 12px;
+                horizontal-alignment: center;
+            }
+        }
+
+        if root.procs.length > 0 : ListView {
+            for p in root.procs : Rectangle {
+                height: 62px;
+                background: ta.has-hover ? Theme.bg-elevated : transparent;
+                ta := TouchArea {}
+
+                Rectangle {
+                    y: parent.height - 1px;
+                    height: 1px;
+                    width: parent.width;
+                    background: Theme.border;
+                }
+
+                HorizontalLayout {
+                    padding-left: 14px;
+                    padding-right: 14px;
+                    spacing: 12px;
+                    alignment: space-between;
+
+                    VerticalLayout {
+                        spacing: 2px;
+                        alignment: center;
+                        horizontal-stretch: 1;
+
+                        HorizontalLayout {
+                            spacing: 8px;
+                            alignment: start;
+                            Text {
+                                text: p.name != "" ? p.name : ("PID " + p.pid);
+                                color: Theme.text-primary;
+                                font-size: 13px;
+                                font-weight: 600;
+                            }
+                            PillBadge {
+                                text: "PID " + p.pid;
+                                fg: Theme.text-secondary;
+                                bg: Theme.bg-elevated;
+                            }
+                            PillBadge {
+                                text: p.flow-count + " flows";
+                                fg: Theme.accent;
+                                bg: Theme.accent-soft;
+                            }
+                        }
+
+                        Text {
+                            text: p.top-remote != "" ? (p.top-remote + "  ·  " + p.path) : p.path;
+                            color: Theme.text-muted;
+                            font-size: 11px;
+                            overflow: elide;
+                        }
+                    }
+
+                    HorizontalLayout {
+                        spacing: 12px;
+                        alignment: end;
+
+                        VerticalLayout {
+                            alignment: center;
+                            spacing: 2px;
+                            Text {
+                                text: "↓ " + p.speed-in-text + "   ↑ " + p.speed-out-text;
+                                color: Theme.text-primary;
+                                font-size: 12px;
+                                font-weight: 600;
+                                horizontal-alignment: right;
+                            }
+                            Text {
+                                text: "Total: " + p.total-text;
+                                color: Theme.text-muted;
+                                font-size: 11px;
+                                horizontal-alignment: right;
+                            }
+                        }
+
+                        if p.path != "" : Rectangle {
+                            height: 32px;
+                            y: (parent.height - self.height) / 2;
+                            SoftButton {
+                                text: "Block";
+                                danger: true;
+                                clicked => { root.block-process-path(p.path); }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

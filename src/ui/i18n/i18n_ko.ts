@@ -1,0 +1,4933 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="ko_KR" sourcelanguage="en_US">
+<context>
+    <name>ActionRange</name>
+    <message>
+        <source>Allow</source>
+        <translation>허용</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>차단</translation>
+    </message>
+    <message>
+        <source>Ask</source>
+        <translation>묻기</translation>
+    </message>
+    <message>
+        <source>Drop</source>
+        <translation>버리기</translation>
+    </message>
+</context>
+<context>
+    <name>ActivityTreeModel</name>
+    <message>
+        <source>Process %1</source>
+        <translation>프로세스 %1</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>프로그램</translation>
+    </message>
+    <message>
+        <source>PID</source>
+        <translation>PID</translation>
+    </message>
+    <message>
+        <source>Parent</source>
+        <translation>상위 프로세스</translation>
+    </message>
+    <message>
+        <source>Protocol</source>
+        <translation>프로토콜</translation>
+    </message>
+    <message>
+        <source>Local Address</source>
+        <translation>로컬 주소</translation>
+    </message>
+    <message>
+        <source>Local Port</source>
+        <translation>로컬 포트</translation>
+    </message>
+    <message>
+        <source>Remote Address</source>
+        <translation>원격 주소</translation>
+    </message>
+    <message>
+        <source>Remote Port</source>
+        <translation>원격 포트</translation>
+    </message>
+    <message>
+        <source>Host Name</source>
+        <translation>호스트 이름</translation>
+    </message>
+    <message>
+        <source>Direction</source>
+        <translation>방향</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>이유</translation>
+    </message>
+    <message>
+        <source>DL Speed</source>
+        <translation>다운로드 속도</translation>
+    </message>
+    <message>
+        <source>UL Speed</source>
+        <translation>업로드 속도</translation>
+    </message>
+    <message>
+        <source>DL Total</source>
+        <translation>다운로드 합계</translation>
+    </message>
+    <message>
+        <source>UL Total</source>
+        <translation>업로드 합계</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>연결</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>시간</translation>
+    </message>
+</context>
+<context>
+    <name>ActivityWindow</name>
+    <message>
+        <source>Search</source>
+        <translation>검색</translation>
+    </message>
+    <message>
+        <source>Copy as Filter</source>
+        <translation>필터로 복사</translation>
+    </message>
+    <message>
+        <source>Lookup IP</source>
+        <translation>IP 조회</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>필터 시뮬레이터</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>찾기</translation>
+    </message>
+    <message>
+        <source>Activity</source>
+        <translation>활동</translation>
+    </message>
+    <message>
+        <source>Stretch last column</source>
+        <translation>마지막 열 늘리기</translation>
+    </message>
+</context>
+<context>
+    <name>AddressesPage</name>
+    <message>
+        <source>Add Local Networks</source>
+        <translation>로컬 네트워크 추가</translation>
+    </message>
+    <message>
+        <source># Examples:</source>
+        <translation># 예제:</translation>
+    </message>
+    <message>
+        <source>Local Area Network</source>
+        <translation>로컬 영역 네트워크</translation>
+    </message>
+    <message>
+        <source>Internet</source>
+        <translation>인터넷</translation>
+    </message>
+    <message>
+        <source>Filter Local Addresses</source>
+        <translation>로컬 주소 필터링</translation>
+    </message>
+    <message>
+        <source>Filter Local Loopback (127.0.0.0/8) and Broadcast (255.255.255.255) Addresses</source>
+        <translation>로컬 루프백 필터링 (127.0.0.0/8) 및 브로드캐스트 (255.255.255.255) 주소</translation>
+    </message>
+    <message>
+        <source>Filter Local Network</source>
+        <translation>로컬 네트워크 필터링</translation>
+    </message>
+</context>
+<context>
+    <name>AppConnsWindow</name>
+    <message>
+        <source>Program Connections</source>
+        <translation>프로그램 연계</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove all connections of the program?</source>
+        <translation>프로그램의 모든 연결을 제거하시겠습니까?</translation>
+    </message>
+</context>
+<context>
+    <name>AppInfoRow</name>
+    <message>
+        <source>Copy Path</source>
+        <translation>경로 복사</translation>
+    </message>
+    <message>
+        <source>Open Folder</source>
+        <translation>폴더 열기</translation>
+    </message>
+</context>
+<context>
+    <name>AppLinks</name>
+    <message>
+        <source>Profile</source>
+        <translation>프로필</translation>
+    </message>
+    <message>
+        <source>Logs</source>
+        <translation>로그</translation>
+    </message>
+    <message>
+        <source>Service Logs</source>
+        <translation>서비스 로그</translation>
+    </message>
+    <message>
+        <source>Releases</source>
+        <translation>출시</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>도움말</translation>
+    </message>
+</context>
+<context>
+    <name>AppListModel</name>
+    <message>
+        <source>Creation Time</source>
+        <translation>생성 시간</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>이름</translation>
+    </message>
+    <message>
+        <source>Filters</source>
+        <translation>필터</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>그룹</translation>
+    </message>
+    <message>
+        <source>Group</source>
+        <translation>그룹</translation>
+    </message>
+    <message>
+        <source>Speed Limits</source>
+        <translation>속도 제한</translation>
+    </message>
+    <message>
+        <source>File Path</source>
+        <translation>파일 경로</translation>
+    </message>
+    <message>
+        <source>Kill Process</source>
+        <translation>프로세스 종료</translation>
+    </message>
+    <message>
+        <source>Action</source>
+        <translation>행동</translation>
+    </message>
+    <message>
+        <source>Scheduled</source>
+        <translation>예약됨</translation>
+    </message>
+    <message>
+        <source>Rule</source>
+        <translation>규칙</translation>
+    </message>
+    <message>
+        <source>Block Internet Traffic</source>
+        <translation>인터넷 트래픽 차단</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>구역</translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation>참고</translation>
+    </message>
+    <message>
+        <source>Allowed Zones:</source>
+        <translation>허용 구역:</translation>
+    </message>
+    <message>
+        <source>Blocked Zones:</source>
+        <translation>차단 구역:</translation>
+    </message>
+    <message>
+        <source>Time left: %1</source>
+        <translation>남은 시간: %1</translation>
+    </message>
+</context>
+<context>
+    <name>AppPendingConnSearchModel</name>
+    <message>
+        <source>No longer paused</source>
+        <translation>더 이상 일시 정지가 아님</translation>
+    </message>
+    <message>
+        <source>Blocked in %1 s</source>
+        <translation>%1초 동안 차단됨</translation>
+    </message>
+</context>
+<context>
+    <name>AppPendingConnsWindow</name>
+    <message>
+        <source>Paused Connections</source>
+        <translation>일시 중지된 연결</translation>
+    </message>
+    <message>
+        <source>Allow the process till its exit or for the time by the menu</source>
+        <translation>프로세스가 종료될 때까지 또는 메뉴에서 지정한 시간 동안 기다리기</translation>
+    </message>
+    <message>
+        <source>Continue by the current rules: the still paused ones are blocked</source>
+        <translation>현재 규칙을 따르세요: 아직 중지된 항목은 차단됩니다</translation>
+    </message>
+    <message>
+        <source>Allow once</source>
+        <translation>한 번만 허용</translation>
+    </message>
+    <message>
+        <source>Allow Process</source>
+        <translation>프로세스 허용</translation>
+    </message>
+    <message>
+        <source>Block once</source>
+        <translation>한 번 차단</translation>
+    </message>
+    <message>
+        <source>Continue</source>
+        <translation>계속</translation>
+    </message>
+    <message>
+        <source>10 seconds</source>
+        <translation>10초</translation>
+    </message>
+    <message>
+        <source>30 seconds</source>
+        <translation>30초</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1분</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5분</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10분</translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation>30분</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 시간</translation>
+    </message>
+    <message>
+        <source>3 hours</source>
+        <translation>3 시간</translation>
+    </message>
+    <message>
+        <source>6 hours</source>
+        <translation>6 시간</translation>
+    </message>
+</context>
+<context>
+    <name>AppStatModel</name>
+    <message>
+        <source>All</source>
+        <translation>모두</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>프로그램</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>다운로드</translation>
+    </message>
+    <message>
+        <source>Upload</source>
+        <translation>업로드</translation>
+    </message>
+</context>
+<context>
+    <name>BackupController</name>
+    <message>
+        <source>Export Backup</source>
+        <translation>백업 내보내기</translation>
+    </message>
+    <message>
+        <source>Backup Exported Successfully</source>
+        <translation>백업 내보내기 성공</translation>
+    </message>
+    <message>
+        <source>Cannot Export Backup</source>
+        <translation>백업을 내보낼 수 없음</translation>
+    </message>
+    <message>
+        <source>Import Backup</source>
+        <translation>백업 가져오기</translation>
+    </message>
+    <message>
+        <source>Backup Imported Successfully</source>
+        <translation>백업 가져오기 성공</translation>
+    </message>
+    <message>
+        <source>Cannot Import Backup</source>
+        <translation>백업을 가져올 수 없음</translation>
+    </message>
+    <message>
+        <source>All Options and Programs will be replaced after successful import. Continue?
+
+Make sure that you have a fresh backup.</source>
+        <translation>가져오기에 성공하면 모든 옵션과 프로그램이 교체됩니다. 계속하시겠습니까?
+
+새 백업이 있는지 확인합니다.</translation>
+    </message>
+    <message>
+        <source>Only new Programs will be added after successful import. Continue?</source>
+        <translation>가져오기가 성공하면 새 프로그램만 추가됩니다. 계속하시겠습니까?</translation>
+    </message>
+</context>
+<context>
+    <name>ConfBuffer</name>
+    <message>
+        <source>Too many application paths</source>
+        <translation>응용 프로그램의 경로가 너무 많습니다.</translation>
+    </message>
+    <message>
+        <source>Too many IP addresses</source>
+        <translation>IP 주소가 너무 많습니다.</translation>
+    </message>
+    <message>
+        <source>Length of Application&apos;s Path must be &lt; %1</source>
+        <translation>응용 프로그램의 경로 길이는 %1보다 작아야 합니다.</translation>
+    </message>
+    <message>
+        <source>Too many values</source>
+        <translation>너무 많은 값</translation>
+    </message>
+</context>
+<context>
+    <name>ConfManager</name>
+    <message>
+        <source>Configuration Error</source>
+        <translation>설정 오류</translation>
+    </message>
+    <message>
+        <source>Please first install ZeroWall v%1 and save Options from it.</source>
+        <translation>먼저 ZeroWall %1 버전을 설치한 다음 옵션을 저장해 주세요.</translation>
+    </message>
+    <message>
+        <source>Cannot load Settings</source>
+        <translation>설정을 로드할 수 없음</translation>
+    </message>
+</context>
+<context>
+    <name>ConnListModel</name>
+    <message>
+        <source>In</source>
+        <translation>인</translation>
+    </message>
+    <message>
+        <source>Out</source>
+        <translation>아웃</translation>
+    </message>
+    <message>
+        <source>Blocked</source>
+        <translation>차단됨</translation>
+    </message>
+    <message>
+        <source>Allowed</source>
+        <translation>허용됨</translation>
+    </message>
+    <message>
+        <source>Blocked Internet address</source>
+        <translation>차단된 인터넷 주소</translation>
+    </message>
+    <message>
+        <source>Paused by &quot;Ask to Connect&quot;</source>
+        <translation>&quot;연결 요청&quot;으로 일시 중지됨</translation>
+    </message>
+    <message>
+        <source>Allowed once by &quot;Ask to Connect&quot;</source>
+        <translation>&quot;연결 요청&quot;을 통해 한 번 허용됨</translation>
+    </message>
+    <message>
+        <source>Blocked by &quot;Ask to Connect&quot;</source>
+        <translation>&quot;연결 요청&quot;으로 차단됨</translation>
+    </message>
+    <message>
+        <source>Process allowed by &quot;Ask to Connect&quot;</source>
+        <translation>&quot;연결 요청&quot;을 통해 허용된 프로세스</translation>
+    </message>
+    <message>
+        <source>DNS Forwarder</source>
+        <translation>DNS 전달자</translation>
+    </message>
+    <message>
+        <source>Inherited</source>
+        <translation>상속됨</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>프로그램</translation>
+    </message>
+    <message>
+        <source>Protocol</source>
+        <translation>프로토콜</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>시간</translation>
+    </message>
+    <message>
+        <source>Process ID</source>
+        <translation>프로세스 ID</translation>
+    </message>
+    <message>
+        <source>Existing connection</source>
+        <translation>기존 연결</translation>
+    </message>
+    <message>
+        <source>Disabled Group</source>
+        <translation>비활성화된 그룹</translation>
+    </message>
+    <message>
+        <source>Block Internet</source>
+        <translation>인터넷 차단</translation>
+    </message>
+    <message>
+        <source>Direction</source>
+        <translation>방향</translation>
+    </message>
+    <message>
+        <source>Action</source>
+        <translation>행동</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>이유</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>필터 모드</translation>
+    </message>
+    <message>
+        <source>Zone</source>
+        <translation>대역</translation>
+    </message>
+    <message>
+        <source>Rule</source>
+        <translation>규칙</translation>
+    </message>
+    <message>
+        <source>Global Rule before App Rules</source>
+        <translation>앱 규칙 이전의 전역 규칙</translation>
+    </message>
+    <message>
+        <source>Global Rule after App Rules</source>
+        <translation>앱 규칙 이후의 전역 규칙</translation>
+    </message>
+    <message>
+        <source>&quot;Ask to Connect&quot; limit reached</source>
+        <translation>&quot;연결 요청&quot; 제한에 도달함</translation>
+    </message>
+    <message>
+        <source>Block Inbound</source>
+        <translation>인바운드 차단</translation>
+    </message>
+    <message>
+        <source>Program&apos;s Network Filter</source>
+        <translation>프로그램의 네트워크 필터</translation>
+    </message>
+    <message>
+        <source>Block Outbound</source>
+        <translation>아웃바운드 차단</translation>
+    </message>
+    <message>
+        <source>Allowed Internet address</source>
+        <translation>허용된 인터넷 주소</translation>
+    </message>
+    <message>
+        <source>Block DNS port</source>
+        <translation>DNS 포트 차단</translation>
+    </message>
+    <message>
+        <source>Block DNS over TLS port</source>
+        <translation>DNS over TLS 포트 차단</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>알 수 없음</translation>
+    </message>
+    <message>
+        <source>Rule: %1</source>
+        <translation>규칙: %1</translation>
+    </message>
+    <message>
+        <source>Zone: %1</source>
+        <translation>영역: %1</translation>
+    </message>
+    <message>
+        <source>Loopback</source>
+        <translation>루프백</translation>
+    </message>
+    <message>
+        <source>Terminating Rule</source>
+        <translation>규칙 종료 중</translation>
+    </message>
+    <message>
+        <source>Inherited from: %1</source>
+        <translation>상속받은 항목: %1</translation>
+    </message>
+    <message>
+        <source>Dropped</source>
+        <translation>취소됨</translation>
+    </message>
+    <message>
+        <source>Local Host Name</source>
+        <translation>로컬 호스트 이름</translation>
+    </message>
+    <message>
+        <source>Local IP</source>
+        <translation>로컬 IP</translation>
+    </message>
+    <message>
+        <source>Local Port</source>
+        <translation>로컬 포트</translation>
+    </message>
+    <message>
+        <source>Remote Host Name</source>
+        <translation>원격 호스트 이름</translation>
+    </message>
+    <message>
+        <source>Remote IP</source>
+        <translation>원격 IP</translation>
+    </message>
+    <message>
+        <source>Remote Port</source>
+        <translation>원격 포트</translation>
+    </message>
+</context>
+<context>
+    <name>ConnectionsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>편집</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>복사</translation>
+    </message>
+    <message>
+        <source>Add Program</source>
+        <translation>프로그램 추가</translation>
+    </message>
+    <message>
+        <source>Allowed connections are collected</source>
+        <translation>허용된 연결이 수집됨</translation>
+    </message>
+    <message>
+        <source>Allowed connections are not collected</source>
+        <translation>허용된 연결이 수집되지 않음</translation>
+    </message>
+    <message>
+        <source>Blocked connections are collected</source>
+        <translation>차단된 연결이 수집됨</translation>
+    </message>
+    <message>
+        <source>Blocked connections are not collected</source>
+        <translation>차단된 연결이 수집되지 않음</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>필터 추가</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>필터 시뮬레이터</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>제거</translation>
+    </message>
+    <message>
+        <source>Clear All</source>
+        <translation>모두 지우기</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>찾기</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>검색</translation>
+    </message>
+    <message>
+        <source>List Options</source>
+        <translation>목록 옵션</translation>
+    </message>
+    <message>
+        <source>Auto scroll</source>
+        <translation>자동 스크롤</translation>
+    </message>
+    <message>
+        <source>Only the connections of alerted programs or marked by the Alert action are collected</source>
+        <translation>경고된 프로그램 또는 경고 동작으로 표시된 연결만 수집됨</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove connections till this row?</source>
+        <translation>이 행까지의 연결을 정말로 삭제하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove all connections?</source>
+        <translation>모든 연결을 정말로 삭제하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the found connections?</source>
+        <translation>찾은 연결을 정말로 삭제하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Only the last connections are searched: older ones may be found after that.</source>
+        <translation>최근 연결만 검색됩니다: 이전 연결은 그 후에 찾을 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Copy as Filter</source>
+        <translation>필터로 복사</translation>
+    </message>
+    <message>
+        <source>Stretch last column</source>
+        <translation>마지막 열 늘리기</translation>
+    </message>
+    <message>
+        <source>Lookup IP</source>
+        <translation>IP 조회</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>연결</translation>
+    </message>
+</context>
+<context>
+    <name>DateUtil</name>
+    <message>
+        <source>&gt;%1h</source>
+        <translation>&gt;%1시간</translation>
+    </message>
+    <message>
+        <source>%1h</source>
+        <translation>%1시간</translation>
+    </message>
+    <message>
+        <source>%1m</source>
+        <translation>%1분</translation>
+    </message>
+    <message>
+        <source>%1s</source>
+        <translation>%1초</translation>
+    </message>
+    <message>
+        <source>%1d</source>
+        <translation>%1d</translation>
+    </message>
+</context>
+<context>
+    <name>DbErrorManager</name>
+    <message>
+        <source>Profile&apos;s drive mounted</source>
+        <translation>프로필 드라이브 장착</translation>
+    </message>
+</context>
+<context>
+    <name>DnsPage</name>
+    <message>
+        <source>Without the Service, the DNS options don&apos;t work</source>
+        <translation>서비스가 없으면 DNS 옵션이 작동하지 않습니다</translation>
+    </message>
+    <message>
+        <source>DNS Forwarder</source>
+        <translation>DNS 전달자</translation>
+    </message>
+    <message>
+        <source>Filter DNS</source>
+        <translation>DNS 필터링</translation>
+    </message>
+    <message>
+        <source>Resolve the host names by the upstream DNS servers, adding the addresses of the Hosts Zones used by the IP Addresses, Programs and Rules and of the host() filters before answering; the names of the Block Zones are not found (only with the Service). The programs resolving the names by DNS over HTTPS themselves, e.g. the browsers with Secure DNS, bypass the DNS Forwarder</source>
+        <translation>업스트림 DNS 서버로 호스트 이름을 확인하고, 응답하기 전에 IP 주소, 프로그램, 규칙에서 사용하는 호스트 영역과 host() 필터의 주소를 추가합니다. 차단 영역의 이름은 찾을 수 없습니다(서비스가 있는 경우에만). DNS over HTTPS로 직접 이름을 확인하는 프로그램(예: 보안 DNS를 사용하는 브라우저)은 DNS 전달자를 우회합니다</translation>
+    </message>
+    <message>
+        <source>Ask each server for &quot;example.com&quot; and check that the system&apos;s DNS queries are sent to the DNS Forwarder (only with the Service)</source>
+        <translation>각 서버에 &quot;example.com&quot;을 질의하고 시스템의 DNS 쿼리가 DNS 전달자로 전송되는지 확인합니다(서비스 사용 시에만)</translation>
+    </message>
+    <message>
+        <source>Block Zones:</source>
+        <translation>차단 영역:</translation>
+    </message>
+    <message>
+        <source>The names of the enabled Hosts Zones are not found, even if a host() filter lists them</source>
+        <translation>활성화된 호스트 영역의 이름은 host() 필터에 나열되어 있어도 찾을 수 없습니다</translation>
+    </message>
+    <message>
+        <source>Block ports 53 and 853 for other programs</source>
+        <translation>다른 프로그램의 포트 53 및 853 차단</translation>
+    </message>
+    <message>
+        <source>Upstream DNS servers:</source>
+        <translation>업스트림 DNS 서버:</translation>
+    </message>
+    <message>
+        <source>the rule of the Name Resolution Policy Table is overridden, e.g. by the Group Policy&apos;s rules, or the connections to the port 53 of the loopback are blocked, e.g. by a VPN&apos;s DNS leak protection</source>
+        <translation>이름 확인 정책 테이블의 규칙이 재정의되었거나(예: 그룹 정책의 규칙에 의해) 루프백의 포트 53에 대한 연결이 차단됨(예: VPN의 DNS 누출 방지에 의해)</translation>
+    </message>
+    <message>
+        <source>The system&apos;s DNS queries aren&apos;t sent to the DNS Forwarder: %1</source>
+        <translation>시스템의 DNS 쿼리가 DNS 전달자로 전송되지 않습니다: %1</translation>
+    </message>
+    <message>
+        <source>Adapters&apos; DNS servers</source>
+        <translation>어댑터의 DNS 서버</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>사용자 지정</translation>
+    </message>
+    <message>
+        <source>Block the connections of the programs other than ZeroWall&apos;s Service to the DNS servers&apos; port 53 and to the DNS over TLS and over QUIC servers&apos; port 853, while DNS is filtered: they can&apos;t resolve the names past the DNS Forwarder by these protocols. The programs using their own DNS resolver instead of the system&apos;s one can&apos;t resolve the names at all. Turn it on after checking that the names are resolved with DNS filtered: while the DNS Forwarder fails, e.g. its port is blocked by a VPN, no name is resolved. DNS over HTTPS goes to the port 443 of the web sites, which isn&apos;t blocked</source>
+        <translation>DNS를 필터링하는 동안 ZeroWall 서비스 이외의 프로그램이 DNS 서버의 포트 53 및 DNS over TLS와 DNS over QUIC 서버의 포트 853에 연결하는 것을 차단합니다. 이 프로그램들은 이 프로토콜들로 DNS 전달자를 우회하여 이름을 확인할 수 없습니다. 시스템 리졸버 대신 자체 DNS 리졸버를 사용하는 프로그램은 이름을 전혀 확인할 수 없습니다. DNS를 필터링할 때 이름이 확인되는지 점검한 후에 켜세요. DNS 전달자가 실패하는 동안(예: VPN이 해당 포트를 차단하는 경우) 어떤 이름도 확인되지 않습니다. DNS over HTTPS는 웹 사이트의 포트 443으로 가며, 이 포트는 차단되지 않습니다</translation>
+    </message>
+    <message>
+        <source>Test</source>
+        <translation>테스트</translation>
+    </message>
+    <message>
+        <source>A server per line: addresses, e.g. &quot;1.1.1.1&quot;, or DNS over HTTPS URLs with the server&apos;s address, e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</source>
+        <translation>한 줄에 서버 하나: 주소(예: &quot;1.1.1.1&quot;) 또는 서버 주소가 포함된 DNS over HTTPS URL(예: &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;)</translation>
+    </message>
+    <message>
+        <source>System&apos;s DNS queries</source>
+        <translation>시스템의 DNS 쿼리</translation>
+    </message>
+    <message>
+        <source>Sent to the DNS Forwarder</source>
+        <translation>DNS 전달자로 전송됨</translation>
+    </message>
+    <message>
+        <source>Not sent to the DNS Forwarder</source>
+        <translation>DNS 전달자로 전송되지 않음</translation>
+    </message>
+    <message>
+        <source>%1; the names aren&apos;t resolved while the ports 53 and 853 are blocked for other programs</source>
+        <translation>%1; 포트 53과 853이 다른 프로그램에 대해 차단되는 동안 이름이 확인되지 않습니다</translation>
+    </message>
+    <message>
+        <source>the rule of the Name Resolution Policy Table can&apos;t be added</source>
+        <translation>이름 확인 정책 테이블의 규칙을 추가할 수 없음</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers mix plain and DNS over HTTPS ones</source>
+        <translation>DNS 전달자가 시작되지 않았습니다: 저장된 업스트림 DNS 서버에 일반 서버와 DNS over HTTPS 서버가 섞여 있습니다</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers are invalid</source>
+        <translation>DNS 전달자가 시작되지 않았습니다: 저장된 업스트림 DNS 서버가 잘못되었습니다</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder isn&apos;t started: can&apos;t listen on the port 53: %1</source>
+        <translation>DNS 전달자가 시작되지 않았습니다: 포트 53에서 수신 대기할 수 없습니다: %1</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder doesn&apos;t match the Hosts Zones&apos; names or matches the outdated ones: their database can&apos;t be opened or written: %1</source>
+        <translation>DNS 전달자가 호스트 영역의 이름과 대조하지 않거나 오래된 이름과 대조합니다: 해당 데이터베이스를 열거나 쓸 수 없습니다: %1</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder doesn&apos;t block the names of the enabled Block Zones not updated yet: update them in the Zones window</source>
+        <translation>DNS 전달자가 아직 업데이트되지 않은 사용하는 차단 영역의 이름을 차단하지 않습니다: 영역 창에서 업데이트하세요</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder doesn&apos;t resolve the names: the names of the enabled Block Zones aren&apos;t loaded</source>
+        <translation>DNS 전달자가 이름을 확인하지 않습니다: 사용하는 차단 영역의 이름이 로드되지 않았습니다</translation>
+    </message>
+    <message>
+        <source>Error: %1</source>
+        <translation>오류: %1</translation>
+    </message>
+    <message>
+        <source>Testing...</source>
+        <translation>테스트 중...</translation>
+    </message>
+    <message>
+        <source>Timeout</source>
+        <translation>시간 초과</translation>
+    </message>
+    <message>
+        <source>Loop: the server is the DNS Forwarder itself</source>
+        <translation>루프: 서버가 DNS 전달자 자신입니다</translation>
+    </message>
+    <message>
+        <source>Invalid server</source>
+        <translation>잘못된 서버</translation>
+    </message>
+    <message>
+        <source>%1 ms</source>
+        <translation>%1ms</translation>
+    </message>
+    <message>
+        <source>Plain and DNS over HTTPS servers can&apos;t be mixed</source>
+        <translation>일반 DNS 서버와 DNS over HTTPS 서버는 함께 사용할 수 없습니다</translation>
+    </message>
+</context>
+<context>
+    <name>FilterEditDialog</name>
+    <message>
+        <source>Action:</source>
+        <translation>동작:</translation>
+    </message>
+    <message>
+        <source>The Rule&apos;s action is applied</source>
+        <translation>규칙 동작이 적용됩니다</translation>
+    </message>
+    <message>
+        <source>Block silently, without a response</source>
+        <translation>아무 응답 없이 조용히 차단</translation>
+    </message>
+    <message>
+        <source>Direction:</source>
+        <translation>방향:</translation>
+    </message>
+    <message>
+        <source>Any</source>
+        <translation>모두</translation>
+    </message>
+    <message>
+        <source>Inbound</source>
+        <translation>인바운드</translation>
+    </message>
+    <message>
+        <source>Filter Configuration Error</source>
+        <translation>필터 구성 오류</translation>
+    </message>
+    <message>
+        <source>By Rule</source>
+        <translation>규칙에 따라</translation>
+    </message>
+    <message>
+        <source>Ask to Connect: pause the connection till the user&apos;s decision</source>
+        <translation>연결 요청: 사용자의 결정이 있을 때까지 연결을 일시 중지합니다</translation>
+    </message>
+    <message>
+        <source>Outbound</source>
+        <translation>아웃바운드</translation>
+    </message>
+    <message>
+        <source>Protocol:</source>
+        <translation>프로토콜:</translation>
+    </message>
+    <message>
+        <source>Area:</source>
+        <translation>영역:</translation>
+    </message>
+    <message>
+        <source>Localhost</source>
+        <translation>로컬 호스트</translation>
+    </message>
+    <message>
+        <source>LAN</source>
+        <translation>LAN</translation>
+    </message>
+    <message>
+        <source>LAN: by the &quot;Local Area Network&quot; addresses in Options</source>
+        <translation>LAN: &apos;옵션&apos;의 &quot;근거리 통신망&quot; 주소</translation>
+    </message>
+    <message>
+        <source>Internet</source>
+        <translation>인터넷</translation>
+    </message>
+    <message>
+        <source>Host:</source>
+        <translation>호스트:</translation>
+    </message>
+    <message>
+        <source>The name only</source>
+        <translation>이름만</translation>
+    </message>
+    <message>
+        <source>Its subdomains</source>
+        <translation>하위 도메인</translation>
+    </message>
+    <message>
+        <source>The name and its subdomains</source>
+        <translation>이름과 하위 도메인</translation>
+    </message>
+    <message>
+        <source>A mask in the name</source>
+        <translation>이름의 마스크</translation>
+    </message>
+    <message>
+        <source>Remote IP:</source>
+        <translation>원격 IP:</translation>
+    </message>
+    <message>
+        <source>Remote Port:</source>
+        <translation>원격 포트:</translation>
+    </message>
+    <message>
+        <source>Local IP:</source>
+        <translation>로컬 IP:</translation>
+    </message>
+    <message>
+        <source>Equal to the Remote IP</source>
+        <translation>원격 IP와 동일</translation>
+    </message>
+    <message>
+        <source>Local Port:</source>
+        <translation>로컬 포트:</translation>
+    </message>
+    <message>
+        <source>Equal to the Remote Port</source>
+        <translation>원격 포트와 동일</translation>
+    </message>
+    <message>
+        <source>ICMP Type:</source>
+        <translation>ICMP 유형:</translation>
+    </message>
+    <message>
+        <source>ICMP Code:</source>
+        <translation>ICMP 코드:</translation>
+    </message>
+    <message>
+        <source>Options:</source>
+        <translation>옵션:</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>로그</translation>
+    </message>
+    <message>
+        <source>Collect the connection, even if the Rule doesn&apos;t</source>
+        <translation>규칙이 그렇지 않더라도 연결을 수집</translation>
+    </message>
+    <message>
+        <source>No Log</source>
+        <translation>로그 없음</translation>
+    </message>
+    <message>
+        <source>Don&apos;t collect the connection</source>
+        <translation>연결을 수집하지 않음</translation>
+    </message>
+    <message>
+        <source>Alert</source>
+        <translation>경고</translation>
+    </message>
+    <message>
+        <source>Collect the connection as alerted, also with &quot;Alerted only&quot;</source>
+        <translation>알림이 울릴 때 연결을 수집합니다. 또한 &quot;알림된 경우&quot;도 수집합니다</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>텍스트</translation>
+    </message>
+    <message>
+        <source>Copy Text</source>
+        <translation>텍스트 복사</translation>
+    </message>
+    <message>
+        <source>Paste Text</source>
+        <translation>텍스트 붙여넣기</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>확인</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>취소</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>필터 추가</translation>
+    </message>
+    <message>
+        <source>Edit Filter</source>
+        <translation>필터 편집</translation>
+    </message>
+    <message>
+        <source>All, except these</source>
+        <translation>이것들만 제외하고 모두</translation>
+    </message>
+    <message>
+        <source>The text must be one line of filters</source>
+        <translation>텍스트는 필터 한 줄이어야 합니다</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>지우기</translation>
+    </message>
+</context>
+<context>
+    <name>FilterSimController</name>
+    <message>
+        <source>Cannot simulate the connection</source>
+        <translation>연결을 시뮬레이션할 수 없습니다</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>필터 시뮬레이터</translation>
+    </message>
+</context>
+<context>
+    <name>FilterSimWindow</name>
+    <message>
+        <source>Ask to Connect</source>
+        <translation>연결 요청</translation>
+    </message>
+    <message>
+        <source>Ignored: other firewalls decide</source>
+        <translation>무시됨: 다른 방화벽이 결정합니다</translation>
+    </message>
+    <message>
+        <source>Block Zone of the DNS Forwarder</source>
+        <translation>DNS 전달자의 차단 영역</translation>
+    </message>
+    <message>
+        <source>The IP is of the names, which the DNS Forwarder matches the host name by now. The canonical names and the HTTPS records&apos; targets of its answer aren&apos;t known here.</source>
+        <translation>이 IP는 DNS 전달자가 현재 호스트 이름을 대조하는 이름들의 주소로 간주됩니다. 응답의 정식 이름과 HTTPS 레코드의 대상은 여기서 알 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder doesn&apos;t resolve the host name.</source>
+        <translation>DNS 전달자가 이 호스트 이름을 확인하지 않습니다.</translation>
+    </message>
+    <message>
+        <source>The system&apos;s DNS queries aren&apos;t sent to the DNS Forwarder: the driver doesn&apos;t get the names&apos; addresses.</source>
+        <translation>시스템의 DNS 쿼리가 DNS 전달자로 전송되지 않습니다: 드라이버가 이름들의 주소를 받지 못합니다.</translation>
+    </message>
+    <message>
+        <source>The driver&apos;s result may differ: it depends on the host names of the remote IP (the host() filters and the Hosts Zones). Enter the Host Name to simulate them.</source>
+        <translation>드라이버의 결과는 다를 수 있습니다: 원격 IP의 호스트 이름(host() 필터와 호스트 영역)에 따라 달라집니다. 이를 시뮬레이션하려면 호스트 이름을 입력하세요.</translation>
+    </message>
+    <message>
+        <source>Not found</source>
+        <translation>찾을 수 없음</translation>
+    </message>
+    <message>
+        <source>Connection</source>
+        <translation>연결</translation>
+    </message>
+    <message>
+        <source>Program Path:</source>
+        <translation>프로그램 경로:</translation>
+    </message>
+    <message>
+        <source>Select File</source>
+        <translation>파일 선택</translation>
+    </message>
+    <message>
+        <source>Direction:</source>
+        <translation>방향:</translation>
+    </message>
+    <message>
+        <source>Protocol:</source>
+        <translation>프로토콜:</translation>
+    </message>
+    <message>
+        <source>Remote IP:</source>
+        <translation>원격 IP:</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>포트:</translation>
+    </message>
+    <message>
+        <source>Host Name:</source>
+        <translation>호스트 이름:</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>알 수 없음</translation>
+    </message>
+    <message>
+        <source>The name, which the program resolved to the remote IP: the IP is of the host() filters&apos; and the Hosts Zones&apos; names, which the DNS Forwarder matches the name by.</source>
+        <translation>프로그램이 원격 IP로 확인한 이름: 이 IP는 DNS 전달자가 이 이름을 대조하는 host() 필터와 호스트 영역의 이름들의 주소로 간주됩니다.</translation>
+    </message>
+    <message>
+        <source>Local IP:</source>
+        <translation>로컬 IP:</translation>
+    </message>
+    <message>
+        <source>Any</source>
+        <translation>모두</translation>
+    </message>
+    <message>
+        <source>Loopback</source>
+        <translation>루프백</translation>
+    </message>
+    <message>
+        <source>The connection to an address of this computer. The addresses 127.0.0.0/8 and ::1 are always loopback.</source>
+        <translation>이 컴퓨터의 주소와의 연결입니다. 127.0.0.0/8 및 ::1 주소는 항상 루프백입니다.</translation>
+    </message>
+    <message>
+        <source>DNS Forwarder</source>
+        <translation>DNS 전달자</translation>
+    </message>
+    <message>
+        <source>The connection of ZeroWall&apos;s Service, allowed while DNS is filtered. Without the Service it&apos;s filtered as the other programs&apos; ones.</source>
+        <translation>DNS를 필터링하는 동안 허용되는 ZeroWall 서비스의 연결. 서비스가 없으면 다른 프로그램의 연결처럼 필터링됩니다.</translation>
+    </message>
+    <message>
+        <source>Network Profile:</source>
+        <translation>네트워크 프로필:</translation>
+    </message>
+    <message>
+        <source>Simulate</source>
+        <translation>시뮬레이터</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>결과</translation>
+    </message>
+    <message>
+        <source>Action:</source>
+        <translation>동작:</translation>
+    </message>
+    <message>
+        <source>Reason:</source>
+        <translation>이유:</translation>
+    </message>
+    <message>
+        <source>Rule:</source>
+        <translation>규칙:</translation>
+    </message>
+    <message>
+        <source>Zone:</source>
+        <translation>구역:</translation>
+    </message>
+    <message>
+        <source>Program:</source>
+        <translation>프로그램:</translation>
+    </message>
+    <message>
+        <source>The program is checked by its path: the settings propagated from a parent process aren&apos;t taken into account.</source>
+        <translation>프로그램은 경로로 확인됩니다. 상위 프로세스에서 전파된 설정은 고려되지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>필터 시뮬레이터</translation>
+    </message>
+    <message>
+        <source>Inbound</source>
+        <translation>인바운드</translation>
+    </message>
+    <message>
+        <source>Outbound</source>
+        <translation>아웃바운드</translation>
+    </message>
+    <message>
+        <source>Programs (*.exe);;All files (*.*)</source>
+        <translation>프로그램 (*.exe);;모든 파일 (*.*)</translation>
+    </message>
+    <message>
+        <source>Invalid remote IP address</source>
+        <translation>잘못된 원격 IP 주소</translation>
+    </message>
+    <message>
+        <source>Invalid host name</source>
+        <translation>잘못된 호스트 이름</translation>
+    </message>
+    <message>
+        <source>Invalid local IP address</source>
+        <translation>잘못된 원격 IP 주소</translation>
+    </message>
+</context>
+<context>
+    <name>FirewallConf</name>
+    <message>
+        <source>Block All Traffic (incl. Localhost)</source>
+        <translation>모든 트래픽 차단 (로컬 호스트 포함)</translation>
+    </message>
+    <message>
+        <source>Auto-Learn</source>
+        <translation>자동 학습</translation>
+    </message>
+    <message>
+        <source>Block, if not allowed</source>
+        <translation>차단, 허용하지 않을 경우</translation>
+    </message>
+    <message>
+        <source>Allow, if not blocked</source>
+        <translation>허용, 차단하지 않을 경우</translation>
+    </message>
+    <message>
+        <source>Ignore, if not blocked or allowed</source>
+        <translation>무시, 차단 또는 허용하지 않을 경우</translation>
+    </message>
+    <message>
+        <source>Internet Addresses</source>
+        <translation>인터넷 주소</translation>
+    </message>
+    <message>
+        <source>Local Network Addresses</source>
+        <translation>로컬 네트워크 주소</translation>
+    </message>
+    <message>
+        <source>Allow Addresses</source>
+        <translation>허용 주소</translation>
+    </message>
+    <message>
+        <source>Block Addresses</source>
+        <translation>차단 주소</translation>
+    </message>
+    <message>
+        <source>Ask to Connect</source>
+        <translation>연결 요청</translation>
+    </message>
+    <message>
+        <source>Block Internet Traffic</source>
+        <translation>인터넷 트래픽 차단</translation>
+    </message>
+    <message>
+        <source>No Block</source>
+        <translation>차단 없음</translation>
+    </message>
+    <message>
+        <source>Block Internet and LAN Traffic</source>
+        <translation>인터넷 및 LAN 트래픽 차단</translation>
+    </message>
+    <message>
+        <source>Block LAN Traffic</source>
+        <translation>LAN 트래픽 차단</translation>
+    </message>
+</context>
+<context>
+    <name>FontSelector</name>
+    <message>
+        <source>Select Font</source>
+        <translation>글꼴 선택</translation>
+    </message>
+</context>
+<context>
+    <name>FortManager</name>
+    <message>
+        <source>Application is already running!</source>
+        <translation>프로그램이 이미 실행 중입니다!</translation>
+    </message>
+    <message>
+        <source>The Driver isn&apos;t started: Memory Integrity (HVCI) is enabled!</source>
+        <translation>드라이버가 시작되지 않았습니다: 메모리 무결성(HVCI)이 켜져 있습니다!</translation>
+    </message>
+    <message>
+        <source>Turn off the Memory Integrity in Windows Security: Device Security &gt; Core Isolation, then restart the computer.</source>
+        <translation>Windows 보안에서 메모리 무결성을 끄세요: 장치 보안 &gt; 코어 격리. 그런 다음 컴퓨터를 다시 시작하세요.</translation>
+    </message>
+    <message>
+        <source>Install the Windows Service now?</source>
+        <translation>지금 Windows 서비스를 설치하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to quit the program?</source>
+        <translation>프로그램을 종료하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Remove the Windows Service and the Driver before quitting?</source>
+        <translation>종료하기 전에 Windows 서비스와 드라이버를 제거하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Quota Alert</source>
+        <translation>할당량 경보</translation>
+    </message>
+    <message>
+        <source>New version v%1 available!</source>
+        <translation>새 버전(v%1) 사용 가능!</translation>
+    </message>
+    <message>
+        <source>Zone Addresses Updated: %1.</source>
+        <translation>업데이트된 대역 주소: %1.</translation>
+    </message>
+    <message>
+        <source>Run ZeroWall as Administrator or install its Windows Service to access the Driver!</source>
+        <translation>포트 방화벽을 관리자로 실행하거나 Windows 서비스를 설치하여 드라이버에 액세스하세요!</translation>
+    </message>
+</context>
+<context>
+    <name>FortSettings</name>
+    <message>
+        <source>Window closed</source>
+        <translation>창 닫힘</translation>
+    </message>
+    <message>
+        <source>Session lockout</source>
+        <translation>세션 잠금</translation>
+    </message>
+    <message>
+        <source>Program exit</source>
+        <translation>프로그램 종료</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5분</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10분</translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation>30분</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 시간</translation>
+    </message>
+</context>
+<context>
+    <name>GraphEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>이름:</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>기본값</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>확인</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>적용</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>취소</translation>
+    </message>
+    <message>
+        <source>Edit Graph</source>
+        <translation>그래프 편집</translation>
+    </message>
+</context>
+<context>
+    <name>GraphListModel</name>
+    <message>
+        <source>Graph</source>
+        <translation>그래프</translation>
+    </message>
+    <message>
+        <source>Graph type</source>
+        <translation>그래프 유형</translation>
+    </message>
+</context>
+<context>
+    <name>GraphOptionsArea</name>
+    <message>
+        <source>Window</source>
+        <translation>창</translation>
+    </message>
+    <message>
+        <source>Window Geometry</source>
+        <translation>창 기하 구조</translation>
+    </message>
+    <message>
+        <source>Taskbar</source>
+        <translation>작업 표시줄</translation>
+    </message>
+    <message>
+        <source>Graph</source>
+        <translation>그래프</translation>
+    </message>
+    <message>
+        <source>Speed</source>
+        <translation>속도</translation>
+    </message>
+    <message>
+        <source>Colors (Light | Dark)</source>
+        <translation>색상 (밝은 | 어두운)</translation>
+    </message>
+    <message>
+        <source>Hide on close</source>
+        <translation>닫기 시 숨기기</translation>
+    </message>
+    <message>
+        <source>Always on top</source>
+        <translation>항상 위에 표시</translation>
+    </message>
+    <message>
+        <source>Frameless</source>
+        <translation>프레임리스</translation>
+    </message>
+    <message>
+        <source>Click through</source>
+        <translation>클릭으로</translation>
+    </message>
+    <message>
+        <source>Hide on hover</source>
+        <translation>호버 시 숨기기</translation>
+    </message>
+    <message>
+        <source>Opacity:</source>
+        <translation>불투명도:</translation>
+    </message>
+    <message>
+        <source>Hover opacity:</source>
+        <translation>호버 불투명도:</translation>
+    </message>
+    <message>
+        <source>Border width:</source>
+        <translation>테두리 너비:</translation>
+    </message>
+    <message>
+        <source>Maximized</source>
+        <translation>최대화</translation>
+    </message>
+    <message>
+        <source>X:</source>
+        <translation>X:</translation>
+    </message>
+    <message>
+        <source>Y:</source>
+        <translation>Y:</translation>
+    </message>
+    <message>
+        <source>Width:</source>
+        <translation>너비:</translation>
+    </message>
+    <message>
+        <source>Height:</source>
+        <translation>높이:</translation>
+    </message>
+    <message>
+        <source>Show in taskbar</source>
+        <translation>작업 표시줄에 표시</translation>
+    </message>
+    <message>
+        <source>Show graph</source>
+        <translation>그래프 표시</translation>
+    </message>
+    <message>
+        <source>Graph type:</source>
+        <translation>그래프 유형:</translation>
+    </message>
+    <message>
+        <source>Show:</source>
+        <translation>표시:</translation>
+    </message>
+    <message>
+        <source>Total</source>
+        <translation>전체</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>다운로드</translation>
+    </message>
+    <message>
+        <source>Upload</source>
+        <translation>업로드</translation>
+    </message>
+    <message>
+        <source>Bar width:</source>
+        <translation>막대 너비:</translation>
+    </message>
+    <message>
+        <source>History length:</source>
+        <translation>기록 길이:</translation>
+    </message>
+    <message>
+        <source>How many seconds of the traffic the graph shows</source>
+        <translation>그래프에 표시할 트래픽의 초 수</translation>
+    </message>
+    <message>
+        <source>Fixed speed:</source>
+        <translation>고정 속도:</translation>
+    </message>
+    <message>
+        <source>The constant top of the speed scale instead of the automatic one</source>
+        <translation>자동 대신 고정된 속도 눈금의 상단</translation>
+    </message>
+    <message>
+        <source>Animation</source>
+        <translation>애니메이션</translation>
+    </message>
+    <message>
+        <source>Axis lines:</source>
+        <translation>축 선:</translation>
+    </message>
+    <message>
+        <source>Axis ticks</source>
+        <translation>축 눈금</translation>
+    </message>
+    <message>
+        <source>Grid lines</source>
+        <translation>격자 선</translation>
+    </message>
+    <message>
+        <source>Y axis scale labels</source>
+        <translation>Y축 눈금 레이블</translation>
+    </message>
+    <message>
+        <source>Tick label font:</source>
+        <translation>눈금 레이블 글꼴:</translation>
+    </message>
+    <message>
+        <source>Show speed</source>
+        <translation>속도 표시</translation>
+    </message>
+    <message>
+        <source>Speed label font:</source>
+        <translation>속도 레이블 글꼴:</translation>
+    </message>
+    <message>
+        <source>Position:</source>
+        <translation>위치:</translation>
+    </message>
+    <message>
+        <source>Inside the graph</source>
+        <translation>그래프 내부</translation>
+    </message>
+    <message>
+        <source>Units:</source>
+        <translation>단위:</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>사용자 지정</translation>
+    </message>
+    <message>
+        <source>Auto-scale</source>
+        <translation>자동 비율</translation>
+    </message>
+    <message>
+        <source>Background:</source>
+        <translation>백그라운드:</translation>
+    </message>
+    <message>
+        <source>Border:</source>
+        <translation>테두리:</translation>
+    </message>
+    <message>
+        <source>Download:</source>
+        <translation>다운로드:</translation>
+    </message>
+    <message>
+        <source>Upload:</source>
+        <translation>업로드:</translation>
+    </message>
+    <message>
+        <source>Total:</source>
+        <translation>전체:</translation>
+    </message>
+    <message>
+        <source>Axis:</source>
+        <translation>축:</translation>
+    </message>
+    <message>
+        <source>Tick label:</source>
+        <translation>눈금 레이블:</translation>
+    </message>
+    <message>
+        <source>Speed label:</source>
+        <translation>속도 레이블:</translation>
+    </message>
+    <message>
+        <source>Grid:</source>
+        <translation>격자:</translation>
+    </message>
+</context>
+<context>
+    <name>GraphTypes</name>
+    <message>
+        <source>Traffic Graph</source>
+        <translation>트래픽 그래프</translation>
+    </message>
+    <message>
+        <source>Column</source>
+        <translation>열</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>줄</translation>
+    </message>
+    <message>
+        <source>Top</source>
+        <translation>위</translation>
+    </message>
+    <message>
+        <source>Bottom</source>
+        <translation>아래</translation>
+    </message>
+    <message>
+        <source>Left</source>
+        <translation>왼쪽</translation>
+    </message>
+    <message>
+        <source>Right</source>
+        <translation>오른쪽</translation>
+    </message>
+</context>
+<context>
+    <name>GraphsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>편집</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>추가</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>제거</translation>
+    </message>
+    <message>
+        <source>Graphs</source>
+        <translation>그래프 목록</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected graph?</source>
+        <translation>선택한 그래프를 제거하시겠습니까?</translation>
+    </message>
+</context>
+<context>
+    <name>GroupEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>이름:</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>참고:</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>사용함</translation>
+    </message>
+    <message>
+        <source>Exclusive</source>
+        <translation>독점</translation>
+    </message>
+    <message>
+        <source>A program is enabled only if ANY of its exclusive groups is enabled, or, without exclusive groups, ANY of its groups is enabled.</source>
+        <translation>프로그램은 고유 그룹 중 어느 하나라도 활성화되어 있거나, 고유 그룹이 없을 경우 모든 그룹 중 어느 하나라도 활성화되어 있을 때에만 활성화됩니다.</translation>
+    </message>
+    <message>
+        <source>Rule:</source>
+        <translation>규칙:</translation>
+    </message>
+    <message>
+        <source>The Rule is applied to the Group&apos;s programs before their own Rule, while the Group is active.</source>
+        <translation>그룹이 활성화되어 있는 동안, 해당 규칙은 그룹의 자체 규칙보다 먼저 그룹 프로그램에 적용됩니다.</translation>
+    </message>
+    <message>
+        <source>The Group is active only in this Time Period.</source>
+        <translation>이 그룹은 이 시기에만 활동합니다.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>확인</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>취소</translation>
+    </message>
+    <message>
+        <source>Edit Group</source>
+        <translation>그룹 편집</translation>
+    </message>
+</context>
+<context>
+    <name>GroupListModel</name>
+    <message>
+        <source>Group</source>
+        <translation>그룹</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>시간 변경</translation>
+    </message>
+</context>
+<context>
+    <name>GroupsController</name>
+    <message>
+        <source>Group Configuration Error</source>
+        <translation>그룹 구성 오류</translation>
+    </message>
+    <message>
+        <source>Cannot edit Group</source>
+        <translation>그룹을 편집할 수 없습니다</translation>
+    </message>
+    <message>
+        <source>Cannot delete Group</source>
+        <translation>그룹을 삭제할 수 없습니다</translation>
+    </message>
+    <message>
+        <source>Cannot update Group&apos;s name</source>
+        <translation>그룹 이름을 업데이트할 수 없습니다</translation>
+    </message>
+</context>
+<context>
+    <name>GroupsSelector</name>
+    <message>
+        <source>Select Groups.
+A program is enabled only if ANY of its exclusive groups is enabled, or, without exclusive groups, ANY of its groups is enabled.</source>
+        <translation>그룹 선택.
+프로그램은 고유 그룹 중 어느 하나라도 활성화되어 있거나, 고유 그룹이 없을 경우 모든 그룹 중 어느 하나라도 활성화되어 있을 때에만 활성화됩니다.</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>그룹</translation>
+    </message>
+    <message>
+        <source>(exclusive)</source>
+        <translation>(독점)</translation>
+    </message>
+</context>
+<context>
+    <name>GroupsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>편집</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>추가</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>제거</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>그룹</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected group?</source>
+        <translation>선택한 그룹을 제거하시겠습니까?</translation>
+    </message>
+</context>
+<context>
+    <name>HostRange</name>
+    <message>
+        <source>Bad host name</source>
+        <translation>잘못된 호스트 이름</translation>
+    </message>
+    <message>
+        <source>Too many host name masks</source>
+        <translation>호스트 이름 마스크가 너무 많습니다</translation>
+    </message>
+</context>
+<context>
+    <name>HostZonesSelector</name>
+    <message>
+        <source>Select Hosts Zones</source>
+        <translation>호스트 영역 선택</translation>
+    </message>
+</context>
+<context>
+    <name>IcmpSelector</name>
+    <message>
+        <source>Echo Reply</source>
+        <translation>에코 응답</translation>
+    </message>
+    <message>
+        <source>Destination Unreachable</source>
+        <translation>대상에 연결할 수 없음</translation>
+    </message>
+    <message>
+        <source>Network Unreachable</source>
+        <translation>네트워크에 연결할 수 없음</translation>
+    </message>
+    <message>
+        <source>Host Unreachable</source>
+        <translation>호스트에 연결할 수 없음</translation>
+    </message>
+    <message>
+        <source>Protocol Unreachable</source>
+        <translation>프로토콜에 연결할 수 없음</translation>
+    </message>
+    <message>
+        <source>Port Unreachable</source>
+        <translation>포트에 연결할 수 없음</translation>
+    </message>
+    <message>
+        <source>Fragmentation Needed</source>
+        <translation>조각화 필요</translation>
+    </message>
+    <message>
+        <source>Source Route Failed</source>
+        <translation>소스 경로 실패</translation>
+    </message>
+    <message>
+        <source>Administratively Prohibited</source>
+        <translation>관리상 금지됨</translation>
+    </message>
+    <message>
+        <source>Redirect</source>
+        <translation>리디렉션</translation>
+    </message>
+    <message>
+        <source>Redirect for Network</source>
+        <translation>네트워크 리디렉션</translation>
+    </message>
+    <message>
+        <source>Redirect for Host</source>
+        <translation>호스트 리디렉션</translation>
+    </message>
+    <message>
+        <source>Echo Request</source>
+        <translation>에코 요청</translation>
+    </message>
+    <message>
+        <source>Router Advertisement</source>
+        <translation>라우터 알림</translation>
+    </message>
+    <message>
+        <source>Router Solicitation</source>
+        <translation>라우터 요청</translation>
+    </message>
+    <message>
+        <source>Time Exceeded</source>
+        <translation>시간 초과</translation>
+    </message>
+    <message>
+        <source>TTL Exceeded in Transit</source>
+        <translation>전송 중 TTL 초과</translation>
+    </message>
+    <message>
+        <source>Fragment Reassembly Time Exceeded</source>
+        <translation>조각 재조립 시간 초과</translation>
+    </message>
+    <message>
+        <source>Parameter Problem</source>
+        <translation>매개변수 문제</translation>
+    </message>
+    <message>
+        <source>Pointer Indicates the Error</source>
+        <translation>포인터가 오류를 가리킴</translation>
+    </message>
+    <message>
+        <source>Missing a Required Option</source>
+        <translation>필수 옵션 누락</translation>
+    </message>
+    <message>
+        <source>Bad Length</source>
+        <translation>잘못된 길이</translation>
+    </message>
+    <message>
+        <source>Timestamp Request</source>
+        <translation>타임스탬프 요청</translation>
+    </message>
+    <message>
+        <source>Timestamp Reply</source>
+        <translation>타임스탬프 응답</translation>
+    </message>
+    <message>
+        <source>No Route</source>
+        <translation>경로 없음</translation>
+    </message>
+    <message>
+        <source>Address Unreachable</source>
+        <translation>주소에 연결할 수 없음</translation>
+    </message>
+    <message>
+        <source>Packet Too Big</source>
+        <translation>패킷이 너무 큼</translation>
+    </message>
+    <message>
+        <source>Hop Limit Exceeded in Transit</source>
+        <translation>전송 중 홉 제한 초과</translation>
+    </message>
+    <message>
+        <source>Erroneous Header Field</source>
+        <translation>잘못된 헤더 필드</translation>
+    </message>
+    <message>
+        <source>Unrecognized Next Header</source>
+        <translation>인식할 수 없는 다음 헤더</translation>
+    </message>
+    <message>
+        <source>Unrecognized IPv6 Option</source>
+        <translation>인식할 수 없는 IPv6 옵션</translation>
+    </message>
+    <message>
+        <source>Multicast Listener Query</source>
+        <translation>멀티캐스트 수신기 쿼리</translation>
+    </message>
+    <message>
+        <source>Multicast Listener Report</source>
+        <translation>멀티캐스트 수신기 보고서</translation>
+    </message>
+    <message>
+        <source>Multicast Listener Done</source>
+        <translation>멀티캐스트 수신기 완료</translation>
+    </message>
+    <message>
+        <source>Neighbor Solicitation</source>
+        <translation>이웃 요청</translation>
+    </message>
+    <message>
+        <source>Neighbor Advertisement</source>
+        <translation>이웃 알림</translation>
+    </message>
+    <message>
+        <source>Multicast Listener Report v2</source>
+        <translation>멀티캐스트 수신기 보고서 v2</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>사용자 지정</translation>
+    </message>
+</context>
+<context>
+    <name>IfacePage</name>
+    <message>
+        <source>Global</source>
+        <translation>전역</translation>
+    </message>
+    <message>
+        <source>Hot Keys</source>
+        <translation>단축키</translation>
+    </message>
+    <message>
+        <source>ZeroWall</source>
+        <translation>내 Fort</translation>
+    </message>
+    <message>
+        <source>Tray</source>
+        <translation>트레이</translation>
+    </message>
+    <message>
+        <source>Action Confirmations</source>
+        <translation>다음 작업 확인</translation>
+    </message>
+    <message>
+        <source>Use System Regional Settings</source>
+        <translation>시스템 국가별 설정 사용</translation>
+    </message>
+    <message>
+        <source>Language:</source>
+        <translation>언어:</translation>
+    </message>
+    <message>
+        <source>Theme:</source>
+        <translation>테마:</translation>
+    </message>
+    <message>
+        <source>Style Sheet:</source>
+        <translation>스타일 시트:</translation>
+    </message>
+    <message>
+        <source>Select File</source>
+        <translation>파일 선택</translation>
+    </message>
+    <message>
+        <source>Font:</source>
+        <translation>글꼴:</translation>
+    </message>
+    <message>
+        <source>Icon Size in Lists:</source>
+        <translation>목록의 아이콘 크기:</translation>
+    </message>
+    <message>
+        <source>Hide the windows from screenshots and screen recordings</source>
+        <translation>창을 스크린샷과 화면 녹화에서 숨김</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>활성화</translation>
+    </message>
+    <message>
+        <source>Hot Key:</source>
+        <translation>단축키:</translation>
+    </message>
+    <message>
+        <source>Shortcut:</source>
+        <translation>바로가기:</translation>
+    </message>
+    <message>
+        <source>Show Splash screen on startup</source>
+        <translation>시작 시 스플래시 화면 표시</translation>
+    </message>
+    <message>
+        <source>Auto-focus Alert Window</source>
+        <translation>경고 창 자동 포커스</translation>
+    </message>
+    <message>
+        <source>Clear the alert marks, when the Programs window is closed</source>
+        <translation>프로그램 창을 닫을 때 경고 표시 지우기</translation>
+    </message>
+    <message>
+        <source>Like turning off Auto-Show Alert Window for New Programs, but quick to switch back</source>
+        <translation>새 프로그램에 대한 경고 창 자동 표시를 끄는 것과 같지만 빠르게 다시 켤 수 있음</translation>
+    </message>
+    <message>
+        <source>Show Icon</source>
+        <translation>아이콘 표시</translation>
+    </message>
+    <message>
+        <source>Animate Alert Icon</source>
+        <translation>애니메이션 알림 아이콘</translation>
+    </message>
+    <message>
+        <source>Maximum count of Groups in menu:</source>
+        <translation>메뉴에서 그룹의 최대 수:</translation>
+    </message>
+    <message>
+        <source>Event:</source>
+        <translation>이벤트:</translation>
+    </message>
+    <message>
+        <source>Action:</source>
+        <translation>처리:</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>프로그램 종료</translation>
+    </message>
+    <message>
+        <source>System</source>
+        <translation>시스템</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>밝은</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>어두운</translation>
+    </message>
+    <message>
+        <source>Block Traffic:</source>
+        <translation>트래픽 차단:</translation>
+    </message>
+    <message>
+        <source>Filter Mode:</source>
+        <translation>필터 모드:</translation>
+    </message>
+    <message>
+        <source>Single Click</source>
+        <translation>한 번 클릭</translation>
+    </message>
+    <message>
+        <source>Ctrl + Single Click</source>
+        <translation>Ctrl + 한 번 클릭</translation>
+    </message>
+    <message>
+        <source>Alt + Single Click</source>
+        <translation>Alt + 한 번 클릭</translation>
+    </message>
+    <message>
+        <source>Double Click</source>
+        <translation>두 번 클릭</translation>
+    </message>
+    <message>
+        <source>Middle Click</source>
+        <translation>중간 버튼 클릭</translation>
+    </message>
+    <message>
+        <source>Right Click</source>
+        <translation>오른쪽 클릭</translation>
+    </message>
+    <message>
+        <source>Show ZeroWall</source>
+        <translation>내 Fort 표시</translation>
+    </message>
+    <message>
+        <source>Show Programs</source>
+        <translation>프로그램 표시</translation>
+    </message>
+    <message>
+        <source>Show Programs Or Alert Window</source>
+        <translation>프로그램 또는 알림 창 표시</translation>
+    </message>
+    <message>
+        <source>Show Options</source>
+        <translation>옵션 표시</translation>
+    </message>
+    <message>
+        <source>Show/Hide Traffic Graph</source>
+        <translation>트래픽 도표 표시/숨김</translation>
+    </message>
+    <message>
+        <source>Show Activity</source>
+        <translation>활동 표시</translation>
+    </message>
+    <message>
+        <source>Switch Filter Enabled</source>
+        <translation>필터 활성화 전환</translation>
+    </message>
+    <message>
+        <source>Show Block Traffic Menu</source>
+        <translation>트래픽 차단 메뉴 표시</translation>
+    </message>
+    <message>
+        <source>Show Filter Mode Menu</source>
+        <translation>필터 모드 메뉴 표시</translation>
+    </message>
+    <message>
+        <source>Show Tray Menu</source>
+        <translation>트레이 메뉴 표시</translation>
+    </message>
+    <message>
+        <source>Ignore</source>
+        <translation>무시</translation>
+    </message>
+    <message>
+        <source>Style Sheets (*.qss);;All files (*.*)</source>
+        <translation>스타일 시트 (*.qss);;모든 파일 (*.*)</translation>
+    </message>
+    <message>
+        <source>Exclude from screen capture</source>
+        <translation>화면 캡처에서 제외</translation>
+    </message>
+    <message>
+        <source>Show Alert Icon</source>
+        <translation>알림 아이콘 표시</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>프로그램</translation>
+    </message>
+    <message>
+        <source>Show the current state in the windows&apos; icons</source>
+        <translation>창 아이콘에 현재 상태 표시</translation>
+    </message>
+    <message>
+        <source>Fort&apos;s windows&apos; icons follow the tray icon&apos;s state (Filter Mode, alerts)</source>
+        <translation>Fort 창 아이콘이 트레이 아이콘의 상태(필터 모드, 경고)를 따름</translation>
+    </message>
+    <message>
+        <source>Use System Notifications for New Programs</source>
+        <translation>새 프로그램에 대한 시스템 알림 사용</translation>
+    </message>
+    <message>
+        <source>Auto-Show Alert Window for New Programs</source>
+        <translation>새 프로그램 자동 표시 알림 창</translation>
+    </message>
+    <message>
+        <source>Alert Modes</source>
+        <translation>경고 모드</translation>
+    </message>
+    <message>
+        <source>Alert Window is Always on top</source>
+        <translation>경고 창이 항상 맨 위에 있음</translation>
+    </message>
+    <message>
+        <source>Operations from Tray Menu</source>
+        <translation>트레이 메뉴에서의 작업</translation>
+    </message>
+    <message>
+        <source>Sound Alert</source>
+        <translation>소리 알림</translation>
+    </message>
+    <message>
+        <source>Style:</source>
+        <translation>스타일:</translation>
+    </message>
+    <message>
+        <source>Auto-Clear alerts on window close</source>
+        <translation>창을 닫을 때 알림 자동 지우기</translation>
+    </message>
+    <message>
+        <source>Snooze Alerts</source>
+        <translation>스누즈 알림</translation>
+    </message>
+    <message>
+        <source>Show Traffic</source>
+        <translation>트래픽 표시</translation>
+    </message>
+    <message>
+        <source>Show Connections</source>
+        <translation>연결 표시</translation>
+    </message>
+    <message>
+        <source>Switch Snooze Alerts</source>
+        <translation>스누즈 알림 전환</translation>
+    </message>
+    <message>
+        <source>Auto-Show Window</source>
+        <translation>자동 표시 창</translation>
+    </message>
+    <message>
+        <source>Auto-Show Window, when Tray Icon is hidden</source>
+        <translation>트레이 아이콘이 숨겨져 있을 때 자동 표시 창</translation>
+    </message>
+    <message>
+        <source>Auto-focus the alert window, when it&apos;s shown</source>
+        <translation>알림 창이 표시될 때 자동으로 초점 맞추기</translation>
+    </message>
+    <message>
+        <source>Switch Window visibility</source>
+        <translation>스위치 창 가시성</translation>
+    </message>
+</context>
+<context>
+    <name>InstallationButton</name>
+    <message>
+        <source>Installation</source>
+        <translation>설치</translation>
+    </message>
+</context>
+<context>
+    <name>InstallationWindow</name>
+    <message>
+        <source>Driver</source>
+        <translation>드라이버</translation>
+    </message>
+    <message>
+        <source>Reinstall</source>
+        <translation>재설치</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>제거</translation>
+    </message>
+    <message>
+        <source>Are you sure to reinstall the Driver?</source>
+        <translation>드라이버를 다시 설치하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the Driver?</source>
+        <translation>드라이버를 제거하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Portable</source>
+        <translation>휴대용</translation>
+    </message>
+    <message>
+        <source>Uninstall</source>
+        <translation>설치 제거</translation>
+    </message>
+    <message>
+        <source>Are you sure to uninstall the ZeroWall?</source>
+        <translation>ZeroWall을 제거하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Windows Service</source>
+        <translation>Windows 서비스</translation>
+    </message>
+    <message>
+        <source>Install</source>
+        <translation>설치</translation>
+    </message>
+    <message>
+        <source>Run ZeroWall as a Service in background</source>
+        <translation>ZeroWall을 백그라운드에서 서비스로 실행</translation>
+    </message>
+    <message>
+        <source>Installation</source>
+        <translation>설치</translation>
+    </message>
+    <message>
+        <source>Driver Installed</source>
+        <translation>드라이버가 설치됨</translation>
+    </message>
+    <message>
+        <source>Driver Not Installed</source>
+        <translation>드라이버가 설치되지 않음</translation>
+    </message>
+    <message>
+        <source>Service Installed</source>
+        <translation>서비스 설치됨</translation>
+    </message>
+    <message>
+        <source>Service Not Installed</source>
+        <translation>서비스가 설치되지 않음</translation>
+    </message>
+    <message>
+        <source>Are you sure to install the Service?</source>
+        <translation>서비스를 설치하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the Service?</source>
+        <translation>서비스를 제거하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Windows Service installation changed.</source>
+        <translation>Windows Service 설치가 변경됨.</translation>
+    </message>
+    <message>
+        <source>Integration</source>
+        <translation>통합</translation>
+    </message>
+    <message>
+        <source>Windows Explorer integration</source>
+        <translation>Windows 탐색기와 통합</translation>
+    </message>
+    <message>
+        <source>Control Panel: Sounds integration</source>
+        <translation>제어판: 소리 통합</translation>
+    </message>
+    <message>
+        <source>Auto-run:</source>
+        <translation>자동-실행:</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>비활성화</translation>
+    </message>
+    <message>
+        <source>For current user</source>
+        <translation>현재 사용자용</translation>
+    </message>
+    <message>
+        <source>For all users</source>
+        <translation>모든 사용자용</translation>
+    </message>
+    <message>
+        <source>Portable Installed</source>
+        <translation>포터블 설치됨</translation>
+    </message>
+</context>
+<context>
+    <name>IpRange</name>
+    <message>
+        <source>Bad format</source>
+        <translation>잘못된 형식</translation>
+    </message>
+    <message>
+        <source>Bad mask</source>
+        <translation>잘못된 마스크</translation>
+    </message>
+    <message>
+        <source>Bad IP address</source>
+        <translation>잘못된 IP 주소</translation>
+    </message>
+    <message>
+        <source>Bad second IP address</source>
+        <translation>잘못된 두 번째 IP 주소</translation>
+    </message>
+    <message>
+        <source>Bad range</source>
+        <translation>잘못된 범위</translation>
+    </message>
+</context>
+<context>
+    <name>LabelColor</name>
+    <message>
+        <source>Select color for %1</source>
+        <translation>%1의 색상 선택</translation>
+    </message>
+    <message>
+        <source>Select dark color for %1</source>
+        <translation>%1의 어두운 색상 선택</translation>
+    </message>
+</context>
+<context>
+    <name>MainMenuBar</name>
+    <message>
+        <source>File</source>
+        <translation>파일</translation>
+    </message>
+    <message>
+        <source>Tools</source>
+        <translation>도구</translation>
+    </message>
+    <message>
+        <source>Review Alerts</source>
+        <translation>경고 검토</translation>
+    </message>
+    <message>
+        <source>Installation</source>
+        <translation>설치</translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation>창</translation>
+    </message>
+    <message>
+        <source>Backup</source>
+        <translation>백업</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>내보내기</translation>
+    </message>
+    <message>
+        <source>Import</source>
+        <translation>가져오기</translation>
+    </message>
+    <message>
+        <source>Import new programs</source>
+        <translation>새 프로그램 가져오기</translation>
+    </message>
+    <message>
+        <source>Reset Layout</source>
+        <translation>레이아웃 재설정</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>도움말</translation>
+    </message>
+    <message>
+        <source>Check for Updates</source>
+        <translation>업데이트 확인</translation>
+    </message>
+    <message>
+        <source>About</source>
+        <translation>정보</translation>
+    </message>
+</context>
+<context>
+    <name>MainWindow</name>
+    <message>
+        <source>No Password</source>
+        <translation>암호 없음</translation>
+    </message>
+    <message>
+        <source>Open a panel from the tool bar&apos;s menus.
+Or move a window here by its menu&apos;s &quot;Dock to ZeroWall&quot; item.</source>
+        <translation>도구 모음의 메뉴에서 패널을 여세요.
+또는 창 자체 메뉴의 &quot;내 Fort에 도킹&quot; 항목으로 창을 여기로 옮기세요.</translation>
+    </message>
+    <message>
+        <source>Lock</source>
+        <translation>잠금</translation>
+    </message>
+    <message>
+        <source>Unlock</source>
+        <translation>잠금해제</translation>
+    </message>
+</context>
+<context>
+    <name>MenuButton</name>
+    <message>
+        <source>Menu</source>
+        <translation>메뉴</translation>
+    </message>
+</context>
+<context>
+    <name>OptMainPage</name>
+    <message>
+        <source>Options</source>
+        <translation>옵션</translation>
+    </message>
+    <message>
+        <source>IP Addresses</source>
+        <translation>IP 주소</translation>
+    </message>
+    <message>
+        <source>DNS</source>
+        <translation>DNS</translation>
+    </message>
+    <message>
+        <source>Statistics</source>
+        <translation>통계</translation>
+    </message>
+    <message>
+        <source>Schedule</source>
+        <translation>예약</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>확인</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>적용</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>취소</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>기본값</translation>
+    </message>
+    <message>
+        <source>Reset to default all options</source>
+        <translation>모든 옵션을 기본값으로 재설정</translation>
+    </message>
+    <message>
+        <source>Reset to default current tab</source>
+        <translation>기본 현재 탭으로 재설정</translation>
+    </message>
+    <message>
+        <source>Interface</source>
+        <translation>인터페이스</translation>
+    </message>
+</context>
+<context>
+    <name>OptionsButton</name>
+    <message>
+        <source>Options</source>
+        <translation>옵션</translation>
+    </message>
+</context>
+<context>
+    <name>OptionsController</name>
+    <message>
+        <source>Cannot save the options</source>
+        <translation>옵션을 저장할 수 없습니다</translation>
+    </message>
+</context>
+<context>
+    <name>OptionsPage</name>
+    <message>
+        <source>Traffic</source>
+        <translation>트래픽</translation>
+    </message>
+    <message>
+        <source>Filter Enabled</source>
+        <translation>필터링 활성화됨</translation>
+    </message>
+    <message>
+        <source>Block the traffic of programs in a disabled Group</source>
+        <translation>비활성화된 그룹에 속한 프로그램의 트래픽 차단</translation>
+    </message>
+    <message>
+        <source>Filter Off duration:</source>
+        <translation>필터 끄기 지속 시간:</translation>
+    </message>
+    <message>
+        <source>How long the filter stays disabled, then it is enabled again (Disabled: no limit)</source>
+        <translation>필터가 비활성화된 채로 유지되는 시간, 그 후 다시 활성화됨 (비활성화: 제한 없음)</translation>
+    </message>
+    <message>
+        <source>Auto-learn duration:</source>
+        <translation>자동 학습 지속 시간:</translation>
+    </message>
+    <message>
+        <source>How long the Auto-Learn Filter Mode lasts, then it switches to &quot;Ask to Connect&quot; (Disabled: no limit)</source>
+        <translation>자동 학습 필터 모드가 지속되는 시간, 그 후 &quot;연결 요청&quot;으로 전환됨 (비활성화: 제한 없음)</translation>
+    </message>
+    <message>
+        <source>Ask to Connect timeout:</source>
+        <translation>연결 요청 시간 제한:</translation>
+    </message>
+    <message>
+        <source>How long a connection waits for your decision, then it is blocked</source>
+        <translation>연결이 사용자의 결정을 기다리는 시간, 그 후 차단됨</translation>
+    </message>
+    <message>
+        <source>Keep the boot-time filter, so the traffic is blocked before the firewall starts and while it is stopped</source>
+        <translation>부팅 시 필터를 유지하여 방화벽이 시작되기 전과 중지된 동안 트래픽을 차단</translation>
+    </message>
+    <message>
+        <source>Don&apos;t answer the incoming connection attempts to the closed ports</source>
+        <translation>닫힌 포트에 대한 수신 연결 시도에 응답하지 않음</translation>
+    </message>
+    <message>
+        <source>Don&apos;t allow to stop or pause the Service</source>
+        <translation>서비스의 중지 또는 일시 중지를 허용하지 않음</translation>
+    </message>
+    <message>
+        <source>Reject the control commands from the command line</source>
+        <translation>명령줄의 제어 명령 거부</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>암호:</translation>
+    </message>
+    <message>
+        <source>Add unknown programs which try to connect to the alerted ones</source>
+        <translation>연결을 시도하는 알 수 없는 프로그램을 경고 대상에 추가</translation>
+    </message>
+    <message>
+        <source>Remove learnt programs on Auto-Learn Off</source>
+        <translation>자동 학습 꺼짐에서 학습된 프로그램 제거</translation>
+    </message>
+    <message>
+        <source>Delete the alerted programs, when the Auto-Learn Filter Mode is left</source>
+        <translation>자동 학습 필터 모드를 벗어날 때 경고된 프로그램 삭제</translation>
+    </message>
+    <message>
+        <source>Don&apos;t delete the programs of the drives which are not mounted now</source>
+        <translation>현재 마운트되지 않은 드라이브의 프로그램을 삭제하지 않음</translation>
+    </message>
+    <message>
+        <source>Write the driver&apos;s configuration changes to the System event log</source>
+        <translation>드라이버의 구성 변경 사항을 시스템 이벤트 로그에 기록</translation>
+    </message>
+    <message>
+        <source>10 seconds</source>
+        <translation>10초</translation>
+    </message>
+    <message>
+        <source>30 seconds</source>
+        <translation>30초</translation>
+    </message>
+    <message>
+        <source>Lock the password (unlocked till &quot;%1&quot;)</source>
+        <translation>암호 잠금 (&quot;%1&quot;까지 잠금 해제됨)</translation>
+    </message>
+    <message>
+        <source>Installed</source>
+        <translation>설치됨</translation>
+    </message>
+    <message>
+        <source>Not Installed</source>
+        <translation>설치 안됨</translation>
+    </message>
+    <message>
+        <source>Logs</source>
+        <translation>로그</translation>
+    </message>
+    <message>
+        <source>Log debug messages</source>
+        <translation>디버그 메시지 기록</translation>
+    </message>
+    <message>
+        <source>Show log messages in console</source>
+        <translation>콘솔에 로그 메세지 표시</translation>
+    </message>
+    <message>
+        <source>Filter Mode:</source>
+        <translation>필터 모드:</translation>
+    </message>
+    <message>
+        <source>Self Protection</source>
+        <translation>자가 보호</translation>
+    </message>
+    <message>
+        <source>Disable Service controls</source>
+        <translation>서비스 제어 비활성화</translation>
+    </message>
+    <message>
+        <source>Check password on Uninstall</source>
+        <translation>제거 시 암호 확인</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>프로그램</translation>
+    </message>
+    <message>
+        <source>Block traffic when ZeroWall is not running</source>
+        <translation>ZeroWall이 실행되지 않을 때 트래픽 차단</translation>
+    </message>
+    <message>
+        <source>Collect New Programs</source>
+        <translation>새 프로그램 집계</translation>
+    </message>
+    <message>
+        <source>Purge Obsolete only on mounted drives</source>
+        <translation>마운트된 드라이브에서만 사용되지 않음 정리</translation>
+    </message>
+    <message>
+        <source>Block Traffic:</source>
+        <translation>트래픽 차단:</translation>
+    </message>
+    <message>
+        <source>Auto Update</source>
+        <translation>자동 업데이트</translation>
+    </message>
+    <message>
+        <source>Keep current version</source>
+        <translation>현재 버전 유지</translation>
+    </message>
+    <message>
+        <source>Auto-download new version</source>
+        <translation>새 버전 자동 다운로드</translation>
+    </message>
+    <message>
+        <source>Auto-install after download</source>
+        <translation>다운로드 후 자동 설치</translation>
+    </message>
+    <message>
+        <source>Stealth mode (Prevent port scanning)</source>
+        <translation>스텔스 모드 (포트 스캔 방지)</translation>
+    </message>
+    <message>
+        <source>Block traffic for disabled Groups</source>
+        <translation>비활성화된 그룹의 트래픽 차단</translation>
+    </message>
+    <message>
+        <source>Speed Limiter Enabled</source>
+        <translation>속도 제한 기능 포함</translation>
+    </message>
+    <message>
+        <source>Disable command line management</source>
+        <translation>명령줄 관리 사용 안 함</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>사용자 지정</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>비활성화</translation>
+    </message>
+    <message>
+        <source>20 seconds</source>
+        <translation>20 초</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1분</translation>
+    </message>
+    <message>
+        <source>2 minutes</source>
+        <translation>2 분</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5분</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10분</translation>
+    </message>
+    <message>
+        <source> second(s)</source>
+        <translation> 초</translation>
+    </message>
+    <message>
+        <source>Trace Driver Events</source>
+        <translation>드라이버 이벤트 추적</translation>
+    </message>
+    <message>
+        <source>Don&apos;t delete the last downloaded installer after installation</source>
+        <translation>설치 후 마지막으로 다운로드한 설치 프로그램을 삭제하지 않습니다</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 시간</translation>
+    </message>
+    <message>
+        <source>1 day</source>
+        <translation>1일</translation>
+    </message>
+</context>
+<context>
+    <name>OptionsWindow</name>
+    <message>
+        <source>Options</source>
+        <translation>옵션</translation>
+    </message>
+</context>
+<context>
+    <name>PanelDock</name>
+    <message>
+        <source>Close</source>
+        <translation>닫기</translation>
+    </message>
+</context>
+<context>
+    <name>PasswordDialog</name>
+    <message>
+        <source>Please enter the password:</source>
+        <translation>암호를 입력하세요:</translation>
+    </message>
+    <message>
+        <source>Unlock till:</source>
+        <translation>다음까지 잠금 해제:</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>확인</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>취소</translation>
+    </message>
+    <message>
+        <source>Password input</source>
+        <translation>암호 입력</translation>
+    </message>
+</context>
+<context>
+    <name>PortRange</name>
+    <message>
+        <source>Bad format</source>
+        <translation>잘못된 형식</translation>
+    </message>
+    <message>
+        <source>Bad range</source>
+        <translation>잘못된 범위</translation>
+    </message>
+    <message>
+        <source>Bad Port</source>
+        <translation>잘못된 포트</translation>
+    </message>
+</context>
+<context>
+    <name>ProfileRange</name>
+    <message>
+        <source>Public</source>
+        <translation>공개</translation>
+    </message>
+    <message>
+        <source>Private</source>
+        <translation>비공개</translation>
+    </message>
+    <message>
+        <source>Domain</source>
+        <translation>도메인</translation>
+    </message>
+</context>
+<context>
+    <name>ProgGeneralPage</name>
+    <message>
+        <source>Wildcard Paths:</source>
+        <translation>와일드카드 경로:</translation>
+    </message>
+    <message>
+        <source>File Path:</source>
+        <translation>파일 경로:</translation>
+    </message>
+    <message>
+        <source>Select File</source>
+        <translation>파일 선택</translation>
+    </message>
+    <message>
+        <source>Switch Wildcard</source>
+        <translation>와일드카드 전환</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>이름:</translation>
+    </message>
+    <message>
+        <source>Get Program Name</source>
+        <translation>프로그램 이름 가져오기</translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation>참고</translation>
+    </message>
+    <message>
+        <source>Set Icon</source>
+        <translation>아이콘 설정</translation>
+    </message>
+    <message>
+        <source>Delete Icon</source>
+        <translation>아이콘 삭제</translation>
+    </message>
+    <message>
+        <source>Rules inheritance:</source>
+        <translation>규칙 상속:</translation>
+    </message>
+    <message>
+        <source>Ask to Connect: pause the connection till the user&apos;s decision</source>
+        <translation>연결 요청: 사용자의 결정이 있을 때까지 연결을 일시 중지합니다</translation>
+    </message>
+    <message>
+        <source>Kill Process</source>
+        <translation>프로세스 종료</translation>
+    </message>
+    <message>
+        <source>Schedule</source>
+        <translation>예약</translation>
+    </message>
+    <message>
+        <source>Allow and Save</source>
+        <translation>허용 및 저장</translation>
+    </message>
+    <message>
+        <source>Block and Save</source>
+        <translation>차단 및 저장</translation>
+    </message>
+    <message>
+        <source>Remove Later</source>
+        <translation>나중에 제거</translation>
+    </message>
+    <message>
+        <source># Examples:</source>
+        <translation># 예제:</translation>
+    </message>
+    <message>
+        <source># All programs in the sub-path:</source>
+        <translation># 하위 경로의 모든 프로그램:</translation>
+    </message>
+    <message>
+        <source># Name wildcard:</source>
+        <translation># 와일드카드 이름:</translation>
+    </message>
+    <message>
+        <source># Environment Variable:</source>
+        <translation># 환경 변수:</translation>
+    </message>
+    <message>
+        <source>Propagate to all child processes</source>
+        <translation>모든 하위 프로세스에 전파</translation>
+    </message>
+    <message>
+        <source>Propagate to designated child processes</source>
+        <translation>지정된 하위 프로세스로 전파</translation>
+    </message>
+    <message>
+        <source>Receive from the parent process</source>
+        <translation>상위 프로세스에서 받기</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>제거</translation>
+    </message>
+    <message>
+        <source>In:</source>
+        <translation>수신인:</translation>
+    </message>
+    <message>
+        <source>At:</source>
+        <translation>위치:</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>사용자 지정</translation>
+    </message>
+    <message>
+        <source>1 second</source>
+        <translation>1초</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1분</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5분</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10분</translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation>30분</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 시간</translation>
+    </message>
+    <message>
+        <source>3 hours</source>
+        <translation>3 시간</translation>
+    </message>
+    <message>
+        <source>6 hours</source>
+        <translation>6 시간</translation>
+    </message>
+    <message>
+        <source>12 hours</source>
+        <translation>12 시간</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>일</translation>
+    </message>
+    <message>
+        <source>Week</source>
+        <translation>주</translation>
+    </message>
+    <message>
+        <source>Month</source>
+        <translation>달</translation>
+    </message>
+    <message>
+        <source> minute(s)</source>
+        <translation>분</translation>
+    </message>
+    <message>
+        <source>%1 minute(s)</source>
+        <translation>%s1 분</translation>
+    </message>
+    <message>
+        <source>Programs (*.exe);;All files (*.*)</source>
+        <translation>프로그램 (*.exe);;모든 파일 (*.*)</translation>
+    </message>
+    <message>
+        <source>Icon for program</source>
+        <translation>프로그램 아이콘</translation>
+    </message>
+    <message>
+        <source>Icons (*.ico; *.png; *.exe)</source>
+        <translation>아이콘 (*.ico; *.png; *.exe)</translation>
+    </message>
+    <message>
+        <source>Allow Temporarily</source>
+        <translation>일시적으로 허용</translation>
+    </message>
+    <message>
+        <source>Block Temporarily</source>
+        <translation>일시적으로 차단</translation>
+    </message>
+</context>
+<context>
+    <name>ProgMainPage</name>
+    <message>
+        <source>General</source>
+        <translation>일반</translation>
+    </message>
+    <message>
+        <source>Network Filters</source>
+        <translation>네트워크 필터</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <translation>더 보기</translation>
+    </message>
+    <message>
+        <source>Paused Connections</source>
+        <translation>일시 중지된 연결</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>연결</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>서비스</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>확인</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>취소</translation>
+    </message>
+    <message>
+        <source>Rules</source>
+        <translation>규칙</translation>
+    </message>
+</context>
+<context>
+    <name>ProgMorePage</name>
+    <message>
+        <source>Kill child processes</source>
+        <translation>하위 프로세스 종료</translation>
+    </message>
+    <message>
+        <source>Stop the program from starting new child processes (restart the program after changing this option)</source>
+        <translation>프로그램이 새 하위 프로세스를 시작하지 못하게 함 (이 옵션을 변경한 후 프로그램을 다시 시작하세요)</translation>
+    </message>
+    <message>
+        <source>Parked</source>
+        <translation>압축됨</translation>
+    </message>
+    <message>
+        <source>Don&apos;t purge as obsolete</source>
+        <translation>쓸모없는 것으로 정리하지 않음</translation>
+    </message>
+    <message>
+        <source>Collect allowed connections</source>
+        <translation>허용된 연결 집계</translation>
+    </message>
+    <message>
+        <source>Collect blocked connections</source>
+        <translation>차단된 연결 집계</translation>
+    </message>
+    <message>
+        <source>Collect Traffic Statistics</source>
+        <translation>트래픽 통계 집계</translation>
+    </message>
+</context>
+<context>
+    <name>ProgNetworkPage</name>
+    <message>
+        <source>Block:</source>
+        <translation>차단:</translation>
+    </message>
+    <message>
+        <source>In</source>
+        <translation>인</translation>
+    </message>
+    <message>
+        <source>Block Inbound Connections</source>
+        <translation>인바운드 연결 차단</translation>
+    </message>
+    <message>
+        <source>Out</source>
+        <translation>아웃</translation>
+    </message>
+    <message>
+        <source>Block Outbound Connections</source>
+        <translation>아웃바운드 연결 차단</translation>
+    </message>
+    <message>
+        <source>Internet</source>
+        <translation>인터넷</translation>
+    </message>
+    <message>
+        <source>Block Internet Traffic</source>
+        <translation>인터넷 트래픽 차단</translation>
+    </message>
+    <message>
+        <source>Download:</source>
+        <translation>다운로드:</translation>
+    </message>
+    <message>
+        <source>Upload:</source>
+        <translation>업로드:</translation>
+    </message>
+    <message>
+        <source>No Limit</source>
+        <translation>제한 없음</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>필터 추가</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>제거</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>편집</translation>
+    </message>
+    <message>
+        <source>Move Up</source>
+        <translation>위로 이동</translation>
+    </message>
+    <message>
+        <source>Move Down</source>
+        <translation>아래로 이동</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramAlertWindow</name>
+    <message>
+        <source>Alert Program</source>
+        <translation>경고 프로그램</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramEditController</name>
+    <message>
+        <source>Attention: This option is very dangerous!!!
+
+Be careful when killing a system services or other important programs!
+It can cause a Windows malfunction or totally unusable.</source>
+        <translation>주의: 이 옵션은 매우 위험합니다!!!
+
+시스템 서비스 또는 기타 중요한 프로그램을 종료할 때 주의하십시오!
+Windows가 오작동하거나 완전히 사용할 수 없게 될 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Attention: This option only affects new processes!
+
+Please restart the running program to take effect of this option.</source>
+        <translation>주의: 이 옵션은 새 프로세스에만 영향을 미칩니다!
+
+이 옵션을 적용하려면 실행 중인 프로그램을 다시 시작하세요.</translation>
+    </message>
+    <message>
+        <source>Failed to save the program!
+Please check other program with the same path.</source>
+        <translation>프로그램을 저장하지 못했습니다!
+같은 경로를 가진 다른 프로그램을 확인해 주세요.</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramEditDialog</name>
+    <message>
+        <source>Edit Wildcard</source>
+        <translation>와일드카드 편집</translation>
+    </message>
+    <message>
+        <source>Edit Program</source>
+        <translation>프로그램 편집</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramsController</name>
+    <message>
+        <source>App Configuration Error</source>
+        <translation>앱 구성 오류</translation>
+    </message>
+    <message>
+        <source>Cannot update program&apos;s state</source>
+        <translation>프로그램 상태를 업데이트할 수 없습니다</translation>
+    </message>
+    <message>
+        <source>Cannot delete program</source>
+        <translation>프로그램을 삭제할 수 없습니다</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>편집</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>추가</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>제거</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>프로그램</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected program(s)?</source>
+        <translation>선택한 프로그램을 제거하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove all non-existent programs?</source>
+        <translation>존재하지 않는 프로그램을 모두 제거하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Purge Obsolete</source>
+        <translation>사용되지 않는 제거</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>검색</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>찾기</translation>
+    </message>
+    <message>
+        <source>Kill Process</source>
+        <translation>프로세스 종료</translation>
+    </message>
+    <message>
+        <source>Add Wildcard</source>
+        <translation>와일드카드 추가</translation>
+    </message>
+    <message>
+        <source>Review Alerts</source>
+        <translation>경고 검토</translation>
+    </message>
+    <message>
+        <source>Filters</source>
+        <translation>필터</translation>
+    </message>
+    <message>
+        <source>Clear Filters</source>
+        <translation>필터 지우기</translation>
+    </message>
+    <message>
+        <source>Wildcard Paths</source>
+        <translation>와일드카드 경로</translation>
+    </message>
+    <message>
+        <source>Parked</source>
+        <translation>압축됨</translation>
+    </message>
+    <message>
+        <source>Clear Alerts</source>
+        <translation>알림 지우기</translation>
+    </message>
+    <message>
+        <source>Are you sure to clear alerts?</source>
+        <translation>알림을 지우시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Alerts</source>
+        <translation>경고</translation>
+    </message>
+    <message>
+        <source>Stretch last column</source>
+        <translation>마지막 열 늘리기</translation>
+    </message>
+    <message>
+        <source>Remove Alerted Programs</source>
+        <translation>알림 프로그램 제거</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove alerted programs?</source>
+        <translation>경고된 프로그램을 제거하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Copy Path</source>
+        <translation>경로 복사</translation>
+    </message>
+    <message>
+        <source>Open Folder</source>
+        <translation>폴더 열기</translation>
+    </message>
+    <message>
+        <source>Timer</source>
+        <translation>타이머</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>연결</translation>
+    </message>
+    <message>
+        <source>Obsolete</source>
+        <translation>구식</translation>
+    </message>
+    <message>
+        <source>Filter by Groups</source>
+        <translation>그룹별로 필터링</translation>
+    </message>
+    <message>
+        <source>Disable</source>
+        <translation>사용 안 함</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1분</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5분</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10분</translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation>30분</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 시간</translation>
+    </message>
+    <message>
+        <source>3 hours</source>
+        <translation>3 시간</translation>
+    </message>
+    <message>
+        <source>6 hours</source>
+        <translation>6 시간</translation>
+    </message>
+</context>
+<context>
+    <name>ProtoRange</name>
+    <message>
+        <source>Bad format</source>
+        <translation>잘못된 형식</translation>
+    </message>
+    <message>
+        <source>Bad range</source>
+        <translation>잘못된 범위</translation>
+    </message>
+    <message>
+        <source>Bad Protocol</source>
+        <translation>잘못된 프로토콜</translation>
+    </message>
+</context>
+<context>
+    <name>ProtocolSelector</name>
+    <message>
+        <source>Custom</source>
+        <translation>사용자 지정</translation>
+    </message>
+</context>
+<context>
+    <name>QuotaManager</name>
+    <message>
+        <source>Day traffic quota exceeded!</source>
+        <translation>일간 트래픽 할당량을 초과했습니다!</translation>
+    </message>
+    <message>
+        <source>Month traffic quota exceeded!</source>
+        <translation>월간 트래픽 할당량을 초과했습니다!</translation>
+    </message>
+</context>
+<context>
+    <name>RpcManager</name>
+    <message>
+        <source>Service isn&apos;t available.</source>
+        <translation>서비스를 이용할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Service isn&apos;t responding.</source>
+        <translation>서비스가 응답하지 않습니다.</translation>
+    </message>
+</context>
+<context>
+    <name>RuleEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>이름:</translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation>참고</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>사용함</translation>
+    </message>
+    <message>
+        <source>Show the Rule in the tray menu to switch it on and off</source>
+        <translation>규칙을 켜고 끌 수 있도록 트레이 메뉴에 표시</translation>
+    </message>
+    <message>
+        <source>Ask to Connect: pause the connection till the user&apos;s decision</source>
+        <translation>연결 요청: 사용자의 결정이 있을 때까지 연결을 일시 중지합니다</translation>
+    </message>
+    <message>
+        <source>Exclusive</source>
+        <translation>독점</translation>
+    </message>
+    <message>
+        <source>Allow Rule: its Preset Rules are checked only when its own zones and text match</source>
+        <translation>허용 규칙: 자체 구역과 텍스트가 일치할 때만 사전 설정 규칙을 확인</translation>
+    </message>
+    <message>
+        <source>Test the zones only by the &quot;zones&quot; filter of the Rule&apos;s text, not as the Rule&apos;s own condition</source>
+        <translation>규칙 자체의 조건이 아니라 규칙 텍스트의 &quot;zones&quot; 필터로만 구역을 검사</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>필터 추가</translation>
+    </message>
+    <message>
+        <source>The Rule is active only in this Time Period.</source>
+        <translation>이 규칙은 이 기간에만 적용됩니다.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>확인</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>취소</translation>
+    </message>
+    <message>
+        <source>Edit Rule</source>
+        <translation>규칙 편집</translation>
+    </message>
+    <message>
+        <source>Type:</source>
+        <translation>유형:</translation>
+    </message>
+    <message>
+        <source># Examples:</source>
+        <translation># 예제:</translation>
+    </message>
+    <message>
+        <source># IP address and port:</source>
+        <translation># IP 주소 및 포트</translation>
+    </message>
+    <message>
+        <source>General</source>
+        <translation>일반</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>프리셋</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <translation>더 보기</translation>
+    </message>
+    <message>
+        <source>The default Preset Rule is updated by the program&apos;s new versions: your changes will be lost, except the Enabled and Tray Menu flags. Duplicate it to keep them.
+
+Save the changes?</source>
+        <translation>프로그램의 새 버전이 출시되면 기본 사전 설정 규칙이 업데이트됩니다. 이 과정에서 활성화 및 &apos;트레이 메뉴 설정 항목을 제외한 나머지 변경 사항은 모두 사라집니다. 변경 사항을 유지하려면 해당 규칙을 복제해 두세요.
+
+변경 사항을 저장하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Global rules count exceeded!</source>
+        <translation>전역 규칙 수가 초과되었습니다!</translation>
+    </message>
+    <message>
+        <source>Tray Menu</source>
+        <translation>트레이 메뉴</translation>
+    </message>
+    <message>
+        <source>Usages</source>
+        <translation>사용처</translation>
+    </message>
+    <message>
+        <source>Inline Zones</source>
+        <translation>인라인 영역</translation>
+    </message>
+    <message>
+        <source>Collect allowed connections</source>
+        <translation>허용된 연결 집계</translation>
+    </message>
+    <message>
+        <source>Collect blocked connections</source>
+        <translation>차단된 연결 집계</translation>
+    </message>
+</context>
+<context>
+    <name>RuleListModel</name>
+    <message>
+        <source>Terminating Rule:</source>
+        <translation>규칙 종료:</translation>
+    </message>
+    <message>
+        <source>Rule</source>
+        <translation>규칙</translation>
+    </message>
+    <message>
+        <source>Terminating Rule</source>
+        <translation>규칙 종료</translation>
+    </message>
+    <message>
+        <source>Time Period</source>
+        <translation>기간</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>시간 변경</translation>
+    </message>
+    <message>
+        <source>Application Rules</source>
+        <translation>응용 프로그램 규칙</translation>
+    </message>
+    <message>
+        <source>Global Rules, applied before App Rules</source>
+        <translation>앱 규칙 이전에 적용되는 전역 규칙</translation>
+    </message>
+    <message>
+        <source>Global Rules, applied after App Rules</source>
+        <translation>앱 규칙 다음에 적용되는 전역 규칙</translation>
+    </message>
+    <message>
+        <source>Preset Rules</source>
+        <translation>사전 설정 규칙</translation>
+    </message>
+</context>
+<context>
+    <name>RuleSelector</name>
+    <message>
+        <source>Rule</source>
+        <translation>규칙</translation>
+    </message>
+    <message>
+        <source>Select Rule</source>
+        <translation>규칙 선택</translation>
+    </message>
+</context>
+<context>
+    <name>RuleSetArea</name>
+    <message>
+        <source>Add Preset Rule</source>
+        <translation>사전 설정 규칙 추가</translation>
+    </message>
+    <message>
+        <source>Add Rule</source>
+        <translation>규칙 추가</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>제거</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>편집</translation>
+    </message>
+    <message>
+        <source>Move Up</source>
+        <translation>위로 이동</translation>
+    </message>
+    <message>
+        <source>Move Down</source>
+        <translation>아래로 이동</translation>
+    </message>
+</context>
+<context>
+    <name>RuleTextParser</name>
+    <message>
+        <source>Bad symbol: %1</source>
+        <translation>잘못된 기호: %1</translation>
+    </message>
+    <message>
+        <source>Unexpected start of line</source>
+        <translation>예상치 못한 줄 시작</translation>
+    </message>
+    <message>
+        <source>Unexpected end of list</source>
+        <translation>예상치 못한 목록 끝</translation>
+    </message>
+    <message>
+        <source>Max list depth exceeded: %1</source>
+        <translation>최대 목록 깊이 초과: %1</translation>
+    </message>
+    <message>
+        <source>Unexpected symbol of list end</source>
+        <translation>목록 끝의 예기치 않은 기호</translation>
+    </message>
+    <message>
+        <source>Extra filter name: %1</source>
+        <translation>추가 필터 이름: %1</translation>
+    </message>
+    <message>
+        <source>Bad filter name: %1</source>
+        <translation>잘못된 필터 이름: %1</translation>
+    </message>
+    <message>
+        <source>Unexpected end of values list</source>
+        <translation>예상치 못한 값 끝 목록</translation>
+    </message>
+    <message>
+        <source>Unexpected end of value</source>
+        <translation>예상치 못한 값 끝</translation>
+    </message>
+    <message>
+        <source>No filter name</source>
+        <translation>필터 이름 없음</translation>
+    </message>
+</context>
+<context>
+    <name>RulesController</name>
+    <message>
+        <source>Rule Configuration Error</source>
+        <translation>규칙 구성 오류</translation>
+    </message>
+    <message>
+        <source>Cannot edit Rule</source>
+        <translation>규칙을 편집할 수 없음</translation>
+    </message>
+    <message>
+        <source>Cannot delete Rule</source>
+        <translation>규칙을 삭제할 수 없음</translation>
+    </message>
+    <message>
+        <source>Cannot update Rule&apos;s name</source>
+        <translation>규칙 이름을 업데이트할 수 없음(&amp;S)</translation>
+    </message>
+    <message>
+        <source>Cannot add the default Preset Rules</source>
+        <translation>기본 사전 설정 규칙을 추가할 수 없습니다</translation>
+    </message>
+</context>
+<context>
+    <name>RulesWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>편집</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>추가</translation>
+    </message>
+    <message>
+        <source>Duplicate</source>
+        <translation>복제</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>제거</translation>
+    </message>
+    <message>
+        <source>Add Default Preset Rules</source>
+        <translation>기본 사전 설정 규칙 추가</translation>
+    </message>
+    <message>
+        <source>Rules</source>
+        <translation>규칙</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected rule?</source>
+        <translation>선택한 규칙을 제거하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>검색</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>확인</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>취소</translation>
+    </message>
+    <message>
+        <source>Select Rule</source>
+        <translation>규칙 선택</translation>
+    </message>
+</context>
+<context>
+    <name>SchedulePage</name>
+    <message>
+        <source>Run</source>
+        <translation>실행</translation>
+    </message>
+    <message>
+        <source>Abort</source>
+        <translation>중단</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>사용자 지정</translation>
+    </message>
+    <message>
+        <source>Hourly</source>
+        <translation>매시간</translation>
+    </message>
+    <message>
+        <source>Each 6 hours</source>
+        <translation>6 시간 마다</translation>
+    </message>
+    <message>
+        <source>Each 12 hours</source>
+        <translation>12 시간 마다</translation>
+    </message>
+    <message>
+        <source>Daily</source>
+        <translation>매일</translation>
+    </message>
+    <message>
+        <source>Weekly</source>
+        <translation>매주</translation>
+    </message>
+    <message>
+        <source>Monthly</source>
+        <translation>매월</translation>
+    </message>
+    <message>
+        <source>Run On Startup</source>
+        <translation>시작 시 실행</translation>
+    </message>
+    <message>
+        <source>Options</source>
+        <translation>옵션</translation>
+    </message>
+    <message>
+        <source>Maximum retries count:</source>
+        <translation>최대 재시도 횟수:</translation>
+    </message>
+    <message>
+        <source>Delay startup by the retry delay</source>
+        <translation>재시도 지연만큼 시작 지연</translation>
+    </message>
+    <message>
+        <source>Run the task on startup after the delay to retry, not at once</source>
+        <translation>시작 시 작업을 즉시가 아니라 재시도 지연 후에 실행</translation>
+    </message>
+    <message>
+        <source>Retry delay:</source>
+        <translation>재시도 지연:</translation>
+    </message>
+    <message>
+        <source>Each 5 minutes</source>
+        <translation>5분마다</translation>
+    </message>
+    <message>
+        <source>Each 15 minutes</source>
+        <translation>15분마다</translation>
+    </message>
+    <message>
+        <source>Each 30 minutes</source>
+        <translation>30분마다</translation>
+    </message>
+    <message>
+        <source> minute(s)</source>
+        <translation> 분</translation>
+    </message>
+    <message>
+        <source>20 seconds</source>
+        <translation>20 초</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1분</translation>
+    </message>
+    <message>
+        <source>2 minutes</source>
+        <translation>2 분</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5분</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10분</translation>
+    </message>
+    <message>
+        <source> second(s)</source>
+        <translation> 초</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>비활성화</translation>
+    </message>
+</context>
+<context>
+    <name>ServiceListModel</name>
+    <message>
+        <source>Service Name</source>
+        <translation>서비스 이름</translation>
+    </message>
+    <message>
+        <source>Display Name</source>
+        <translation>표시 이름</translation>
+    </message>
+    <message>
+        <source>Command Line</source>
+        <translation>명령줄</translation>
+    </message>
+    <message>
+        <source>The changes were reset by the system. Make the service trackable again.</source>
+        <translation>변경 사항은 시스템에 의해 초기화되었습니다. 서비스를 다시 추적 가능하게 만드세요.</translation>
+    </message>
+    <message>
+        <source>Please restart the service to apply the changes.</source>
+        <translation>변경 사항을 적용하려면 서비스를 다시 시작해 주세요.</translation>
+    </message>
+    <message>
+        <source>Please restart the computer to apply the changes.</source>
+        <translation>변경 사항을 적용하려면 컴퓨터를 다시 시작해 주세요.</translation>
+    </message>
+</context>
+<context>
+    <name>ServicesWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>편집</translation>
+    </message>
+    <message>
+        <source>Make Trackable</source>
+        <translation>추적 가능 만들기</translation>
+    </message>
+    <message>
+        <source>Revert Changes</source>
+        <translation>변경 사항 취소</translation>
+    </message>
+    <message>
+        <source>Restart Service</source>
+        <translation>서비스 다시 시작</translation>
+    </message>
+    <message>
+        <source>Add Program</source>
+        <translation>프로그램 추가</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>찾기</translation>
+    </message>
+    <message>
+        <source>Run the service in its own process, so Fort can see it separately from the other services</source>
+        <translation>서비스를 자체 프로세스에서 실행하여 Fort가 다른 서비스와 별도로 볼 수 있게 함</translation>
+    </message>
+    <message>
+        <source>Restore the original configuration of the service</source>
+        <translation>서비스의 원래 구성 복원</translation>
+    </message>
+    <message>
+        <source>Restart the service to apply the changes</source>
+        <translation>변경 사항을 적용하려면 서비스 다시 시작</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>새로 고침</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>검색</translation>
+    </message>
+    <message>
+        <source>Services</source>
+        <translation>서비스</translation>
+    </message>
+    <message>
+        <source>Restart the service &quot;%1&quot;?</source>
+        <translation>서비스를 다시 시작하시겠습니까 &quot;%1&quot;?</translation>
+    </message>
+    <message>
+        <source>Restart the service &quot;%1&quot; to apply the changes?</source>
+        <translation>변경 사항을 적용하려면 서비스 &quot;%1&quot;을 다시 시작하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Please restart the computer to apply the changes.</source>
+        <translation>변경 사항을 적용하려면 컴퓨터를 다시 시작해 주세요.</translation>
+    </message>
+    <message>
+        <source>Cannot restart the service &quot;%1&quot;.</source>
+        <translation>서비스 &quot;%1&quot;을 다시 시작할 수 없습니다.</translation>
+    </message>
+</context>
+<context>
+    <name>SpeedLimitEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>이름:</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>참고:</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>사용함</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>다운로드</translation>
+    </message>
+    <message>
+        <source>Upload</source>
+        <translation>업로드</translation>
+    </message>
+    <message>
+        <source>Speed:</source>
+        <translation>속도:</translation>
+    </message>
+    <message>
+        <source>Latency:</source>
+        <translation>지연:</translation>
+    </message>
+    <message>
+        <source>Optional delay of the packets</source>
+        <translation>패킷의 선택적 지연</translation>
+    </message>
+    <message>
+        <source>Packet Loss:</source>
+        <translation>패킷 손실:</translation>
+    </message>
+    <message>
+        <source>Optional share of the packets to drop (simulated)</source>
+        <translation>삭제할 패킷의 선택적 비율 (시뮬레이션)</translation>
+    </message>
+    <message>
+        <source>Buffer Size:</source>
+        <translation>버퍼 크기:</translation>
+    </message>
+    <message>
+        <source>Size of the packets&apos; queue; the overflowing packets are dropped (0: unlimited)</source>
+        <translation>패킷 대기열의 크기. 넘치는 패킷은 삭제됨 (0: 제한 없음)</translation>
+    </message>
+    <message>
+        <source>The Speed Limit is active only in this Time Period.</source>
+        <translation>속도 제한은 이 기간에만 적용됩니다.</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>확인</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>취소</translation>
+    </message>
+    <message>
+        <source>Edit Speed Limit</source>
+        <translation>속도 제한 편집</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>사용자 지정</translation>
+    </message>
+</context>
+<context>
+    <name>SpeedLimitListModel</name>
+    <message>
+        <source>Buffer overflow: %1
+Packet loss: %2</source>
+        <translation>버퍼 오버플로: %1
+패킷 손실: %2</translation>
+    </message>
+    <message>
+        <source>Speed Limit</source>
+        <translation>속도 제한</translation>
+    </message>
+    <message>
+        <source>Queue</source>
+        <translation>대기열</translation>
+    </message>
+    <message>
+        <source>Dropped</source>
+        <translation>취소됨</translation>
+    </message>
+    <message>
+        <source>Direction</source>
+        <translation>방향</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>시간 변경</translation>
+    </message>
+</context>
+<context>
+    <name>SpeedLimitsController</name>
+    <message>
+        <source>Speed Limit Configuration Error</source>
+        <translation>속도 제한 구성 오류</translation>
+    </message>
+    <message>
+        <source>Cannot edit Speed Limit</source>
+        <translation>속도 제한을 편집할 수 없습니다</translation>
+    </message>
+    <message>
+        <source>Cannot delete Speed Limit</source>
+        <translation>속도 제한을 삭제할 수 없습니다</translation>
+    </message>
+    <message>
+        <source>Cannot update Speed Limit&apos;s name</source>
+        <translation>속도 제한 이름을 업데이트할 수 없습니다</translation>
+    </message>
+</context>
+<context>
+    <name>SpeedLimitsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>편집</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>추가</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>제거</translation>
+    </message>
+    <message>
+        <source>Speed Limits</source>
+        <translation>속도 제한</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected speed limit?</source>
+        <translation>선택한 속도 제한을 제거하시겠습니까?</translation>
+    </message>
+</context>
+<context>
+    <name>StatisticsButton</name>
+    <message>
+        <source>Statistics</source>
+        <translation>통계</translation>
+    </message>
+</context>
+<context>
+    <name>StatisticsPage</name>
+    <message>
+        <source>Collect Traffic Statistics</source>
+        <translation>트래픽 통계 집계</translation>
+    </message>
+    <message>
+        <source>Collect Traffic, when Filter Disabled</source>
+        <translation>필터링 비활성화 시 트래픽 집계</translation>
+    </message>
+    <message>
+        <source>Keep counting the traffic while the filter is off</source>
+        <translation>필터가 꺼져 있는 동안에도 트래픽 계속 집계</translation>
+    </message>
+    <message>
+        <source>Count the packets which other drivers send again through the firewall</source>
+        <translation>다른 드라이버가 방화벽을 통해 다시 보내는 패킷 집계</translation>
+    </message>
+    <message>
+        <source>Month starts on:</source>
+        <translation>달 시작일 :</translation>
+    </message>
+    <message>
+        <source>Keep data for &apos;Hourly&apos;:</source>
+        <translation>&apos;매시간&apos;에 대한 테이터 보관:</translation>
+    </message>
+    <message>
+        <source> day(s)</source>
+        <translation> 일</translation>
+    </message>
+    <message>
+        <source>Keep data for &apos;Daily&apos;:</source>
+        <translation>&apos;매일&apos;에 대한 데이터 보관:</translation>
+    </message>
+    <message>
+        <source>Keep data for &apos;Monthly&apos;:</source>
+        <translation>&apos;매월&apos;에 대한 데이터 보관:</translation>
+    </message>
+    <message>
+        <source> month(s)</source>
+        <translation> 달</translation>
+    </message>
+    <message>
+        <source>Day&apos;s Quota:</source>
+        <translation>일간 할당량:</translation>
+    </message>
+    <message>
+        <source>Month&apos;s Quota:</source>
+        <translation>월간 할당량:</translation>
+    </message>
+    <message>
+        <source>Collect only the connections of alerted programs or marked by the Alert action</source>
+        <translation>경고된 프로그램 또는 경고 동작으로 표시된 프로그램의 연결만 수집</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>사용자 지정</translation>
+    </message>
+    <message>
+        <source>Forever</source>
+        <translation>영구</translation>
+    </message>
+    <message>
+        <source>3 months</source>
+        <translation>3 개월</translation>
+    </message>
+    <message>
+        <source>6 months</source>
+        <translation>6 개월</translation>
+    </message>
+    <message>
+        <source>1 year</source>
+        <translation>1 년</translation>
+    </message>
+    <message>
+        <source>3 years</source>
+        <translation>3 년</translation>
+    </message>
+    <message>
+        <source>5 years</source>
+        <translation>5 년</translation>
+    </message>
+    <message>
+        <source>10 years</source>
+        <translation>10 년</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>비활성화됨</translation>
+    </message>
+    <message>
+        <source>Traffic</source>
+        <translation>트래픽</translation>
+    </message>
+    <message>
+        <source>Collect Traffic re-injected by other drivers</source>
+        <translation>다른 드라이버들에 의해 재주입된 트래픽 수집</translation>
+    </message>
+    <message>
+        <source>The Traffic is collected only in this Time Period.</source>
+        <translation>트래픽은 이 기간 동안에만 수집됩니다.</translation>
+    </message>
+    <message>
+        <source>Collect allowed connections</source>
+        <translation>허용된 연결 집계</translation>
+    </message>
+    <message>
+        <source>Collect blocked connections</source>
+        <translation>차단된 연결 집계</translation>
+    </message>
+    <message>
+        <source>Alerted only</source>
+        <translation>경고만</translation>
+    </message>
+    <message>
+        <source>Block Internet traffic when quota exceeds</source>
+        <translation>할당량 초과 시 인터넷 트래픽 차단</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>연결</translation>
+    </message>
+    <message>
+        <source>Keep count for connections:</source>
+        <translation>연결 수 유지:</translation>
+    </message>
+    <message>
+        <source>Clear connections on exit (reduce disk writes)</source>
+        <translation>종료 시 연결 지우기 (디스크 쓰기 감소)</translation>
+    </message>
+</context>
+<context>
+    <name>TaskInfo</name>
+    <message>
+        <source>ZeroWall Update Checker</source>
+        <translation>ZeroWall 업데이트 검사기</translation>
+    </message>
+    <message>
+        <source>Zones Downloader</source>
+        <translation>대역 다운로더</translation>
+    </message>
+    <message>
+        <source>Purge Obsolete Programs</source>
+        <translation>오래된 프로그램 정리</translation>
+    </message>
+</context>
+<context>
+    <name>TaskListModel</name>
+    <message>
+        <source>Name</source>
+        <translation>이름</translation>
+    </message>
+    <message>
+        <source>Last Run</source>
+        <translation>마지막 실행</translation>
+    </message>
+    <message>
+        <source>Last Success</source>
+        <translation>마지막 성공</translation>
+    </message>
+    <message>
+        <source>Run On Startup</source>
+        <translation>시작 시 실행</translation>
+    </message>
+    <message>
+        <source>Interval, minutes</source>
+        <translation>간격, 시간</translation>
+    </message>
+    <message>
+        <source>Maximum retries count</source>
+        <translation>최대 재시도 횟수</translation>
+    </message>
+</context>
+<context>
+    <name>TerminatingRuleSelector</name>
+    <message>
+        <source>Terminating Rule:</source>
+        <translation>종료 규칙:</translation>
+    </message>
+    <message>
+        <source>Alert</source>
+        <translation>경고</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>이름:</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>참고:</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>사용함</translation>
+    </message>
+    <message>
+        <source>The disabled Time Period doesn&apos;t restrict its Groups and Speed Limits.</source>
+        <translation>비활성화된 시간대는 해당 그룹 및 속도 제한을 제한하지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Intervals:</source>
+        <translation>간격:</translation>
+    </message>
+    <message>
+        <source>The Time Period is active in ANY of its intervals.</source>
+        <translation>해당 기간은 그 기간 내의 어느 구간에서든 유효합니다.</translation>
+    </message>
+    <message>
+        <source>Add Interval</source>
+        <translation>간격 추가</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>확인</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>취소</translation>
+    </message>
+    <message>
+        <source>Edit Time Period</source>
+        <translation>기간 수정</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodIntervalEdit</name>
+    <message>
+        <source>From</source>
+        <translation>시작</translation>
+    </message>
+    <message>
+        <source>To (the same time means the whole 24 hours)</source>
+        <translation>종료 (동일한 시간일 경우 24시간 전체를 의미함)</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>제거</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodListModel</name>
+    <message>
+        <source>Time Period</source>
+        <translation>기간</translation>
+    </message>
+    <message>
+        <source>Intervals</source>
+        <translation>간격</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>시간 변경</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodSelector</name>
+    <message>
+        <source>Time Period:</source>
+        <translation>기간:</translation>
+    </message>
+    <message>
+        <source>No Period</source>
+        <translation>기간 없음</translation>
+    </message>
+    <message>
+        <source>Time Periods</source>
+        <translation>기간</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodsController</name>
+    <message>
+        <source>Time Period Configuration Error</source>
+        <translation>기간 구성 오류</translation>
+    </message>
+    <message>
+        <source>Cannot edit Time Period</source>
+        <translation>기간을 편집할 수 없습니다</translation>
+    </message>
+    <message>
+        <source>Cannot delete Time Period</source>
+        <translation>기간을 삭제할 수 없습니다</translation>
+    </message>
+    <message>
+        <source>Cannot update Time Period&apos;s name</source>
+        <translation>기간 이름을 업데이트할 수 없습니다</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>편집</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>추가</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>제거</translation>
+    </message>
+    <message>
+        <source>Time Periods</source>
+        <translation>기간</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected time period?</source>
+        <translation>선택한 기간을 제거하시겠습니까?</translation>
+    </message>
+</context>
+<context>
+    <name>TrafListModel</name>
+    <message>
+        <source>Date</source>
+        <translation>날짜</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>다운로드</translation>
+    </message>
+    <message>
+        <source>Upload</source>
+        <translation>업로드</translation>
+    </message>
+    <message>
+        <source>Sum</source>
+        <translation>합계</translation>
+    </message>
+</context>
+<context>
+    <name>TrafficWindow</name>
+    <message>
+        <source>Refresh</source>
+        <translation>새로 고침</translation>
+    </message>
+    <message>
+        <source>Reset Total</source>
+        <translation>총계 재설정</translation>
+    </message>
+    <message>
+        <source>Clear All</source>
+        <translation>모두 지우기</translation>
+    </message>
+    <message>
+        <source>Units:</source>
+        <translation>단위:</translation>
+    </message>
+    <message>
+        <source>Adaptive</source>
+        <translation>적응형</translation>
+    </message>
+    <message>
+        <source>Bytes</source>
+        <translation>바이트</translation>
+    </message>
+    <message>
+        <source>Hourly</source>
+        <translation>매시간</translation>
+    </message>
+    <message>
+        <source>Daily</source>
+        <translation>매일</translation>
+    </message>
+    <message>
+        <source>Monthly</source>
+        <translation>매월</translation>
+    </message>
+    <message>
+        <source>Total</source>
+        <translation>전체</translation>
+    </message>
+    <message>
+        <source>Are you sure to reset total statistics?</source>
+        <translation>전체 통계를 다시 초기화하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Are you sure to clear all statistics?</source>
+        <translation>모든 통계를 모두 지우시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Make Active When Window Opens</source>
+        <translation>창이 열릴 때 활성화</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>편집</translation>
+    </message>
+    <message>
+        <source>Add Program</source>
+        <translation>프로그램 추가</translation>
+    </message>
+    <message>
+        <source>Remove Program</source>
+        <translation>프로그램 제거</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>찾기</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>검색</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove statistics for selected program?</source>
+        <translation>선택한 프로그램의 통계를 제거하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Traffic</source>
+        <translation>트래픽</translation>
+    </message>
+</context>
+<context>
+    <name>TranslationManager</name>
+    <message>
+        <source>System Language</source>
+        <translation>시스템 언어</translation>
+    </message>
+</context>
+<context>
+    <name>TrayIcon</name>
+    <message>
+        <source>Programs</source>
+        <translation>프로그램</translation>
+    </message>
+    <message>
+        <source>Options</source>
+        <translation>옵션</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>대역 관리</translation>
+    </message>
+    <message>
+        <source>Speed Limits</source>
+        <translation>제한 속도</translation>
+    </message>
+    <message>
+        <source>Time Periods</source>
+        <translation>기간</translation>
+    </message>
+    <message>
+        <source>Activity</source>
+        <translation>활동</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>필터 시뮬레이터</translation>
+    </message>
+    <message>
+        <source>Traffic Graph</source>
+        <translation>트래픽 그래프</translation>
+    </message>
+    <message>
+        <source>Filter Enabled</source>
+        <translation>필터링 활성화됨</translation>
+    </message>
+    <message>
+        <source>Group Modifier</source>
+        <translation>그룹 수정자</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>프로그램 종료</translation>
+    </message>
+    <message>
+        <source>Statistics</source>
+        <translation>통계</translation>
+    </message>
+    <message>
+        <source>Graphs</source>
+        <translation>그래프 목록</translation>
+    </message>
+    <message>
+        <source>New program(s) request network access</source>
+        <translation>새 프로그램이 네트워크 액세스를 요청합니다</translation>
+    </message>
+    <message>
+        <source>Are you sure to switch the &quot;%1&quot;?</source>
+        <translation>&quot;%1&quot;을(를) 전환하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>필터 모드</translation>
+    </message>
+    <message>
+        <source>Are you sure to select the &quot;%1&quot;?</source>
+        <translation>&quot;%1&quot;을(를) 선택하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>ZeroWall</source>
+        <translation>내 Fort</translation>
+    </message>
+    <message>
+        <source>Rules</source>
+        <translation>규칙</translation>
+    </message>
+    <message>
+        <source>Block Traffic</source>
+        <translation>트래픽 차단</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>그룹</translation>
+    </message>
+    <message>
+        <source>Services</source>
+        <translation>서비스</translation>
+    </message>
+    <message>
+        <source>Snooze Alerts</source>
+        <translation>스누즈 알림</translation>
+    </message>
+    <message>
+        <source>Rule Modifier</source>
+        <translation>규칙 수정자</translation>
+    </message>
+    <message>
+        <source>Traffic</source>
+        <translation>트래픽</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>연결</translation>
+    </message>
+</context>
+<context>
+    <name>UpdatesWindow</name>
+    <message>
+        <source>New Version</source>
+        <translation>새 버전</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>다운로드</translation>
+    </message>
+    <message>
+        <source>Updates</source>
+        <translation>업데이트</translation>
+    </message>
+    <message>
+        <source>No Update</source>
+        <translation>업데이트 없음</translation>
+    </message>
+    <message>
+        <source>Install</source>
+        <translation>설치</translation>
+    </message>
+    <message>
+        <source>Check for Updates</source>
+        <translation>업데이트 확인</translation>
+    </message>
+    <message>
+        <source>Current Version</source>
+        <translation>현재 버전</translation>
+    </message>
+</context>
+<context>
+    <name>UsagesModel</name>
+    <message>
+        <source>IP Addresses</source>
+        <translation>IP 주소</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>프로그램</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>그룹</translation>
+    </message>
+</context>
+<context>
+    <name>ValueRange</name>
+    <message>
+        <source>Error at line %1: %2 (%3)</source>
+        <translation>%1 라인 오류: %2 (%3)</translation>
+    </message>
+</context>
+<context>
+    <name>WeekDaysSelector</name>
+    <message>
+        <source>All</source>
+        <translation>모두</translation>
+    </message>
+    <message>
+        <source>Week Days</source>
+        <translation>요일</translation>
+    </message>
+    <message>
+        <source>No Days</source>
+        <translation>날짜 없음</translation>
+    </message>
+</context>
+<context>
+    <name>WindowManager</name>
+    <message>
+        <source>About</source>
+        <translation>정보</translation>
+    </message>
+    <message>
+        <source>Restart Now?</source>
+        <translation>지금 재시작?</translation>
+    </message>
+    <message>
+        <source>Restart Required</source>
+        <translation>재시작 필요</translation>
+    </message>
+</context>
+<context>
+    <name>WindowMenuButton</name>
+    <message>
+        <source>Window Menu</source>
+        <translation>창 메뉴</translation>
+    </message>
+    <message>
+        <source>Undock from ZeroWall</source>
+        <translation>내 Fort에서 도킹 해제</translation>
+    </message>
+    <message>
+        <source>Dock to ZeroWall</source>
+        <translation>내 Fort에 도킹</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>도움말</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>닫기</translation>
+    </message>
+</context>
+<context>
+    <name>ZoneEditDialog</name>
+    <message>
+        <source>General</source>
+        <translation>일반</translation>
+    </message>
+    <message>
+        <source>Usages</source>
+        <translation>사용처</translation>
+    </message>
+    <message>
+        <source>Source:</source>
+        <translation>소스:</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>사용함</translation>
+    </message>
+    <message>
+        <source>Custom URL</source>
+        <translation>URL 사용자 지정</translation>
+    </message>
+    <message>
+        <source>Use own URL and Form Data instead of the Source&apos;s ones</source>
+        <translation>소스의 URL 및 양식 데이터 대신 자체 URL 및 양식 데이터 사용</translation>
+    </message>
+    <message>
+        <source>URL:</source>
+        <translation>URL:</translation>
+    </message>
+    <message>
+        <source>Form Data:</source>
+        <translation>양식 데이터:</translation>
+    </message>
+    <message>
+        <source>The data sent with the download request</source>
+        <translation>다운로드 요청과 함께 전송되는 데이터</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>확인</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>취소</translation>
+    </message>
+    <message>
+        <source>Edit Zone</source>
+        <translation>대역 편집</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>이름:</translation>
+    </message>
+</context>
+<context>
+    <name>ZoneListModel</name>
+    <message>
+        <source>Zone</source>
+        <translation>대역</translation>
+    </message>
+    <message>
+        <source>Source</source>
+        <translation>소스</translation>
+    </message>
+    <message>
+        <source>Last Success</source>
+        <translation>마지막 성공</translation>
+    </message>
+    <message>
+        <source>Addresses</source>
+        <translation>주소</translation>
+    </message>
+    <message>
+        <source>Last Download</source>
+        <translation>마지막 다운로드</translation>
+    </message>
+    <message>
+        <source>Addresses from Inline Text</source>
+        <translation>인라인 텍스트의 주소</translation>
+    </message>
+    <message>
+        <source>Addresses from Local File</source>
+        <translation>로컬 파일의 주소</translation>
+    </message>
+    <message>
+        <source>Hosts from Inline Text</source>
+        <translation>인라인 텍스트의 호스트</translation>
+    </message>
+    <message>
+        <source>Hosts from Local File</source>
+        <translation>로컬 파일의 호스트</translation>
+    </message>
+    <message>
+        <source>Hosts with Subdomains from Local File</source>
+        <translation>로컬 파일의 하위 도메인 포함 호스트</translation>
+    </message>
+    <message>
+        <source>Hosts with Subdomains from Hosts File</source>
+        <translation>hosts 파일의 하위 도메인 포함 호스트</translation>
+    </message>
+    <message>
+        <source>WindowsSpyBlocker</source>
+        <translation>WindowsSpyBlocker</translation>
+    </message>
+    <message>
+        <source>FireHOL Level-1</source>
+        <translation>FireHOL Level-1</translation>
+    </message>
+    <message>
+        <source>TAS-IX Addresses</source>
+        <translation>TAS-IX 주소</translation>
+    </message>
+    <message>
+        <source>NetAPI Honeypot Attackers</source>
+        <translation>NetAPI 허니팟 공격자</translation>
+    </message>
+    <message>
+        <source>OISD Big</source>
+        <translation>OISD Big</translation>
+    </message>
+    <message>
+        <source>StevenBlack Hosts</source>
+        <translation>StevenBlack Hosts</translation>
+    </message>
+</context>
+<context>
+    <name>ZonesController</name>
+    <message>
+        <source>Cannot edit Zone</source>
+        <translation>영역을 편집할 수 없음</translation>
+    </message>
+    <message>
+        <source>Cannot delete Zone</source>
+        <translation>영역을 편집할 수 없음</translation>
+    </message>
+    <message>
+        <source>Cannot update Zone&apos;s name</source>
+        <translation>영역 이름을 업데이트할 수 없음</translation>
+    </message>
+    <message>
+        <source>Zone Configuration Error</source>
+        <translation>영역 구성 오류</translation>
+    </message>
+</context>
+<context>
+    <name>ZonesSelector</name>
+    <message>
+        <source>Select Zones</source>
+        <translation>대역 선택</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>대역</translation>
+    </message>
+</context>
+<context>
+    <name>ZonesWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>편집</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>추가</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>제거</translation>
+    </message>
+    <message>
+        <source>Save As Text</source>
+        <translation>텍스트로 저장</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>대역</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected zone?</source>
+        <translation>선택한 대역을 제거하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Text files (*.txt);;All files (*.*)</source>
+        <translation>텍스트 파일 (*.txt);;모든 파일 (*.*)</translation>
+    </message>
+    <message>
+        <source>Cannot save Zone addresses as text file</source>
+        <translation>대역 주소를 텍스트 파일로 저장할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Download the Zone?</source>
+        <translation>영역을 다운로드하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Update Zones</source>
+        <translation>영역 업데이트</translation>
+    </message>
+</context>
+</TS>

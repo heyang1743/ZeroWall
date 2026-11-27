@@ -1,0 +1,17 @@
+@setlocal
+
+@cd %~dp0
+@echo off
+
+@set PROC_ARCHS="x64os"
+@set FILE_SUFFIX=-windows10-x86_64
+@set CHECK_WIN10="Y"
+
+@if /i "%1" == "arm64" (
+  @set PROC_ARCHS="arm64"
+  @set FILE_SUFFIX=-windows10-arm64
+)
+
+@if not defined INNO_HOME @set "INNO_HOME=C:\Program Files\Inno Setup 7"
+
+"%INNO_HOME%\ISCC.exe" ZeroWall.iss /DPROC_ARCHS=%PROC_ARCHS% /DFILE_SUFFIX=%FILE_SUFFIX% /DCHECK_WIN10=%CHECK_WIN10%

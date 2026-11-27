@@ -1,0 +1,4933 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="zh_CN" sourcelanguage="en_US">
+<context>
+    <name>ActionRange</name>
+    <message>
+        <source>Allow</source>
+        <translation>允许</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <translation>阻止</translation>
+    </message>
+    <message>
+        <source>Ask</source>
+        <translation>询问</translation>
+    </message>
+    <message>
+        <source>Drop</source>
+        <translation>丢弃</translation>
+    </message>
+</context>
+<context>
+    <name>ActivityTreeModel</name>
+    <message>
+        <source>Process %1</source>
+        <translation>进程 %1</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>应用程序</translation>
+    </message>
+    <message>
+        <source>PID</source>
+        <translation>PID</translation>
+    </message>
+    <message>
+        <source>Parent</source>
+        <translation>父进程</translation>
+    </message>
+    <message>
+        <source>Protocol</source>
+        <translation>协议</translation>
+    </message>
+    <message>
+        <source>Local Address</source>
+        <translation>本地地址</translation>
+    </message>
+    <message>
+        <source>Local Port</source>
+        <translation>本地端口</translation>
+    </message>
+    <message>
+        <source>Remote Address</source>
+        <translation>远程地址</translation>
+    </message>
+    <message>
+        <source>Remote Port</source>
+        <translation>远程端口</translation>
+    </message>
+    <message>
+        <source>Host Name</source>
+        <translation>主机名称</translation>
+    </message>
+    <message>
+        <source>Direction</source>
+        <translation>排序顺序</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>原因</translation>
+    </message>
+    <message>
+        <source>DL Speed</source>
+        <translation>下载速度</translation>
+    </message>
+    <message>
+        <source>UL Speed</source>
+        <translation>上传速度</translation>
+    </message>
+    <message>
+        <source>DL Total</source>
+        <translation>下载总量</translation>
+    </message>
+    <message>
+        <source>UL Total</source>
+        <translation>上传总量</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>连接</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>时间</translation>
+    </message>
+</context>
+<context>
+    <name>ActivityWindow</name>
+    <message>
+        <source>Search</source>
+        <translation>搜索</translation>
+    </message>
+    <message>
+        <source>Copy as Filter</source>
+        <translation>复制为过滤器</translation>
+    </message>
+    <message>
+        <source>Lookup IP</source>
+        <translation>查找IP</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>过滤器模拟器</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>查找</translation>
+    </message>
+    <message>
+        <source>Activity</source>
+        <translation>活动</translation>
+    </message>
+    <message>
+        <source>Stretch last column</source>
+        <translation>拉伸最后一列</translation>
+    </message>
+</context>
+<context>
+    <name>AddressesPage</name>
+    <message>
+        <source>Add Local Networks</source>
+        <translation>添加本地网络</translation>
+    </message>
+    <message>
+        <source># Examples:</source>
+        <translation># 示例：</translation>
+    </message>
+    <message>
+        <source>Local Area Network</source>
+        <translation>局域网</translation>
+    </message>
+    <message>
+        <source>Internet</source>
+        <translation>互联网</translation>
+    </message>
+    <message>
+        <source>Filter Local Addresses</source>
+        <translation>过滤本地地址</translation>
+    </message>
+    <message>
+        <source>Filter Local Loopback (127.0.0.0/8) and Broadcast (255.255.255.255) Addresses</source>
+        <translation>过滤本地回环（127.0.0.0/8）和广播（255.255.255.255）地址</translation>
+    </message>
+    <message>
+        <source>Filter Local Network</source>
+        <translation>过滤本地网络</translation>
+    </message>
+</context>
+<context>
+    <name>AppConnsWindow</name>
+    <message>
+        <source>Program Connections</source>
+        <translation>应用程序连接</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove all connections of the program?</source>
+        <translation>确定要删除该程序的所有连接吗？</translation>
+    </message>
+</context>
+<context>
+    <name>AppInfoRow</name>
+    <message>
+        <source>Copy Path</source>
+        <translation>复制路径</translation>
+    </message>
+    <message>
+        <source>Open Folder</source>
+        <translation>打开文件夹</translation>
+    </message>
+</context>
+<context>
+    <name>AppLinks</name>
+    <message>
+        <source>Profile</source>
+        <translation>配置文件</translation>
+    </message>
+    <message>
+        <source>Logs</source>
+        <translation>日志</translation>
+    </message>
+    <message>
+        <source>Service Logs</source>
+        <translation>服务日志</translation>
+    </message>
+    <message>
+        <source>Releases</source>
+        <translation>版本发布</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>帮助</translation>
+    </message>
+</context>
+<context>
+    <name>AppListModel</name>
+    <message>
+        <source>Creation Time</source>
+        <translation>创建时间</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>Filters</source>
+        <translation>筛选</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>分组</translation>
+    </message>
+    <message>
+        <source>Group</source>
+        <translation>群组</translation>
+    </message>
+    <message>
+        <source>Speed Limits</source>
+        <translation>速度限制</translation>
+    </message>
+    <message>
+        <source>File Path</source>
+        <translation>文件路径</translation>
+    </message>
+    <message>
+        <source>Kill Process</source>
+        <translation>终止进程</translation>
+    </message>
+    <message>
+        <source>Action</source>
+        <translation>行为</translation>
+    </message>
+    <message>
+        <source>Scheduled</source>
+        <translation>计划</translation>
+    </message>
+    <message>
+        <source>Rule</source>
+        <translation>规则</translation>
+    </message>
+    <message>
+        <source>Block Internet Traffic</source>
+        <translation>阻止互联网流量</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>区域</translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation>注意</translation>
+    </message>
+    <message>
+        <source>Allowed Zones:</source>
+        <translation>已允许的区域：</translation>
+    </message>
+    <message>
+        <source>Blocked Zones:</source>
+        <translation>已阻止的区域：</translation>
+    </message>
+    <message>
+        <source>Time left: %1</source>
+        <translation>剩余时间：%1</translation>
+    </message>
+</context>
+<context>
+    <name>AppPendingConnSearchModel</name>
+    <message>
+        <source>No longer paused</source>
+        <translation>不再暂停</translation>
+    </message>
+    <message>
+        <source>Blocked in %1 s</source>
+        <translation>%1 秒后阻止</translation>
+    </message>
+</context>
+<context>
+    <name>AppPendingConnsWindow</name>
+    <message>
+        <source>Paused Connections</source>
+        <translation>已暂停的连接</translation>
+    </message>
+    <message>
+        <source>Allow the process till its exit or for the time by the menu</source>
+        <translation>允许该进程直到其退出，或按菜单中的时长允许</translation>
+    </message>
+    <message>
+        <source>Continue by the current rules: the still paused ones are blocked</source>
+        <translation>按当前规则继续：仍处于暂停状态的连接将被阻止</translation>
+    </message>
+    <message>
+        <source>Allow once</source>
+        <translation>允许一次</translation>
+    </message>
+    <message>
+        <source>Allow Process</source>
+        <translation>允许进程</translation>
+    </message>
+    <message>
+        <source>Block once</source>
+        <translation>阻止一次</translation>
+    </message>
+    <message>
+        <source>Continue</source>
+        <translation>继续</translation>
+    </message>
+    <message>
+        <source>10 seconds</source>
+        <translation>10 秒</translation>
+    </message>
+    <message>
+        <source>30 seconds</source>
+        <translation>30 秒</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 分钟</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 分钟</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 分钟</translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation>30 分钟</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 小时</translation>
+    </message>
+    <message>
+        <source>3 hours</source>
+        <translation>3 小时</translation>
+    </message>
+    <message>
+        <source>6 hours</source>
+        <translation>6 小时</translation>
+    </message>
+</context>
+<context>
+    <name>AppStatModel</name>
+    <message>
+        <source>All</source>
+        <translation>全部</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>应用程序</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>下载</translation>
+    </message>
+    <message>
+        <source>Upload</source>
+        <translation>上传</translation>
+    </message>
+</context>
+<context>
+    <name>BackupController</name>
+    <message>
+        <source>Export Backup</source>
+        <translation>导出备份</translation>
+    </message>
+    <message>
+        <source>Backup Exported Successfully</source>
+        <translation>备份导出成功</translation>
+    </message>
+    <message>
+        <source>Cannot Export Backup</source>
+        <translation>无法导出备份</translation>
+    </message>
+    <message>
+        <source>Import Backup</source>
+        <translation>导入备份</translation>
+    </message>
+    <message>
+        <source>Backup Imported Successfully</source>
+        <translation>备份导入成功</translation>
+    </message>
+    <message>
+        <source>Cannot Import Backup</source>
+        <translation>无法导入备份</translation>
+    </message>
+    <message>
+        <source>All Options and Programs will be replaced after successful import. Continue?
+
+Make sure that you have a fresh backup.</source>
+        <translation>所有选项和应用程序都将在成功导入后被替换。是否继续？
+
+请确保您有进行完整的备份。</translation>
+    </message>
+    <message>
+        <source>Only new Programs will be added after successful import. Continue?</source>
+        <translation>导入成功后才会添加新的应用程序。是否继续？</translation>
+    </message>
+</context>
+<context>
+    <name>ConfBuffer</name>
+    <message>
+        <source>Too many application paths</source>
+        <translation>应用程序路径过多</translation>
+    </message>
+    <message>
+        <source>Too many IP addresses</source>
+        <translation>IP 地址过多</translation>
+    </message>
+    <message>
+        <source>Length of Application&apos;s Path must be &lt; %1</source>
+        <translation>应用程序路径的长度必须小于 %1</translation>
+    </message>
+    <message>
+        <source>Too many values</source>
+        <translation>值过多</translation>
+    </message>
+</context>
+<context>
+    <name>ConfManager</name>
+    <message>
+        <source>Configuration Error</source>
+        <translation>配置错误</translation>
+    </message>
+    <message>
+        <source>Please first install ZeroWall v%1 and save Options from it.</source>
+        <translation>请先安装堡垒防火墙 v%1 并保存其中的选项。</translation>
+    </message>
+    <message>
+        <source>Cannot load Settings</source>
+        <translation>无法加载设置</translation>
+    </message>
+</context>
+<context>
+    <name>ConnListModel</name>
+    <message>
+        <source>In</source>
+        <translation>输入</translation>
+    </message>
+    <message>
+        <source>Out</source>
+        <translation>输出</translation>
+    </message>
+    <message>
+        <source>Blocked</source>
+        <translation>已阻止</translation>
+    </message>
+    <message>
+        <source>Allowed</source>
+        <translation>已允许</translation>
+    </message>
+    <message>
+        <source>Blocked Internet address</source>
+        <translation>已阻止的互联网地址</translation>
+    </message>
+    <message>
+        <source>Paused by &quot;Ask to Connect&quot;</source>
+        <translation>被“请求连接”暂停</translation>
+    </message>
+    <message>
+        <source>Allowed once by &quot;Ask to Connect&quot;</source>
+        <translation>被“请求连接”允许一次</translation>
+    </message>
+    <message>
+        <source>Blocked by &quot;Ask to Connect&quot;</source>
+        <translation>被“请求连接”阻止</translation>
+    </message>
+    <message>
+        <source>Process allowed by &quot;Ask to Connect&quot;</source>
+        <translation>进程被“请求连接”允许</translation>
+    </message>
+    <message>
+        <source>DNS Forwarder</source>
+        <translation>DNS 转发器</translation>
+    </message>
+    <message>
+        <source>Inherited</source>
+        <translation>继承</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>应用程序</translation>
+    </message>
+    <message>
+        <source>Protocol</source>
+        <translation>协议</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>时间</translation>
+    </message>
+    <message>
+        <source>Process ID</source>
+        <translation>进程 ID</translation>
+    </message>
+    <message>
+        <source>Existing connection</source>
+        <translation>已存在的连接</translation>
+    </message>
+    <message>
+        <source>Disabled Group</source>
+        <translation>已禁用的群组</translation>
+    </message>
+    <message>
+        <source>Block Internet</source>
+        <translation>阻止互联网</translation>
+    </message>
+    <message>
+        <source>Direction</source>
+        <translation>排序顺序</translation>
+    </message>
+    <message>
+        <source>Action</source>
+        <translation>行为</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>原因</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>过滤模式</translation>
+    </message>
+    <message>
+        <source>Zone</source>
+        <translation>区域</translation>
+    </message>
+    <message>
+        <source>Rule</source>
+        <translation>规则</translation>
+    </message>
+    <message>
+        <source>Global Rule before App Rules</source>
+        <translation>应用程序规则之前的全局规则</translation>
+    </message>
+    <message>
+        <source>Global Rule after App Rules</source>
+        <translation>应用程序规则之后的全局规则</translation>
+    </message>
+    <message>
+        <source>&quot;Ask to Connect&quot; limit reached</source>
+        <translation>已达到“请求连接”的限制</translation>
+    </message>
+    <message>
+        <source>Block Inbound</source>
+        <translation>阻止入站</translation>
+    </message>
+    <message>
+        <source>Program&apos;s Network Filter</source>
+        <translation>应用程序的网络过滤器</translation>
+    </message>
+    <message>
+        <source>Block Outbound</source>
+        <translation>阻止出站</translation>
+    </message>
+    <message>
+        <source>Allowed Internet address</source>
+        <translation>已允许的互联网地址</translation>
+    </message>
+    <message>
+        <source>Block DNS port</source>
+        <translation>阻止 DNS 端口</translation>
+    </message>
+    <message>
+        <source>Block DNS over TLS port</source>
+        <translation>阻止 DNS over TLS 端口</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>未知</translation>
+    </message>
+    <message>
+        <source>Rule: %1</source>
+        <translation>规则： %1</translation>
+    </message>
+    <message>
+        <source>Zone: %1</source>
+        <translation>区域： %1</translation>
+    </message>
+    <message>
+        <source>Loopback</source>
+        <translation>回环</translation>
+    </message>
+    <message>
+        <source>Terminating Rule</source>
+        <translation>结束规则</translation>
+    </message>
+    <message>
+        <source>Inherited from: %1</source>
+        <translation>继承自：%1</translation>
+    </message>
+    <message>
+        <source>Dropped</source>
+        <translation>已丢弃</translation>
+    </message>
+    <message>
+        <source>Local Host Name</source>
+        <translation>本地主机名称</translation>
+    </message>
+    <message>
+        <source>Local IP</source>
+        <translation>本地 IP</translation>
+    </message>
+    <message>
+        <source>Local Port</source>
+        <translation>本地端口</translation>
+    </message>
+    <message>
+        <source>Remote Host Name</source>
+        <translation>远程主机名称</translation>
+    </message>
+    <message>
+        <source>Remote IP</source>
+        <translation>远程 IP</translation>
+    </message>
+    <message>
+        <source>Remote Port</source>
+        <translation>远程端口</translation>
+    </message>
+</context>
+<context>
+    <name>ConnectionsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>编辑</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>复制</translation>
+    </message>
+    <message>
+        <source>Add Program</source>
+        <translation>添加应用程序</translation>
+    </message>
+    <message>
+        <source>Allowed connections are collected</source>
+        <translation>正在收集已允许的连接</translation>
+    </message>
+    <message>
+        <source>Allowed connections are not collected</source>
+        <translation>未收集已允许的连接</translation>
+    </message>
+    <message>
+        <source>Blocked connections are collected</source>
+        <translation>正在收集被阻止的连接</translation>
+    </message>
+    <message>
+        <source>Blocked connections are not collected</source>
+        <translation>未收集被阻止的连接</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>添加过滤器</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>过滤器模拟器</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>Clear All</source>
+        <translation>清除所有</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>查找</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>搜索</translation>
+    </message>
+    <message>
+        <source>List Options</source>
+        <translation>列表选项</translation>
+    </message>
+    <message>
+        <source>Auto scroll</source>
+        <translation>自动滚动</translation>
+    </message>
+    <message>
+        <source>Only the connections of alerted programs or marked by the Alert action are collected</source>
+        <translation>仅收集已提示应用程序或被“提示”操作标记的连接</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove connections till this row?</source>
+        <translation>您确定要删除到此行的连接吗？</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove all connections?</source>
+        <translation>您确定要删除所有连接吗？</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the found connections?</source>
+        <translation>您确定要删除找到的连接吗？</translation>
+    </message>
+    <message>
+        <source>Only the last connections are searched: older ones may be found after that.</source>
+        <translation>仅搜索最近的连接：之后可能会找到更早的连接。</translation>
+    </message>
+    <message>
+        <source>Copy as Filter</source>
+        <translation>复制为过滤器</translation>
+    </message>
+    <message>
+        <source>Stretch last column</source>
+        <translation>拉伸最后一列</translation>
+    </message>
+    <message>
+        <source>Lookup IP</source>
+        <translation>查找IP</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>连接</translation>
+    </message>
+</context>
+<context>
+    <name>DateUtil</name>
+    <message>
+        <source>&gt;%1h</source>
+        <translation>＞%1小时</translation>
+    </message>
+    <message>
+        <source>%1h</source>
+        <translation>%1小时</translation>
+    </message>
+    <message>
+        <source>%1m</source>
+        <translation>%1分钟</translation>
+    </message>
+    <message>
+        <source>%1s</source>
+        <translation>%1秒</translation>
+    </message>
+    <message>
+        <source>%1d</source>
+        <translation>%1 天</translation>
+    </message>
+</context>
+<context>
+    <name>DbErrorManager</name>
+    <message>
+        <source>Profile&apos;s drive mounted</source>
+        <translation>配置文件的驱动器已挂载</translation>
+    </message>
+</context>
+<context>
+    <name>DnsPage</name>
+    <message>
+        <source>Without the Service, the DNS options don&apos;t work</source>
+        <translation>没有服务时，DNS 选项不起作用</translation>
+    </message>
+    <message>
+        <source>DNS Forwarder</source>
+        <translation>DNS 转发器</translation>
+    </message>
+    <message>
+        <source>Filter DNS</source>
+        <translation>过滤 DNS</translation>
+    </message>
+    <message>
+        <source>Resolve the host names by the upstream DNS servers, adding the addresses of the Hosts Zones used by the IP Addresses, Programs and Rules and of the host() filters before answering; the names of the Block Zones are not found (only with the Service). The programs resolving the names by DNS over HTTPS themselves, e.g. the browsers with Secure DNS, bypass the DNS Forwarder</source>
+        <translation>通过上游 DNS 服务器解析主机名，并在应答前添加 IP 地址、应用程序和规则所用的主机区域以及 host() 过滤器的地址；阻止区域的名称将找不到（仅限有服务时）。自行通过 DNS over HTTPS 解析名称的应用程序（例如启用了安全 DNS 的浏览器）会绕过 DNS 转发器</translation>
+    </message>
+    <message>
+        <source>Ask each server for &quot;example.com&quot; and check that the system&apos;s DNS queries are sent to the DNS Forwarder (only with the Service)</source>
+        <translation>向每个服务器查询“example.com”，并检查系统的 DNS 查询是否发送到 DNS 转发器（仅在使用服务时）</translation>
+    </message>
+    <message>
+        <source>Block Zones:</source>
+        <translation>阻止区域：</translation>
+    </message>
+    <message>
+        <source>The names of the enabled Hosts Zones are not found, even if a host() filter lists them</source>
+        <translation>已启用的主机区域的名称将找不到，即使 host() 过滤器列出了它们</translation>
+    </message>
+    <message>
+        <source>Block ports 53 and 853 for other programs</source>
+        <translation>为其他应用程序阻止端口 53 和 853</translation>
+    </message>
+    <message>
+        <source>Upstream DNS servers:</source>
+        <translation>上游 DNS 服务器：</translation>
+    </message>
+    <message>
+        <source>the rule of the Name Resolution Policy Table is overridden, e.g. by the Group Policy&apos;s rules, or the connections to the port 53 of the loopback are blocked, e.g. by a VPN&apos;s DNS leak protection</source>
+        <translation>名称解析策略表的规则被覆盖，例如被组策略的规则覆盖，或者到回环端口 53 的连接被阻止，例如被 VPN 的 DNS 泄漏保护阻止</translation>
+    </message>
+    <message>
+        <source>The system&apos;s DNS queries aren&apos;t sent to the DNS Forwarder: %1</source>
+        <translation>系统的 DNS 查询未发送到 DNS 转发器：%1</translation>
+    </message>
+    <message>
+        <source>Adapters&apos; DNS servers</source>
+        <translation>适配器的 DNS 服务器</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>自定义</translation>
+    </message>
+    <message>
+        <source>Block the connections of the programs other than ZeroWall&apos;s Service to the DNS servers&apos; port 53 and to the DNS over TLS and over QUIC servers&apos; port 853, while DNS is filtered: they can&apos;t resolve the names past the DNS Forwarder by these protocols. The programs using their own DNS resolver instead of the system&apos;s one can&apos;t resolve the names at all. Turn it on after checking that the names are resolved with DNS filtered: while the DNS Forwarder fails, e.g. its port is blocked by a VPN, no name is resolved. DNS over HTTPS goes to the port 443 of the web sites, which isn&apos;t blocked</source>
+        <translation>在过滤 DNS 时，阻止除 ZeroWall 服务以外的应用程序连接 DNS 服务器的端口 53 以及 DNS over TLS 和 DNS over QUIC 服务器的端口 853：它们无法通过这些协议绕过 DNS 转发器解析名称。使用自带 DNS 解析器而非系统解析器的应用程序完全无法解析名称。请在确认过滤 DNS 时名称能够解析后再启用：DNS 转发器失败时（例如其端口被 VPN 阻止），任何名称都无法解析。DNS over HTTPS 使用网站的端口 443，该端口不会被阻止</translation>
+    </message>
+    <message>
+        <source>Test</source>
+        <translation>测试</translation>
+    </message>
+    <message>
+        <source>A server per line: addresses, e.g. &quot;1.1.1.1&quot;, or DNS over HTTPS URLs with the server&apos;s address, e.g. &quot;https://dns.example/dns-query?ip=192.0.2.1&quot;</source>
+        <translation>每行一个服务器：地址，例如“1.1.1.1”，或带服务器地址的 DNS over HTTPS URL，例如“https://dns.example/dns-query?ip=192.0.2.1”</translation>
+    </message>
+    <message>
+        <source>System&apos;s DNS queries</source>
+        <translation>系统的 DNS 查询</translation>
+    </message>
+    <message>
+        <source>Sent to the DNS Forwarder</source>
+        <translation>已发送到 DNS 转发器</translation>
+    </message>
+    <message>
+        <source>Not sent to the DNS Forwarder</source>
+        <translation>未发送到 DNS 转发器</translation>
+    </message>
+    <message>
+        <source>%1; the names aren&apos;t resolved while the ports 53 and 853 are blocked for other programs</source>
+        <translation>%1；端口 53 和 853 对其他应用程序阻止期间，名称无法解析</translation>
+    </message>
+    <message>
+        <source>the rule of the Name Resolution Policy Table can&apos;t be added</source>
+        <translation>无法添加名称解析策略表的规则</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers mix plain and DNS over HTTPS ones</source>
+        <translation>DNS 转发器未启动：保存的上游 DNS 服务器混用了普通服务器和 DNS over HTTPS 服务器</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder isn&apos;t started: the saved upstream DNS servers are invalid</source>
+        <translation>DNS 转发器未启动：保存的上游 DNS 服务器无效</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder isn&apos;t started: can&apos;t listen on the port 53: %1</source>
+        <translation>DNS 转发器未启动：无法在端口 53 上监听：%1</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder doesn&apos;t match the Hosts Zones&apos; names or matches the outdated ones: their database can&apos;t be opened or written: %1</source>
+        <translation>DNS 转发器未与主机区域的名称匹配，或与过时的名称匹配：无法打开或写入其数据库：%1</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder doesn&apos;t block the names of the enabled Block Zones not updated yet: update them in the Zones window</source>
+        <translation>DNS 转发器不阻止尚未更新的已启用阻止区域的名称：请在区域窗口中更新它们</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder doesn&apos;t resolve the names: the names of the enabled Block Zones aren&apos;t loaded</source>
+        <translation>DNS 转发器不解析名称：已启用的阻止区域的名称未加载</translation>
+    </message>
+    <message>
+        <source>Error: %1</source>
+        <translation>错误：%1</translation>
+    </message>
+    <message>
+        <source>Testing...</source>
+        <translation>正在测试...</translation>
+    </message>
+    <message>
+        <source>Timeout</source>
+        <translation>超时</translation>
+    </message>
+    <message>
+        <source>Loop: the server is the DNS Forwarder itself</source>
+        <translation>循环：该服务器就是 DNS 转发器本身</translation>
+    </message>
+    <message>
+        <source>Invalid server</source>
+        <translation>无效的服务器</translation>
+    </message>
+    <message>
+        <source>%1 ms</source>
+        <translation>%1 毫秒</translation>
+    </message>
+    <message>
+        <source>Plain and DNS over HTTPS servers can&apos;t be mixed</source>
+        <translation>普通 DNS 服务器和 DNS over HTTPS 服务器不能混用</translation>
+    </message>
+</context>
+<context>
+    <name>FilterEditDialog</name>
+    <message>
+        <source>Action:</source>
+        <translation>操作：</translation>
+    </message>
+    <message>
+        <source>The Rule&apos;s action is applied</source>
+        <translation>应用规则的动作</translation>
+    </message>
+    <message>
+        <source>Block silently, without a response</source>
+        <translation>静默阻止，不发送响应</translation>
+    </message>
+    <message>
+        <source>Direction:</source>
+        <translation>方向：</translation>
+    </message>
+    <message>
+        <source>Any</source>
+        <translation>任意</translation>
+    </message>
+    <message>
+        <source>Inbound</source>
+        <translation>入站</translation>
+    </message>
+    <message>
+        <source>Filter Configuration Error</source>
+        <translation>过滤器配置错误</translation>
+    </message>
+    <message>
+        <source>By Rule</source>
+        <translation>按规则</translation>
+    </message>
+    <message>
+        <source>Ask to Connect: pause the connection till the user&apos;s decision</source>
+        <translation>请求连接：暂停连接，直到用户做出决定</translation>
+    </message>
+    <message>
+        <source>Outbound</source>
+        <translation>出站</translation>
+    </message>
+    <message>
+        <source>Protocol:</source>
+        <translation>协议：</translation>
+    </message>
+    <message>
+        <source>Area:</source>
+        <translation>范围：</translation>
+    </message>
+    <message>
+        <source>Localhost</source>
+        <translation>本地主机</translation>
+    </message>
+    <message>
+        <source>LAN</source>
+        <translation>局域网</translation>
+    </message>
+    <message>
+        <source>LAN: by the &quot;Local Area Network&quot; addresses in Options</source>
+        <translation>局域网：按选项中的“局域网”地址</translation>
+    </message>
+    <message>
+        <source>Internet</source>
+        <translation>互联网</translation>
+    </message>
+    <message>
+        <source>Host:</source>
+        <translation>主机：</translation>
+    </message>
+    <message>
+        <source>The name only</source>
+        <translation>仅名称</translation>
+    </message>
+    <message>
+        <source>Its subdomains</source>
+        <translation>其子域名</translation>
+    </message>
+    <message>
+        <source>The name and its subdomains</source>
+        <translation>名称及其子域名</translation>
+    </message>
+    <message>
+        <source>A mask in the name</source>
+        <translation>名称中的掩码</translation>
+    </message>
+    <message>
+        <source>Remote IP:</source>
+        <translation>远程 IP：</translation>
+    </message>
+    <message>
+        <source>Remote Port:</source>
+        <translation>远程端口：</translation>
+    </message>
+    <message>
+        <source>Local IP:</source>
+        <translation>本地 IP：</translation>
+    </message>
+    <message>
+        <source>Equal to the Remote IP</source>
+        <translation>等于远程 IP</translation>
+    </message>
+    <message>
+        <source>Local Port:</source>
+        <translation>本地端口：</translation>
+    </message>
+    <message>
+        <source>Equal to the Remote Port</source>
+        <translation>等于远程端口</translation>
+    </message>
+    <message>
+        <source>ICMP Type:</source>
+        <translation>ICMP 类型：</translation>
+    </message>
+    <message>
+        <source>ICMP Code:</source>
+        <translation>ICMP 代码：</translation>
+    </message>
+    <message>
+        <source>Options:</source>
+        <translation>选项：</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>记录</translation>
+    </message>
+    <message>
+        <source>Collect the connection, even if the Rule doesn&apos;t</source>
+        <translation>收集该连接，即使规则不收集</translation>
+    </message>
+    <message>
+        <source>No Log</source>
+        <translation>不记录</translation>
+    </message>
+    <message>
+        <source>Don&apos;t collect the connection</source>
+        <translation>不收集该连接</translation>
+    </message>
+    <message>
+        <source>Alert</source>
+        <translation>提示</translation>
+    </message>
+    <message>
+        <source>Collect the connection as alerted, also with &quot;Alerted only&quot;</source>
+        <translation>将该连接收集为已提示，同样适用于“仅提示”</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation>文本</translation>
+    </message>
+    <message>
+        <source>Copy Text</source>
+        <translation>复制文本</translation>
+    </message>
+    <message>
+        <source>Paste Text</source>
+        <translation>粘贴文本</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>确定</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>添加过滤器</translation>
+    </message>
+    <message>
+        <source>Edit Filter</source>
+        <translation>编辑过滤器</translation>
+    </message>
+    <message>
+        <source>All, except these</source>
+        <translation>全部，除这些以外</translation>
+    </message>
+    <message>
+        <source>The text must be one line of filters</source>
+        <translation>文本必须是单行过滤器</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>清除</translation>
+    </message>
+</context>
+<context>
+    <name>FilterSimController</name>
+    <message>
+        <source>Cannot simulate the connection</source>
+        <translation>无法模拟该连接</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>过滤器模拟器</translation>
+    </message>
+</context>
+<context>
+    <name>FilterSimWindow</name>
+    <message>
+        <source>Ask to Connect</source>
+        <translation>请求连接</translation>
+    </message>
+    <message>
+        <source>Ignored: other firewalls decide</source>
+        <translation>已忽略：由其他防火墙决定</translation>
+    </message>
+    <message>
+        <source>Block Zone of the DNS Forwarder</source>
+        <translation>DNS 转发器的阻止区域</translation>
+    </message>
+    <message>
+        <source>The IP is of the names, which the DNS Forwarder matches the host name by now. The canonical names and the HTTPS records&apos; targets of its answer aren&apos;t known here.</source>
+        <translation>该 IP 被视为 DNS 转发器当前用于匹配该主机名的名称的地址。其应答的规范名称和 HTTPS 记录的目标在此未知。</translation>
+    </message>
+    <message>
+        <source>The DNS Forwarder doesn&apos;t resolve the host name.</source>
+        <translation>DNS 转发器不解析该主机名。</translation>
+    </message>
+    <message>
+        <source>The system&apos;s DNS queries aren&apos;t sent to the DNS Forwarder: the driver doesn&apos;t get the names&apos; addresses.</source>
+        <translation>系统的 DNS 查询未发送到 DNS 转发器：驱动无法获取这些名称的地址。</translation>
+    </message>
+    <message>
+        <source>The driver&apos;s result may differ: it depends on the host names of the remote IP (the host() filters and the Hosts Zones). Enter the Host Name to simulate them.</source>
+        <translation>驱动的结果可能不同：它取决于远程 IP 的主机名（host() 过滤器和主机区域）。输入主机名以模拟它们。</translation>
+    </message>
+    <message>
+        <source>Not found</source>
+        <translation>未找到</translation>
+    </message>
+    <message>
+        <source>Connection</source>
+        <translation>连接</translation>
+    </message>
+    <message>
+        <source>Program Path:</source>
+        <translation>应用程序路径：</translation>
+    </message>
+    <message>
+        <source>Select File</source>
+        <translation>选择文件</translation>
+    </message>
+    <message>
+        <source>Direction:</source>
+        <translation>方向：</translation>
+    </message>
+    <message>
+        <source>Protocol:</source>
+        <translation>协议：</translation>
+    </message>
+    <message>
+        <source>Remote IP:</source>
+        <translation>远程 IP：</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>端口：</translation>
+    </message>
+    <message>
+        <source>Host Name:</source>
+        <translation>主机名：</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>未知</translation>
+    </message>
+    <message>
+        <source>The name, which the program resolved to the remote IP: the IP is of the host() filters&apos; and the Hosts Zones&apos; names, which the DNS Forwarder matches the name by.</source>
+        <translation>应用程序解析为远程 IP 的名称：该 IP 被视为 DNS 转发器用于匹配此名称的 host() 过滤器和主机区域的名称的地址。</translation>
+    </message>
+    <message>
+        <source>Local IP:</source>
+        <translation>本地 IP：</translation>
+    </message>
+    <message>
+        <source>Any</source>
+        <translation>任意</translation>
+    </message>
+    <message>
+        <source>Loopback</source>
+        <translation>回环</translation>
+    </message>
+    <message>
+        <source>The connection to an address of this computer. The addresses 127.0.0.0/8 and ::1 are always loopback.</source>
+        <translation>连接到本计算机的地址。地址 127.0.0.0/8 和 ::1 始终是回环地址。</translation>
+    </message>
+    <message>
+        <source>DNS Forwarder</source>
+        <translation>DNS 转发器</translation>
+    </message>
+    <message>
+        <source>The connection of ZeroWall&apos;s Service, allowed while DNS is filtered. Without the Service it&apos;s filtered as the other programs&apos; ones.</source>
+        <translation>ZeroWall 服务的连接，在过滤 DNS 时被允许。没有服务时，它会像其他应用程序的连接一样被过滤。</translation>
+    </message>
+    <message>
+        <source>Network Profile:</source>
+        <translation>网络配置文件：</translation>
+    </message>
+    <message>
+        <source>Simulate</source>
+        <translation>模拟</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>结果</translation>
+    </message>
+    <message>
+        <source>Action:</source>
+        <translation>操作：</translation>
+    </message>
+    <message>
+        <source>Reason:</source>
+        <translation>原因：</translation>
+    </message>
+    <message>
+        <source>Rule:</source>
+        <translation>规则:</translation>
+    </message>
+    <message>
+        <source>Zone:</source>
+        <translation>区域：</translation>
+    </message>
+    <message>
+        <source>Program:</source>
+        <translation>应用程序：</translation>
+    </message>
+    <message>
+        <source>The program is checked by its path: the settings propagated from a parent process aren&apos;t taken into account.</source>
+        <translation>应用程序按其路径检查：不考虑从父进程传递的设置。</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>过滤器模拟器</translation>
+    </message>
+    <message>
+        <source>Inbound</source>
+        <translation>入站</translation>
+    </message>
+    <message>
+        <source>Outbound</source>
+        <translation>出站</translation>
+    </message>
+    <message>
+        <source>Programs (*.exe);;All files (*.*)</source>
+        <translation>应用程序 (*.exe);;所有文件 (*.*)</translation>
+    </message>
+    <message>
+        <source>Invalid remote IP address</source>
+        <translation>无效的远程 IP 地址</translation>
+    </message>
+    <message>
+        <source>Invalid host name</source>
+        <translation>无效的主机名</translation>
+    </message>
+    <message>
+        <source>Invalid local IP address</source>
+        <translation>无效的本地 IP 地址</translation>
+    </message>
+</context>
+<context>
+    <name>FirewallConf</name>
+    <message>
+        <source>Block All Traffic (incl. Localhost)</source>
+        <translation>阻止所有流量（包括本地主机）</translation>
+    </message>
+    <message>
+        <source>Auto-Learn</source>
+        <translation>自动学习</translation>
+    </message>
+    <message>
+        <source>Block, if not allowed</source>
+        <translation>如果不允许则阻止</translation>
+    </message>
+    <message>
+        <source>Allow, if not blocked</source>
+        <translation>如果未被阻止则允许</translation>
+    </message>
+    <message>
+        <source>Ignore, if not blocked or allowed</source>
+        <translation>如果未被阻止或允许则忽略</translation>
+    </message>
+    <message>
+        <source>Internet Addresses</source>
+        <translation>互联网地址</translation>
+    </message>
+    <message>
+        <source>Local Network Addresses</source>
+        <translation>本地网络地址</translation>
+    </message>
+    <message>
+        <source>Allow Addresses</source>
+        <translation>允许的地址</translation>
+    </message>
+    <message>
+        <source>Block Addresses</source>
+        <translation>阻止的地址</translation>
+    </message>
+    <message>
+        <source>Ask to Connect</source>
+        <translation>请求连接</translation>
+    </message>
+    <message>
+        <source>Block Internet Traffic</source>
+        <translation>阻止互联网流量</translation>
+    </message>
+    <message>
+        <source>No Block</source>
+        <translation>不阻止</translation>
+    </message>
+    <message>
+        <source>Block Internet and LAN Traffic</source>
+        <translation>阻止互联网和局域网流量</translation>
+    </message>
+    <message>
+        <source>Block LAN Traffic</source>
+        <translation>阻止局域网流量</translation>
+    </message>
+</context>
+<context>
+    <name>FontSelector</name>
+    <message>
+        <source>Select Font</source>
+        <translation>选择字体</translation>
+    </message>
+</context>
+<context>
+    <name>FortManager</name>
+    <message>
+        <source>Application is already running!</source>
+        <translation>应用程序已在运行！</translation>
+    </message>
+    <message>
+        <source>The Driver isn&apos;t started: Memory Integrity (HVCI) is enabled!</source>
+        <translation>驱动未启动：内存完整性（HVCI）已启用！</translation>
+    </message>
+    <message>
+        <source>Turn off the Memory Integrity in Windows Security: Device Security &gt; Core Isolation, then restart the computer.</source>
+        <translation>请在 Windows 安全中心关闭内存完整性：设备安全性 &gt; 内核隔离，然后重启计算机。</translation>
+    </message>
+    <message>
+        <source>Install the Windows Service now?</source>
+        <translation>现在安装 Windows 服务吗？</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to quit the program?</source>
+        <translation>您确定要退出应用程序吗？</translation>
+    </message>
+    <message>
+        <source>Remove the Windows Service and the Driver before quitting?</source>
+        <translation>退出前删除 Windows 服务和驱动吗？</translation>
+    </message>
+    <message>
+        <source>Quota Alert</source>
+        <translation>配额提示</translation>
+    </message>
+    <message>
+        <source>New version v%1 available!</source>
+        <translation>新版本 v%1 可用！</translation>
+    </message>
+    <message>
+        <source>Zone Addresses Updated: %1.</source>
+        <translation>区域地址已更新：%1。</translation>
+    </message>
+    <message>
+        <source>Run ZeroWall as Administrator or install its Windows Service to access the Driver!</source>
+        <translation>请以管理员身份运行堡垒防火墙或安装其 Windows 服务以访问驱动程序！</translation>
+    </message>
+</context>
+<context>
+    <name>FortSettings</name>
+    <message>
+        <source>Window closed</source>
+        <translation>已关闭的窗口</translation>
+    </message>
+    <message>
+        <source>Session lockout</source>
+        <translation>会话锁定</translation>
+    </message>
+    <message>
+        <source>Program exit</source>
+        <translation>程序退出</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 分钟</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 分钟</translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation>30 分钟</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 小时</translation>
+    </message>
+</context>
+<context>
+    <name>GraphEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>名称：</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>默认</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>确定</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>应用</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Edit Graph</source>
+        <translation>编辑图表</translation>
+    </message>
+</context>
+<context>
+    <name>GraphListModel</name>
+    <message>
+        <source>Graph</source>
+        <translation>图表</translation>
+    </message>
+    <message>
+        <source>Graph type</source>
+        <translation>图表类型</translation>
+    </message>
+</context>
+<context>
+    <name>GraphOptionsArea</name>
+    <message>
+        <source>Window</source>
+        <translation>窗口</translation>
+    </message>
+    <message>
+        <source>Window Geometry</source>
+        <translation>窗口几何</translation>
+    </message>
+    <message>
+        <source>Taskbar</source>
+        <translation>任务栏</translation>
+    </message>
+    <message>
+        <source>Graph</source>
+        <translation>图表</translation>
+    </message>
+    <message>
+        <source>Speed</source>
+        <translation>速度</translation>
+    </message>
+    <message>
+        <source>Colors (Light | Dark)</source>
+        <translation>颜色（浅色 | 深色）</translation>
+    </message>
+    <message>
+        <source>Hide on close</source>
+        <translation>关闭时隐藏</translation>
+    </message>
+    <message>
+        <source>Always on top</source>
+        <translation>始终置顶</translation>
+    </message>
+    <message>
+        <source>Frameless</source>
+        <translation>无边框模式</translation>
+    </message>
+    <message>
+        <source>Click through</source>
+        <translation>鼠标穿透</translation>
+    </message>
+    <message>
+        <source>Hide on hover</source>
+        <translation>悬停时隐藏</translation>
+    </message>
+    <message>
+        <source>Opacity:</source>
+        <translation>不透明度：</translation>
+    </message>
+    <message>
+        <source>Hover opacity:</source>
+        <translation>悬停不透明度：</translation>
+    </message>
+    <message>
+        <source>Border width:</source>
+        <translation>边框宽度：</translation>
+    </message>
+    <message>
+        <source>Maximized</source>
+        <translation>最大化</translation>
+    </message>
+    <message>
+        <source>X:</source>
+        <translation>X：</translation>
+    </message>
+    <message>
+        <source>Y:</source>
+        <translation>Y：</translation>
+    </message>
+    <message>
+        <source>Width:</source>
+        <translation>宽度：</translation>
+    </message>
+    <message>
+        <source>Height:</source>
+        <translation>高度：</translation>
+    </message>
+    <message>
+        <source>Show in taskbar</source>
+        <translation>在任务栏中显示</translation>
+    </message>
+    <message>
+        <source>Show graph</source>
+        <translation>显示图表</translation>
+    </message>
+    <message>
+        <source>Graph type:</source>
+        <translation>图表类型：</translation>
+    </message>
+    <message>
+        <source>Show:</source>
+        <translation>显示：</translation>
+    </message>
+    <message>
+        <source>Total</source>
+        <translation>总计</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>下载</translation>
+    </message>
+    <message>
+        <source>Upload</source>
+        <translation>上传</translation>
+    </message>
+    <message>
+        <source>Bar width:</source>
+        <translation>柱宽：</translation>
+    </message>
+    <message>
+        <source>History length:</source>
+        <translation>历史长度：</translation>
+    </message>
+    <message>
+        <source>How many seconds of the traffic the graph shows</source>
+        <translation>图表显示多少秒的流量</translation>
+    </message>
+    <message>
+        <source>Fixed speed:</source>
+        <translation>固定速度：</translation>
+    </message>
+    <message>
+        <source>The constant top of the speed scale instead of the automatic one</source>
+        <translation>速度刻度的固定上限，而不是自动上限</translation>
+    </message>
+    <message>
+        <source>Animation</source>
+        <translation>动画</translation>
+    </message>
+    <message>
+        <source>Axis lines:</source>
+        <translation>轴线：</translation>
+    </message>
+    <message>
+        <source>Axis ticks</source>
+        <translation>坐标轴刻度</translation>
+    </message>
+    <message>
+        <source>Grid lines</source>
+        <translation>网格线</translation>
+    </message>
+    <message>
+        <source>Y axis scale labels</source>
+        <translation>Y 轴刻度标签</translation>
+    </message>
+    <message>
+        <source>Tick label font:</source>
+        <translation>刻度标签字体：</translation>
+    </message>
+    <message>
+        <source>Show speed</source>
+        <translation>显示速度</translation>
+    </message>
+    <message>
+        <source>Speed label font:</source>
+        <translation>速度标签字体：</translation>
+    </message>
+    <message>
+        <source>Position:</source>
+        <translation>位置：</translation>
+    </message>
+    <message>
+        <source>Inside the graph</source>
+        <translation>在图表内部</translation>
+    </message>
+    <message>
+        <source>Units:</source>
+        <translation>单元：</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>自定义</translation>
+    </message>
+    <message>
+        <source>Auto-scale</source>
+        <translation>自动扩展</translation>
+    </message>
+    <message>
+        <source>Background:</source>
+        <translation>背景：</translation>
+    </message>
+    <message>
+        <source>Border:</source>
+        <translation>边框：</translation>
+    </message>
+    <message>
+        <source>Download:</source>
+        <translation>下载：</translation>
+    </message>
+    <message>
+        <source>Upload:</source>
+        <translation>上传：</translation>
+    </message>
+    <message>
+        <source>Total:</source>
+        <translation>总计：</translation>
+    </message>
+    <message>
+        <source>Axis:</source>
+        <translation>轴：</translation>
+    </message>
+    <message>
+        <source>Tick label:</source>
+        <translation>已勾选的标签：</translation>
+    </message>
+    <message>
+        <source>Speed label:</source>
+        <translation>速度标签：</translation>
+    </message>
+    <message>
+        <source>Grid:</source>
+        <translation>网格：</translation>
+    </message>
+</context>
+<context>
+    <name>GraphTypes</name>
+    <message>
+        <source>Traffic Graph</source>
+        <translation>流量图</translation>
+    </message>
+    <message>
+        <source>Column</source>
+        <translation>柱形</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>折线</translation>
+    </message>
+    <message>
+        <source>Top</source>
+        <translation>顶部</translation>
+    </message>
+    <message>
+        <source>Bottom</source>
+        <translation>底部</translation>
+    </message>
+    <message>
+        <source>Left</source>
+        <translation>左侧</translation>
+    </message>
+    <message>
+        <source>Right</source>
+        <translation>右侧</translation>
+    </message>
+</context>
+<context>
+    <name>GraphsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>编辑</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>添加</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>Graphs</source>
+        <translation>图表</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected graph?</source>
+        <translation>确定要删除所选图表吗？</translation>
+    </message>
+</context>
+<context>
+    <name>GroupEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>名称：</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>注意：</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>已启用</translation>
+    </message>
+    <message>
+        <source>Exclusive</source>
+        <translation>独有的</translation>
+    </message>
+    <message>
+        <source>A program is enabled only if ANY of its exclusive groups is enabled, or, without exclusive groups, ANY of its groups is enabled.</source>
+        <translation>程序只有在以下情况下才会启用：它的任意一个独占组已启用；或者，在它没有独占组时，它的任意一个组已启用。</translation>
+    </message>
+    <message>
+        <source>Rule:</source>
+        <translation>规则:</translation>
+    </message>
+    <message>
+        <source>The Rule is applied to the Group&apos;s programs before their own Rule, while the Group is active.</source>
+        <translation>当组处于活动状态时，该组的规则将优先于组内程序自身的规则执行。</translation>
+    </message>
+    <message>
+        <source>The Group is active only in this Time Period.</source>
+        <translation>该组仅在此时间段内激活。</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>确定</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Edit Group</source>
+        <translation>编辑组</translation>
+    </message>
+</context>
+<context>
+    <name>GroupListModel</name>
+    <message>
+        <source>Group</source>
+        <translation>群组</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>更改时间</translation>
+    </message>
+</context>
+<context>
+    <name>GroupsController</name>
+    <message>
+        <source>Group Configuration Error</source>
+        <translation>组配置错误</translation>
+    </message>
+    <message>
+        <source>Cannot edit Group</source>
+        <translation>无法编辑组</translation>
+    </message>
+    <message>
+        <source>Cannot delete Group</source>
+        <translation>无法删除组</translation>
+    </message>
+    <message>
+        <source>Cannot update Group&apos;s name</source>
+        <translation>无法更新组名称</translation>
+    </message>
+</context>
+<context>
+    <name>GroupsSelector</name>
+    <message>
+        <source>Select Groups.
+A program is enabled only if ANY of its exclusive groups is enabled, or, without exclusive groups, ANY of its groups is enabled.</source>
+        <translation>选择组。
+程序只有在以下情况下才会启用：它的任意一个独占组已启用；或者，在它没有独占组时，它的任意一个组已启用。</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>分组</translation>
+    </message>
+    <message>
+        <source>(exclusive)</source>
+        <translation>(独有的)</translation>
+    </message>
+</context>
+<context>
+    <name>GroupsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>编辑</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>添加</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>分组</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected group?</source>
+        <translation>您确定要删除选定的组吗？</translation>
+    </message>
+</context>
+<context>
+    <name>HostRange</name>
+    <message>
+        <source>Bad host name</source>
+        <translation>主机名错误</translation>
+    </message>
+    <message>
+        <source>Too many host name masks</source>
+        <translation>主机名掩码过多</translation>
+    </message>
+</context>
+<context>
+    <name>HostZonesSelector</name>
+    <message>
+        <source>Select Hosts Zones</source>
+        <translation>选择主机区域</translation>
+    </message>
+</context>
+<context>
+    <name>IcmpSelector</name>
+    <message>
+        <source>Echo Reply</source>
+        <translation>回显应答</translation>
+    </message>
+    <message>
+        <source>Destination Unreachable</source>
+        <translation>目标不可达</translation>
+    </message>
+    <message>
+        <source>Network Unreachable</source>
+        <translation>网络不可达</translation>
+    </message>
+    <message>
+        <source>Host Unreachable</source>
+        <translation>主机不可达</translation>
+    </message>
+    <message>
+        <source>Protocol Unreachable</source>
+        <translation>协议不可达</translation>
+    </message>
+    <message>
+        <source>Port Unreachable</source>
+        <translation>端口不可达</translation>
+    </message>
+    <message>
+        <source>Fragmentation Needed</source>
+        <translation>需要分片</translation>
+    </message>
+    <message>
+        <source>Source Route Failed</source>
+        <translation>源路由失败</translation>
+    </message>
+    <message>
+        <source>Administratively Prohibited</source>
+        <translation>被管理策略禁止</translation>
+    </message>
+    <message>
+        <source>Redirect</source>
+        <translation>重定向</translation>
+    </message>
+    <message>
+        <source>Redirect for Network</source>
+        <translation>网络重定向</translation>
+    </message>
+    <message>
+        <source>Redirect for Host</source>
+        <translation>主机重定向</translation>
+    </message>
+    <message>
+        <source>Echo Request</source>
+        <translation>回显请求</translation>
+    </message>
+    <message>
+        <source>Router Advertisement</source>
+        <translation>路由器通告</translation>
+    </message>
+    <message>
+        <source>Router Solicitation</source>
+        <translation>路由器请求</translation>
+    </message>
+    <message>
+        <source>Time Exceeded</source>
+        <translation>超时</translation>
+    </message>
+    <message>
+        <source>TTL Exceeded in Transit</source>
+        <translation>传输中 TTL 超时</translation>
+    </message>
+    <message>
+        <source>Fragment Reassembly Time Exceeded</source>
+        <translation>分片重组超时</translation>
+    </message>
+    <message>
+        <source>Parameter Problem</source>
+        <translation>参数问题</translation>
+    </message>
+    <message>
+        <source>Pointer Indicates the Error</source>
+        <translation>指针指示错误位置</translation>
+    </message>
+    <message>
+        <source>Missing a Required Option</source>
+        <translation>缺少必需选项</translation>
+    </message>
+    <message>
+        <source>Bad Length</source>
+        <translation>长度错误</translation>
+    </message>
+    <message>
+        <source>Timestamp Request</source>
+        <translation>时间戳请求</translation>
+    </message>
+    <message>
+        <source>Timestamp Reply</source>
+        <translation>时间戳应答</translation>
+    </message>
+    <message>
+        <source>No Route</source>
+        <translation>无路由</translation>
+    </message>
+    <message>
+        <source>Address Unreachable</source>
+        <translation>地址不可达</translation>
+    </message>
+    <message>
+        <source>Packet Too Big</source>
+        <translation>数据包过大</translation>
+    </message>
+    <message>
+        <source>Hop Limit Exceeded in Transit</source>
+        <translation>传输中跳数限制超出</translation>
+    </message>
+    <message>
+        <source>Erroneous Header Field</source>
+        <translation>头部字段错误</translation>
+    </message>
+    <message>
+        <source>Unrecognized Next Header</source>
+        <translation>无法识别的下一个头部</translation>
+    </message>
+    <message>
+        <source>Unrecognized IPv6 Option</source>
+        <translation>无法识别的 IPv6 选项</translation>
+    </message>
+    <message>
+        <source>Multicast Listener Query</source>
+        <translation>组播侦听器查询</translation>
+    </message>
+    <message>
+        <source>Multicast Listener Report</source>
+        <translation>组播侦听器报告</translation>
+    </message>
+    <message>
+        <source>Multicast Listener Done</source>
+        <translation>组播侦听器完成</translation>
+    </message>
+    <message>
+        <source>Neighbor Solicitation</source>
+        <translation>邻居请求</translation>
+    </message>
+    <message>
+        <source>Neighbor Advertisement</source>
+        <translation>邻居通告</translation>
+    </message>
+    <message>
+        <source>Multicast Listener Report v2</source>
+        <translation>组播侦听器报告 v2</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>自定义</translation>
+    </message>
+</context>
+<context>
+    <name>IfacePage</name>
+    <message>
+        <source>Global</source>
+        <translation>全局配置</translation>
+    </message>
+    <message>
+        <source>Hot Keys</source>
+        <translation>快捷键</translation>
+    </message>
+    <message>
+        <source>ZeroWall</source>
+        <translation>我的堡垒</translation>
+    </message>
+    <message>
+        <source>Tray</source>
+        <translation>系统托盘</translation>
+    </message>
+    <message>
+        <source>Action Confirmations</source>
+        <translation>操作确认</translation>
+    </message>
+    <message>
+        <source>Use System Regional Settings</source>
+        <translation>使用系统区域设置</translation>
+    </message>
+    <message>
+        <source>Language:</source>
+        <translation>语言：</translation>
+    </message>
+    <message>
+        <source>Theme:</source>
+        <translation>主题：</translation>
+    </message>
+    <message>
+        <source>Style Sheet:</source>
+        <translation>样式表：</translation>
+    </message>
+    <message>
+        <source>Select File</source>
+        <translation>选择文件</translation>
+    </message>
+    <message>
+        <source>Font:</source>
+        <translation>字体：</translation>
+    </message>
+    <message>
+        <source>Icon Size in Lists:</source>
+        <translation>列表中的图标大小：</translation>
+    </message>
+    <message>
+        <source>Hide the windows from screenshots and screen recordings</source>
+        <translation>在截图和屏幕录制中隐藏窗口</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>已启用</translation>
+    </message>
+    <message>
+        <source>Hot Key:</source>
+        <translation>快捷键：</translation>
+    </message>
+    <message>
+        <source>Shortcut:</source>
+        <translation>快捷键：</translation>
+    </message>
+    <message>
+        <source>Show Splash screen on startup</source>
+        <translation>启动时显示欢迎界面</translation>
+    </message>
+    <message>
+        <source>Auto-focus Alert Window</source>
+        <translation>自动聚焦提示窗口</translation>
+    </message>
+    <message>
+        <source>Clear the alert marks, when the Programs window is closed</source>
+        <translation>关闭应用程序窗口时清除提示标记</translation>
+    </message>
+    <message>
+        <source>Like turning off Auto-Show Alert Window for New Programs, but quick to switch back</source>
+        <translation>类似关闭新应用程序自动显示提示窗口，但可快速切换回来</translation>
+    </message>
+    <message>
+        <source>Show Icon</source>
+        <translation>显示图标</translation>
+    </message>
+    <message>
+        <source>Animate Alert Icon</source>
+        <translation>动画提示图标</translation>
+    </message>
+    <message>
+        <source>Maximum count of Groups in menu:</source>
+        <translation>菜单中组的最大数量：</translation>
+    </message>
+    <message>
+        <source>Event:</source>
+        <translation>事件：</translation>
+    </message>
+    <message>
+        <source>Action:</source>
+        <translation>操作：</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>退出</translation>
+    </message>
+    <message>
+        <source>System</source>
+        <translation>系统</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>亮色主题</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>深色主题</translation>
+    </message>
+    <message>
+        <source>Block Traffic:</source>
+        <translation>阻止流量：</translation>
+    </message>
+    <message>
+        <source>Filter Mode:</source>
+        <translation>过滤模式：</translation>
+    </message>
+    <message>
+        <source>Single Click</source>
+        <translation>单击</translation>
+    </message>
+    <message>
+        <source>Ctrl + Single Click</source>
+        <translation>Ctrl + 单击</translation>
+    </message>
+    <message>
+        <source>Alt + Single Click</source>
+        <translation>Alt + 单击</translation>
+    </message>
+    <message>
+        <source>Double Click</source>
+        <translation>双击</translation>
+    </message>
+    <message>
+        <source>Middle Click</source>
+        <translation>中键点击</translation>
+    </message>
+    <message>
+        <source>Right Click</source>
+        <translation>右键点击</translation>
+    </message>
+    <message>
+        <source>Show ZeroWall</source>
+        <translation>显示我的堡垒</translation>
+    </message>
+    <message>
+        <source>Show Programs</source>
+        <translation>显示应用程序</translation>
+    </message>
+    <message>
+        <source>Show Programs Or Alert Window</source>
+        <translation>显示应用程序或提示窗口</translation>
+    </message>
+    <message>
+        <source>Show Options</source>
+        <translation>显示选项</translation>
+    </message>
+    <message>
+        <source>Show/Hide Traffic Graph</source>
+        <translation>显示/隐藏流量图</translation>
+    </message>
+    <message>
+        <source>Show Activity</source>
+        <translation>显示活动</translation>
+    </message>
+    <message>
+        <source>Switch Filter Enabled</source>
+        <translation>切换过滤器启用</translation>
+    </message>
+    <message>
+        <source>Show Block Traffic Menu</source>
+        <translation>显示阻止流量菜单</translation>
+    </message>
+    <message>
+        <source>Show Filter Mode Menu</source>
+        <translation>显示过滤模式菜单</translation>
+    </message>
+    <message>
+        <source>Show Tray Menu</source>
+        <translation>显示托盘菜单</translation>
+    </message>
+    <message>
+        <source>Ignore</source>
+        <translation>忽略</translation>
+    </message>
+    <message>
+        <source>Style Sheets (*.qss);;All files (*.*)</source>
+        <translation>样式表 (*.qss);;所有文件 (*.*)</translation>
+    </message>
+    <message>
+        <source>Exclude from screen capture</source>
+        <translation>从屏幕截图中排除</translation>
+    </message>
+    <message>
+        <source>Show Alert Icon</source>
+        <translation>显示提示图标</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>应用程序</translation>
+    </message>
+    <message>
+        <source>Show the current state in the windows&apos; icons</source>
+        <translation>在窗口图标中显示当前状态</translation>
+    </message>
+    <message>
+        <source>Fort&apos;s windows&apos; icons follow the tray icon&apos;s state (Filter Mode, alerts)</source>
+        <translation>Fort 的窗口图标跟随托盘图标的状态（过滤模式、提示）</translation>
+    </message>
+    <message>
+        <source>Use System Notifications for New Programs</source>
+        <translation>为新应用程序使用系统通知</translation>
+    </message>
+    <message>
+        <source>Auto-Show Alert Window for New Programs</source>
+        <translation>为新应用程序自动显示提示窗口</translation>
+    </message>
+    <message>
+        <source>Alert Modes</source>
+        <translation>提示模式</translation>
+    </message>
+    <message>
+        <source>Alert Window is Always on top</source>
+        <translation>提示窗口始终置顶</translation>
+    </message>
+    <message>
+        <source>Operations from Tray Menu</source>
+        <translation>通过托盘菜单进行操作</translation>
+    </message>
+    <message>
+        <source>Sound Alert</source>
+        <translation>声音提示</translation>
+    </message>
+    <message>
+        <source>Style:</source>
+        <translation>样式：</translation>
+    </message>
+    <message>
+        <source>Auto-Clear alerts on window close</source>
+        <translation>关闭窗口时自动清除提示</translation>
+    </message>
+    <message>
+        <source>Snooze Alerts</source>
+        <translation>稍后提醒</translation>
+    </message>
+    <message>
+        <source>Show Traffic</source>
+        <translation>显示流量</translation>
+    </message>
+    <message>
+        <source>Show Connections</source>
+        <translation>显示连接</translation>
+    </message>
+    <message>
+        <source>Switch Snooze Alerts</source>
+        <translation>切换稍后提醒</translation>
+    </message>
+    <message>
+        <source>Auto-Show Window</source>
+        <translation>自动显示窗口</translation>
+    </message>
+    <message>
+        <source>Auto-Show Window, when Tray Icon is hidden</source>
+        <translation>当托盘图标隐藏时自动显示窗口</translation>
+    </message>
+    <message>
+        <source>Auto-focus the alert window, when it&apos;s shown</source>
+        <translation>显示提示窗口时自动聚焦</translation>
+    </message>
+    <message>
+        <source>Switch Window visibility</source>
+        <translation>切换窗口可见性</translation>
+    </message>
+</context>
+<context>
+    <name>InstallationButton</name>
+    <message>
+        <source>Installation</source>
+        <translation>安装</translation>
+    </message>
+</context>
+<context>
+    <name>InstallationWindow</name>
+    <message>
+        <source>Driver</source>
+        <translation>驱动</translation>
+    </message>
+    <message>
+        <source>Reinstall</source>
+        <translation>重新安装</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>Are you sure to reinstall the Driver?</source>
+        <translation>您确定要重新安装驱动程序吗？</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the Driver?</source>
+        <translation>您确定要删除驱动程序吗？</translation>
+    </message>
+    <message>
+        <source>Portable</source>
+        <translation>便携版</translation>
+    </message>
+    <message>
+        <source>Uninstall</source>
+        <translation>卸载</translation>
+    </message>
+    <message>
+        <source>Are you sure to uninstall the ZeroWall?</source>
+        <translation>您确定要卸载堡垒防火墙吗？</translation>
+    </message>
+    <message>
+        <source>Windows Service</source>
+        <translation>添加 Windows 服务</translation>
+    </message>
+    <message>
+        <source>Install</source>
+        <translation>安装</translation>
+    </message>
+    <message>
+        <source>Run ZeroWall as a Service in background</source>
+        <translation>在后台以服务的方式运行堡垒防火墙</translation>
+    </message>
+    <message>
+        <source>Installation</source>
+        <translation>安装</translation>
+    </message>
+    <message>
+        <source>Driver Installed</source>
+        <translation>驱动已安装</translation>
+    </message>
+    <message>
+        <source>Driver Not Installed</source>
+        <translation>驱动未安装</translation>
+    </message>
+    <message>
+        <source>Service Installed</source>
+        <translation>服务已安装</translation>
+    </message>
+    <message>
+        <source>Service Not Installed</source>
+        <translation>服务未安装</translation>
+    </message>
+    <message>
+        <source>Are you sure to install the Service?</source>
+        <translation>您确定要安装服务吗？</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove the Service?</source>
+        <translation>您确定要删除服务吗？</translation>
+    </message>
+    <message>
+        <source>Windows Service installation changed.</source>
+        <translation>Windows 服务安装已更改。</translation>
+    </message>
+    <message>
+        <source>Integration</source>
+        <translation>集成</translation>
+    </message>
+    <message>
+        <source>Windows Explorer integration</source>
+        <translation>Windows 资源管理器集成</translation>
+    </message>
+    <message>
+        <source>Control Panel: Sounds integration</source>
+        <translation>控制面板：声音集成</translation>
+    </message>
+    <message>
+        <source>Auto-run:</source>
+        <translation>自动运行：</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>已禁用</translation>
+    </message>
+    <message>
+        <source>For current user</source>
+        <translation>对于当前用户</translation>
+    </message>
+    <message>
+        <source>For all users</source>
+        <translation>对于所有用户</translation>
+    </message>
+    <message>
+        <source>Portable Installed</source>
+        <translation>便携版已安装</translation>
+    </message>
+</context>
+<context>
+    <name>IpRange</name>
+    <message>
+        <source>Bad format</source>
+        <translation>格式错误</translation>
+    </message>
+    <message>
+        <source>Bad mask</source>
+        <translation>掩码错误</translation>
+    </message>
+    <message>
+        <source>Bad IP address</source>
+        <translation>IP 地址错误</translation>
+    </message>
+    <message>
+        <source>Bad second IP address</source>
+        <translation>第二个 IP 地址错误</translation>
+    </message>
+    <message>
+        <source>Bad range</source>
+        <translation>范围错误</translation>
+    </message>
+</context>
+<context>
+    <name>LabelColor</name>
+    <message>
+        <source>Select color for %1</source>
+        <translation>为 %1 选择颜色</translation>
+    </message>
+    <message>
+        <source>Select dark color for %1</source>
+        <translation>为 %1 选择深色</translation>
+    </message>
+</context>
+<context>
+    <name>MainMenuBar</name>
+    <message>
+        <source>File</source>
+        <translation>文件</translation>
+    </message>
+    <message>
+        <source>Tools</source>
+        <translation>工具</translation>
+    </message>
+    <message>
+        <source>Review Alerts</source>
+        <translation>查看提示</translation>
+    </message>
+    <message>
+        <source>Installation</source>
+        <translation>安装</translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation>窗口</translation>
+    </message>
+    <message>
+        <source>Backup</source>
+        <translation>备份</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>导出</translation>
+    </message>
+    <message>
+        <source>Import</source>
+        <translation>导入</translation>
+    </message>
+    <message>
+        <source>Import new programs</source>
+        <translation>导入新应用程序</translation>
+    </message>
+    <message>
+        <source>Reset Layout</source>
+        <translation>重置布局</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>帮助</translation>
+    </message>
+    <message>
+        <source>Check for Updates</source>
+        <translation>检查更新</translation>
+    </message>
+    <message>
+        <source>About</source>
+        <translation>关于</translation>
+    </message>
+</context>
+<context>
+    <name>MainWindow</name>
+    <message>
+        <source>No Password</source>
+        <translation>无密码</translation>
+    </message>
+    <message>
+        <source>Open a panel from the tool bar&apos;s menus.
+Or move a window here by its menu&apos;s &quot;Dock to ZeroWall&quot; item.</source>
+        <translation>从工具栏的菜单打开面板。
+或者通过窗口自身菜单中的&quot;停靠到我的堡垒&quot;项将窗口移到此处。</translation>
+    </message>
+    <message>
+        <source>Lock</source>
+        <translation>锁定</translation>
+    </message>
+    <message>
+        <source>Unlock</source>
+        <translation>解锁​​​​</translation>
+    </message>
+</context>
+<context>
+    <name>MenuButton</name>
+    <message>
+        <source>Menu</source>
+        <translation>菜单</translation>
+    </message>
+</context>
+<context>
+    <name>OptMainPage</name>
+    <message>
+        <source>Options</source>
+        <translation>选项</translation>
+    </message>
+    <message>
+        <source>IP Addresses</source>
+        <translation>IP 地址</translation>
+    </message>
+    <message>
+        <source>DNS</source>
+        <translation>DNS</translation>
+    </message>
+    <message>
+        <source>Statistics</source>
+        <translation>统计数据</translation>
+    </message>
+    <message>
+        <source>Schedule</source>
+        <translation>计划</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>确定</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>应用</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>默认</translation>
+    </message>
+    <message>
+        <source>Reset to default all options</source>
+        <translation>重置所有选项为默认值</translation>
+    </message>
+    <message>
+        <source>Reset to default current tab</source>
+        <translation>重置当前标签页为默认值</translation>
+    </message>
+    <message>
+        <source>Interface</source>
+        <translation>界面</translation>
+    </message>
+</context>
+<context>
+    <name>OptionsButton</name>
+    <message>
+        <source>Options</source>
+        <translation>选项</translation>
+    </message>
+</context>
+<context>
+    <name>OptionsController</name>
+    <message>
+        <source>Cannot save the options</source>
+        <translation>无法保存选项</translation>
+    </message>
+</context>
+<context>
+    <name>OptionsPage</name>
+    <message>
+        <source>Traffic</source>
+        <translation>数据流量</translation>
+    </message>
+    <message>
+        <source>Filter Enabled</source>
+        <translation>过滤器已启用</translation>
+    </message>
+    <message>
+        <source>Block the traffic of programs in a disabled Group</source>
+        <translation>阻止已禁用群组中应用程序的流量</translation>
+    </message>
+    <message>
+        <source>Filter Off duration:</source>
+        <translation>过滤器关闭时长：</translation>
+    </message>
+    <message>
+        <source>How long the filter stays disabled, then it is enabled again (Disabled: no limit)</source>
+        <translation>过滤器保持禁用多久，之后重新启用（已禁用：无限制）</translation>
+    </message>
+    <message>
+        <source>Auto-learn duration:</source>
+        <translation>自动学习时长：</translation>
+    </message>
+    <message>
+        <source>How long the Auto-Learn Filter Mode lasts, then it switches to &quot;Ask to Connect&quot; (Disabled: no limit)</source>
+        <translation>自动学习过滤模式持续多久，之后切换为“请求连接”（已禁用：无限制）</translation>
+    </message>
+    <message>
+        <source>Ask to Connect timeout:</source>
+        <translation>请求连接超时：</translation>
+    </message>
+    <message>
+        <source>How long a connection waits for your decision, then it is blocked</source>
+        <translation>连接等待您的决定多久，之后被阻止</translation>
+    </message>
+    <message>
+        <source>Keep the boot-time filter, so the traffic is blocked before the firewall starts and while it is stopped</source>
+        <translation>保留开机过滤器，使流量在防火墙启动前及其停止期间被阻止</translation>
+    </message>
+    <message>
+        <source>Don&apos;t answer the incoming connection attempts to the closed ports</source>
+        <translation>不响应对已关闭端口的传入连接尝试</translation>
+    </message>
+    <message>
+        <source>Don&apos;t allow to stop or pause the Service</source>
+        <translation>不允许停止或暂停服务</translation>
+    </message>
+    <message>
+        <source>Reject the control commands from the command line</source>
+        <translation>拒绝来自命令行的控制命令</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>密码：</translation>
+    </message>
+    <message>
+        <source>Add unknown programs which try to connect to the alerted ones</source>
+        <translation>将尝试连接的未知应用程序添加到已提示的应用程序中</translation>
+    </message>
+    <message>
+        <source>Remove learnt programs on Auto-Learn Off</source>
+        <translation>在自动学习关闭时删除已学习的应用程序</translation>
+    </message>
+    <message>
+        <source>Delete the alerted programs, when the Auto-Learn Filter Mode is left</source>
+        <translation>退出自动学习过滤模式时删除已提示的应用程序</translation>
+    </message>
+    <message>
+        <source>Don&apos;t delete the programs of the drives which are not mounted now</source>
+        <translation>不删除当前未挂载的驱动器上的应用程序</translation>
+    </message>
+    <message>
+        <source>Write the driver&apos;s configuration changes to the System event log</source>
+        <translation>将驱动程序的配置更改写入系统事件日志</translation>
+    </message>
+    <message>
+        <source>10 seconds</source>
+        <translation>10 秒</translation>
+    </message>
+    <message>
+        <source>30 seconds</source>
+        <translation>30 秒</translation>
+    </message>
+    <message>
+        <source>Lock the password (unlocked till &quot;%1&quot;)</source>
+        <translation>锁定密码（解锁直到“%1”）</translation>
+    </message>
+    <message>
+        <source>Installed</source>
+        <translation>已安装</translation>
+    </message>
+    <message>
+        <source>Not Installed</source>
+        <translation>未安装</translation>
+    </message>
+    <message>
+        <source>Logs</source>
+        <translation>日志</translation>
+    </message>
+    <message>
+        <source>Log debug messages</source>
+        <translation>记录调试消息</translation>
+    </message>
+    <message>
+        <source>Show log messages in console</source>
+        <translation>在控制台中显示日志消息</translation>
+    </message>
+    <message>
+        <source>Filter Mode:</source>
+        <translation>过滤模式：</translation>
+    </message>
+    <message>
+        <source>Self Protection</source>
+        <translation>自主防护</translation>
+    </message>
+    <message>
+        <source>Disable Service controls</source>
+        <translation>禁用服务控制</translation>
+    </message>
+    <message>
+        <source>Check password on Uninstall</source>
+        <translation>卸载时检查密码</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>应用程序</translation>
+    </message>
+    <message>
+        <source>Block traffic when ZeroWall is not running</source>
+        <translation>当堡垒防火墙未运行时阻止流量</translation>
+    </message>
+    <message>
+        <source>Collect New Programs</source>
+        <translation>收集新应用程序</translation>
+    </message>
+    <message>
+        <source>Purge Obsolete only on mounted drives</source>
+        <translation>仅在已挂载驱动器上清除过时的数据</translation>
+    </message>
+    <message>
+        <source>Block Traffic:</source>
+        <translation>阻止流量：</translation>
+    </message>
+    <message>
+        <source>Auto Update</source>
+        <translation>自动更新</translation>
+    </message>
+    <message>
+        <source>Keep current version</source>
+        <translation>保持当前版本</translation>
+    </message>
+    <message>
+        <source>Auto-download new version</source>
+        <translation>自动下载新版本</translation>
+    </message>
+    <message>
+        <source>Auto-install after download</source>
+        <translation>下载后自动安装</translation>
+    </message>
+    <message>
+        <source>Stealth mode (Prevent port scanning)</source>
+        <translation>隐身模式（防止端口扫描）</translation>
+    </message>
+    <message>
+        <source>Block traffic for disabled Groups</source>
+        <translation>阻止已禁用组的流量</translation>
+    </message>
+    <message>
+        <source>Speed Limiter Enabled</source>
+        <translation>限速器已启用</translation>
+    </message>
+    <message>
+        <source>Disable command line management</source>
+        <translation>禁用命令行管理</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>自定义</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>已禁用</translation>
+    </message>
+    <message>
+        <source>20 seconds</source>
+        <translation>20 秒</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 分钟</translation>
+    </message>
+    <message>
+        <source>2 minutes</source>
+        <translation>2 分钟</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 分钟</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 分钟</translation>
+    </message>
+    <message>
+        <source> second(s)</source>
+        <translation> 秒</translation>
+    </message>
+    <message>
+        <source>Trace Driver Events</source>
+        <translation>跟踪驱动程序事件</translation>
+    </message>
+    <message>
+        <source>Don&apos;t delete the last downloaded installer after installation</source>
+        <translation>安装后不删除最后下载的安装程序</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 小时</translation>
+    </message>
+    <message>
+        <source>1 day</source>
+        <translation>1天</translation>
+    </message>
+</context>
+<context>
+    <name>OptionsWindow</name>
+    <message>
+        <source>Options</source>
+        <translation>选项</translation>
+    </message>
+</context>
+<context>
+    <name>PanelDock</name>
+    <message>
+        <source>Close</source>
+        <translation>关闭</translation>
+    </message>
+</context>
+<context>
+    <name>PasswordDialog</name>
+    <message>
+        <source>Please enter the password:</source>
+        <translation>请输入密码：</translation>
+    </message>
+    <message>
+        <source>Unlock till:</source>
+        <translation>解锁直到：</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>确定</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Password input</source>
+        <translation>密码输入</translation>
+    </message>
+</context>
+<context>
+    <name>PortRange</name>
+    <message>
+        <source>Bad format</source>
+        <translation>格式错误</translation>
+    </message>
+    <message>
+        <source>Bad range</source>
+        <translation>范围错误</translation>
+    </message>
+    <message>
+        <source>Bad Port</source>
+        <translation>端口错误</translation>
+    </message>
+</context>
+<context>
+    <name>ProfileRange</name>
+    <message>
+        <source>Public</source>
+        <translation>公用</translation>
+    </message>
+    <message>
+        <source>Private</source>
+        <translation>专用</translation>
+    </message>
+    <message>
+        <source>Domain</source>
+        <translation>域</translation>
+    </message>
+</context>
+<context>
+    <name>ProgGeneralPage</name>
+    <message>
+        <source>Wildcard Paths:</source>
+        <translation>通配符路径：</translation>
+    </message>
+    <message>
+        <source>File Path:</source>
+        <translation>文件路径：</translation>
+    </message>
+    <message>
+        <source>Select File</source>
+        <translation>选择文件</translation>
+    </message>
+    <message>
+        <source>Switch Wildcard</source>
+        <translation>切换通配符</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>名称：</translation>
+    </message>
+    <message>
+        <source>Get Program Name</source>
+        <translation>获取应用程序名称</translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation>注意</translation>
+    </message>
+    <message>
+        <source>Set Icon</source>
+        <translation>设置图标</translation>
+    </message>
+    <message>
+        <source>Delete Icon</source>
+        <translation>删除图标</translation>
+    </message>
+    <message>
+        <source>Rules inheritance:</source>
+        <translation>规则继承：</translation>
+    </message>
+    <message>
+        <source>Ask to Connect: pause the connection till the user&apos;s decision</source>
+        <translation>请求连接：暂停连接，直到用户做出决定</translation>
+    </message>
+    <message>
+        <source>Kill Process</source>
+        <translation>终止进程</translation>
+    </message>
+    <message>
+        <source>Schedule</source>
+        <translation>计划</translation>
+    </message>
+    <message>
+        <source>Allow and Save</source>
+        <translation>允许并保存</translation>
+    </message>
+    <message>
+        <source>Block and Save</source>
+        <translation>阻止并保存</translation>
+    </message>
+    <message>
+        <source>Remove Later</source>
+        <translation>稍后删除</translation>
+    </message>
+    <message>
+        <source># Examples:</source>
+        <translation># 示例：</translation>
+    </message>
+    <message>
+        <source># All programs in the sub-path:</source>
+        <translation># 子路径中的所有应用程序：</translation>
+    </message>
+    <message>
+        <source># Name wildcard:</source>
+        <translation># 名称通配符：</translation>
+    </message>
+    <message>
+        <source># Environment Variable:</source>
+        <translation># 环境变量：</translation>
+    </message>
+    <message>
+        <source>Propagate to all child processes</source>
+        <translation>传播到所有子进程</translation>
+    </message>
+    <message>
+        <source>Propagate to designated child processes</source>
+        <translation>传播到指定的子进程</translation>
+    </message>
+    <message>
+        <source>Receive from the parent process</source>
+        <translation>从父进程中接收</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>In:</source>
+        <translation>在：</translation>
+    </message>
+    <message>
+        <source>At:</source>
+        <translation>于：</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>自定义</translation>
+    </message>
+    <message>
+        <source>1 second</source>
+        <translation>1 秒</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 分钟</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 分钟</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 分钟</translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation>30 分钟</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 小时</translation>
+    </message>
+    <message>
+        <source>3 hours</source>
+        <translation>3 小时</translation>
+    </message>
+    <message>
+        <source>6 hours</source>
+        <translation>6 小时</translation>
+    </message>
+    <message>
+        <source>12 hours</source>
+        <translation>12 小时</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>日</translation>
+    </message>
+    <message>
+        <source>Week</source>
+        <translation>周</translation>
+    </message>
+    <message>
+        <source>Month</source>
+        <translation>月</translation>
+    </message>
+    <message>
+        <source> minute(s)</source>
+        <translation> 分钟</translation>
+    </message>
+    <message>
+        <source>%1 minute(s)</source>
+        <translation>%1 分钟</translation>
+    </message>
+    <message>
+        <source>Programs (*.exe);;All files (*.*)</source>
+        <translation>应用程序 (*.exe);;所有文件 (*.*)</translation>
+    </message>
+    <message>
+        <source>Icon for program</source>
+        <translation>程序图标</translation>
+    </message>
+    <message>
+        <source>Icons (*.ico; *.png; *.exe)</source>
+        <translation>图标文件 (*.ico; *.png; *.exe)</translation>
+    </message>
+    <message>
+        <source>Allow Temporarily</source>
+        <translation>临时允许</translation>
+    </message>
+    <message>
+        <source>Block Temporarily</source>
+        <translation>临时阻止</translation>
+    </message>
+</context>
+<context>
+    <name>ProgMainPage</name>
+    <message>
+        <source>General</source>
+        <translation>通用</translation>
+    </message>
+    <message>
+        <source>Network Filters</source>
+        <translation>网络过滤器</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <translation>更多</translation>
+    </message>
+    <message>
+        <source>Paused Connections</source>
+        <translation>已暂停的连接</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>连接数</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>服务</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>确定</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Rules</source>
+        <translation>规则</translation>
+    </message>
+</context>
+<context>
+    <name>ProgMorePage</name>
+    <message>
+        <source>Kill child processes</source>
+        <translation>终止子进程</translation>
+    </message>
+    <message>
+        <source>Stop the program from starting new child processes (restart the program after changing this option)</source>
+        <translation>阻止应用程序启动新的子进程（更改此选项后请重启应用程序）</translation>
+    </message>
+    <message>
+        <source>Parked</source>
+        <translation>停靠的</translation>
+    </message>
+    <message>
+        <source>Don&apos;t purge as obsolete</source>
+        <translation>不清理过时的数据</translation>
+    </message>
+    <message>
+        <source>Collect allowed connections</source>
+        <translation>收集已允许的连接</translation>
+    </message>
+    <message>
+        <source>Collect blocked connections</source>
+        <translation>收集被阻止的连接</translation>
+    </message>
+    <message>
+        <source>Collect Traffic Statistics</source>
+        <translation>收集流量统计数据</translation>
+    </message>
+</context>
+<context>
+    <name>ProgNetworkPage</name>
+    <message>
+        <source>Block:</source>
+        <translation>阻止:</translation>
+    </message>
+    <message>
+        <source>In</source>
+        <translation>输入</translation>
+    </message>
+    <message>
+        <source>Block Inbound Connections</source>
+        <translation>阻止入站连接</translation>
+    </message>
+    <message>
+        <source>Out</source>
+        <translation>输出</translation>
+    </message>
+    <message>
+        <source>Block Outbound Connections</source>
+        <translation>阻止出站连接</translation>
+    </message>
+    <message>
+        <source>Internet</source>
+        <translation>互联网</translation>
+    </message>
+    <message>
+        <source>Block Internet Traffic</source>
+        <translation>阻止互联网流量</translation>
+    </message>
+    <message>
+        <source>Download:</source>
+        <translation>下载：</translation>
+    </message>
+    <message>
+        <source>Upload:</source>
+        <translation>上传：</translation>
+    </message>
+    <message>
+        <source>No Limit</source>
+        <translation>无限制</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>添加过滤器</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>编辑</translation>
+    </message>
+    <message>
+        <source>Move Up</source>
+        <translation>上移</translation>
+    </message>
+    <message>
+        <source>Move Down</source>
+        <translation>下移</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramAlertWindow</name>
+    <message>
+        <source>Alert Program</source>
+        <translation>提示应用程序</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramEditController</name>
+    <message>
+        <source>Attention: This option is very dangerous!!!
+
+Be careful when killing a system services or other important programs!
+It can cause a Windows malfunction or totally unusable.</source>
+        <translation>注意：此选项非常危险！！！
+
+在终止系统服务或其他重要应用程序时请务必小心！
+这可能会导致 Windows 故障或完全无法使用。</translation>
+    </message>
+    <message>
+        <source>Attention: This option only affects new processes!
+
+Please restart the running program to take effect of this option.</source>
+        <translation>请注意： 此选项仅影响新进程！
+
+请重新启动正在运行的应用程序以使此选项生效。</translation>
+    </message>
+    <message>
+        <source>Failed to save the program!
+Please check other program with the same path.</source>
+        <translation>程序保存失败！
+请检查是否有其他程序正在使用相同路径。</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramEditDialog</name>
+    <message>
+        <source>Edit Wildcard</source>
+        <translation>编辑通配符</translation>
+    </message>
+    <message>
+        <source>Edit Program</source>
+        <translation>编辑应用程序</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramsController</name>
+    <message>
+        <source>App Configuration Error</source>
+        <translation>应用程序配置错误</translation>
+    </message>
+    <message>
+        <source>Cannot update program&apos;s state</source>
+        <translation>无法更新应用程序状态</translation>
+    </message>
+    <message>
+        <source>Cannot delete program</source>
+        <translation>无法删除应用程序</translation>
+    </message>
+</context>
+<context>
+    <name>ProgramsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>编辑</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>添加</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>应用程序</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected program(s)?</source>
+        <translation>您确定要删除所选应用程序吗？</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove all non-existent programs?</source>
+        <translation>您确定要删除所有不存在的应用程序吗？</translation>
+    </message>
+    <message>
+        <source>Purge Obsolete</source>
+        <translation>清理过时的数据</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>搜索</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>查找</translation>
+    </message>
+    <message>
+        <source>Kill Process</source>
+        <translation>终止进程</translation>
+    </message>
+    <message>
+        <source>Add Wildcard</source>
+        <translation>添加通配符</translation>
+    </message>
+    <message>
+        <source>Review Alerts</source>
+        <translation>查看提示</translation>
+    </message>
+    <message>
+        <source>Filters</source>
+        <translation>筛选</translation>
+    </message>
+    <message>
+        <source>Clear Filters</source>
+        <translation>清除筛选</translation>
+    </message>
+    <message>
+        <source>Wildcard Paths</source>
+        <translation>通配符路径</translation>
+    </message>
+    <message>
+        <source>Parked</source>
+        <translation>已停靠</translation>
+    </message>
+    <message>
+        <source>Clear Alerts</source>
+        <translation>清除提示</translation>
+    </message>
+    <message>
+        <source>Are you sure to clear alerts?</source>
+        <translation>您确定要清除提示吗？</translation>
+    </message>
+    <message>
+        <source>Alerts</source>
+        <translation>提示</translation>
+    </message>
+    <message>
+        <source>Stretch last column</source>
+        <translation>拉伸最后一列</translation>
+    </message>
+    <message>
+        <source>Remove Alerted Programs</source>
+        <translation>删除提示程序</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove alerted programs?</source>
+        <translation>您确定要删除提示程序吗？</translation>
+    </message>
+    <message>
+        <source>Copy Path</source>
+        <translation>复制路径</translation>
+    </message>
+    <message>
+        <source>Open Folder</source>
+        <translation>打开文件夹</translation>
+    </message>
+    <message>
+        <source>Timer</source>
+        <translation>计时器</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>连接</translation>
+    </message>
+    <message>
+        <source>Obsolete</source>
+        <translation>已废弃</translation>
+    </message>
+    <message>
+        <source>Filter by Groups</source>
+        <translation>按组过滤</translation>
+    </message>
+    <message>
+        <source>Disable</source>
+        <translation>停用</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 分钟</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 分钟</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 分钟</translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation>30 分钟</translation>
+    </message>
+    <message>
+        <source>1 hour</source>
+        <translation>1 小时</translation>
+    </message>
+    <message>
+        <source>3 hours</source>
+        <translation>3 小时</translation>
+    </message>
+    <message>
+        <source>6 hours</source>
+        <translation>6 小时</translation>
+    </message>
+</context>
+<context>
+    <name>ProtoRange</name>
+    <message>
+        <source>Bad format</source>
+        <translation>格式错误</translation>
+    </message>
+    <message>
+        <source>Bad range</source>
+        <translation>范围错误</translation>
+    </message>
+    <message>
+        <source>Bad Protocol</source>
+        <translation>无效协议</translation>
+    </message>
+</context>
+<context>
+    <name>ProtocolSelector</name>
+    <message>
+        <source>Custom</source>
+        <translation>自定义</translation>
+    </message>
+</context>
+<context>
+    <name>QuotaManager</name>
+    <message>
+        <source>Day traffic quota exceeded!</source>
+        <translation>每日流量配额已超限！</translation>
+    </message>
+    <message>
+        <source>Month traffic quota exceeded!</source>
+        <translation>每月流量配额已超限！</translation>
+    </message>
+</context>
+<context>
+    <name>RpcManager</name>
+    <message>
+        <source>Service isn&apos;t available.</source>
+        <translation>服务不可用。</translation>
+    </message>
+    <message>
+        <source>Service isn&apos;t responding.</source>
+        <translation>服务未响应。</translation>
+    </message>
+</context>
+<context>
+    <name>RuleEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>名称：</translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation>注意</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>已启用</translation>
+    </message>
+    <message>
+        <source>Show the Rule in the tray menu to switch it on and off</source>
+        <translation>在托盘菜单中显示规则，以便开启和关闭</translation>
+    </message>
+    <message>
+        <source>Ask to Connect: pause the connection till the user&apos;s decision</source>
+        <translation>请求连接：暂停连接，直到用户做出决定</translation>
+    </message>
+    <message>
+        <source>Exclusive</source>
+        <translation>独有的</translation>
+    </message>
+    <message>
+        <source>Allow Rule: its Preset Rules are checked only when its own zones and text match</source>
+        <translation>允许规则：仅当其自身的区域和文本匹配时，才检查其预置规则</translation>
+    </message>
+    <message>
+        <source>Test the zones only by the &quot;zones&quot; filter of the Rule&apos;s text, not as the Rule&apos;s own condition</source>
+        <translation>仅通过规则文本中的“zones”过滤器测试区域，而不将其作为规则自身的条件</translation>
+    </message>
+    <message>
+        <source>Add Filter</source>
+        <translation>添加过滤器</translation>
+    </message>
+    <message>
+        <source>The Rule is active only in this Time Period.</source>
+        <translation>该规则仅在此时间段内激活。</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>确定</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Edit Rule</source>
+        <translation>编辑规则</translation>
+    </message>
+    <message>
+        <source>Type:</source>
+        <translation>类型：</translation>
+    </message>
+    <message>
+        <source># Examples:</source>
+        <translation># 示例：</translation>
+    </message>
+    <message>
+        <source># IP address and port:</source>
+        <translation># IP 地址和端口：</translation>
+    </message>
+    <message>
+        <source>General</source>
+        <translation>通用</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>预设</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <translation>更多</translation>
+    </message>
+    <message>
+        <source>The default Preset Rule is updated by the program&apos;s new versions: your changes will be lost, except the Enabled and Tray Menu flags. Duplicate it to keep them.
+
+Save the changes?</source>
+        <translation>默认预设规则会随程序的新版本更新：您的更改将丢失，已启用和托盘菜单标志除外。请复制该规则以保留更改。
+
+要保存更改吗？</translation>
+    </message>
+    <message>
+        <source>Global rules count exceeded!</source>
+        <translation>全局规则数量已超限！</translation>
+    </message>
+    <message>
+        <source>Tray Menu</source>
+        <translation>托盘菜单</translation>
+    </message>
+    <message>
+        <source>Usages</source>
+        <translation>使用位置</translation>
+    </message>
+    <message>
+        <source>Inline Zones</source>
+        <translation>内嵌区域</translation>
+    </message>
+    <message>
+        <source>Collect allowed connections</source>
+        <translation>收集已允许的连接</translation>
+    </message>
+    <message>
+        <source>Collect blocked connections</source>
+        <translation>收集被阻止的连接</translation>
+    </message>
+</context>
+<context>
+    <name>RuleListModel</name>
+    <message>
+        <source>Terminating Rule:</source>
+        <translation>结束规则：</translation>
+    </message>
+    <message>
+        <source>Rule</source>
+        <translation>规则</translation>
+    </message>
+    <message>
+        <source>Terminating Rule</source>
+        <translation>结束规则</translation>
+    </message>
+    <message>
+        <source>Time Period</source>
+        <translation>时间周期</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>更改时间</translation>
+    </message>
+    <message>
+        <source>Application Rules</source>
+        <translation>应用程序规则</translation>
+    </message>
+    <message>
+        <source>Global Rules, applied before App Rules</source>
+        <translation>全局规则，在应用程序规则之前适用</translation>
+    </message>
+    <message>
+        <source>Global Rules, applied after App Rules</source>
+        <translation>全局规则，在应用程序规则之后适用</translation>
+    </message>
+    <message>
+        <source>Preset Rules</source>
+        <translation>预置规则</translation>
+    </message>
+</context>
+<context>
+    <name>RuleSelector</name>
+    <message>
+        <source>Rule</source>
+        <translation>规则</translation>
+    </message>
+    <message>
+        <source>Select Rule</source>
+        <translation>选择规则</translation>
+    </message>
+</context>
+<context>
+    <name>RuleSetArea</name>
+    <message>
+        <source>Add Preset Rule</source>
+        <translation>添加预设规则</translation>
+    </message>
+    <message>
+        <source>Add Rule</source>
+        <translation>添加规则</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>编辑</translation>
+    </message>
+    <message>
+        <source>Move Up</source>
+        <translation>上移</translation>
+    </message>
+    <message>
+        <source>Move Down</source>
+        <translation>下移</translation>
+    </message>
+</context>
+<context>
+    <name>RuleTextParser</name>
+    <message>
+        <source>Bad symbol: %1</source>
+        <translation>错误符号：%1</translation>
+    </message>
+    <message>
+        <source>Unexpected start of line</source>
+        <translation>意外的行首起始</translation>
+    </message>
+    <message>
+        <source>Unexpected end of list</source>
+        <translation>意外的列表结尾</translation>
+    </message>
+    <message>
+        <source>Max list depth exceeded: %1</source>
+        <translation>超出最大列表深度：%1</translation>
+    </message>
+    <message>
+        <source>Unexpected symbol of list end</source>
+        <translation>意外的列表结尾符号</translation>
+    </message>
+    <message>
+        <source>Extra filter name: %1</source>
+        <translation>额外的过滤器名称：%1</translation>
+    </message>
+    <message>
+        <source>Bad filter name: %1</source>
+        <translation>无效的过滤器名称：%1</translation>
+    </message>
+    <message>
+        <source>Unexpected end of values list</source>
+        <translation>意外的值列表结尾</translation>
+    </message>
+    <message>
+        <source>Unexpected end of value</source>
+        <translation>意外的值结尾</translation>
+    </message>
+    <message>
+        <source>No filter name</source>
+        <translation>没有过滤器名称</translation>
+    </message>
+</context>
+<context>
+    <name>RulesController</name>
+    <message>
+        <source>Rule Configuration Error</source>
+        <translation>规则配置错误</translation>
+    </message>
+    <message>
+        <source>Cannot edit Rule</source>
+        <translation>无法编辑规则</translation>
+    </message>
+    <message>
+        <source>Cannot delete Rule</source>
+        <translation>无法删除规则</translation>
+    </message>
+    <message>
+        <source>Cannot update Rule&apos;s name</source>
+        <translation>无法更新规则名称</translation>
+    </message>
+    <message>
+        <source>Cannot add the default Preset Rules</source>
+        <translation>无法添加默认预设规则</translation>
+    </message>
+</context>
+<context>
+    <name>RulesWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>编辑</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>添加</translation>
+    </message>
+    <message>
+        <source>Duplicate</source>
+        <translation>复制规则</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>Add Default Preset Rules</source>
+        <translation>添加默认预设规则</translation>
+    </message>
+    <message>
+        <source>Rules</source>
+        <translation>规则</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected rule?</source>
+        <translation>您确定要删除所选的规则吗？</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>搜索</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>确定</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Select Rule</source>
+        <translation>选择规则</translation>
+    </message>
+</context>
+<context>
+    <name>SchedulePage</name>
+    <message>
+        <source>Run</source>
+        <translation>运行</translation>
+    </message>
+    <message>
+        <source>Abort</source>
+        <translation>中止</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>自定义</translation>
+    </message>
+    <message>
+        <source>Hourly</source>
+        <translation>每小时</translation>
+    </message>
+    <message>
+        <source>Each 6 hours</source>
+        <translation>每 6 小时</translation>
+    </message>
+    <message>
+        <source>Each 12 hours</source>
+        <translation>每 12 小时</translation>
+    </message>
+    <message>
+        <source>Daily</source>
+        <translation>每日</translation>
+    </message>
+    <message>
+        <source>Weekly</source>
+        <translation>每周</translation>
+    </message>
+    <message>
+        <source>Monthly</source>
+        <translation>每月</translation>
+    </message>
+    <message>
+        <source>Run On Startup</source>
+        <translation>开机时运行</translation>
+    </message>
+    <message>
+        <source>Options</source>
+        <translation>选项</translation>
+    </message>
+    <message>
+        <source>Maximum retries count:</source>
+        <translation>最大重试次数：</translation>
+    </message>
+    <message>
+        <source>Delay startup by the retry delay</source>
+        <translation>按重试延迟时间延迟启动</translation>
+    </message>
+    <message>
+        <source>Run the task on startup after the delay to retry, not at once</source>
+        <translation>启动时在重试延迟后运行任务，而不是立即运行</translation>
+    </message>
+    <message>
+        <source>Retry delay:</source>
+        <translation>重试延迟：</translation>
+    </message>
+    <message>
+        <source>Each 5 minutes</source>
+        <translation>每 5 分钟</translation>
+    </message>
+    <message>
+        <source>Each 15 minutes</source>
+        <translation>每 15 分钟</translation>
+    </message>
+    <message>
+        <source>Each 30 minutes</source>
+        <translation>每 30 分钟</translation>
+    </message>
+    <message>
+        <source> minute(s)</source>
+        <translation> 分钟</translation>
+    </message>
+    <message>
+        <source>20 seconds</source>
+        <translation>20 秒</translation>
+    </message>
+    <message>
+        <source>1 minute</source>
+        <translation>1 分钟</translation>
+    </message>
+    <message>
+        <source>2 minutes</source>
+        <translation>2 分钟</translation>
+    </message>
+    <message>
+        <source>5 minutes</source>
+        <translation>5 分钟</translation>
+    </message>
+    <message>
+        <source>10 minutes</source>
+        <translation>10 分钟</translation>
+    </message>
+    <message>
+        <source> second(s)</source>
+        <translation> 秒</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>已禁用</translation>
+    </message>
+</context>
+<context>
+    <name>ServiceListModel</name>
+    <message>
+        <source>Service Name</source>
+        <translation>服务名称</translation>
+    </message>
+    <message>
+        <source>Display Name</source>
+        <translation>显示名称</translation>
+    </message>
+    <message>
+        <source>Command Line</source>
+        <translation>命令行</translation>
+    </message>
+    <message>
+        <source>The changes were reset by the system. Make the service trackable again.</source>
+        <translation>更改已被系统重置。请重新设置服务为可跟踪。</translation>
+    </message>
+    <message>
+        <source>Please restart the service to apply the changes.</source>
+        <translation>请重启服务以应用更改。</translation>
+    </message>
+    <message>
+        <source>Please restart the computer to apply the changes.</source>
+        <translation>请重启计算机以应用更改。</translation>
+    </message>
+</context>
+<context>
+    <name>ServicesWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>编辑</translation>
+    </message>
+    <message>
+        <source>Make Trackable</source>
+        <translation>设为可跟踪</translation>
+    </message>
+    <message>
+        <source>Revert Changes</source>
+        <translation>还原更改</translation>
+    </message>
+    <message>
+        <source>Restart Service</source>
+        <translation>重启服务</translation>
+    </message>
+    <message>
+        <source>Add Program</source>
+        <translation>添加应用程序</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>查找</translation>
+    </message>
+    <message>
+        <source>Run the service in its own process, so Fort can see it separately from the other services</source>
+        <translation>在独立进程中运行服务，使 Fort 能将其与其他服务分开查看</translation>
+    </message>
+    <message>
+        <source>Restore the original configuration of the service</source>
+        <translation>恢复服务的原始配置</translation>
+    </message>
+    <message>
+        <source>Restart the service to apply the changes</source>
+        <translation>重启服务以应用更改</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>刷新</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>搜索</translation>
+    </message>
+    <message>
+        <source>Services</source>
+        <translation>服务</translation>
+    </message>
+    <message>
+        <source>Restart the service &quot;%1&quot;?</source>
+        <translation>重启服务 “%1” 吗？</translation>
+    </message>
+    <message>
+        <source>Restart the service &quot;%1&quot; to apply the changes?</source>
+        <translation>重启服务 “%1” 以应用更改吗？</translation>
+    </message>
+    <message>
+        <source>Please restart the computer to apply the changes.</source>
+        <translation>请重启计算机以应用更改。</translation>
+    </message>
+    <message>
+        <source>Cannot restart the service &quot;%1&quot;.</source>
+        <translation>无法重启服务 “%1” 。</translation>
+    </message>
+</context>
+<context>
+    <name>SpeedLimitEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>名称：</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>注意：</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>已启用</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>下载</translation>
+    </message>
+    <message>
+        <source>Upload</source>
+        <translation>上传</translation>
+    </message>
+    <message>
+        <source>Speed:</source>
+        <translation>速度:</translation>
+    </message>
+    <message>
+        <source>Latency:</source>
+        <translation>延迟：</translation>
+    </message>
+    <message>
+        <source>Optional delay of the packets</source>
+        <translation>数据包的可选延迟</translation>
+    </message>
+    <message>
+        <source>Packet Loss:</source>
+        <translation>数据包丢失：</translation>
+    </message>
+    <message>
+        <source>Optional share of the packets to drop (simulated)</source>
+        <translation>可选的数据包丢弃比例（模拟）</translation>
+    </message>
+    <message>
+        <source>Buffer Size:</source>
+        <translation>缓存大小：</translation>
+    </message>
+    <message>
+        <source>Size of the packets&apos; queue; the overflowing packets are dropped (0: unlimited)</source>
+        <translation>数据包队列的大小；溢出的数据包将被丢弃（0：无限制）</translation>
+    </message>
+    <message>
+        <source>The Speed Limit is active only in this Time Period.</source>
+        <translation>速度限制仅在此时间段内激活。</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>确定</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Edit Speed Limit</source>
+        <translation>编辑速度限制</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>自定义</translation>
+    </message>
+</context>
+<context>
+    <name>SpeedLimitListModel</name>
+    <message>
+        <source>Buffer overflow: %1
+Packet loss: %2</source>
+        <translation>缓冲区溢出: %1
+包损失: %2</translation>
+    </message>
+    <message>
+        <source>Speed Limit</source>
+        <translation>速度限制</translation>
+    </message>
+    <message>
+        <source>Queue</source>
+        <translation>队列</translation>
+    </message>
+    <message>
+        <source>Dropped</source>
+        <translation>已丢弃</translation>
+    </message>
+    <message>
+        <source>Direction</source>
+        <translation>排序顺序</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>更改时间</translation>
+    </message>
+</context>
+<context>
+    <name>SpeedLimitsController</name>
+    <message>
+        <source>Speed Limit Configuration Error</source>
+        <translation>限速配置错误</translation>
+    </message>
+    <message>
+        <source>Cannot edit Speed Limit</source>
+        <translation>无法编辑速度限制</translation>
+    </message>
+    <message>
+        <source>Cannot delete Speed Limit</source>
+        <translation>不能删除速度限制</translation>
+    </message>
+    <message>
+        <source>Cannot update Speed Limit&apos;s name</source>
+        <translation>无法更新限速名称</translation>
+    </message>
+</context>
+<context>
+    <name>SpeedLimitsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>编辑</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>添加</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>Speed Limits</source>
+        <translation>速度限制</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected speed limit?</source>
+        <translation>您确定要删除所选的速度限制吗？</translation>
+    </message>
+</context>
+<context>
+    <name>StatisticsButton</name>
+    <message>
+        <source>Statistics</source>
+        <translation>统计数据</translation>
+    </message>
+</context>
+<context>
+    <name>StatisticsPage</name>
+    <message>
+        <source>Collect Traffic Statistics</source>
+        <translation>收集流量统计数据</translation>
+    </message>
+    <message>
+        <source>Collect Traffic, when Filter Disabled</source>
+        <translation>当过滤器禁用时收集流量</translation>
+    </message>
+    <message>
+        <source>Keep counting the traffic while the filter is off</source>
+        <translation>过滤器关闭时继续统计流量</translation>
+    </message>
+    <message>
+        <source>Count the packets which other drivers send again through the firewall</source>
+        <translation>统计其他驱动程序通过防火墙重新发送的数据包</translation>
+    </message>
+    <message>
+        <source>Month starts on:</source>
+        <translation>月份开始于：</translation>
+    </message>
+    <message>
+        <source>Keep data for &apos;Hourly&apos;:</source>
+        <translation>保留“每小时”数据：</translation>
+    </message>
+    <message>
+        <source> day(s)</source>
+        <translation> 日</translation>
+    </message>
+    <message>
+        <source>Keep data for &apos;Daily&apos;:</source>
+        <translation>保留“每日”数据：</translation>
+    </message>
+    <message>
+        <source>Keep data for &apos;Monthly&apos;:</source>
+        <translation>保留“每月”数据：</translation>
+    </message>
+    <message>
+        <source> month(s)</source>
+        <translation> 月</translation>
+    </message>
+    <message>
+        <source>Day&apos;s Quota:</source>
+        <translation>每日配额：</translation>
+    </message>
+    <message>
+        <source>Month&apos;s Quota:</source>
+        <translation>每月配额：</translation>
+    </message>
+    <message>
+        <source>Collect only the connections of alerted programs or marked by the Alert action</source>
+        <translation>仅收集已提示应用程序或被“提示”操作标记的连接</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>自定义</translation>
+    </message>
+    <message>
+        <source>Forever</source>
+        <translation>永久</translation>
+    </message>
+    <message>
+        <source>3 months</source>
+        <translation>3 个月</translation>
+    </message>
+    <message>
+        <source>6 months</source>
+        <translation>6 个月</translation>
+    </message>
+    <message>
+        <source>1 year</source>
+        <translation>1 年</translation>
+    </message>
+    <message>
+        <source>3 years</source>
+        <translation>3 年</translation>
+    </message>
+    <message>
+        <source>5 years</source>
+        <translation>5 年</translation>
+    </message>
+    <message>
+        <source>10 years</source>
+        <translation>10 年</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>已禁用</translation>
+    </message>
+    <message>
+        <source>Traffic</source>
+        <translation>数据流量</translation>
+    </message>
+    <message>
+        <source>Collect Traffic re-injected by other drivers</source>
+        <translation>收集其他驱动重新注入的流量</translation>
+    </message>
+    <message>
+        <source>The Traffic is collected only in this Time Period.</source>
+        <translation>仅在此时间段内收集流量。</translation>
+    </message>
+    <message>
+        <source>Collect allowed connections</source>
+        <translation>收集已允许的连接</translation>
+    </message>
+    <message>
+        <source>Collect blocked connections</source>
+        <translation>收集被阻止的连接</translation>
+    </message>
+    <message>
+        <source>Alerted only</source>
+        <translation>仅提示</translation>
+    </message>
+    <message>
+        <source>Block Internet traffic when quota exceeds</source>
+        <translation>超过配额时阻止互联网流量</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>连接数</translation>
+    </message>
+    <message>
+        <source>Keep count for connections:</source>
+        <translation>保持连接数：</translation>
+    </message>
+    <message>
+        <source>Clear connections on exit (reduce disk writes)</source>
+        <translation>退出时清除连接（减少磁盘写入）</translation>
+    </message>
+</context>
+<context>
+    <name>TaskInfo</name>
+    <message>
+        <source>ZeroWall Update Checker</source>
+        <translation>堡垒防火墙更新检查器</translation>
+    </message>
+    <message>
+        <source>Zones Downloader</source>
+        <translation>区域下载器</translation>
+    </message>
+    <message>
+        <source>Purge Obsolete Programs</source>
+        <translation>清除过时应用程序</translation>
+    </message>
+</context>
+<context>
+    <name>TaskListModel</name>
+    <message>
+        <source>Name</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>Last Run</source>
+        <translation>最后运行</translation>
+    </message>
+    <message>
+        <source>Last Success</source>
+        <translation>最后成功</translation>
+    </message>
+    <message>
+        <source>Run On Startup</source>
+        <translation>开机时运行</translation>
+    </message>
+    <message>
+        <source>Interval, minutes</source>
+        <translation>间隔（分钟）</translation>
+    </message>
+    <message>
+        <source>Maximum retries count</source>
+        <translation>最大重试次数</translation>
+    </message>
+</context>
+<context>
+    <name>TerminatingRuleSelector</name>
+    <message>
+        <source>Terminating Rule:</source>
+        <translation>结束规则：</translation>
+    </message>
+    <message>
+        <source>Alert</source>
+        <translation>提示</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodEditDialog</name>
+    <message>
+        <source>Name:</source>
+        <translation>名称：</translation>
+    </message>
+    <message>
+        <source>Notes:</source>
+        <translation>注意：</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>已启用</translation>
+    </message>
+    <message>
+        <source>The disabled Time Period doesn&apos;t restrict its Groups and Speed Limits.</source>
+        <translation>已禁用的时间段，不会对其关联的组与速度限制产生约束。</translation>
+    </message>
+    <message>
+        <source>Intervals:</source>
+        <translation>间隔：</translation>
+    </message>
+    <message>
+        <source>The Time Period is active in ANY of its intervals.</source>
+        <translation>该时间段在其任意时间区间内均处于活跃状态。</translation>
+    </message>
+    <message>
+        <source>Add Interval</source>
+        <translation>添加时间间隔</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>确定</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Edit Time Period</source>
+        <translation>编辑时间段</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodIntervalEdit</name>
+    <message>
+        <source>From</source>
+        <translation>从</translation>
+    </message>
+    <message>
+        <source>To (the same time means the whole 24 hours)</source>
+        <translation>至（与起始时间相同即表示全天 24 小时）</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>删除</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodListModel</name>
+    <message>
+        <source>Time Period</source>
+        <translation>时间周期</translation>
+    </message>
+    <message>
+        <source>Intervals</source>
+        <translation>时间间隔</translation>
+    </message>
+    <message>
+        <source>Change Time</source>
+        <translation>更改时间</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodSelector</name>
+    <message>
+        <source>Time Period:</source>
+        <translation>时间段：</translation>
+    </message>
+    <message>
+        <source>No Period</source>
+        <translation>无时间段</translation>
+    </message>
+    <message>
+        <source>Time Periods</source>
+        <translation>时间段</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodsController</name>
+    <message>
+        <source>Time Period Configuration Error</source>
+        <translation>时间段配置错误</translation>
+    </message>
+    <message>
+        <source>Cannot edit Time Period</source>
+        <translation>无法编辑时间段</translation>
+    </message>
+    <message>
+        <source>Cannot delete Time Period</source>
+        <translation>无法删除时间段</translation>
+    </message>
+    <message>
+        <source>Cannot update Time Period&apos;s name</source>
+        <translation>无法更新时间段名称</translation>
+    </message>
+</context>
+<context>
+    <name>TimePeriodsWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>编辑</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>添加</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>Time Periods</source>
+        <translation>时间段</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected time period?</source>
+        <translation>您确定要删除选定的时间段吗？</translation>
+    </message>
+</context>
+<context>
+    <name>TrafListModel</name>
+    <message>
+        <source>Date</source>
+        <translation>日期</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>下载</translation>
+    </message>
+    <message>
+        <source>Upload</source>
+        <translation>上传</translation>
+    </message>
+    <message>
+        <source>Sum</source>
+        <translation>总计</translation>
+    </message>
+</context>
+<context>
+    <name>TrafficWindow</name>
+    <message>
+        <source>Refresh</source>
+        <translation>刷新</translation>
+    </message>
+    <message>
+        <source>Reset Total</source>
+        <translation>重置总数</translation>
+    </message>
+    <message>
+        <source>Clear All</source>
+        <translation>清除所有</translation>
+    </message>
+    <message>
+        <source>Units:</source>
+        <translation>单元：</translation>
+    </message>
+    <message>
+        <source>Adaptive</source>
+        <translation>自适应</translation>
+    </message>
+    <message>
+        <source>Bytes</source>
+        <translation>字节</translation>
+    </message>
+    <message>
+        <source>Hourly</source>
+        <translation>每小时</translation>
+    </message>
+    <message>
+        <source>Daily</source>
+        <translation>每日</translation>
+    </message>
+    <message>
+        <source>Monthly</source>
+        <translation>每月</translation>
+    </message>
+    <message>
+        <source>Total</source>
+        <translation>总计</translation>
+    </message>
+    <message>
+        <source>Are you sure to reset total statistics?</source>
+        <translation>您确定要重置总统计信息吗？</translation>
+    </message>
+    <message>
+        <source>Are you sure to clear all statistics?</source>
+        <translation>您确定要清除所有统计信息吗？</translation>
+    </message>
+    <message>
+        <source>Make Active When Window Opens</source>
+        <translation>窗口打开时设为活动</translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation>编辑</translation>
+    </message>
+    <message>
+        <source>Add Program</source>
+        <translation>添加应用程序</translation>
+    </message>
+    <message>
+        <source>Remove Program</source>
+        <translation>删除应用程序</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>查找</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>搜索</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove statistics for selected program?</source>
+        <translation>您确定要删除所选应用程序的统计信息吗？</translation>
+    </message>
+    <message>
+        <source>Traffic</source>
+        <translation>数据流量</translation>
+    </message>
+</context>
+<context>
+    <name>TranslationManager</name>
+    <message>
+        <source>System Language</source>
+        <translation>系统语言</translation>
+    </message>
+</context>
+<context>
+    <name>TrayIcon</name>
+    <message>
+        <source>Programs</source>
+        <translation>应用程序</translation>
+    </message>
+    <message>
+        <source>Options</source>
+        <translation>选项</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>区域</translation>
+    </message>
+    <message>
+        <source>Speed Limits</source>
+        <translation>速度限制</translation>
+    </message>
+    <message>
+        <source>Time Periods</source>
+        <translation>时间段</translation>
+    </message>
+    <message>
+        <source>Activity</source>
+        <translation>活动</translation>
+    </message>
+    <message>
+        <source>Filter Simulator</source>
+        <translation>过滤器模拟器</translation>
+    </message>
+    <message>
+        <source>Traffic Graph</source>
+        <translation>流量图</translation>
+    </message>
+    <message>
+        <source>Filter Enabled</source>
+        <translation>过滤器已启用</translation>
+    </message>
+    <message>
+        <source>Group Modifier</source>
+        <translation>组修改器</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>退出</translation>
+    </message>
+    <message>
+        <source>Statistics</source>
+        <translation>统计数据</translation>
+    </message>
+    <message>
+        <source>Graphs</source>
+        <translation>图表</translation>
+    </message>
+    <message>
+        <source>New program(s) request network access</source>
+        <translation>新应用程序请求网络访问</translation>
+    </message>
+    <message>
+        <source>Are you sure to switch the &quot;%1&quot;?</source>
+        <translation>您确定要切换“%1”吗？</translation>
+    </message>
+    <message>
+        <source>Filter Mode</source>
+        <translation>过滤模式</translation>
+    </message>
+    <message>
+        <source>Are you sure to select the &quot;%1&quot;?</source>
+        <translation>您确定要选择“%1”吗？</translation>
+    </message>
+    <message>
+        <source>ZeroWall</source>
+        <translation>我的堡垒</translation>
+    </message>
+    <message>
+        <source>Rules</source>
+        <translation>规则</translation>
+    </message>
+    <message>
+        <source>Block Traffic</source>
+        <translation>阻止流量</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>分组</translation>
+    </message>
+    <message>
+        <source>Services</source>
+        <translation>服务</translation>
+    </message>
+    <message>
+        <source>Snooze Alerts</source>
+        <translation>稍后提醒</translation>
+    </message>
+    <message>
+        <source>Rule Modifier</source>
+        <translation>规则修改器</translation>
+    </message>
+    <message>
+        <source>Traffic</source>
+        <translation>数据流量</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>连接</translation>
+    </message>
+</context>
+<context>
+    <name>UpdatesWindow</name>
+    <message>
+        <source>New Version</source>
+        <translation>新版本</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>下载</translation>
+    </message>
+    <message>
+        <source>Updates</source>
+        <translation>更新</translation>
+    </message>
+    <message>
+        <source>No Update</source>
+        <translation>无更新</translation>
+    </message>
+    <message>
+        <source>Install</source>
+        <translation>安装</translation>
+    </message>
+    <message>
+        <source>Check for Updates</source>
+        <translation>检查更新</translation>
+    </message>
+    <message>
+        <source>Current Version</source>
+        <translation>当前版本</translation>
+    </message>
+</context>
+<context>
+    <name>UsagesModel</name>
+    <message>
+        <source>IP Addresses</source>
+        <translation>IP 地址</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>应用程序</translation>
+    </message>
+    <message>
+        <source>Groups</source>
+        <translation>分组</translation>
+    </message>
+</context>
+<context>
+    <name>ValueRange</name>
+    <message>
+        <source>Error at line %1: %2 (%3)</source>
+        <translation>第 %1 行错误：%2（%3）</translation>
+    </message>
+</context>
+<context>
+    <name>WeekDaysSelector</name>
+    <message>
+        <source>All</source>
+        <translation>全部</translation>
+    </message>
+    <message>
+        <source>Week Days</source>
+        <translation>星期</translation>
+    </message>
+    <message>
+        <source>No Days</source>
+        <translation>未设置日期</translation>
+    </message>
+</context>
+<context>
+    <name>WindowManager</name>
+    <message>
+        <source>About</source>
+        <translation>关于</translation>
+    </message>
+    <message>
+        <source>Restart Now?</source>
+        <translation>立即重启？</translation>
+    </message>
+    <message>
+        <source>Restart Required</source>
+        <translation>需要重启</translation>
+    </message>
+</context>
+<context>
+    <name>WindowMenuButton</name>
+    <message>
+        <source>Window Menu</source>
+        <translation>窗口菜单</translation>
+    </message>
+    <message>
+        <source>Undock from ZeroWall</source>
+        <translation>从我的堡垒取消停靠</translation>
+    </message>
+    <message>
+        <source>Dock to ZeroWall</source>
+        <translation>停靠到我的堡垒</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>帮助</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>关闭</translation>
+    </message>
+</context>
+<context>
+    <name>ZoneEditDialog</name>
+    <message>
+        <source>General</source>
+        <translation>通用</translation>
+    </message>
+    <message>
+        <source>Usages</source>
+        <translation>使用位置</translation>
+    </message>
+    <message>
+        <source>Source:</source>
+        <translation>来源：</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>已启用</translation>
+    </message>
+    <message>
+        <source>Custom URL</source>
+        <translation>自定义 URL</translation>
+    </message>
+    <message>
+        <source>Use own URL and Form Data instead of the Source&apos;s ones</source>
+        <translation>使用自己的 URL 和表单数据，而不是源的</translation>
+    </message>
+    <message>
+        <source>URL:</source>
+        <translation>URL：</translation>
+    </message>
+    <message>
+        <source>Form Data:</source>
+        <translation>表单数据：</translation>
+    </message>
+    <message>
+        <source>The data sent with the download request</source>
+        <translation>随下载请求发送的数据</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>确定</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Edit Zone</source>
+        <translation>编辑区域</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>名称：</translation>
+    </message>
+</context>
+<context>
+    <name>ZoneListModel</name>
+    <message>
+        <source>Zone</source>
+        <translation>区域</translation>
+    </message>
+    <message>
+        <source>Source</source>
+        <translation>来源</translation>
+    </message>
+    <message>
+        <source>Last Success</source>
+        <translation>最后成功</translation>
+    </message>
+    <message>
+        <source>Addresses</source>
+        <translation>地址</translation>
+    </message>
+    <message>
+        <source>Last Download</source>
+        <translation>最后下载</translation>
+    </message>
+    <message>
+        <source>Addresses from Inline Text</source>
+        <translation>来自于内联文本中的地址</translation>
+    </message>
+    <message>
+        <source>Addresses from Local File</source>
+        <translation>来自于本地文件中的地址</translation>
+    </message>
+    <message>
+        <source>Hosts from Inline Text</source>
+        <translation>来自于内联文本中的主机</translation>
+    </message>
+    <message>
+        <source>Hosts from Local File</source>
+        <translation>来自于本地文件中的主机</translation>
+    </message>
+    <message>
+        <source>Hosts with Subdomains from Local File</source>
+        <translation>来自于本地文件中的带子域名主机</translation>
+    </message>
+    <message>
+        <source>Hosts with Subdomains from Hosts File</source>
+        <translation>来自于 hosts 文件中的带子域名主机</translation>
+    </message>
+    <message>
+        <source>WindowsSpyBlocker</source>
+        <translation>WindowsSpyBlocker 地址</translation>
+    </message>
+    <message>
+        <source>FireHOL Level-1</source>
+        <translation>FireHOL Level-1 地址</translation>
+    </message>
+    <message>
+        <source>TAS-IX Addresses</source>
+        <translation>TAS-IX 地址</translation>
+    </message>
+    <message>
+        <source>NetAPI Honeypot Attackers</source>
+        <translation>NetAPI 蜜罐攻击者</translation>
+    </message>
+    <message>
+        <source>OISD Big</source>
+        <translation>OISD Big</translation>
+    </message>
+    <message>
+        <source>StevenBlack Hosts</source>
+        <translation>StevenBlack Hosts</translation>
+    </message>
+</context>
+<context>
+    <name>ZonesController</name>
+    <message>
+        <source>Cannot edit Zone</source>
+        <translation>无法编辑区域</translation>
+    </message>
+    <message>
+        <source>Cannot delete Zone</source>
+        <translation>无法删除区域</translation>
+    </message>
+    <message>
+        <source>Cannot update Zone&apos;s name</source>
+        <translation>无法更新区域名称</translation>
+    </message>
+    <message>
+        <source>Zone Configuration Error</source>
+        <translation>区域配置错误</translation>
+    </message>
+</context>
+<context>
+    <name>ZonesSelector</name>
+    <message>
+        <source>Select Zones</source>
+        <translation>选择区域</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>区域</translation>
+    </message>
+</context>
+<context>
+    <name>ZonesWindow</name>
+    <message>
+        <source>Edit</source>
+        <translation>编辑</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>添加</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>Save As Text</source>
+        <translation>另存为文本</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>区域</translation>
+    </message>
+    <message>
+        <source>Are you sure to remove selected zone?</source>
+        <translation>您确定要删除所选的区域吗？</translation>
+    </message>
+    <message>
+        <source>Text files (*.txt);;All files (*.*)</source>
+        <translation>文本文件 (*.txt);;所有文件 (*.*)</translation>
+    </message>
+    <message>
+        <source>Cannot save Zone addresses as text file</source>
+        <translation>无法将区域地址保存为文本文件</translation>
+    </message>
+    <message>
+        <source>Download the Zone?</source>
+        <translation>下载该区域？</translation>
+    </message>
+    <message>
+        <source>Update Zones</source>
+        <translation>更新区域</translation>
+    </message>
+</context>
+</TS>
