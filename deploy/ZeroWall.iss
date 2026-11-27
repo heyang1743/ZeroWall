@@ -4,10 +4,12 @@
 #include SRC_PATH + "\version\fort_version.h"
 
 #define APP_EXE_NAME	APP_BASE + ".exe"
+#define APP_UI_EXE_NAME	APP_BASE + "UI.exe"
 #define APP_ICO_NAME	APP_BASE + ".ico"
 #define APP_SVC_NAME	APP_BASE + "Svc"
 
 #define APP_EXE		StringChange("{app}\%exe%", "%exe%", APP_EXE_NAME)
+#define APP_UI_EXE	StringChange("{app}\%exe%", "%exe%", APP_UI_EXE_NAME)
 
 #define LANG_PATH	AddBackslash(SourcePath) + "languages"
 #define LANG_CUSTOM	LANG_PATH + "\custom"
@@ -63,7 +65,7 @@ Name: "ru"; MessagesFile: "compiler:Languages\Russian.isl,{#LANG_CUSTOM}\Russian
 Name: "sl"; MessagesFile: "compiler:Languages\Slovenian.isl,{#LANG_CUSTOM}\Slovenian.isl"
 Name: "tr"; MessagesFile: "compiler:Languages\Turkish.isl,{#LANG_CUSTOM}\Turkish.isl"
 Name: "vi"; MessagesFile: "{#LANG_PATH}\Vietnamese.isl,{#LANG_CUSTOM}\Vietnamese.isl"
-Name: "zh_CN"; MessagesFile: "compiler:Languages\ChineseSimplified.isl,{#LANG_CUSTOM}\ChineseSimplified.isl"
+Name: "zh_CN"; MessagesFile: "{#LANG_PATH}\ChineseSimplified.isl,{#LANG_CUSTOM}\ChineseSimplified.isl"
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"
@@ -85,15 +87,15 @@ Name: "{app}\Data"; Flags: uninsneveruninstall; Permissions: users-modify; Tasks
 
 [Icons]
 ; Start menu shortcut
-Name: "{group}\{#APP_NAME}"; Filename: "{#APP_EXE}"; WorkingDir: "{app}"; \
-  Parameters: "--lang {code:LanguageName}"; Tasks: not portable
+Name: "{group}\{#APP_NAME}"; Filename: "{#APP_UI_EXE}"; WorkingDir: "{app}"; \
+  Tasks: not portable
 
 ; Uninstaller shortcut
 Name: "{group}\{cm:UninstallProgram,{#APP_NAME}}"; Filename: "{uninstallexe}"; Tasks: not portable
 
 ; Desktop shortcut
-Name: "{commondesktop}\{#APP_NAME}"; Filename: "{#APP_EXE}"; WorkingDir: "{app}"; \
-  Parameters: "--lang {code:LanguageName}"; Tasks: desktopicon
+Name: "{commondesktop}\{#APP_NAME}"; Filename: "{#APP_UI_EXE}"; WorkingDir: "{app}"; \
+  Tasks: desktopicon
 
 [Run]
 ; 1. Uninstall -> 2. Portable -> 3. Service
@@ -109,8 +111,8 @@ Filename: "{#APP_EXE}"; Parameters: "-i explorer"; Flags: runasoriginaluser; Tas
 Filename: "sc.exe"; Parameters: "start {#APP_SVC_NAME}"; Description: "Start service"; \
   Flags: nowait; Tasks: service
 
-Filename: "{#APP_EXE}"; Parameters: "--launch --lang {code:LanguageName}"; \
-  Description: {cm:LaunchProgram,{#APP_NAME}}; Flags: nowait postinstall; Check: ShouldLaunch
+Filename: "{#APP_UI_EXE}"; \
+  Description: {cm:LaunchProgram,{#APP_NAME}}; Flags: nowait postinstall runasoriginaluser; Check: ShouldLaunch
 
 Filename: "notepad"; Parameters: "{app}\README.portable"; Description: "README.portable"; \
   Flags: nowait postinstall skipifsilent runasoriginaluser; Tasks: portable
