@@ -92,3 +92,36 @@ TEST_F(ZeroWallApiTest, pipeRoundTrip)
     client.disconnectFromServer();
     server.close();
 }
+
+TEST_F(ZeroWallApiTest, historyAndStatsEmptySafeDispatch)
+{
+    ZeroWallApiServer server;
+
+    const char *methods[] = {
+        "status.get",
+        "apps.list",
+        "activity.snapshot",
+        "connections.list",
+        "zones.list",
+        "settings.get",
+    };
+    int id = 10;
+    for (const char *m : methods) {
+        QJsonObject req;
+        req.insert("id", id++);
+        req.insert("method", QString::fromLatin1(m));
+        const QJsonObject resp = server.dispatchRequest(req);
+        ASSERT_TRUE(resp.value("ok").toBool()) << "Method failed: " << m;
+    }
+
+    QJsonObject statsReq;
+    statsReq.insert("id", 50);
+    statsReq.insert("method", "stats.topApps");
+    QJsonObject statsParams;
+    statsParams.insert("period", "today");
+    statsReq.insert("params", statsParams);
+    const QJsonObject statsResp = server.dispatchRequest(statsReq);
+    ASSERT_TRUE(statsResp.value("ok").toBool());
+    ASSERT_EQ(statsResp.value("result").toObject().value("period").toString(),
+            QStringLiteral("today"));
+}

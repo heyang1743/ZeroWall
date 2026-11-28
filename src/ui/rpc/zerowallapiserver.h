@@ -60,6 +60,8 @@ private:
     QJsonObject handleFilterSetBlockTraffic(const QJsonObject &params, QString &errorOut);
 
     QJsonObject handleAppsList(const QJsonObject &params) const;
+    QJsonObject handleAppsGet(const QJsonObject &params, QString &errorOut) const;
+    QJsonObject handleAppsUpdate(const QJsonObject &params, QString &errorOut);
     QJsonObject handleAppsSetAction(const QJsonObject &params, QString &errorOut);
     QJsonObject handleAppsAddPath(const QJsonObject &params, QString &errorOut);
     QJsonObject handleAppsDelete(const QJsonObject &params, QString &errorOut);
@@ -70,6 +72,9 @@ private:
     QJsonObject handleWhitelistImport(const QJsonObject &params, QString &errorOut);
 
     QJsonObject handleActivitySnapshot() const;
+    QJsonObject handleConnectionsList(const QJsonObject &params) const;
+    QJsonObject handleConnectionsClear();
+    QJsonObject handleStatsTopApps(const QJsonObject &params) const;
 
     QJsonObject handleZonesList() const;
     QJsonObject handleZonesSubscribe(const QJsonObject &params, QString &errorOut);

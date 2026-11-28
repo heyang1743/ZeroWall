@@ -103,6 +103,14 @@ void TrayHost::updateStatus(bool connected, bool filterEnabled, int filterMode, 
     }
 }
 
+void TrayHost::setChinese(bool zh)
+{
+    m_zh.store(zh);
+    if (m_hwnd) {
+        PostMessageW(static_cast<HWND>(m_hwnd), WM_TRAY_UPDATE_TIP, 0, 0);
+    }
+}
+
 void TrayHost::showBalloon(const std::wstring &title, const std::wstring &text)
 {
     if (!m_hwnd) {
@@ -165,26 +173,27 @@ void TrayHost::showContextMenu()
         return;
     }
 
-    AppendMenuW(menu, MF_STRING, CMD_OPEN, L"Open ZeroWall");
+    const bool zh = m_zh.load();
+    AppendMenuW(menu, MF_STRING, CMD_OPEN, zh ? L"打开 ZeroWall 主界面" : L"Open ZeroWall");
     AppendMenuW(menu, MF_SEPARATOR, 0, nullptr);
 
     const bool enabled = m_filterEnabled.load();
     AppendMenuW(menu, MF_STRING | (enabled ? MF_CHECKED : 0), CMD_TOGGLE_FILTER,
-            L"Firewall Protection Enabled");
+            zh ? L"启用防火墙保护" : L"Firewall Protection Enabled");
     AppendMenuW(menu, MF_SEPARATOR, 0, nullptr);
 
     const int mode = m_filterMode.load();
     AppendMenuW(menu, MF_STRING | (mode == 3 ? MF_CHECKED : 0), CMD_MODE_ALLOW_ALL,
-            L"Mode: Allow (if not blocked)");
+            zh ? L"模式：默认放行（黑名单）" : L"Mode: Allow (if not blocked)");
     AppendMenuW(menu, MF_STRING | (mode == 2 ? MF_CHECKED : 0), CMD_MODE_BLOCK_ALL,
-            L"Mode: Block (if not allowed)");
+            zh ? L"模式：默认拦截（白名单）" : L"Mode: Block (if not allowed)");
     AppendMenuW(menu, MF_STRING | (mode == 1 ? MF_CHECKED : 0), CMD_MODE_ASK,
-            L"Mode: Ask to Connect");
+            zh ? L"模式：新程序弹窗询问" : L"Mode: Ask to Connect");
     AppendMenuW(menu, MF_STRING | (mode == 0 ? MF_CHECKED : 0), CMD_MODE_AUTO_LEARN,
-            L"Mode: Auto-Learn");
+            zh ? L"模式：自动学习放行" : L"Mode: Auto-Learn");
 
     AppendMenuW(menu, MF_SEPARATOR, 0, nullptr);
-    AppendMenuW(menu, MF_STRING, CMD_QUIT, L"Quit ZeroWall UI");
+    AppendMenuW(menu, MF_STRING, CMD_QUIT, zh ? L"退出 ZeroWall 界面" : L"Quit ZeroWall UI");
 
     SetMenuDefaultItem(menu, CMD_OPEN, FALSE);
 
@@ -278,16 +287,18 @@ long long __stdcall TrayHost::wndProc(
         nid.uID = 1;
         nid.uFlags = NIF_TIP;
 
+        const bool zh = self->m_zh.load();
         std::wstring tip = L"ZeroWall — ";
         if (!self->m_connected.load()) {
-            tip += L"Service Disconnected";
+            tip += zh ? L"后台引擎未连接" : L"Service Disconnected";
         } else if (!self->m_filterEnabled.load()) {
-            tip += L"Protection Paused";
+            tip += zh ? L"防护已暂停" : L"Protection Paused";
         } else {
-            tip += L"Protected";
+            tip += zh ? L"运行防护中" : L"Protected";
             const int alerts = self->m_alertCount.load();
             if (alerts > 0) {
-                tip += L" (" + std::to_wstring(alerts) + L" alerts)";
+                tip += zh ? (L" (" + std::to_wstring(alerts) + L" 条告警)")
+                          : (L" (" + std::to_wstring(alerts) + L" alerts)");
             }
         }
         wcsncpy_s(nid.szTip, tip.c_str(), _TRUNCATE);

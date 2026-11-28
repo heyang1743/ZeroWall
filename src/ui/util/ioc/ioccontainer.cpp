@@ -15,6 +15,9 @@ IocContainer::IocContainer() = default;
 IocContainer::~IocContainer()
 {
     autoDeleteAll();
+    if (getPinned() == this) {
+        g_threadStorage.setValue(nullptr);
+    }
 }
 
 void IocContainer::setObject(int typeId, IocObject *obj, quint8 flags)

@@ -1,0 +1,361 @@
+import { LineEdit, ListView } from "std-widgets.slint";
+import { Theme, Card, PillBadge, SoftButton, FilterChip } from "../theme.slint";
+import { I18n } from "../i18n.slint";
+import { ConnectionLogItem, StatTopAppItem } from "../types.slint";
+
+export component HistoryPage inherits VerticalLayout {
+    in-out property <int> active-tab: 0;
+    in property <[ConnectionLogItem]> connections: [];
+    in-out property <string> search-text: "";
+    in-out property <string> active-filter: "all";
+
+    in property <[StatTopAppItem]> top-apps: [];
+    in-out property <string> stats-period: "today";
+    in property <string> grand-total-text: "0 B";
+
+    callback refresh-connections(string, string);
+    callback clear-connections();
+    callback block-app-path(string);
+    callback allow-app-path(string);
+    callback lookup-ip(string);
+    callback refresh-stats(string);
+
+    spacing: 14px;
+    padding: 20px;
+
+    // Header
+    HorizontalLayout {
+        alignment: space-between;
+        VerticalLayout {
+            spacing: 2px;
+            Text {
+                text: I18n.hist-title;
+                color: Theme.text-primary;
+                font-size: 20px;
+                font-weight: 700;
+            }
+            Text {
+                text: I18n.hist-subtitle;
+                color: Theme.text-secondary;
+                font-size: 12px;
+            }
+        }
+
+        HorizontalLayout {
+            spacing: 8px;
+            if root.active-tab == 0 : SoftButton {
+                text: I18n.hist-clear;
+                clicked => { root.clear-connections(); }
+            }
+            SoftButton {
+                text: I18n.btn-refresh;
+                primary: true;
+                clicked => {
+                    if (root.active-tab == 0) {
+                        root.refresh-connections(root.search-text, root.active-filter);
+                    } else {
+                        root.refresh-stats(root.stats-period);
+                    }
+                }
+            }
+        }
+    }
+
+    // Sub-tabs
+    HorizontalLayout {
+        spacing: 8px;
+        FilterChip {
+            text: I18n.hist-tab-log;
+            active: root.active-tab == 0;
+            clicked => {
+                root.active-tab = 0;
+                root.refresh-connections(root.search-text, root.active-filter);
+            }
+        }
+        FilterChip {
+            text: I18n.hist-tab-stats;
+            active: root.active-tab == 1;
+            clicked => {
+                root.active-tab = 1;
+                root.refresh-stats(root.stats-period);
+            }
+        }
+    }
+
+    // Tab 0: Connection History Log
+    if root.active-tab == 0 : VerticalLayout {
+        vertical-stretch: 1;
+        spacing: 10px;
+
+        HorizontalLayout {
+            spacing: 8px;
+            LineEdit {
+                horizontal-stretch: 1;
+                placeholder-text: I18n.hist-search-ph;
+                text <=> root.search-text;
+                edited(v) => { root.refresh-connections(v, root.active-filter); }
+                accepted(v) => { root.refresh-connections(v, root.active-filter); }
+            }
+            FilterChip {
+                text: I18n.chip-all;
+                active: root.active-filter == "all";
+                clicked => {
+                    root.active-filter = "all";
+                    root.refresh-connections(root.search-text, "all");
+                }
+            }
+            FilterChip {
+                text: I18n.chip-blocked;
+                active: root.active-filter == "blocked";
+                clicked => {
+                    root.active-filter = "blocked";
+                    root.refresh-connections(root.search-text, "blocked");
+                }
+            }
+            FilterChip {
+                text: I18n.chip-allowed;
+                active: root.active-filter == "allowed";
+                clicked => {
+                    root.active-filter = "allowed";
+                    root.refresh-connections(root.search-text, "allowed");
+                }
+            }
+            FilterChip {
+                text: I18n.chip-alerts;
+                active: root.active-filter == "alerted";
+                clicked => {
+                    root.active-filter = "alerted";
+                    root.refresh-connections(root.search-text, "alerted");
+                }
+            }
+        }
+
+        Card {
+            vertical-stretch: 1;
+
+            if root.connections.length == 0 : VerticalLayout {
+                alignment: center;
+                Text {
+                    text: I18n.hist-empty;
+                    color: Theme.text-secondary;
+                    font-size: 14px;
+                    font-weight: 600;
+                    horizontal-alignment: center;
+                }
+            }
+
+            if root.connections.length > 0 : ListView {
+                for c in root.connections : Rectangle {
+                    height: 60px;
+                    background: ta.has-hover ? Theme.bg-elevated : transparent;
+                    ta := TouchArea {}
+
+                    Rectangle {
+                        y: parent.height - 1px;
+                        height: 1px;
+                        width: parent.width;
+                        background: Theme.border;
+                    }
+
+                    HorizontalLayout {
+                        padding-left: 14px;
+                        padding-right: 14px;
+                        spacing: 10px;
+                        alignment: space-between;
+
+                        VerticalLayout {
+                            alignment: center;
+                            spacing: 2px;
+                            horizontal-stretch: 1;
+
+                            HorizontalLayout {
+                                spacing: 7px;
+                                alignment: start;
+                                Text {
+                                    text: c.time-text;
+                                    color: Theme.text-muted;
+                                    font-size: 11px;
+                                    vertical-alignment: center;
+                                }
+                                PillBadge {
+                                    text: c.blocked ? I18n.status-blocked : I18n.status-allowed;
+                                    fg: c.blocked ? Theme.danger : Theme.success;
+                                    bg: c.blocked ? Theme.danger-soft : Theme.success-soft;
+                                }
+                                PillBadge {
+                                    text: (c.inbound ? "IN · " : "OUT · ") + c.proto;
+                                    fg: Theme.accent;
+                                    bg: Theme.accent-soft;
+                                }
+                                Text {
+                                    text: c.app-name;
+                                    color: Theme.text-primary;
+                                    font-size: 13px;
+                                    font-weight: 600;
+                                    overflow: elide;
+                                }
+                            }
+
+                            Text {
+                                text: c.remote-endpoint + "   ·   " + c.reason + "   ·   " + c.path;
+                                color: Theme.text-muted;
+                                font-size: 11px;
+                                overflow: elide;
+                            }
+                        }
+
+                        HorizontalLayout {
+                            spacing: 6px;
+                            alignment: end;
+                            if c.remote-ip != "" : Rectangle {
+                                height: 30px;
+                                y: (parent.height - self.height) / 2;
+                                SoftButton {
+                                    text: I18n.hist-lookup-ip;
+                                    clicked => { root.lookup-ip(c.remote-ip); }
+                                }
+                            }
+                            if c.path != "" && c.blocked : Rectangle {
+                                height: 30px;
+                                y: (parent.height - self.height) / 2;
+                                SoftButton {
+                                    text: I18n.btn-allow;
+                                    success: true;
+                                    clicked => { root.allow-app-path(c.path); }
+                                }
+                            }
+                            if c.path != "" && !c.blocked : Rectangle {
+                                height: 30px;
+                                y: (parent.height - self.height) / 2;
+                                SoftButton {
+                                    text: I18n.btn-block;
+                                    danger: true;
+                                    clicked => { root.block-app-path(c.path); }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // Tab 1: Traffic Stats Top Apps
+    if root.active-tab == 1 : VerticalLayout {
+        vertical-stretch: 1;
+        spacing: 10px;
+
+        HorizontalLayout {
+            alignment: space-between;
+            HorizontalLayout {
+                spacing: 8px;
+                FilterChip {
+                    text: I18n.stats-today;
+                    active: root.stats-period == "today";
+                    clicked => {
+                        root.stats-period = "today";
+                        root.refresh-stats("today");
+                    }
+                }
+                FilterChip {
+                    text: I18n.stats-month;
+                    active: root.stats-period == "month";
+                    clicked => {
+                        root.stats-period = "month";
+                        root.refresh-stats("month");
+                    }
+                }
+                FilterChip {
+                    text: I18n.stats-total;
+                    active: root.stats-period == "total";
+                    clicked => {
+                        root.stats-period = "total";
+                        root.refresh-stats("total");
+                    }
+                }
+            }
+
+            PillBadge {
+                text: (I18n.zh ? "总流量: " : "Total: ") + root.grand-total-text;
+                fg: Theme.accent;
+                bg: Theme.accent-soft;
+            }
+        }
+
+        Card {
+            vertical-stretch: 1;
+
+            if root.top-apps.length == 0 : VerticalLayout {
+                alignment: center;
+                Text {
+                    text: I18n.stats-empty;
+                    color: Theme.text-secondary;
+                    font-size: 14px;
+                    font-weight: 600;
+                    horizontal-alignment: center;
+                }
+            }
+
+            if root.top-apps.length > 0 : ListView {
+                for item in root.top-apps : Rectangle {
+                    height: 62px;
+
+                    Rectangle {
+                        y: parent.height - 1px;
+                        height: 1px;
+                        width: parent.width;
+                        background: Theme.border;
+                    }
+
+                    VerticalLayout {
+                        padding-left: 14px;
+                        padding-right: 14px;
+                        padding-top: 8px;
+                        padding-bottom: 8px;
+                        spacing: 6px;
+
+                        HorizontalLayout {
+                            alignment: space-between;
+                            HorizontalLayout {
+                                spacing: 8px;
+                                horizontal-stretch: 1;
+                                Text {
+                                    text: item.app-name;
+                                    color: Theme.text-primary;
+                                    font-size: 13px;
+                                    font-weight: 600;
+                                }
+                                Text {
+                                    text: item.path;
+                                    color: Theme.text-muted;
+                                    font-size: 11px;
+                                    overflow: elide;
+                                    horizontal-stretch: 1;
+                                }
+                            }
+                            Text {
+                                text: "↓ " + item.in-text + "   ↑ " + item.out-text + "   (" + item.total-text + ")";
+                                color: Theme.text-primary;
+                                font-size: 12px;
+                                font-weight: 600;
+                            }
+                        }
+
+                        Rectangle {
+                            height: 6px;
+                            border-radius: 3px;
+                            background: Theme.bg-elevated;
+                            Rectangle {
+                                x: 0px;
+                                width: max(6px, parent.width * item.ratio);
+                                height: parent.height;
+                                border-radius: 3px;
+                                background: Theme.accent;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

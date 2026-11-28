@@ -1,6 +1,9 @@
 #include "zerowallapiserver.h"
 
 #include <QCoreApplication>
+#include <QCryptographicHash>
+#include <QDateTime>
+#include <QFile>
 #include <QFileInfo>
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -19,21 +22,28 @@
 #include <conf/app.h>
 #include <conf/confappmanager.h>
 #include <conf/confmanager.h>
+#include <conf/confspeedlimitmanager.h>
 #include <conf/confzonemanager.h>
 #include <conf/firewallconf.h>
 #include <conf/inioptions.h>
+#include <conf/speedlimit.h>
 #include <conf/zone.h>
 #include <driver/drivermanager.h>
 #include <engine/whitelist/whitelistmanager.h>
 #include <fortglobal.h>
 #include <fortsettings.h>
+#include <model/connlistmodel.h>
+#include <stat/statconnmanager.h>
+#include <stat/statmanager.h>
 #include <task/taskinfo.h>
 #include <task/taskmanager.h>
 #include <util/codesignutil.h>
+#include <util/dateutil.h>
 #include <util/json/jsonutil.h>
 #include <util/net/netdbutil.h>
 #include <util/net/netformatutil.h>
 #include <util/net/netutil.h>
+#include <util/processinfo.h>
 #include <util/startuputil.h>
 
 using namespace Fort;
@@ -45,6 +55,13 @@ const QLoggingCategory LC("zeroWallApi");
 inline constexpr int MaxClients = 16;
 inline constexpr int MaxLineBytes = 4 * 1024 * 1024;
 inline constexpr int TrafficTickIntervalMs = 1000;
+
+template<class T>
+T *safeIoC()
+{
+    auto *c = IoCPinned();
+    return c ? c->resolve<T>() : nullptr;
+}
 
 QJsonObject makeError(const QJsonValue &id, const QString &message)
 {
@@ -173,6 +190,120 @@ bool parseAppAction(const QString &text, App::Action &outAction)
     return false;
 }
 
+QString computeFileSha256(const QString &filePath)
+{
+    if (filePath.isEmpty())
+        return {};
+
+    QFile f(filePath);
+    if (!f.exists() || f.size() <= 0 || f.size() > 150LL * 1024 * 1024)
+        return {};
+    if (!f.open(QIODevice::ReadOnly))
+        return {};
+
+    QCryptographicHash hash(QCryptographicHash::Sha256);
+    if (!hash.addData(&f))
+        return {};
+    return QString::fromLatin1(hash.result().toHex());
+}
+
+struct LiveProcContext
+{
+    quint32 pid = 0;
+    QString parentName;
+    QString parentPath;
+    QString cmdline;
+    QString remoteInfo;
+};
+
+LiveProcContext lookupLiveProcContext(const QString &appPath)
+{
+    LiveProcContext ctx;
+    auto *am = safeIoC<ActivityManager>();
+    SqliteDb *db = am ? am->sqliteDb() : nullptr;
+    if (!db || appPath.isEmpty())
+        return ctx;
+
+    SqliteStmt stmt;
+    const char *sql = "SELECT pid, parent_path, cmdline FROM proc"
+                      " WHERE lower(path) = lower(?1) ORDER BY pid DESC LIMIT 1;";
+    if (DbQuery(db).sql(sql).vars({ appPath }).prepare(stmt)
+            && stmt.step() == SqliteStmt::StepRow) {
+        ctx.pid = stmt.columnUInt(0);
+        ctx.parentPath = stmt.columnText(1);
+        ctx.parentName = QFileInfo(ctx.parentPath).fileName();
+        ctx.cmdline = stmt.columnText(2);
+        if (ctx.cmdline.isEmpty() && ctx.pid != 0) {
+            ctx.cmdline = ProcessInfo(ctx.pid).commandLine();
+        }
+
+        SqliteStmt fstmt;
+        const char *fsql = "SELECT ip_proto, remote_port, remote_ip, remote_ip6, remote_host"
+                           " FROM flow WHERE pid = ?1 ORDER BY flow_id DESC LIMIT 1;";
+        if (DbQuery(db).sql(fsql).vars({ ctx.pid }).prepare(fstmt)
+                && fstmt.step() == SqliteStmt::StepRow) {
+            const bool isV6 = NetDbUtil::columnIsIPv6(fstmt, 2);
+            const ip_addr_t ip = NetDbUtil::columnIp(fstmt, 2, 3, isV6);
+            QString host = fstmt.columnText(4);
+            if (host.isEmpty()) {
+                host = NetFormatUtil::ipToText(ip, isV6);
+            }
+            ctx.remoteInfo = NetUtil::protocolName(quint8(fstmt.columnInt(0))) + QLatin1Char(' ')
+                    + host + QLatin1Char(':') + QString::number(fstmt.columnInt(1));
+        }
+    }
+    return ctx;
+}
+
+quint32 resolveSpeedLimitKbps(quint8 limitId)
+{
+    if (limitId == 0)
+        return 0;
+    auto *slm = safeIoC<ConfSpeedLimitManager>();
+    if (!slm)
+        return 0;
+    quint32 kbps = 0;
+    slm->walkSpeedLimits([&](const SpeedLimit &lim) {
+        if (lim.limitId == limitId && lim.enabled) {
+            kbps = lim.kbps;
+            return false;
+        }
+        return true;
+    });
+    return kbps;
+}
+
+quint8 ensureOutboundSpeedLimitId(quint32 kbps)
+{
+    if (kbps == 0)
+        return 0;
+    auto *slm = safeIoC<ConfSpeedLimitManager>();
+    if (!slm)
+        return 0;
+
+    quint8 existingId = 0;
+    slm->walkSpeedLimits([&](const SpeedLimit &lim) {
+        if (!lim.inbound && lim.enabled && lim.kbps == kbps) {
+            existingId = lim.limitId;
+            return false;
+        }
+        return true;
+    });
+    if (existingId != 0)
+        return existingId;
+
+    SpeedLimit lim;
+    lim.enabled = true;
+    lim.inbound = false;
+    lim.periodEnabled = false;
+    lim.kbps = kbps;
+    lim.name = QStringLiteral("ZeroWall %1 KB/s").arg(qMax<quint32>(1, kbps / 8));
+    if (slm->addOrUpdateSpeedLimit(lim)) {
+        return lim.limitId;
+    }
+    return 0;
+}
+
 QJsonObject appRowToJson(const SqliteStmt &stmt, bool withSignature)
 {
     QJsonObject o;
@@ -186,6 +317,12 @@ QJsonObject appRowToJson(const SqliteStmt &stmt, bool withSignature)
     const bool ask = stmt.columnBool(7);
     const bool killProcess = stmt.columnBool(8);
     const bool alerted = stmt.columnBool(9);
+    const bool lanOnly = stmt.columnBool(10);
+    const bool blockInbound = stmt.columnBool(11);
+    const bool blockOutbound = stmt.columnBool(12);
+    const QString filtersText = stmt.columnText(13);
+    const int outLimitId = stmt.columnInt(14);
+    const qint64 endTime = stmt.columnInt64(15);
 
     o.insert("appId", appId);
     o.insert("originPath", originPath);
@@ -197,6 +334,12 @@ QJsonObject appRowToJson(const SqliteStmt &stmt, bool withSignature)
     o.insert("ask", ask);
     o.insert("killProcess", killProcess);
     o.insert("alerted", alerted);
+    o.insert("lanOnly", lanOnly);
+    o.insert("blockInbound", blockInbound);
+    o.insert("blockOutbound", blockOutbound);
+    o.insert("hasFilters", !filtersText.trimmed().isEmpty());
+    o.insert("outLimitId", outLimitId);
+    o.insert("hasTimer", endTime > 0);
 
     if (withSignature && !isWildcard && !originPath.isEmpty()) {
         const CodeSignInfo sig = CodeSignUtil::verifyFile(originPath);
@@ -452,7 +595,7 @@ void ZeroWallApiServer::onTrafficTick()
     if (m_clients.isEmpty())
         return;
 
-    auto *am = IoC<ActivityManager>();
+    auto *am = safeIoC<ActivityManager>();
     const LiveTrafficSummary s = queryLiveTraffic(am ? am->sqliteDb() : nullptr);
 
     QJsonObject data;
@@ -478,7 +621,7 @@ void ZeroWallApiServer::onAppAlerted(bool alerted)
     if (!alerted || m_clients.isEmpty())
         return;
 
-    auto *cam = IoC<ConfAppManager>();
+    auto *cam = safeIoC<ConfAppManager>();
     if (!cam)
         return;
 
@@ -487,12 +630,18 @@ void ZeroWallApiServer::onAppAlerted(bool alerted)
         return;
 
     const App app = cam->appById(appId);
+    const LiveProcContext pctx = lookupLiveProcContext(app.appOriginPath);
     QJsonObject data;
     data.insert("appId", app.appId);
     data.insert("name", app.appName.isEmpty() ? QFileInfo(app.appOriginPath).fileName() : app.appName);
     data.insert("path", app.appOriginPath);
     data.insert("notes", app.notes);
     data.insert("blocked", app.blocked);
+    data.insert("sha256", computeFileSha256(app.appOriginPath));
+    data.insert("parentName", pctx.parentName);
+    data.insert("parentPath", pctx.parentPath);
+    data.insert("cmdline", pctx.cmdline);
+    data.insert("remoteInfo", pctx.remoteInfo);
     broadcastEvent(QStringLiteral("riskAlert"), data);
 }
 
@@ -532,6 +681,10 @@ QJsonObject ZeroWallApiServer::dispatchMethod(
         return handleFilterSetBlockTraffic(params, errorOut);
     if (method == QLatin1String("apps.list"))
         return handleAppsList(params);
+    if (method == QLatin1String("apps.get"))
+        return handleAppsGet(params, errorOut);
+    if (method == QLatin1String("apps.update"))
+        return handleAppsUpdate(params, errorOut);
     if (method == QLatin1String("apps.setAction"))
         return handleAppsSetAction(params, errorOut);
     if (method == QLatin1String("apps.addPath"))
@@ -548,6 +701,12 @@ QJsonObject ZeroWallApiServer::dispatchMethod(
         return handleWhitelistImport(params, errorOut);
     if (method == QLatin1String("activity.snapshot"))
         return handleActivitySnapshot();
+    if (method == QLatin1String("connections.list"))
+        return handleConnectionsList(params);
+    if (method == QLatin1String("connections.clear"))
+        return handleConnectionsClear();
+    if (method == QLatin1String("stats.topApps"))
+        return handleStatsTopApps(params);
     if (method == QLatin1String("zones.list"))
         return handleZonesList();
     if (method == QLatin1String("zones.subscribe"))
@@ -574,10 +733,10 @@ QJsonObject ZeroWallApiServer::handleStatusGet() const
     QJsonObject r;
     r.insert("version", QStringLiteral(APP_VERSION_STR));
 
-    auto *cm = IoC<ConfManager>();
-    auto *st = IoC<FortSettings>();
-    auto *dm = IoC<DriverManager>();
-    auto *am = IoC<ActivityManager>();
+    auto *cm = safeIoC<ConfManager>();
+    auto *st = safeIoC<FortSettings>();
+    auto *dm = safeIoC<DriverManager>();
+    auto *am = safeIoC<ActivityManager>();
 
     if (cm) {
         const FirewallConf &c = cm->conf();
@@ -615,7 +774,7 @@ QJsonObject ZeroWallApiServer::handleStatusGet() const
 
 QJsonObject ZeroWallApiServer::handleFilterSetEnabled(const QJsonObject &params, QString &errorOut)
 {
-    auto *cm = IoC<ConfManager>();
+    auto *cm = safeIoC<ConfManager>();
     if (!cm) {
         errorOut = QStringLiteral("ConfManager unavailable");
         return {};
@@ -633,7 +792,7 @@ QJsonObject ZeroWallApiServer::handleFilterSetEnabled(const QJsonObject &params,
 
 QJsonObject ZeroWallApiServer::handleFilterSetMode(const QJsonObject &params, QString &errorOut)
 {
-    auto *cm = IoC<ConfManager>();
+    auto *cm = safeIoC<ConfManager>();
     if (!cm) {
         errorOut = QStringLiteral("ConfManager unavailable");
         return {};
@@ -657,7 +816,7 @@ QJsonObject ZeroWallApiServer::handleFilterSetMode(const QJsonObject &params, QS
 QJsonObject ZeroWallApiServer::handleFilterSetBlockTraffic(
         const QJsonObject &params, QString &errorOut)
 {
-    auto *cm = IoC<ConfManager>();
+    auto *cm = safeIoC<ConfManager>();
     if (!cm) {
         errorOut = QStringLiteral("ConfManager unavailable");
         return {};
@@ -683,7 +842,7 @@ QJsonObject ZeroWallApiServer::handleAppsList(const QJsonObject &params) const
     QJsonObject r;
     QJsonArray items;
 
-    auto *cm = IoC<ConfManager>();
+    auto *cm = safeIoC<ConfManager>();
     SqliteDb *db = cm ? cm->sqliteDb() : nullptr;
     if (!db) {
         r.insert("items", items);
@@ -720,7 +879,10 @@ QJsonObject ZeroWallApiServer::handleAppsList(const QJsonObject &params) const
     const QString sql = QStringLiteral(
                                 "SELECT t.app_id, t.origin_path, t.path, t.name, t.notes,"
                                 "  t.is_wildcard, t.blocked, t.ask, t.kill_process,"
-                                "  (alert.app_id IS NOT NULL) AS alerted"
+                                "  (alert.app_id IS NOT NULL) AS alerted,"
+                                "  t.lan_only, t.block_inbound, t.block_outbound,"
+                                "  t.filters_text, COALESCE(t.out_limit_id, 0),"
+                                "  COALESCE(t.end_time, 0)"
                                 " FROM app t"
                                 " LEFT JOIN app_alert alert ON alert.app_id = t.app_id")
             + whereSql
@@ -739,9 +901,144 @@ QJsonObject ZeroWallApiServer::handleAppsList(const QJsonObject &params) const
     return r;
 }
 
+QJsonObject ZeroWallApiServer::handleAppsGet(const QJsonObject &params, QString &errorOut) const
+{
+    auto *cam = safeIoC<ConfAppManager>();
+    if (!cam) {
+        errorOut = QStringLiteral("ConfAppManager unavailable");
+        return {};
+    }
+
+    const qint64 appId = qint64(params.value("appId").toDouble(0));
+    if (appId <= 0) {
+        errorOut = QStringLiteral("Invalid appId");
+        return {};
+    }
+
+    const App app = cam->appById(appId);
+    if (!app.isValid()) {
+        errorOut = QStringLiteral("Program not found");
+        return {};
+    }
+
+    QJsonObject r;
+    r.insert("appId", app.appId);
+    r.insert("name", app.appName.isEmpty() ? QFileInfo(app.appOriginPath).fileName() : app.appName);
+    r.insert("originPath", app.appOriginPath);
+    r.insert("notes", app.notes);
+    r.insert("isWildcard", app.isWildcard);
+    r.insert("blocked", app.blocked);
+    r.insert("ask", app.ask);
+    r.insert("killProcess", app.killProcess);
+    r.insert("alerted", app.alerted);
+    r.insert("lanOnly", app.lanOnly);
+    r.insert("blockInbound", app.blockInbound);
+    r.insert("blockOutbound", app.blockOutbound);
+    r.insert("filtersText", app.filtersText);
+
+    const quint32 kbps = app.outLimitEnabled ? resolveSpeedLimitKbps(app.speedLimits.out_limit_id) : 0;
+    r.insert("outLimitKBps", qint64(kbps / 8));
+
+    int timerMinsLeft = 0;
+    if (app.scheduleTime.isValid()) {
+        const qint64 secs = DateUtil::now().secsTo(app.scheduleTime);
+        if (secs > 0) {
+            timerMinsLeft = int((secs + 59) / 60);
+        }
+    }
+    r.insert("timerMinutesLeft", timerMinsLeft);
+
+    if (!app.isWildcard && !app.appOriginPath.isEmpty()) {
+        const CodeSignInfo sig = CodeSignUtil::verifyFile(app.appOriginPath);
+        r.insert("isSigned", sig.isSigned);
+        r.insert("isSignatureValid", sig.isValid);
+        r.insert("publisher", sig.publisher);
+        r.insert("sha256", computeFileSha256(app.appOriginPath));
+    } else {
+        r.insert("isSigned", false);
+        r.insert("isSignatureValid", false);
+        r.insert("publisher", QString());
+        r.insert("sha256", QString());
+    }
+    return r;
+}
+
+QJsonObject ZeroWallApiServer::handleAppsUpdate(const QJsonObject &params, QString &errorOut)
+{
+    auto *cam = safeIoC<ConfAppManager>();
+    if (!cam) {
+        errorOut = QStringLiteral("ConfAppManager unavailable");
+        return {};
+    }
+
+    const qint64 appId = qint64(params.value("appId").toDouble(0));
+    if (appId <= 0) {
+        errorOut = QStringLiteral("Invalid appId");
+        return {};
+    }
+
+    App app = cam->appById(appId);
+    if (!app.isValid()) {
+        errorOut = QStringLiteral("Program not found");
+        return {};
+    }
+
+    if (params.contains("name")) {
+        app.appName = params.value("name").toString().trimmed();
+    }
+    if (params.contains("notes")) {
+        app.notes = params.value("notes").toString();
+    }
+    if (params.contains("action")) {
+        App::Action act = App::ActionAllow;
+        if (!parseAppAction(params.value("action").toString(), act)) {
+            errorOut = QStringLiteral("Invalid action");
+            return {};
+        }
+        app.setAction(act);
+    }
+    if (params.contains("lanOnly")) {
+        app.lanOnly = params.value("lanOnly").toBool();
+    }
+    if (params.contains("blockInbound")) {
+        app.blockInbound = params.value("blockInbound").toBool();
+    }
+    if (params.contains("blockOutbound")) {
+        app.blockOutbound = params.value("blockOutbound").toBool();
+    }
+    if (params.contains("filtersText")) {
+        app.filtersText = params.value("filtersText").toString();
+    }
+    if (params.contains("outLimitKBps")) {
+        const int kbPerSec = qMax(0, params.value("outLimitKBps").toInt(0));
+        if (kbPerSec == 0) {
+            app.speedLimits.out_limit_id = 0;
+        } else {
+            app.speedLimits.out_limit_id = ensureOutboundSpeedLimitId(quint32(kbPerSec) * 8u);
+            app.outLimitEnabled = true;
+        }
+    }
+
+    const int timerMinutes = params.contains("timerMinutes") ? params.value("timerMinutes").toInt(-1) : -1;
+    if (timerMinutes == 0) {
+        app.scheduleTime = QDateTime();
+    }
+
+    if (!cam->updateApp(app)) {
+        errorOut = QStringLiteral("Failed to update program");
+        return {};
+    }
+
+    if (timerMinutes > 0) {
+        cam->updateAppsTimer({ appId }, timerMinutes);
+    }
+
+    return handleAppsGet(params, errorOut);
+}
+
 QJsonObject ZeroWallApiServer::handleAppsSetAction(const QJsonObject &params, QString &errorOut)
 {
-    auto *cam = IoC<ConfAppManager>();
+    auto *cam = safeIoC<ConfAppManager>();
     if (!cam) {
         errorOut = QStringLiteral("ConfAppManager unavailable");
         return {};
@@ -767,7 +1064,7 @@ QJsonObject ZeroWallApiServer::handleAppsSetAction(const QJsonObject &params, QS
 
 QJsonObject ZeroWallApiServer::handleAppsAddPath(const QJsonObject &params, QString &errorOut)
 {
-    auto *cam = IoC<ConfAppManager>();
+    auto *cam = safeIoC<ConfAppManager>();
     if (!cam) {
         errorOut = QStringLiteral("ConfAppManager unavailable");
         return {};
@@ -794,7 +1091,7 @@ QJsonObject ZeroWallApiServer::handleAppsAddPath(const QJsonObject &params, QStr
 
 QJsonObject ZeroWallApiServer::handleAppsDelete(const QJsonObject &params, QString &errorOut)
 {
-    auto *cam = IoC<ConfAppManager>();
+    auto *cam = safeIoC<ConfAppManager>();
     if (!cam) {
         errorOut = QStringLiteral("ConfAppManager unavailable");
         return {};
@@ -818,7 +1115,7 @@ QJsonObject ZeroWallApiServer::handleAppsDelete(const QJsonObject &params, QStri
 
 QJsonObject ZeroWallApiServer::handleAppsClearAlerts()
 {
-    auto *cam = IoC<ConfAppManager>();
+    auto *cam = safeIoC<ConfAppManager>();
     const bool ok = cam ? cam->clearAlerts() : false;
     QJsonObject r;
     r.insert("cleared", ok);
@@ -873,7 +1170,7 @@ QJsonObject ZeroWallApiServer::handleWhitelistScanLocal() const
 
 QJsonObject ZeroWallApiServer::handleWhitelistImport(const QJsonObject &params, QString &errorOut)
 {
-    auto *cam = IoC<ConfAppManager>();
+    auto *cam = safeIoC<ConfAppManager>();
     if (!cam) {
         errorOut = QStringLiteral("ConfAppManager unavailable");
         return {};
@@ -906,7 +1203,7 @@ QJsonObject ZeroWallApiServer::handleActivitySnapshot() const
     qint64 totalIn = 0;
     qint64 totalOut = 0;
 
-    auto *am = IoC<ActivityManager>();
+    auto *am = safeIoC<ActivityManager>();
     SqliteDb *db = am ? am->sqliteDb() : nullptr;
     if (!db) {
         r.insert("totalInSpeed", 0);
@@ -918,23 +1215,30 @@ QJsonObject ZeroWallApiServer::handleActivitySnapshot() const
     struct ProcAgg
     {
         quint32 pid = 0;
+        quint32 parentPid = 0;
         qint64 appId = 0;
         qint64 inSpeed = 0;
         qint64 outSpeed = 0;
         qint64 inBytes = 0;
         qint64 outBytes = 0;
         QString path;
+        QString parentPath;
+        QString cmdline;
         QJsonArray flows;
     };
 
     QHash<quint32, ProcAgg> procs;
     SqliteStmt procStmt;
-    if (DbQuery(db).sql("SELECT pid, app_id, path FROM proc;").prepare(procStmt)) {
+    if (DbQuery(db).sql("SELECT pid, app_id, path, COALESCE(parent_pid, 0), parent_path, cmdline FROM proc;")
+                    .prepare(procStmt)) {
         while (procStmt.step() == SqliteStmt::StepRow) {
             ProcAgg p;
             p.pid = procStmt.columnUInt(0);
             p.appId = procStmt.columnInt64(1);
             p.path = procStmt.columnText(2);
+            p.parentPid = procStmt.columnUInt(3);
+            p.parentPath = procStmt.columnText(4);
+            p.cmdline = procStmt.columnText(5);
             procs.insert(p.pid, p);
         }
     }
@@ -985,8 +1289,17 @@ QJsonObject ZeroWallApiServer::handleActivitySnapshot() const
         if (p.flows.isEmpty())
             continue;
 
+        QString cmdline = p.cmdline;
+        if (cmdline.isEmpty() && p.pid != 0) {
+            cmdline = ProcessInfo(p.pid).commandLine();
+        }
+
         QJsonObject po;
         po.insert("pid", qint64(p.pid));
+        po.insert("parentPid", qint64(p.parentPid));
+        po.insert("parentName", QFileInfo(p.parentPath).fileName());
+        po.insert("parentPath", p.parentPath);
+        po.insert("cmdline", cmdline);
         po.insert("appId", p.appId);
         po.insert("name", QFileInfo(p.path).fileName());
         po.insert("path", p.path);
@@ -1005,13 +1318,180 @@ QJsonObject ZeroWallApiServer::handleActivitySnapshot() const
     return r;
 }
 
+QJsonObject ZeroWallApiServer::handleConnectionsList(const QJsonObject &params) const
+{
+    QJsonObject r;
+    QJsonArray items;
+
+    auto *scm = safeIoC<StatConnManager>();
+    SqliteDb *db = scm ? (scm->roSqliteDb() ? scm->roSqliteDb() : scm->sqliteDb()) : nullptr;
+    if (!db) {
+        r.insert("items", items);
+        return r;
+    }
+
+    const QString search = params.value("search").toString().trimmed();
+    const QString filter = params.value("filter").toString(QStringLiteral("all")).toLower();
+    const int limit = qBound(1, params.value("limit").toInt(200), 500);
+
+    QStringList where;
+    QVariantList vars;
+    if (filter == QLatin1String("blocked")) {
+        where.append(QStringLiteral("t.blocked != 0"));
+    } else if (filter == QLatin1String("allowed")) {
+        where.append(QStringLiteral("t.blocked = 0"));
+    } else if (filter == QLatin1String("alerted")) {
+        where.append(QStringLiteral("t.alerted != 0"));
+    }
+
+    if (!search.isEmpty()) {
+        const QString like = QLatin1Char('%') + search + QLatin1Char('%');
+        where.append(QStringLiteral("(a.path LIKE ? OR a.name LIKE ? OR t.remote_host LIKE ?)"));
+        vars << like << like << like;
+    }
+
+    const QString whereSql = where.isEmpty() ? QString()
+                                             : (QStringLiteral(" WHERE ") + where.join(" AND "));
+    const QString sql = QStringLiteral(
+                                "SELECT t.conn_id, t.conn_time, t.process_id, t.reason,"
+                                "  t.blocked, t.alerted, t.inbound, t.ip_proto,"
+                                "  t.local_port, t.remote_port, t.remote_ip, t.remote_ip6,"
+                                "  t.remote_host, a.path, a.name"
+                                " FROM conn t"
+                                " JOIN app a ON a.app_id = t.app_id")
+            + whereSql + QStringLiteral(" ORDER BY t.conn_id DESC LIMIT ?;");
+    vars << limit;
+
+    SqliteStmt stmt;
+    if (DbQuery(db).sql(sql).vars(vars).prepare(stmt)) {
+        while (stmt.step() == SqliteStmt::StepRow) {
+            const bool isV6 = NetDbUtil::columnIsIPv6(stmt, 10);
+            const ip_addr_t remoteIp = NetDbUtil::columnIp(stmt, 10, 11, isV6);
+            const QString path = stmt.columnText(13);
+            const QString appName = stmt.columnText(14);
+            const qint64 connTime = stmt.columnInt64(1);
+            const quint8 reason = quint8(stmt.columnInt(3));
+
+            QJsonObject o;
+            o.insert("connId", stmt.columnInt64(0));
+            o.insert("timeText",
+                    QDateTime::fromSecsSinceEpoch(connTime).toString(QStringLiteral("MM-dd HH:mm:ss")));
+            o.insert("pid", qint64(stmt.columnUInt(2)));
+            o.insert("reason", ConnListModel::reasonText(FortConnReason(reason)));
+            o.insert("blocked", stmt.columnBool(4));
+            o.insert("alerted", stmt.columnBool(5));
+            o.insert("inbound", stmt.columnBool(6));
+            o.insert("proto", NetUtil::protocolName(quint8(stmt.columnInt(7))));
+            o.insert("localPort", stmt.columnInt(8));
+            o.insert("remotePort", stmt.columnInt(9));
+            o.insert("remoteIp", NetFormatUtil::ipToText(remoteIp, isV6));
+            o.insert("remoteHost", stmt.columnText(12));
+            o.insert("path", path);
+            o.insert("appName", appName.isEmpty() ? QFileInfo(path).fileName() : appName);
+            items.append(o);
+        }
+    }
+
+    r.insert("items", items);
+    return r;
+}
+
+QJsonObject ZeroWallApiServer::handleConnectionsClear()
+{
+    auto *scm = safeIoC<StatConnManager>();
+    if (scm) {
+        scm->deleteConn(0);
+    }
+    QJsonObject r;
+    r.insert("cleared", scm != nullptr);
+    return r;
+}
+
+QJsonObject ZeroWallApiServer::handleStatsTopApps(const QJsonObject &params) const
+{
+    QJsonObject r;
+    QJsonArray items;
+    qint64 grandTotal = 0;
+
+    const QString period = params.value("period").toString(QStringLiteral("today")).toLower();
+    const int limit = qBound(1, params.value("limit").toInt(30), 100);
+
+    auto *sm = safeIoC<StatManager>();
+    SqliteDb *db = sm ? sm->sqliteDb() : nullptr;
+    if (!db) {
+        r.insert("period", period);
+        r.insert("grandTotalBytes", 0);
+        r.insert("items", items);
+        return r;
+    }
+
+    const qint64 nowSec = DateUtil::getUnixTime();
+    QString sql;
+    QVariantList vars;
+    if (period == QLatin1String("today")) {
+        sql = QStringLiteral(
+                "SELECT a.path, a.name, COALESCE(SUM(t.in_bytes), 0), COALESCE(SUM(t.out_bytes), 0)"
+                " FROM traffic_app_day t"
+                " JOIN app a ON a.app_id = t.app_id"
+                " WHERE t.traf_time = ?"
+                " GROUP BY a.app_id"
+                " ORDER BY (SUM(t.in_bytes) + SUM(t.out_bytes)) DESC LIMIT ?;");
+        vars << DateUtil::getUnixDay(nowSec) << limit;
+    } else if (period == QLatin1String("month")) {
+        auto *st = safeIoC<FortSettings>();
+        const int monthStart = st ? st->iniOpt().monthStart() : 1;
+        sql = QStringLiteral(
+                "SELECT a.path, a.name, COALESCE(SUM(t.in_bytes), 0), COALESCE(SUM(t.out_bytes), 0)"
+                " FROM traffic_app_month t"
+                " JOIN app a ON a.app_id = t.app_id"
+                " WHERE t.traf_time = ?"
+                " GROUP BY a.app_id"
+                " ORDER BY (SUM(t.in_bytes) + SUM(t.out_bytes)) DESC LIMIT ?;");
+        vars << DateUtil::getUnixMonth(nowSec, monthStart) << limit;
+    } else {
+        sql = QStringLiteral(
+                "SELECT a.path, a.name, COALESCE(t.in_bytes, 0), COALESCE(t.out_bytes, 0)"
+                " FROM traffic_app t"
+                " JOIN app a ON a.app_id = t.app_id"
+                " ORDER BY (t.in_bytes + t.out_bytes) DESC LIMIT ?;");
+        vars << limit;
+    }
+
+    SqliteStmt stmt;
+    if (DbQuery(db).sql(sql).vars(vars).prepare(stmt)) {
+        while (stmt.step() == SqliteStmt::StepRow) {
+            const QString path = stmt.columnText(0);
+            const QString name = stmt.columnText(1);
+            const qint64 inB = stmt.columnInt64(2);
+            const qint64 outB = stmt.columnInt64(3);
+            const qint64 tot = inB + outB;
+            if (tot <= 0)
+                continue;
+            grandTotal += tot;
+
+            QJsonObject o;
+            o.insert("path", path);
+            o.insert("appName", name.isEmpty() ? QFileInfo(path).fileName() : name);
+            o.insert("inBytes", inB);
+            o.insert("outBytes", outB);
+            o.insert("totalBytes", tot);
+            items.append(o);
+        }
+    }
+
+    r.insert("period", period);
+    r.insert("grandTotalBytes", grandTotal);
+    r.insert("items", items);
+    return r;
+}
+
 QJsonObject ZeroWallApiServer::handleZonesList() const
 {
     QJsonObject r;
     QJsonArray configured;
 
-    auto *cm = IoC<ConfManager>();
-    auto *st = IoC<FortSettings>();
+    auto *cm = safeIoC<ConfManager>();
+    auto *st = safeIoC<FortSettings>();
     SqliteDb *db = cm ? cm->sqliteDb() : nullptr;
 
     const quint32 blockInetMask =
@@ -1048,8 +1528,8 @@ QJsonObject ZeroWallApiServer::handleZonesList() const
 
 QJsonObject ZeroWallApiServer::handleZonesSubscribe(const QJsonObject &params, QString &errorOut)
 {
-    auto *czm = IoC<ConfZoneManager>();
-    auto *cm = IoC<ConfManager>();
+    auto *czm = safeIoC<ConfZoneManager>();
+    auto *cm = safeIoC<ConfManager>();
     if (!czm || !cm) {
         errorOut = QStringLiteral("Zone manager unavailable");
         return {};
@@ -1081,7 +1561,7 @@ QJsonObject ZeroWallApiServer::handleZonesSubscribe(const QJsonObject &params, Q
     if (enableGlobalBlock && zone.zoneId > 0) {
         const quint32 bit = Zone::zoneBit(zone.zoneId);
         const QString zoneType = src.value("zoneType").toString();
-        auto *st = IoC<FortSettings>();
+        auto *st = safeIoC<FortSettings>();
         if (zoneType == QLatin1String("host") || zoneType == QLatin1String("hosts_file")) {
             if (st) {
                 st->iniOpt().setDnsBlockZones(st->iniOpt().dnsBlockZones() | bit);
@@ -1098,7 +1578,7 @@ QJsonObject ZeroWallApiServer::handleZonesSubscribe(const QJsonObject &params, Q
         }
     }
 
-    if (auto *tm = IoC<TaskManager>()) {
+    if (auto *tm = safeIoC<TaskManager>()) {
         tm->runZonesTask(Zone::zoneBit(zone.zoneId));
     }
 
@@ -1110,7 +1590,7 @@ QJsonObject ZeroWallApiServer::handleZonesSubscribe(const QJsonObject &params, Q
 
 QJsonObject ZeroWallApiServer::handleZonesToggle(const QJsonObject &params, QString &errorOut)
 {
-    auto *czm = IoC<ConfZoneManager>();
+    auto *czm = safeIoC<ConfZoneManager>();
     if (!czm) {
         errorOut = QStringLiteral("Zone manager unavailable");
         return {};
@@ -1136,7 +1616,7 @@ QJsonObject ZeroWallApiServer::handleZonesToggle(const QJsonObject &params, QStr
 
 QJsonObject ZeroWallApiServer::handleZonesDelete(const QJsonObject &params, QString &errorOut)
 {
-    auto *czm = IoC<ConfZoneManager>();
+    auto *czm = safeIoC<ConfZoneManager>();
     if (!czm) {
         errorOut = QStringLiteral("Zone manager unavailable");
         return {};
@@ -1160,7 +1640,7 @@ QJsonObject ZeroWallApiServer::handleZonesDelete(const QJsonObject &params, QStr
 
 QJsonObject ZeroWallApiServer::handleZonesUpdateAll()
 {
-    if (auto *tm = IoC<TaskManager>()) {
+    if (auto *tm = safeIoC<TaskManager>()) {
         tm->runTask(TaskInfo::ZoneDownloader);
     }
 
@@ -1172,8 +1652,8 @@ QJsonObject ZeroWallApiServer::handleZonesUpdateAll()
 QJsonObject ZeroWallApiServer::handleSettingsGet() const
 {
     QJsonObject r;
-    auto *cm = IoC<ConfManager>();
-    auto *st = IoC<FortSettings>();
+    auto *cm = safeIoC<ConfManager>();
+    auto *st = safeIoC<FortSettings>();
 
     if (cm) {
         const FirewallConf &c = cm->conf();
@@ -1202,8 +1682,8 @@ QJsonObject ZeroWallApiServer::handleSettingsGet() const
 
 QJsonObject ZeroWallApiServer::handleSettingsSet(const QJsonObject &params, QString &errorOut)
 {
-    auto *cm = IoC<ConfManager>();
-    auto *st = IoC<FortSettings>();
+    auto *cm = safeIoC<ConfManager>();
+    auto *st = safeIoC<FortSettings>();
     if (!cm || !st) {
         errorOut = QStringLiteral("Settings unavailable");
         return {};
@@ -1273,7 +1753,7 @@ QJsonObject ZeroWallApiServer::handleSettingsSet(const QJsonObject &params, QStr
 
 QJsonObject ZeroWallApiServer::handleBackendShutdown(QString &errorOut)
 {
-    auto *st = IoC<FortSettings>();
+    auto *st = safeIoC<FortSettings>();
     if (!st || st->isService()) {
         errorOut = QStringLiteral("Shutdown RPC is only permitted for portable/headless backend");
         return {};

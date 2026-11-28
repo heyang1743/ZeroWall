@@ -1,8 +1,11 @@
 #include <windows.h>
+#include <commdlg.h>
 #include <psapi.h>
+#include <shellapi.h>
 
 #include <algorithm>
 #include <atomic>
+#include <cctype>
 #include <chrono>
 #include <cmath>
 #include <cstdio>
@@ -90,6 +93,132 @@ std::wstring utf8ToWide(const std::string &s)
     return out;
 }
 
+std::string wideToUtf8(const std::wstring &w)
+{
+    if (w.empty()) {
+        return {};
+    }
+    int len = WideCharToMultiByte(
+            CP_UTF8, 0, w.data(), static_cast<int>(w.size()), nullptr, 0, nullptr, nullptr);
+    std::string out(static_cast<size_t>(std::max(0, len)), '\0');
+    if (len > 0) {
+        WideCharToMultiByte(
+                CP_UTF8, 0, w.data(), static_cast<int>(w.size()), out.data(), len, nullptr, nullptr);
+    }
+    return out;
+}
+
+bool detectSystemChinese()
+{
+    return PRIMARYLANGID(GetUserDefaultUILanguage()) == LANG_CHINESE;
+}
+
+std::wstring uiPrefsPath(bool portable)
+{
+    if (portable) {
+        wchar_t exePath[MAX_PATH] = {};
+        if (GetModuleFileNameW(nullptr, exePath, MAX_PATH) > 0) {
+            std::wstring dir(exePath);
+            const size_t pos = dir.find_last_of(L"\\/");
+            if (pos != std::wstring::npos) {
+                dir.resize(pos);
+            }
+            const std::wstring dataDir = dir + L"\\Data";
+            CreateDirectoryW(dataDir.c_str(), nullptr);
+            return dataDir + L"\\ui.ini";
+        }
+    }
+
+    wchar_t localApp[MAX_PATH] = {};
+    if (GetEnvironmentVariableW(L"LOCALAPPDATA", localApp, MAX_PATH) > 0) {
+        const std::wstring dir = std::wstring(localApp) + L"\\ZeroWall";
+        CreateDirectoryW(dir.c_str(), nullptr);
+        return dir + L"\\ui.ini";
+    }
+    return {};
+}
+
+void loadUiPrefs(bool portable, bool &darkMode, bool &zh)
+{
+    darkMode = true;
+    zh = detectSystemChinese();
+
+    const std::wstring path = uiPrefsPath(portable);
+    if (path.empty()) {
+        return;
+    }
+    const int d = GetPrivateProfileIntW(L"UI", L"DarkMode", -1, path.c_str());
+    if (d == 0 || d == 1) {
+        darkMode = (d == 1);
+    }
+    const int lang = GetPrivateProfileIntW(L"UI", L"Chinese", -1, path.c_str());
+    if (lang == 0 || lang == 1) {
+        zh = (lang == 1);
+    }
+}
+
+void saveUiPrefs(bool portable, bool darkMode, bool zh)
+{
+    const std::wstring path = uiPrefsPath(portable);
+    if (path.empty()) {
+        return;
+    }
+    WritePrivateProfileStringW(L"UI", L"DarkMode", darkMode ? L"1" : L"0", path.c_str());
+    WritePrivateProfileStringW(L"UI", L"Chinese", zh ? L"1" : L"0", path.c_str());
+}
+
+std::string browseForExe(bool zh)
+{
+    wchar_t fileBuf[MAX_PATH * 4] = {};
+    OPENFILENAMEW ofn = {};
+    ofn.lStructSize = sizeof(ofn);
+    ofn.hwndOwner = FindWindowW(nullptr, L"ZeroWall — Smart Firewall");
+    ofn.lpstrFilter = zh ? L"应用程序 (*.exe)\0*.exe\0所有文件 (*.*)\0*.*\0"
+                         : L"Executables (*.exe)\0*.exe\0All Files (*.*)\0*.*\0";
+    ofn.lpstrFile = fileBuf;
+    ofn.nMaxFile = static_cast<DWORD>(std::size(fileBuf));
+    ofn.lpstrTitle = zh ? L"选择要添加规则的程序" : L"Select Program Executable";
+    ofn.Flags = OFN_FILEMUSTEXIST | OFN_PATHMUSTEXIST | OFN_NOCHANGEDIR;
+
+    if (GetOpenFileNameW(&ofn)) {
+        return wideToUtf8(fileBuf);
+    }
+    return {};
+}
+
+void openExternalHttpsUrl(const std::string &url)
+{
+    if (url.rfind("https://", 0) != 0) {
+        return;
+    }
+    const std::wstring wurl = utf8ToWide(url);
+    ShellExecuteW(nullptr, L"open", wurl.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
+}
+
+std::string sanitizeHexToken(const std::string &in)
+{
+    std::string out;
+    out.reserve(in.size());
+    for (unsigned char c : in) {
+        if (std::isxdigit(c)) {
+            out.push_back(static_cast<char>(std::tolower(c)));
+        }
+    }
+    return out;
+}
+
+std::string sanitizeIpToken(const std::string &in)
+{
+    std::string out;
+    out.reserve(in.size());
+    for (unsigned char c : in) {
+        if (std::isxdigit(c) || c == '.' || c == ':') {
+            out.push_back(static_cast<char>(c));
+        }
+    }
+    return out;
+}
+
 struct PresetCategoryCache
 {
     std::string id;
@@ -122,6 +251,8 @@ public:
     void start(bool startMinimized)
     {
         m_isPortable = ApiClient::isPortableMode();
+        loadUiPrefs(m_isPortable, m_darkMode, m_zh);
+        m_tray.setChinese(m_zh);
 
         // Only auto-start ZeroWallSvc in installed mode (never register/start a service in portable mode)
         if (!m_isPortable && !ApiClient::isServiceRunning() && ApiClient::isServiceInstalled()) {
@@ -215,12 +346,18 @@ private:
         return m_window ? m_window->operator->() : nullptr;
     }
 
+    std::string tr(const char *zh, const char *en) const
+    {
+        return m_zh ? std::string(zh) : std::string(en);
+    }
+
     void createWindow()
     {
         m_window.emplace(AppWindow::create());
         auto *w = win();
 
         w->global<Theme>().set_dark_mode(m_darkMode);
+        w->global<I18n>().set_zh(m_zh);
 
         // Close button hides to tray and destroys the Slint window to keep tray RAM < 5 MB
         w->window().on_close_requested([this]() {
@@ -258,9 +395,9 @@ private:
                         slint::invoke_from_event_loop([this, ok, res, err] {
                             if (ok) {
                                 applyStatus(res);
-                                showToast("Filter mode updated");
+                                showToast(tr("过滤模式已切换", "Filter mode updated"));
                             } else {
-                                showToast("Error: " + err);
+                                showToast(tr("错误: ", "Error: ") + err);
                             }
                         });
                     });
@@ -282,9 +419,146 @@ private:
                             if (ok) {
                                 refreshStatus();
                                 refreshApps();
-                                showToast("Program rule updated");
+                                showToast(tr("程序规则已更新", "Program rule updated"));
                             } else {
-                                showToast("Error: " + err);
+                                showToast(tr("错误: ", "Error: ") + err);
+                            }
+                        });
+                    });
+        });
+
+        w->on_allow_app_temp([this](int appId, int mins) {
+            minijson::Value p = minijson::Value::object();
+            p.set("appId", appId);
+            p.set("action", "allow");
+            p.set("timerMinutes", mins);
+            m_api.callAsync("apps.update", p,
+                    [this, mins](bool ok, const minijson::Value &, const std::string &err) {
+                        slint::invoke_from_event_loop([this, ok, mins, err] {
+                            if (ok) {
+                                refreshStatus();
+                                refreshApps();
+                                showToast(m_zh
+                                        ? ("已临时放行 " + std::to_string(mins) + " 分钟")
+                                        : ("Temporarily allowed for " + std::to_string(mins)
+                                                + " min"));
+                            } else {
+                                showToast(tr("错误: ", "Error: ") + err);
+                            }
+                        });
+                    });
+        });
+
+        w->on_open_app_edit([this](int appId) {
+            minijson::Value p = minijson::Value::object();
+            p.set("appId", appId);
+            m_api.callAsync("apps.get", p,
+                    [this](bool ok, const minijson::Value &res, const std::string &err) {
+                        slint::invoke_from_event_loop([this, ok, res, err] {
+                            if (!ok) {
+                                showToast(tr("读取程序详情失败: ", "Failed to load rule: ") + err);
+                                return;
+                            }
+                            auto *cur = win();
+                            if (!cur) {
+                                return;
+                            }
+                            cur->set_edit_app_id(res.get("appId").asInt(0));
+                            cur->set_edit_app_name(slint::SharedString(res.get("name").asString()));
+                            cur->set_edit_app_path(
+                                    slint::SharedString(res.get("originPath").asString()));
+                            cur->set_edit_app_notes(
+                                    slint::SharedString(res.get("notes").asString()));
+
+                            std::string act = "allow";
+                            if (res.get("killProcess").asBool(false)) {
+                                act = "kill";
+                            } else if (res.get("blocked").asBool(false)) {
+                                act = "block";
+                            } else if (res.get("ask").asBool(false)) {
+                                act = "ask";
+                            }
+                            cur->set_edit_app_action(slint::SharedString(act));
+                            cur->set_edit_app_lan_only(res.get("lanOnly").asBool(false));
+                            cur->set_edit_app_block_in(res.get("blockInbound").asBool(false));
+                            cur->set_edit_app_block_out(res.get("blockOutbound").asBool(false));
+                            cur->set_edit_app_filters(
+                                    slint::SharedString(res.get("filtersText").asString()));
+                            cur->set_edit_app_timer_min(res.get("timerMinutesLeft").asInt(0));
+                            cur->set_edit_app_speed_kbps(slint::SharedString(
+                                    std::to_string(res.get("outLimitKBps").asInt(0))));
+                            cur->set_edit_app_publisher(
+                                    slint::SharedString(res.get("publisher").asString()));
+                            cur->set_edit_app_sig_valid(res.get("isSignatureValid").asBool(false));
+                            cur->set_edit_app_sha256(
+                                    slint::SharedString(res.get("sha256").asString()));
+                            cur->set_show_app_edit(true);
+                        });
+                    });
+        });
+
+        w->on_save_app_edit([this]() {
+            auto *cur = win();
+            if (!cur) {
+                return;
+            }
+            int speedKBps = 0;
+            try {
+                const std::string spStr(cur->get_edit_app_speed_kbps());
+                if (!spStr.empty()) {
+                    speedKBps = std::max(0, std::stoi(spStr));
+                }
+            } catch (...) {
+                speedKBps = 0;
+            }
+
+            minijson::Value p = minijson::Value::object();
+            p.set("appId", cur->get_edit_app_id());
+            p.set("name", std::string(cur->get_edit_app_name()));
+            p.set("notes", std::string(cur->get_edit_app_notes()));
+            p.set("action", std::string(cur->get_edit_app_action()));
+            p.set("lanOnly", cur->get_edit_app_lan_only());
+            p.set("blockInbound", cur->get_edit_app_block_in());
+            p.set("blockOutbound", cur->get_edit_app_block_out());
+            p.set("filtersText", std::string(cur->get_edit_app_filters()));
+            p.set("timerMinutes", cur->get_edit_app_timer_min());
+            p.set("outLimitKBps", speedKBps);
+
+            m_api.callAsync("apps.update", p,
+                    [this](bool ok, const minijson::Value &, const std::string &err) {
+                        slint::invoke_from_event_loop([this, ok, err] {
+                            if (ok) {
+                                if (auto *w2 = win()) {
+                                    w2->set_show_app_edit(false);
+                                }
+                                refreshStatus();
+                                refreshApps();
+                                showToast(tr("程序规则已保存并同步到 WFP",
+                                        "Program rule saved & synced to WFP"));
+                            } else {
+                                showToast(tr("保存失败: ", "Save failed: ") + err);
+                            }
+                        });
+                    });
+        });
+
+        w->on_add_program_dialog([this]() {
+            const std::string chosen = browseForExe(m_zh);
+            if (chosen.empty()) {
+                return;
+            }
+            minijson::Value p = minijson::Value::object();
+            p.set("path", chosen);
+            p.set("action", "allow");
+            m_api.callAsync("apps.addPath", p,
+                    [this](bool ok, const minijson::Value &, const std::string &err) {
+                        slint::invoke_from_event_loop([this, ok, err] {
+                            if (ok) {
+                                refreshStatus();
+                                refreshApps();
+                                showToast(tr("已添加程序规则", "Program rule added"));
+                            } else {
+                                showToast(tr("添加失败: ", "Add failed: ") + err);
                             }
                         });
                     });
@@ -299,9 +573,9 @@ private:
                             if (ok) {
                                 refreshStatus();
                                 refreshApps();
-                                showToast("Program removed");
+                                showToast(tr("程序规则已删除", "Program removed"));
                             } else {
-                                showToast("Error: " + err);
+                                showToast(tr("错误: ", "Error: ") + err);
                             }
                         });
                     });
@@ -314,7 +588,7 @@ private:
                             slint::invoke_from_event_loop([this] {
                                 refreshStatus();
                                 refreshApps();
-                                showToast("Alerts cleared");
+                                showToast(tr("已清空待审核告警", "Alerts cleared"));
                             });
                         }
                     });
@@ -353,12 +627,14 @@ private:
                             }
                             if (ok) {
                                 const int count = res.get("imported").asInt(0);
-                                showToast("Imported " + std::to_string(count)
-                                        + " trusted preset rules");
+                                showToast(m_zh
+                                        ? ("已导入 " + std::to_string(count) + " 条预置白名单规则")
+                                        : ("Imported " + std::to_string(count)
+                                                + " trusted preset rules"));
                                 refreshStatus();
                                 refreshApps();
                             } else {
-                                showToast("Import failed: " + err);
+                                showToast(tr("导入失败: ", "Import failed: ") + err);
                             }
                         });
                     });
@@ -430,11 +706,14 @@ private:
                             }
                             if (ok) {
                                 const int count = res.get("imported").asInt(0);
-                                showToast("Imported " + std::to_string(count) + " local programs");
+                                showToast(m_zh
+                                        ? ("已导入 " + std::to_string(count) + " 个本机程序规则")
+                                        : ("Imported " + std::to_string(count)
+                                                + " local programs"));
                                 refreshStatus();
                                 refreshApps();
                             } else {
-                                showToast("Import failed: " + err);
+                                showToast(tr("导入失败: ", "Import failed: ") + err);
                             }
                         });
                     });
@@ -450,13 +729,83 @@ private:
                     [this](bool ok, const minijson::Value &, const std::string &err) {
                         slint::invoke_from_event_loop([this, ok, err] {
                             if (ok) {
-                                showToast("Process blocked in WFP");
+                                showToast(tr("已通过 WFP 拦截该程序", "Process blocked in WFP"));
                                 refreshStatus();
                             } else {
-                                showToast("Block failed: " + err);
+                                showToast(tr("拦截失败: ", "Block failed: ") + err);
                             }
                         });
                     });
+        });
+
+        w->on_allow_process_path([this](slint::SharedString path) {
+            minijson::Value p = minijson::Value::object();
+            p.set("path", std::string(path));
+            p.set("action", "allow");
+            m_api.callAsync("apps.addPath", p,
+                    [this](bool ok, const minijson::Value &, const std::string &err) {
+                        slint::invoke_from_event_loop([this, ok, err] {
+                            if (ok) {
+                                showToast(tr("已放行该程序", "Process allowed"));
+                                refreshStatus();
+                            } else {
+                                showToast(tr("放行失败: ", "Allow failed: ") + err);
+                            }
+                        });
+                    });
+        });
+
+        w->on_refresh_connections([this](slint::SharedString search, slint::SharedString filter) {
+            m_historySearch = std::string(search);
+            m_historyFilter = std::string(filter);
+            refreshConnections();
+        });
+
+        w->on_clear_connections([this]() {
+            m_api.callAsync("connections.clear", minijson::Value::object(),
+                    [this](bool ok, const minijson::Value &, const std::string &) {
+                        if (ok) {
+                            slint::invoke_from_event_loop([this] {
+                                refreshConnections();
+                                showToast(tr("已清空连接日志", "Connection log cleared"));
+                            });
+                        }
+                    });
+        });
+
+        w->on_refresh_stats([this](slint::SharedString period) {
+            m_statsPeriod = std::string(period);
+            refreshStats();
+        });
+
+        w->on_open_virustotal([this](slint::SharedString sha256) {
+            const std::string token = sanitizeHexToken(std::string(sha256));
+            if (!token.empty()) {
+                openExternalHttpsUrl("https://www.virustotal.com/gui/file/" + token);
+            }
+        });
+
+        w->on_open_ip_lookup([this](slint::SharedString ip) {
+            const std::string token = sanitizeIpToken(std::string(ip));
+            if (!token.empty()) {
+                openExternalHttpsUrl("https://www.abuseipdb.com/check/" + token);
+            }
+        });
+
+        w->on_language_changed([this](bool zh) {
+            m_zh = zh;
+            saveUiPrefs(m_isPortable, m_darkMode, m_zh);
+            m_tray.setChinese(m_zh);
+            if (auto *cur = win()) {
+                cur->global<I18n>().set_zh(m_zh);
+            }
+            showToast(tr("界面语言已切换为简体中文", "Language switched to English"));
+        });
+
+        w->on_theme_changed([this](bool dark) {
+            m_darkMode = dark;
+            saveUiPrefs(m_isPortable, m_darkMode, m_zh);
+            TrayHost::styleTopLevelWindow(m_darkMode);
         });
 
         w->on_refresh_zones([this]() { refreshZones(); });
@@ -469,10 +818,11 @@ private:
                     [this](bool ok, const minijson::Value &, const std::string &err) {
                         slint::invoke_from_event_loop([this, ok, err] {
                             if (ok) {
-                                showToast("Subscribed & started downloading feed");
+                                showToast(tr("已订阅并开始同步威胁情报源",
+                                        "Subscribed & started downloading feed"));
                                 refreshZones();
                             } else {
-                                showToast("Subscribe failed: " + err);
+                                showToast(tr("订阅失败: ", "Subscribe failed: ") + err);
                             }
                         });
                     });
@@ -498,7 +848,7 @@ private:
                         if (ok) {
                             slint::invoke_from_event_loop([this] {
                                 refreshZones();
-                                showToast("Feed removed");
+                                showToast(tr("已移除威胁情报源", "Feed removed"));
                             });
                         }
                     });
@@ -508,8 +858,10 @@ private:
             m_api.callAsync("zones.updateAll", minijson::Value::object(),
                     [this](bool ok, const minijson::Value &, const std::string &) {
                         slint::invoke_from_event_loop([this, ok] {
-                            showToast(ok ? "Updating all threat intelligence feeds..."
-                                         : "Failed to start feed updater");
+                            showToast(ok ? tr("正在后台更新全部威胁情报源...",
+                                                   "Updating all threat intelligence feeds...")
+                                         : tr("启动威胁情报更新失败",
+                                                   "Failed to start feed updater"));
                         });
                     });
         });
@@ -523,9 +875,9 @@ private:
                             if (ok) {
                                 applySettings(res);
                                 refreshStatus();
-                                showToast("Setting saved");
+                                showToast(tr("设置已保存", "Setting saved"));
                             } else {
-                                showToast("Failed: " + err);
+                                showToast(tr("保存失败: ", "Failed: ") + err);
                             }
                         });
                     });
@@ -539,14 +891,15 @@ private:
                         if (ok) {
                             slint::invoke_from_event_loop([this, res] {
                                 applySettings(res);
-                                showToast("Startup preference updated");
+                                showToast(tr("开机启动设置已更新", "Startup preference updated"));
                             });
                         }
                     });
         });
 
         w->on_start_portable_engine([this]() {
-            showToast("Starting temporary portable engine (no Windows Service registered)...");
+            showToast(tr("正在启动临时便携引擎（不注册 Windows 服务）...",
+                    "Starting temporary portable engine (no Windows Service registered)..."));
             std::thread([this] {
                 ApiClient::requestStartPortableBackend();
                 slint::invoke_from_event_loop([this] { refreshServiceState(); });
@@ -554,7 +907,8 @@ private:
         });
 
         w->on_start_service([this]() {
-            showToast("Requesting Administrator privileges to start ZeroWallSvc...");
+            showToast(tr("正在请求管理员权限启动 ZeroWallSvc...",
+                    "Requesting Administrator privileges to start ZeroWallSvc..."));
             std::thread([this] {
                 ApiClient::requestStartService();
                 slint::invoke_from_event_loop([this] { refreshServiceState(); });
@@ -562,18 +916,20 @@ private:
         });
 
         w->on_stop_service([this]() {
-            showToast("Requesting Administrator privileges to stop ZeroWallSvc...");
+            showToast(tr("正在请求管理员权限停止 ZeroWallSvc...",
+                    "Requesting Administrator privileges to stop ZeroWallSvc..."));
             std::thread([this] {
                 ApiClient::requestStopService();
                 slint::invoke_from_event_loop([this] {
                     refreshServiceState();
-                    showToast("ZeroWallSvc stopped");
+                    showToast(tr("ZeroWallSvc 已停止", "ZeroWallSvc stopped"));
                 });
             }).detach();
         });
 
         w->on_install_service([this]() {
-            showToast("Requesting Administrator privileges to install ZeroWallSvc...");
+            showToast(tr("正在请求管理员权限安装 ZeroWallSvc...",
+                    "Requesting Administrator privileges to install ZeroWallSvc..."));
             std::thread([this] {
                 if (ApiClient::requestInstallService()) {
                     ApiClient::requestStartService();
@@ -583,12 +939,13 @@ private:
         });
 
         w->on_uninstall_service([this]() {
-            showToast("Requesting Administrator privileges to uninstall ZeroWallSvc...");
+            showToast(tr("正在请求管理员权限卸载 ZeroWallSvc...",
+                    "Requesting Administrator privileges to uninstall ZeroWallSvc..."));
             std::thread([this] {
                 ApiClient::requestUninstallService();
                 slint::invoke_from_event_loop([this] {
                     refreshServiceState();
-                    showToast("ZeroWallSvc removed cleanly");
+                    showToast(tr("ZeroWallSvc 已彻底卸载", "ZeroWallSvc removed cleanly"));
                 });
             }).detach();
         });
@@ -665,8 +1022,13 @@ private:
             const std::string name = data.get("name").asString();
             const std::string path = data.get("path").asString();
             const std::string notes = data.get("notes").asString();
+            const std::string parentName = data.get("parentName").asString();
+            const std::string cmdline = data.get("cmdline").asString();
+            const std::string remoteInfo = data.get("remoteInfo").asString();
+            const std::string sha256 = data.get("sha256").asString();
 
-            m_tray.showBalloon(L"ZeroWall Smart Risk Alert", utf8ToWide(name + ": " + notes));
+            m_tray.showBalloon(m_zh ? L"ZeroWall 智能风险告警" : L"ZeroWall Smart Risk Alert",
+                    utf8ToWide(name + ": " + notes));
 
             showMainWindow();
             if (auto *w = win()) {
@@ -674,6 +1036,10 @@ private:
                 w->set_alert_app_name(slint::SharedString(name));
                 w->set_alert_app_path(slint::SharedString(path));
                 w->set_alert_app_notes(slint::SharedString(notes));
+                w->set_alert_parent_name(slint::SharedString(parentName));
+                w->set_alert_cmdline(slint::SharedString(cmdline));
+                w->set_alert_remote_info(slint::SharedString(remoteInfo));
+                w->set_alert_sha256(slint::SharedString(sha256));
                 w->set_show_risk_alert(true);
             }
             refreshStatus();
@@ -766,8 +1132,11 @@ private:
         } else if (m_activePage == 2) {
             refreshActivity();
         } else if (m_activePage == 3) {
-            refreshZones();
+            refreshConnections();
+            refreshStats();
         } else if (m_activePage == 4) {
+            refreshZones();
+        } else if (m_activePage == 5) {
             refreshSettings();
         }
     }
@@ -811,6 +1180,12 @@ private:
                             item.is_signed = v.get("isSigned").asBool(false);
                             item.is_signature_valid = v.get("isSignatureValid").asBool(false);
                             item.publisher = slint::SharedString(v.get("publisher").asString());
+                            item.lan_only = v.get("lanOnly").asBool(false);
+                            item.block_inbound = v.get("blockInbound").asBool(false);
+                            item.block_outbound = v.get("blockOutbound").asBool(false);
+                            item.has_filters = v.get("hasFilters").asBool(false);
+                            item.has_speed_limit = v.get("outLimitId").asInt(0) > 0;
+                            item.has_timer = v.get("hasTimer").asBool(false);
                             list.push_back(std::move(item));
                         }
                         w->set_apps(std::make_shared<slint::VectorModel<AppItem>>(std::move(list)));
@@ -835,6 +1210,8 @@ private:
                             p.app_id = v.get("appId").asInt(0);
                             p.name = slint::SharedString(v.get("name").asString());
                             p.path = slint::SharedString(v.get("path").asString());
+                            p.parent_name = slint::SharedString(v.get("parentName").asString());
+                            p.cmdline = slint::SharedString(v.get("cmdline").asString());
                             p.speed_in_text = slint::SharedString(
                                     formatBytesRate(v.get("inSpeed").asInt64(0)));
                             p.speed_out_text = slint::SharedString(
@@ -859,6 +1236,98 @@ private:
                         w->set_activity_procs(
                                 std::make_shared<slint::VectorModel<ActivityProcItem>>(
                                         std::move(procs)));
+                    });
+                });
+    }
+
+    void refreshConnections()
+    {
+        minijson::Value p = minijson::Value::object();
+        p.set("search", m_historySearch);
+        p.set("filter", m_historyFilter);
+        p.set("limit", 200);
+
+        m_api.callAsync("connections.list", p,
+                [this](bool ok, const minijson::Value &res, const std::string &) {
+                    if (!ok)
+                        return;
+                    slint::invoke_from_event_loop([this, res] {
+                        auto *w = win();
+                        if (!w)
+                            return;
+                        std::vector<ConnectionLogItem> list;
+                        for (const auto &v : res.get("items").asArray()) {
+                            ConnectionLogItem c;
+                            c.conn_id = v.get("connId").asInt(0);
+                            c.time_text = slint::SharedString(v.get("timeText").asString());
+                            c.app_name = slint::SharedString(v.get("appName").asString());
+                            c.path = slint::SharedString(v.get("path").asString());
+                            c.proto = slint::SharedString(v.get("proto").asString());
+                            c.inbound = v.get("inbound").asBool(false);
+                            c.blocked = v.get("blocked").asBool(false);
+                            c.alerted = v.get("alerted").asBool(false);
+                            const std::string ip = v.get("remoteIp").asString();
+                            std::string host = v.get("remoteHost").asString();
+                            if (host.empty()) {
+                                host = ip;
+                            }
+                            const int rport = v.get("remotePort").asInt(0);
+                            c.remote_endpoint = slint::SharedString(
+                                    host + ":" + std::to_string(rport));
+                            c.remote_ip = slint::SharedString(ip);
+                            c.reason = slint::SharedString(v.get("reason").asString());
+                            list.push_back(std::move(c));
+                        }
+                        w->set_history_connections(
+                                std::make_shared<slint::VectorModel<ConnectionLogItem>>(
+                                        std::move(list)));
+                    });
+                });
+    }
+
+    void refreshStats()
+    {
+        minijson::Value p = minijson::Value::object();
+        p.set("period", m_statsPeriod);
+        p.set("limit", 30);
+
+        m_api.callAsync("stats.topApps", p,
+                [this](bool ok, const minijson::Value &res, const std::string &) {
+                    if (!ok)
+                        return;
+                    slint::invoke_from_event_loop([this, res] {
+                        auto *w = win();
+                        if (!w)
+                            return;
+                        const int64_t grand = res.get("grandTotalBytes").asInt64(0);
+                        w->set_stats_grand_total(slint::SharedString(formatBytesTotal(grand)));
+
+                        const auto &arr = res.get("items").asArray();
+                        int64_t maxApp = 1;
+                        for (const auto &v : arr) {
+                            maxApp = std::max(maxApp, v.get("totalBytes").asInt64(0));
+                        }
+
+                        std::vector<StatTopAppItem> list;
+                        list.reserve(arr.size());
+                        for (const auto &v : arr) {
+                            StatTopAppItem s;
+                            s.app_name = slint::SharedString(v.get("appName").asString());
+                            s.path = slint::SharedString(v.get("path").asString());
+                            const int64_t inB = v.get("inBytes").asInt64(0);
+                            const int64_t outB = v.get("outBytes").asInt64(0);
+                            const int64_t tot = v.get("totalBytes").asInt64(0);
+                            s.in_text = slint::SharedString(formatBytesTotal(inB));
+                            s.out_text = slint::SharedString(formatBytesTotal(outB));
+                            s.total_text = slint::SharedString(formatBytesTotal(tot));
+                            s.ratio = static_cast<float>(std::clamp(
+                                    static_cast<double>(tot) / static_cast<double>(maxApp),
+                                    0.02, 1.0));
+                            list.push_back(std::move(s));
+                        }
+                        w->set_stats_top_apps(
+                                std::make_shared<slint::VectorModel<StatTopAppItem>>(
+                                        std::move(list)));
                     });
                 });
     }
@@ -985,6 +1454,7 @@ private:
 
 private:
     bool m_darkMode = true;
+    bool m_zh = true;
     bool m_connected = false;
     bool m_isPortable = false;
     bool m_isHeadless = false;
@@ -998,6 +1468,9 @@ private:
 
     std::string m_appSearch;
     std::string m_appFilter = "all";
+    std::string m_historySearch;
+    std::string m_historyFilter = "all";
+    std::string m_statsPeriod = "today";
 
     std::deque<RawTrafficSample> m_trafficRaw;
     std::vector<PresetCategoryCache> m_presetsCache;

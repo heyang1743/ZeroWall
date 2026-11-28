@@ -9,6 +9,12 @@ export struct AppItem {
     is-signed: bool,
     is-signature-valid: bool,
     publisher: string,
+    lan-only: bool,
+    block-inbound: bool,
+    block-outbound: bool,
+    has-filters: bool,
+    has-speed-limit: bool,
+    has-timer: bool,
 }
 
 export struct PresetCategoryItem {
@@ -34,11 +40,36 @@ export struct ActivityProcItem {
     app-id: int,
     name: string,
     path: string,
+    parent-name: string,
+    cmdline: string,
     speed-in-text: string,
     speed-out-text: string,
     total-text: string,
     flow-count: int,
     top-remote: string,
+}
+
+export struct ConnectionLogItem {
+    conn-id: int,
+    time-text: string,
+    app-name: string,
+    path: string,
+    proto: string,
+    inbound: bool,
+    blocked: bool,
+    alerted: bool,
+    remote-endpoint: string,
+    remote-ip: string,
+    reason: string,
+}
+
+export struct StatTopAppItem {
+    app-name: string,
+    path: string,
+    in-text: string,
+    out-text: string,
+    total-text: string,
+    ratio: float,
 }
 
 export struct ZoneConfiguredItem {

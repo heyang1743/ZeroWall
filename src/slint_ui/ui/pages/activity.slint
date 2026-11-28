@@ -1,5 +1,6 @@
 import { ListView } from "std-widgets.slint";
 import { Theme, Card, PillBadge, SoftButton } from "../theme.slint";
+import { I18n } from "../i18n.slint";
 import { ActivityProcItem } from "../types.slint";
 
 export component ActivityPage inherits VerticalLayout {
@@ -18,13 +19,13 @@ export component ActivityPage inherits VerticalLayout {
         VerticalLayout {
             spacing: 2px;
             Text {
-                text: "Live Network Activity";
+                text: I18n.act-title;
                 color: Theme.text-primary;
                 font-size: 20px;
                 font-weight: 700;
             }
             Text {
-                text: "Real-time processes and active network flows via ETW & WFP telemetry";
+                text: I18n.act-subtitle;
                 color: Theme.text-secondary;
                 font-size: 12px;
             }
@@ -34,17 +35,17 @@ export component ActivityPage inherits VerticalLayout {
             spacing: 10px;
             alignment: end;
             PillBadge {
-                text: "Down " + root.total-in-text;
+                text: "↓ " + root.total-in-text;
                 fg: Theme.accent;
                 bg: Theme.accent-soft;
             }
             PillBadge {
-                text: "Up " + root.total-out-text;
+                text: "↑ " + root.total-out-text;
                 fg: Theme.upload-color;
                 bg: Theme.bg-elevated;
             }
             SoftButton {
-                text: "Refresh";
+                text: I18n.btn-refresh;
                 clicked => { root.refresh-activity(); }
             }
         }
@@ -57,14 +58,14 @@ export component ActivityPage inherits VerticalLayout {
             alignment: center;
             spacing: 6px;
             Text {
-                text: "No active network flows observed yet";
+                text: I18n.act-empty;
                 color: Theme.text-secondary;
                 font-size: 14px;
                 font-weight: 600;
                 horizontal-alignment: center;
             }
             Text {
-                text: "Active TCP/UDP connections will appear here automatically";
+                text: I18n.act-empty-sub;
                 color: Theme.text-muted;
                 font-size: 12px;
                 horizontal-alignment: center;
@@ -73,7 +74,7 @@ export component ActivityPage inherits VerticalLayout {
 
         if root.procs.length > 0 : ListView {
             for p in root.procs : Rectangle {
-                height: 62px;
+                height: p.cmdline != "" ? 76px : 62px;
                 background: ta.has-hover ? Theme.bg-elevated : transparent;
                 ta := TouchArea {}
 
@@ -96,7 +97,7 @@ export component ActivityPage inherits VerticalLayout {
                         horizontal-stretch: 1;
 
                         HorizontalLayout {
-                            spacing: 8px;
+                            spacing: 6px;
                             alignment: start;
                             Text {
                                 text: p.name != "" ? p.name : ("PID " + p.pid);
@@ -109,8 +110,13 @@ export component ActivityPage inherits VerticalLayout {
                                 fg: Theme.text-secondary;
                                 bg: Theme.bg-elevated;
                             }
+                            if p.parent-name != "" : PillBadge {
+                                text: p.parent-name + " →";
+                                fg: Theme.warning;
+                                bg: Theme.warning-soft;
+                            }
                             PillBadge {
-                                text: p.flow-count + " flows";
+                                text: p.flow-count + (I18n.zh ? " 条流" : " flows");
                                 fg: Theme.accent;
                                 bg: Theme.accent-soft;
                             }
@@ -120,6 +126,13 @@ export component ActivityPage inherits VerticalLayout {
                             text: p.top-remote != "" ? (p.top-remote + "  ·  " + p.path) : p.path;
                             color: Theme.text-muted;
                             font-size: 11px;
+                            overflow: elide;
+                        }
+
+                        if p.cmdline != "" : Text {
+                            text: (I18n.zh ? "命令行: " : "Cmd: ") + p.cmdline;
+                            color: Theme.text-secondary;
+                            font-size: 10px;
                             overflow: elide;
                         }
                     }
@@ -139,7 +152,7 @@ export component ActivityPage inherits VerticalLayout {
                                 horizontal-alignment: right;
                             }
                             Text {
-                                text: "Total: " + p.total-text;
+                                text: (I18n.zh ? "累计: " : "Total: ") + p.total-text;
                                 color: Theme.text-muted;
                                 font-size: 11px;
                                 horizontal-alignment: right;
@@ -147,10 +160,10 @@ export component ActivityPage inherits VerticalLayout {
                         }
 
                         if p.path != "" : Rectangle {
-                            height: 32px;
+                            height: 30px;
                             y: (parent.height - self.height) / 2;
                             SoftButton {
-                                text: "Block";
+                                text: I18n.btn-block;
                                 danger: true;
                                 clicked => { root.block-process-path(p.path); }
                             }

@@ -29,6 +29,7 @@ public:
     void stop();
 
     void updateStatus(bool connected, bool filterEnabled, int filterMode, int alertCount);
+    void setChinese(bool zh);
     void showBalloon(const std::wstring &title, const std::wstring &text);
 
     // Utility to apply Win11 Dark/Light titlebar & icon to any visible ZeroWall top-level HWND.
@@ -47,6 +48,7 @@ private:
     std::atomic<bool> m_connected { false };
     std::atomic<bool> m_filterEnabled { true };
     std::atomic<bool> m_stopping { false };
+    std::atomic<bool> m_zh { true };
     std::atomic<int> m_filterMode { 3 };
     std::atomic<int> m_alertCount { 0 };
 

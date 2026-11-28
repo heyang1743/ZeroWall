@@ -1,21 +1,28 @@
 import { Theme, Card, PillBadge, SoftButton } from "../theme.slint";
+import { I18n } from "../i18n.slint";
 
 export component RiskAlertDialog inherits Rectangle {
     in property <int> app-id: 0;
     in property <string> app-name: "";
     in property <string> app-path: "";
     in property <string> risk-notes: "";
+    in property <string> parent-name: "";
+    in property <string> cmdline: "";
+    in property <string> remote-info: "";
+    in property <string> sha256: "";
 
     callback block-app(int);
     callback allow-app(int);
+    callback allow-temp-15m(int);
+    callback open-virustotal(string);
     callback dismiss();
 
     background: #00000099;
     TouchArea {}
 
     Card {
-        width: min(520px, parent.width - 40px);
-        height: 290px;
+        width: min(580px, parent.width - 40px);
+        height: 390px;
         x: (parent.width - self.width) / 2;
         y: (parent.height - self.height) / 2;
         border-color: Theme.danger;
@@ -27,16 +34,20 @@ export component RiskAlertDialog inherits Rectangle {
 
             HorizontalLayout {
                 spacing: 10px;
-                alignment: start;
+                alignment: space-between;
                 PillBadge {
-                    text: "SMART RISK GUARD ALERT";
+                    text: I18n.alert-badge;
                     fg: Theme.danger;
                     bg: Theme.danger-soft;
+                }
+                if root.sha256 != "" : SoftButton {
+                    text: I18n.alert-vt;
+                    clicked => { root.open-virustotal(root.sha256); }
                 }
             }
 
             Text {
-                text: "Suspicious Network Activity Detected";
+                text: I18n.alert-title;
                 color: Theme.text-primary;
                 font-size: 18px;
                 font-weight: 700;
@@ -52,11 +63,19 @@ export component RiskAlertDialog inherits Rectangle {
                 VerticalLayout {
                     padding: 12px;
                     spacing: 6px;
-                    Text {
-                        text: root.app-name;
-                        color: Theme.text-primary;
-                        font-size: 14px;
-                        font-weight: 700;
+                    HorizontalLayout {
+                        spacing: 8px;
+                        Text {
+                            text: root.app-name;
+                            color: Theme.text-primary;
+                            font-size: 14px;
+                            font-weight: 700;
+                        }
+                        if root.parent-name != "" : PillBadge {
+                            text: (I18n.zh ? "父进程: " : "Parent: ") + root.parent-name;
+                            fg: Theme.accent;
+                            bg: Theme.accent-soft;
+                        }
                     }
                     Text {
                         text: root.app-path;
@@ -64,30 +83,52 @@ export component RiskAlertDialog inherits Rectangle {
                         font-size: 11px;
                         wrap: word-wrap;
                     }
+                    if root.cmdline != "" : Text {
+                        text: (I18n.zh ? "命令行: " : "Cmd: ") + root.cmdline;
+                        color: Theme.text-secondary;
+                        font-size: 11px;
+                        wrap: word-wrap;
+                    }
+                    if root.remote-info != "" : Text {
+                        text: (I18n.zh ? "目标端点: " : "Remote: ") + root.remote-info;
+                        color: Theme.accent;
+                        font-size: 11px;
+                    }
                     Text {
                         text: root.risk-notes;
                         color: Theme.warning;
                         font-size: 12px;
                         wrap: word-wrap;
                     }
+                    if root.sha256 != "" : Text {
+                        text: "SHA-256: " + root.sha256;
+                        color: Theme.text-muted;
+                        font-size: 10px;
+                        overflow: elide;
+                    }
                 }
             }
 
             HorizontalLayout {
-                spacing: 10px;
+                spacing: 8px;
                 alignment: end;
 
                 SoftButton {
-                    text: "Dismiss";
+                    text: I18n.alert-dismiss;
                     clicked => { root.dismiss(); }
                 }
                 SoftButton {
-                    text: "Trust & Allow";
+                    text: I18n.alert-allow-15m;
+                    primary: true;
+                    clicked => { root.allow-temp-15m(root.app-id); }
+                }
+                SoftButton {
+                    text: I18n.alert-trust;
                     success: true;
                     clicked => { root.allow-app(root.app-id); }
                 }
                 SoftButton {
-                    text: "Block Process";
+                    text: I18n.alert-block;
                     danger: true;
                     clicked => { root.block-app(root.app-id); }
                 }

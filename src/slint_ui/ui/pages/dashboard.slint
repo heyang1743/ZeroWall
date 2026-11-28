@@ -1,4 +1,5 @@
 import { Theme, Card, PillBadge, SoftButton, ToggleSwitch } from "../theme.slint";
+import { I18n } from "../i18n.slint";
 import { TrafficSample } from "../types.slint";
 
 component ModeOption inherits Rectangle {
@@ -102,19 +103,18 @@ export component DashboardPage inherits VerticalLayout {
     spacing: 14px;
     padding: 20px;
 
-    // Header
     HorizontalLayout {
         alignment: space-between;
         VerticalLayout {
             spacing: 2px;
             Text {
-                text: "Security Dashboard";
+                text: I18n.dash-title;
                 color: Theme.text-primary;
                 font-size: 20px;
                 font-weight: 700;
             }
             Text {
-                text: "Pure user-mode WFP firewall with Smart Risk Guard & Authenticode verification";
+                text: I18n.dash-subtitle;
                 color: Theme.text-secondary;
                 font-size: 12px;
             }
@@ -124,18 +124,17 @@ export component DashboardPage inherits VerticalLayout {
             spacing: 8px;
             alignment: end;
             SoftButton {
-                text: "+ Import Whitelist";
+                text: I18n.btn-import-whitelist;
                 primary: true;
                 clicked => { root.open-whitelist-dialog(); }
             }
             SoftButton {
-                text: "Update Feeds";
+                text: I18n.btn-update-feeds;
                 clicked => { root.update-threat-zones(); }
             }
         }
     }
 
-    // Master Protection Card
     Card {
         height: 84px;
         HorizontalLayout {
@@ -170,8 +169,8 @@ export component DashboardPage inherits VerticalLayout {
                     spacing: 4px;
                     alignment: center;
                     Text {
-                        text: !root.connected ? "Waiting for ZeroWall Service"
-                            : root.filter-enabled ? "ZeroWall Protection Active" : "Firewall Protection Paused";
+                        text: !root.connected ? I18n.dash-hero-waiting
+                            : root.filter-enabled ? I18n.dash-hero-on : I18n.dash-hero-off;
                         color: Theme.text-primary;
                         font-size: 16px;
                         font-weight: 700;
@@ -179,22 +178,23 @@ export component DashboardPage inherits VerticalLayout {
                     HorizontalLayout {
                         spacing: 6px;
                         PillBadge {
-                            text: root.wfp-active ? "WFP Engine Active" : "WFP Offline";
+                            text: root.wfp-active ? (I18n.zh ? "WFP 引擎运行中" : "WFP Engine Active")
+                                : (I18n.zh ? "WFP 离线" : "WFP Offline");
                             fg: root.wfp-active ? Theme.success : Theme.warning;
                             bg: root.wfp-active ? Theme.success-soft : Theme.warning-soft;
                         }
                         if root.smart-risk-guard : PillBadge {
-                            text: "Smart Risk Guard";
+                            text: I18n.zh ? "智能风险守卫" : "Smart Risk Guard";
                             fg: Theme.accent;
                             bg: Theme.accent-soft;
                         }
                         if root.trust-all-signed : PillBadge {
-                            text: "CA-Signed Auto-Trust";
+                            text: I18n.zh ? "CA 签名自动放行" : "CA-Signed Auto-Trust";
                             fg: Theme.success;
                             bg: Theme.success-soft;
                         }
                         if root.winfw-enabled : PillBadge {
-                            text: "WinFW Sync ON";
+                            text: I18n.zh ? "WinFW 同步已开" : "WinFW Sync ON";
                             fg: Theme.warning;
                             bg: Theme.warning-soft;
                         }
@@ -206,7 +206,7 @@ export component DashboardPage inherits VerticalLayout {
                 spacing: 10px;
                 alignment: end;
                 Text {
-                    text: root.filter-enabled ? "Protected" : "Paused";
+                    text: root.filter-enabled ? I18n.status-protected : I18n.status-paused;
                     color: root.filter-enabled ? Theme.success : Theme.text-muted;
                     font-size: 12px;
                     font-weight: 600;
@@ -226,11 +226,10 @@ export component DashboardPage inherits VerticalLayout {
         }
     }
 
-    // Filter Mode Selector
     VerticalLayout {
         spacing: 8px;
         Text {
-            text: "Filter Mode";
+            text: I18n.dash-filter-mode;
             color: Theme.text-secondary;
             font-size: 12px;
             font-weight: 600;
@@ -239,64 +238,63 @@ export component DashboardPage inherits VerticalLayout {
             spacing: 10px;
             ModeOption {
                 horizontal-stretch: 1;
-                title: "Allow (Smart Default)";
-                subtitle: "Allow normal apps, block & alert risks";
+                title: I18n.mode-allow-title;
+                subtitle: I18n.mode-allow-sub;
                 active: root.filter-mode == 3;
                 clicked => { root.set-filter-mode(3); }
             }
             ModeOption {
                 horizontal-stretch: 1;
-                title: "Block Unknown";
-                subtitle: "Strict whitelist — block unless allowed";
+                title: I18n.mode-block-title;
+                subtitle: I18n.mode-block-sub;
                 active: root.filter-mode == 2;
                 clicked => { root.set-filter-mode(2); }
             }
             ModeOption {
                 horizontal-stretch: 1;
-                title: "Ask to Connect";
-                subtitle: "Prompt on new outbound connections";
+                title: I18n.mode-ask-title;
+                subtitle: I18n.mode-ask-sub;
                 active: root.filter-mode == 1;
                 clicked => { root.set-filter-mode(1); }
             }
             ModeOption {
                 horizontal-stretch: 1;
-                title: "Auto-Learn";
-                subtitle: "Automatically allow & record programs";
+                title: I18n.mode-learn-title;
+                subtitle: I18n.mode-learn-sub;
                 active: root.filter-mode == 0;
                 clicked => { root.set-filter-mode(0); }
             }
         }
     }
 
-    // KPI Row
     HorizontalLayout {
         spacing: 12px;
         StatCard {
             horizontal-stretch: 1;
-            label: "DOWNLOAD SPEED";
+            label: I18n.kpi-download;
             value: root.in-speed-text;
-            sub: root.active-procs + " active processes";
+            sub: root.active-procs + (I18n.zh ? " 个活跃进程" : " active processes");
             value-color: Theme.accent;
         }
         StatCard {
             horizontal-stretch: 1;
-            label: "UPLOAD SPEED";
+            label: I18n.kpi-upload;
             value: root.out-speed-text;
-            sub: root.active-flows + " live flows";
+            sub: root.active-flows + (I18n.zh ? " 条活跃连接" : " live flows");
             value-color: Theme.upload-color;
         }
         StatCard {
             horizontal-stretch: 1;
-            label: "PROGRAM RULES";
+            label: I18n.kpi-programs;
             value: root.total-apps;
-            sub: root.allowed-apps + " allowed  ·  " + root.blocked-apps + " blocked";
+            sub: root.allowed-apps + (I18n.zh ? " 放行  ·  " : " allowed  ·  ") + root.blocked-apps + (I18n.zh ? " 拦截" : " blocked");
             value-color: Theme.text-primary;
         }
         StatCard {
             horizontal-stretch: 1;
-            label: "RISK ALERTS";
+            label: I18n.kpi-alerts;
             value: root.alerted-apps;
-            sub: root.alerted-apps > 0 ? "Review flagged binaries" : "No threats detected";
+            sub: root.alerted-apps > 0 ? I18n.kpi-review-alerts : I18n.kpi-no-threats;
             value-color: root.alerted-apps > 0 ? Theme.danger : Theme.success;
 
             TouchArea {
@@ -310,7 +308,6 @@ export component DashboardPage inherits VerticalLayout {
         }
     }
 
-    // Real-Time Traffic Graph Card
     Card {
         vertical-stretch: 1;
         min-height: 150px;
@@ -322,7 +319,7 @@ export component DashboardPage inherits VerticalLayout {
             HorizontalLayout {
                 alignment: space-between;
                 Text {
-                    text: "Live Network Throughput (Last 40s)";
+                    text: I18n.dash-graph-title;
                     color: Theme.text-primary;
                     font-size: 13px;
                     font-weight: 600;
@@ -332,12 +329,12 @@ export component DashboardPage inherits VerticalLayout {
                     HorizontalLayout {
                         spacing: 5px;
                         Rectangle { width: 10px; height: 10px; y: 3px; border-radius: 3px; background: Theme.accent; }
-                        Text { text: "Download"; color: Theme.text-secondary; font-size: 11px; }
+                        Text { text: I18n.label-download; color: Theme.text-secondary; font-size: 11px; }
                     }
                     HorizontalLayout {
                         spacing: 5px;
                         Rectangle { width: 10px; height: 10px; y: 3px; border-radius: 3px; background: Theme.upload-color; }
-                        Text { text: "Upload"; color: Theme.text-secondary; font-size: 11px; }
+                        Text { text: I18n.label-upload; color: Theme.text-secondary; font-size: 11px; }
                     }
                 }
             }
@@ -358,7 +355,6 @@ export component DashboardPage inherits VerticalLayout {
                     for sample in root.traffic-history : Rectangle {
                         horizontal-stretch: 1;
 
-                        // Download bar
                         Rectangle {
                             x: 0px;
                             width: parent.width * 0.52;
@@ -367,7 +363,6 @@ export component DashboardPage inherits VerticalLayout {
                             border-radius: 2px;
                             background: Theme.accent;
                         }
-                        // Upload bar
                         Rectangle {
                             x: parent.width * 0.54;
                             width: parent.width * 0.46;

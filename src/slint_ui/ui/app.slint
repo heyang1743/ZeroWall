@@ -1,9 +1,12 @@
 import { Theme, NavItem, SoftButton, PillBadge } from "theme.slint";
+import { I18n } from "i18n.slint";
 import {
     AppItem,
     PresetCategoryItem,
     ScanEntryItem,
     ActivityProcItem,
+    ConnectionLogItem,
+    StatTopAppItem,
     ZoneConfiguredItem,
     ZoneCatalogItem,
     TrafficSample,
@@ -11,20 +14,22 @@ import {
 import { DashboardPage } from "pages/dashboard.slint";
 import { ProgramsPage } from "pages/programs.slint";
 import { ActivityPage } from "pages/activity.slint";
+import { HistoryPage } from "pages/history.slint";
 import { ZonesPage } from "pages/zones.slint";
 import { SettingsPage } from "pages/settings.slint";
 import { WhitelistDialog } from "dialogs/whitelist_dialog.slint";
 import { RiskAlertDialog } from "dialogs/risk_alert.slint";
+import { AppEditDialog } from "dialogs/app_edit_dialog.slint";
 
-export { Theme }
+export { Theme, I18n }
 
 export component AppWindow inherits Window {
     title: "ZeroWall — Smart Firewall";
     icon: @image-url("../../ui/icons/zerowall-96.png");
-    preferred-width: 1060px;
-    preferred-height: 680px;
-    min-width: 820px;
-    min-height: 540px;
+    preferred-width: 1100px;
+    preferred-height: 700px;
+    min-width: 860px;
+    min-height: 560px;
     background: Theme.bg-canvas;
 
     // Navigation & Connection
@@ -68,20 +73,50 @@ export component AppWindow inherits Window {
     in-out property <string> app-filter: "all";
 
     in property <[ActivityProcItem]> activity-procs: [];
+
+    in property <[ConnectionLogItem]> history-connections: [];
+    in-out property <string> history-search-text: "";
+    in-out property <string> history-filter: "all";
+    in property <[StatTopAppItem]> stats-top-apps: [];
+    in-out property <string> stats-period: "today";
+    in property <string> stats-grand-total: "0 B";
+
     in property <[ZoneConfiguredItem]> zones-configured: [];
     in property <[ZoneCatalogItem]> zones-catalog: [];
 
-    // Modals
+    // Modals: Whitelist
     in-out property <bool> show-whitelist-dialog: false;
     in property <[PresetCategoryItem]> whitelist-presets: [];
     in property <[ScanEntryItem]> whitelist-scanned: [];
     in property <bool> whitelist-scanning: false;
 
+    // Modals: Risk Alert
     in-out property <bool> show-risk-alert: false;
     in property <int> alert-app-id: 0;
     in property <string> alert-app-name: "";
     in property <string> alert-app-path: "";
     in property <string> alert-app-notes: "";
+    in property <string> alert-parent-name: "";
+    in property <string> alert-cmdline: "";
+    in property <string> alert-remote-info: "";
+    in property <string> alert-sha256: "";
+
+    // Modals: Program Rule Editor
+    in-out property <bool> show-app-edit: false;
+    in-out property <int> edit-app-id: 0;
+    in-out property <string> edit-app-name: "";
+    in property <string> edit-app-path: "";
+    in-out property <string> edit-app-notes: "";
+    in-out property <string> edit-app-action: "allow";
+    in-out property <bool> edit-app-lan-only: false;
+    in-out property <bool> edit-app-block-in: false;
+    in-out property <bool> edit-app-block-out: false;
+    in-out property <string> edit-app-filters: "";
+    in-out property <int> edit-app-timer-min: 0;
+    in-out property <string> edit-app-speed-kbps: "0";
+    in property <string> edit-app-publisher: "";
+    in property <bool> edit-app-sig-valid: false;
+    in property <string> edit-app-sha256: "";
 
     // Callbacks wired to C++ ApiClient
     callback page-selected(int);
@@ -89,6 +124,10 @@ export component AppWindow inherits Window {
     callback set-filter-mode(int);
     callback refresh-apps(string, string);
     callback set-app-action(int, string);
+    callback allow-app-temp(int, int);
+    callback open-app-edit(int);
+    callback save-app-edit();
+    callback add-program-dialog();
     callback delete-app(int);
     callback clear-alerts();
     callback open-whitelist-dialog();
@@ -100,6 +139,12 @@ export component AppWindow inherits Window {
     callback import-selected-scanned();
     callback refresh-activity();
     callback block-process-path(string);
+    callback allow-process-path(string);
+    callback refresh-connections(string, string);
+    callback clear-connections();
+    callback refresh-stats(string);
+    callback open-virustotal(string);
+    callback open-ip-lookup(string);
     callback refresh-zones();
     callback subscribe-zone(string);
     callback toggle-zone(int, bool);
@@ -112,6 +157,7 @@ export component AppWindow inherits Window {
     callback stop-service();
     callback install-service();
     callback uninstall-service();
+    callback language-changed(bool);
     callback theme-changed(bool);
 
     HorizontalLayout {
@@ -131,7 +177,6 @@ export component AppWindow inherits Window {
                 padding: 14px;
                 spacing: 6px;
 
-                // Brand header
                 HorizontalLayout {
                     padding-left: 4px;
                     padding-top: 4px;
@@ -164,7 +209,7 @@ export component AppWindow inherits Window {
                 }
 
                 NavItem {
-                    label: "Dashboard";
+                    label: I18n.nav-dashboard;
                     icon-text: "◈";
                     active: root.active-page == 0;
                     clicked => {
@@ -173,7 +218,7 @@ export component AppWindow inherits Window {
                     }
                 }
                 NavItem {
-                    label: "Programs";
+                    label: I18n.nav-programs;
                     icon-text: "▤";
                     active: root.active-page == 1;
                     badge-count: root.alerted-apps;
@@ -183,7 +228,7 @@ export component AppWindow inherits Window {
                     }
                 }
                 NavItem {
-                    label: "Live Activity";
+                    label: I18n.nav-activity;
                     icon-text: "⚡";
                     active: root.active-page == 2;
                     clicked => {
@@ -192,8 +237,8 @@ export component AppWindow inherits Window {
                     }
                 }
                 NavItem {
-                    label: "Threat Feeds";
-                    icon-text: "◉";
+                    label: I18n.nav-history;
+                    icon-text: "☰";
                     active: root.active-page == 3;
                     clicked => {
                         root.active-page = 3;
@@ -201,18 +246,26 @@ export component AppWindow inherits Window {
                     }
                 }
                 NavItem {
-                    label: "Settings";
-                    icon-text: "⚙";
+                    label: I18n.nav-zones;
+                    icon-text: "◉";
                     active: root.active-page == 4;
                     clicked => {
                         root.active-page = 4;
                         root.page-selected(4);
                     }
                 }
+                NavItem {
+                    label: I18n.nav-settings;
+                    icon-text: "⚙";
+                    active: root.active-page == 5;
+                    clicked => {
+                        root.active-page = 5;
+                        root.page-selected(5);
+                    }
+                }
 
                 Rectangle { vertical-stretch: 1; }
 
-                // Theme quick toggle + connection status pill
                 Rectangle {
                     height: 62px;
                     border-radius: 8px;
@@ -237,8 +290,8 @@ export component AppWindow inherits Window {
                             }
                             Text {
                                 text: root.connected
-                                    ? (root.is-portable ? "Portable Engine Active" : "ZeroWallSvc Connected")
-                                    : (root.is-portable ? "Portable Mode (Idle)" : "Service Disconnected");
+                                    ? (root.is-portable ? I18n.status-portable-active : I18n.status-connected-svc)
+                                    : (root.is-portable ? I18n.status-portable-idle : I18n.status-disconnected-svc);
                                 color: Theme.text-primary;
                                 font-size: 11px;
                                 font-weight: 600;
@@ -247,7 +300,7 @@ export component AppWindow inherits Window {
 
                         Text {
                             text: root.connected ? ("↓ " + root.in-speed-text + "  ↑ " + root.out-speed-text)
-                                : (root.is-portable ? "No Windows Service installed" : "Click Start Service to protect");
+                                : (root.is-portable ? I18n.status-portable-sub : I18n.status-svc-sub);
                             color: Theme.text-muted;
                             font-size: 10px;
                             overflow: elide;
@@ -261,7 +314,6 @@ export component AppWindow inherits Window {
         VerticalLayout {
             horizontal-stretch: 1;
 
-            // Disconnected warning banner
             if !root.connected : Rectangle {
                 height: 48px;
                 background: Theme.warning-soft;
@@ -272,11 +324,8 @@ export component AppWindow inherits Window {
                     alignment: space-between;
 
                     Text {
-                        text: root.is-portable
-                            ? "Portable Mode — Start the temporary firewall engine (no Windows Service will be registered)."
-                            : (root.service-installed
-                                ? "ZeroWall background service (ZeroWallSvc) is not running."
-                                : "ZeroWall backend service is not connected. Start or install ZeroWallSvc to enable WFP filtering.");
+                        text: root.is-portable ? I18n.banner-portable
+                            : (root.service-installed ? I18n.banner-svc-stopped : I18n.banner-svc-missing);
                         color: Theme.text-primary;
                         font-size: 12px;
                         font-weight: 600;
@@ -291,7 +340,7 @@ export component AppWindow inherits Window {
                             height: 32px;
                             y: (parent.height - self.height) / 2;
                             SoftButton {
-                                text: "Start Portable Engine (UAC)";
+                                text: I18n.btn-start-portable;
                                 primary: true;
                                 clicked => { root.start-portable-engine(); }
                             }
@@ -300,7 +349,7 @@ export component AppWindow inherits Window {
                             height: 32px;
                             y: (parent.height - self.height) / 2;
                             SoftButton {
-                                text: "Start Service (UAC)";
+                                text: I18n.btn-start-service;
                                 primary: true;
                                 clicked => { root.start-service(); }
                             }
@@ -309,7 +358,7 @@ export component AppWindow inherits Window {
                             height: 32px;
                             y: (parent.height - self.height) / 2;
                             SoftButton {
-                                text: "Install & Start Service (UAC)";
+                                text: I18n.btn-install-service;
                                 primary: true;
                                 clicked => { root.install-service(); }
                             }
@@ -318,7 +367,6 @@ export component AppWindow inherits Window {
                 }
             }
 
-            // Active page container
             if root.active-page == 0 : DashboardPage {
                 vertical-stretch: 1;
                 connected: root.connected;
@@ -358,6 +406,8 @@ export component AppWindow inherits Window {
 
                 refresh-apps(s, f) => { root.refresh-apps(s, f); }
                 set-app-action(id, act) => { root.set-app-action(id, act); }
+                edit-app(id) => { root.open-app-edit(id); }
+                add-program-dialog => { root.add-program-dialog(); }
                 delete-app(id) => { root.delete-app(id); }
                 clear-alerts => { root.clear-alerts(); }
                 open-whitelist-dialog => { root.open-whitelist-dialog(); }
@@ -373,7 +423,24 @@ export component AppWindow inherits Window {
                 block-process-path(p) => { root.block-process-path(p); }
             }
 
-            if root.active-page == 3 : ZonesPage {
+            if root.active-page == 3 : HistoryPage {
+                vertical-stretch: 1;
+                connections: root.history-connections;
+                search-text <=> root.history-search-text;
+                active-filter <=> root.history-filter;
+                top-apps: root.stats-top-apps;
+                stats-period <=> root.stats-period;
+                grand-total-text: root.stats-grand-total;
+
+                refresh-connections(s, f) => { root.refresh-connections(s, f); }
+                clear-connections => { root.clear-connections(); }
+                block-app-path(p) => { root.block-process-path(p); }
+                allow-app-path(p) => { root.allow-process-path(p); }
+                lookup-ip(ip) => { root.open-ip-lookup(ip); }
+                refresh-stats(per) => { root.refresh-stats(per); }
+            }
+
+            if root.active-page == 4 : ZonesPage {
                 vertical-stretch: 1;
                 configured: root.zones-configured;
                 catalog: root.zones-catalog;
@@ -385,7 +452,7 @@ export component AppWindow inherits Window {
                 update-all-zones => { root.update-all-zones(); }
             }
 
-            if root.active-page == 4 : SettingsPage {
+            if root.active-page == 5 : SettingsPage {
                 vertical-stretch: 1;
                 connected: root.connected;
                 is-portable: root.is-portable;
@@ -409,9 +476,10 @@ export component AppWindow inherits Window {
                 stop-service => { root.stop-service(); }
                 install-service => { root.install-service(); }
                 uninstall-service => { root.uninstall-service(); }
+                language-changed(zh) => { root.language-changed(zh); }
+                theme-changed(dark) => { root.theme-changed(dark); }
             }
 
-            // Bottom toast feedback bar
             if root.toast-message != "" : Rectangle {
                 height: 34px;
                 background: Theme.accent-soft;
@@ -430,7 +498,6 @@ export component AppWindow inherits Window {
         }
     }
 
-    // Whitelist Import Modal Overlay
     if root.show-whitelist-dialog : WhitelistDialog {
         width: 100%;
         height: 100%;
@@ -447,7 +514,29 @@ export component AppWindow inherits Window {
         import-selected-scanned => { root.import-selected-scanned(); }
     }
 
-    // Smart Risk Alert Modal Overlay
+    if root.show-app-edit : AppEditDialog {
+        width: 100%;
+        height: 100%;
+        app-id: root.edit-app-id;
+        app-name <=> root.edit-app-name;
+        app-path: root.edit-app-path;
+        app-notes <=> root.edit-app-notes;
+        action <=> root.edit-app-action;
+        lan-only <=> root.edit-app-lan-only;
+        block-inbound <=> root.edit-app-block-in;
+        block-outbound <=> root.edit-app-block-out;
+        filters-text <=> root.edit-app-filters;
+        timer-minutes <=> root.edit-app-timer-min;
+        speed-limit-text <=> root.edit-app-speed-kbps;
+        publisher: root.edit-app-publisher;
+        signature-valid: root.edit-app-sig-valid;
+        sha256: root.edit-app-sha256;
+
+        close-dialog => { root.show-app-edit = false; }
+        save-app => { root.save-app-edit(); }
+        open-virustotal(h) => { root.open-virustotal(h); }
+    }
+
     if root.show-risk-alert : RiskAlertDialog {
         width: 100%;
         height: 100%;
@@ -455,6 +544,10 @@ export component AppWindow inherits Window {
         app-name: root.alert-app-name;
         app-path: root.alert-app-path;
         risk-notes: root.alert-app-notes;
+        parent-name: root.alert-parent-name;
+        cmdline: root.alert-cmdline;
+        remote-info: root.alert-remote-info;
+        sha256: root.alert-sha256;
 
         block-app(id) => {
             root.set-app-action(id, "block");
@@ -464,6 +557,11 @@ export component AppWindow inherits Window {
             root.set-app-action(id, "allow");
             root.show-risk-alert = false;
         }
+        allow-temp-15m(id) => {
+            root.allow-app-temp(id, 15);
+            root.show-risk-alert = false;
+        }
+        open-virustotal(h) => { root.open-virustotal(h); }
         dismiss => { root.show-risk-alert = false; }
     }
 }

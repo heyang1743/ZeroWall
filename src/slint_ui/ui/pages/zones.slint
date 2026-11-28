@@ -1,5 +1,6 @@
 import { ScrollView } from "std-widgets.slint";
 import { Theme, Card, PillBadge, SoftButton, ToggleSwitch } from "../theme.slint";
+import { I18n } from "../i18n.slint";
 import { ZoneConfiguredItem, ZoneCatalogItem } from "../types.slint";
 
 export component ZonesPage inherits VerticalLayout {
@@ -20,13 +21,13 @@ export component ZonesPage inherits VerticalLayout {
         VerticalLayout {
             spacing: 2px;
             Text {
-                text: "Threat Intelligence Feeds";
+                text: I18n.zones-title;
                 color: Theme.text-primary;
                 font-size: 20px;
                 font-weight: 700;
             }
             Text {
-                text: "Subscribe to live IP & domain blocklists (Botnet C2, Malware, Trackers)";
+                text: I18n.zones-subtitle;
                 color: Theme.text-secondary;
                 font-size: 12px;
             }
@@ -35,7 +36,7 @@ export component ZonesPage inherits VerticalLayout {
         HorizontalLayout {
             spacing: 8px;
             SoftButton {
-                text: "Update All Feeds";
+                text: I18n.btn-update-feeds;
                 primary: true;
                 clicked => { root.update-all-zones(); }
             }
@@ -49,11 +50,10 @@ export component ZonesPage inherits VerticalLayout {
             spacing: 16px;
             padding-right: 6px;
 
-            // Active subscribed feeds
             VerticalLayout {
                 spacing: 8px;
                 Text {
-                    text: "Active Subscriptions (" + root.configured.length + ")";
+                    text: I18n.zones-active + " (" + root.configured.length + ")";
                     color: Theme.text-secondary;
                     font-size: 12px;
                     font-weight: 700;
@@ -65,7 +65,7 @@ export component ZonesPage inherits VerticalLayout {
                         padding: 16px;
                         alignment: center;
                         Text {
-                            text: "No threat intelligence feeds subscribed yet — pick any feed below to enable one-click protection.";
+                            text: I18n.zones-empty;
                             color: Theme.text-muted;
                             font-size: 12px;
                             vertical-alignment: center;
@@ -96,13 +96,13 @@ export component ZonesPage inherits VerticalLayout {
                                     font-weight: 600;
                                 }
                                 if z.global-block : PillBadge {
-                                    text: "GLOBAL BLOCK";
+                                    text: I18n.zh ? "全局拦截" : "GLOBAL BLOCK";
                                     fg: Theme.danger;
                                     bg: Theme.danger-soft;
                                 }
                             }
                             Text {
-                                text: z.source-code + "  ·  " + z.address-count + " entries loaded";
+                                text: z.source-code + "  ·  " + z.address-count + (I18n.zh ? " 条记录已加载" : " entries loaded");
                                 color: Theme.text-muted;
                                 font-size: 11px;
                             }
@@ -123,10 +123,10 @@ export component ZonesPage inherits VerticalLayout {
                             }
 
                             Rectangle {
-                                height: 32px;
+                                height: 30px;
                                 y: (parent.height - self.height) / 2;
                                 SoftButton {
-                                    text: "Remove";
+                                    text: I18n.btn-remove;
                                     clicked => { root.delete-zone(z.zone-id); }
                                 }
                             }
@@ -135,11 +135,10 @@ export component ZonesPage inherits VerticalLayout {
                 }
             }
 
-            // Built-in catalog
             VerticalLayout {
                 spacing: 8px;
                 Text {
-                    text: "Built-in Threat Intelligence Catalog";
+                    text: I18n.zones-catalog;
                     color: Theme.text-secondary;
                     font-size: 12px;
                     font-weight: 700;
@@ -168,7 +167,9 @@ export component ZonesPage inherits VerticalLayout {
                                     font-weight: 600;
                                 }
                                 PillBadge {
-                                    text: item.zone-type == "gen" ? "IP List" : "Domain List";
+                                    text: item.zone-type == "gen"
+                                        ? (I18n.zh ? "IP 黑名单" : "IP List")
+                                        : (I18n.zh ? "域名黑名单" : "Domain List");
                                     fg: Theme.accent;
                                     bg: Theme.accent-soft;
                                 }
@@ -181,10 +182,10 @@ export component ZonesPage inherits VerticalLayout {
                         }
 
                         Rectangle {
-                            height: 32px;
+                            height: 30px;
                             y: (parent.height - self.height) / 2;
                             SoftButton {
-                                text: item.subscribed ? "Subscribed" : "Subscribe & Block";
+                                text: item.subscribed ? I18n.zones-sub-done : I18n.zones-sub-btn;
                                 primary: !item.subscribed;
                                 enabled: !item.subscribed;
                                 clicked => { root.subscribe-zone(item.code); }

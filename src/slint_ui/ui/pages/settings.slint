@@ -1,5 +1,6 @@
 import { ScrollView } from "std-widgets.slint";
 import { Theme, Card, PillBadge, SoftButton, ToggleSwitch } from "../theme.slint";
+import { I18n } from "../i18n.slint";
 
 component SettingRow inherits Rectangle {
     in property <string> title;
@@ -77,6 +78,8 @@ export component SettingsPage inherits VerticalLayout {
     callback stop-service();
     callback install-service();
     callback uninstall-service();
+    callback language-changed(bool);
+    callback theme-changed(bool);
 
     spacing: 14px;
     padding: 20px;
@@ -84,13 +87,13 @@ export component SettingsPage inherits VerticalLayout {
     VerticalLayout {
         spacing: 2px;
         Text {
-            text: "Settings & Engines";
+            text: I18n.set-title;
             color: Theme.text-primary;
             font-size: 20px;
             font-weight: 700;
         }
         Text {
-            text: "Configure Smart Risk Guard, Authenticode trust policies, WFP/WinFW engines, and appearance";
+            text: I18n.set-subtitle;
             color: Theme.text-secondary;
             font-size: 12px;
         }
@@ -103,9 +106,8 @@ export component SettingsPage inherits VerticalLayout {
             spacing: 14px;
             padding-right: 6px;
 
-            // Smart Protection
             Text {
-                text: "SMART RISK GUARD & AUTHENTICODE TRUST";
+                text: I18n.set-sec-smart;
                 color: Theme.text-muted;
                 font-size: 11px;
                 font-weight: 700;
@@ -113,29 +115,37 @@ export component SettingsPage inherits VerticalLayout {
             Card {
                 VerticalLayout {
                     SettingRow {
-                        title: "Smart Risk Guard (Behavioral Engine)";
-                        subtitle: "Score suspicious unsigned binaries, Temp/Downloads launchers, LOLBins & C2 ports";
+                        title: I18n.zh ? "智能风险守卫（6 维行为风险评分）" : "Smart Risk Guard (Behavioral Engine)";
+                        subtitle: I18n.zh
+                            ? "识别签名篡改、系统进程伪装、Temp/Downloads 未签名程序、外联 LOLBins 与高危 C2 端口"
+                            : "Score suspicious unsigned binaries, Temp/Downloads launchers, LOLBins & C2 ports";
                         checked <=> root.smart-risk-guard;
                         enabled: root.connected;
                         toggled(v) => { root.update-bool-setting("smartRiskGuard", v); }
                     }
                     SettingRow {
-                        title: "Silently trust all valid CA-signed software";
-                        subtitle: "Verify embedded & Windows catalog Authenticode signatures offline without prompts";
+                        title: I18n.zh ? "静默放行所有有效 CA 签名软件" : "Silently trust all valid CA-signed software";
+                        subtitle: I18n.zh
+                            ? "离线校验内嵌 PE 与 Windows 系统目录 Authenticode 签名，避免正规软件频繁弹窗"
+                            : "Verify embedded & Windows catalog Authenticode signatures offline without prompts";
                         checked <=> root.trust-all-valid-signed;
                         enabled: root.connected;
                         toggled(v) => { root.update-bool-setting("trustAllValidSigned", v); }
                     }
                     SettingRow {
-                        title: "Trust Microsoft-signed system binaries";
-                        subtitle: "Automatically allow executables signed by Microsoft Corporation";
+                        title: I18n.zh ? "信任微软签名的系统组件" : "Trust Microsoft-signed system binaries";
+                        subtitle: I18n.zh
+                            ? "自动放行由 Microsoft Corporation 签名的系统程序"
+                            : "Automatically allow executables signed by Microsoft Corporation";
                         checked <=> root.trust-microsoft-signed;
                         enabled: root.connected;
                         toggled(v) => { root.update-bool-setting("trustMicrosoftSigned", v); }
                     }
                     SettingRow {
-                        title: "Trust built-in known publishers";
-                        subtitle: "Auto-allow 39 curated software vendors (Google, Mozilla, Valve, JetBrains, etc.)";
+                        title: I18n.zh ? "信任内置知名发行商" : "Trust built-in known publishers";
+                        subtitle: I18n.zh
+                            ? "自动放行 39 家精选软件厂商（Google、Mozilla、Valve、JetBrains 等）"
+                            : "Auto-allow 39 curated software vendors (Google, Mozilla, Valve, JetBrains, etc.)";
                         checked <=> root.trust-signed-publishers;
                         enabled: root.connected;
                         toggled(v) => { root.update-bool-setting("trustSignedPublishers", v); }
@@ -143,9 +153,8 @@ export component SettingsPage inherits VerticalLayout {
                 }
             }
 
-            // Firewall Engines
             Text {
-                text: "FIREWALL ENGINES (ZERO KERNEL DRIVER)";
+                text: I18n.set-sec-engine;
                 color: Theme.text-muted;
                 font-size: 11px;
                 font-weight: 700;
@@ -153,29 +162,37 @@ export component SettingsPage inherits VerticalLayout {
             Card {
                 VerticalLayout {
                     SettingRow {
-                        title: "Sync rules to Windows Defender Firewall (Engine B / wf.msc)";
-                        subtitle: "Optional: mirrors rules under isolated 'ZeroWall' group (disabled by default)";
+                        title: I18n.zh ? "同步规则到 Windows Defender 防火墙（引擎 B / wf.msc）" : "Sync rules to Windows Defender Firewall (Engine B / wf.msc)";
+                        subtitle: I18n.zh
+                            ? "可选：在独立 'ZeroWall' 分组下镜像同步规则，默认关闭"
+                            : "Optional: mirrors rules under isolated 'ZeroWall' group (disabled by default)";
                         checked <=> root.winfw-enabled;
                         enabled: root.connected;
                         toggled(v) => { root.update-bool-setting("winFirewallEnabled", v); }
                     }
                     SettingRow {
-                        title: "Boot-Time WFP Protection";
-                        subtitle: "Block unauthorized outbound traffic during Windows startup before service launch";
+                        title: I18n.zh ? "开机启动期 WFP 保护（Boot-Time Filter）" : "Boot-Time WFP Protection";
+                        subtitle: I18n.zh
+                            ? "在系统启动阶段后台服务就绪前拦截未授权外联"
+                            : "Block unauthorized outbound traffic during Windows startup before service launch";
                         checked <=> root.boot-filter;
                         enabled: root.connected;
                         toggled(v) => { root.update-bool-setting("bootFilter", v); }
                     }
                     SettingRow {
-                        title: "Stealth Mode";
-                        subtitle: "Drop unsolicited inbound probes silently without ICMP/RST responses";
+                        title: I18n.zh ? "隐身模式（Stealth Mode）" : "Stealth Mode";
+                        subtitle: I18n.zh
+                            ? "静默丢弃未请求的入站探测，不回复 ICMP/RST"
+                            : "Drop unsolicited inbound probes silently without ICMP/RST responses";
                         checked <=> root.stealth-mode;
                         enabled: root.connected;
                         toggled(v) => { root.update-bool-setting("stealthMode", v); }
                     }
                     SettingRow {
-                        title: "Filter Local Network (LAN) Traffic";
-                        subtitle: "Apply program rules to private RFC1918 LAN subnets in addition to Internet";
+                        title: I18n.zh ? "同时过滤局域网（LAN）流量" : "Filter Local Network (LAN) Traffic";
+                        subtitle: I18n.zh
+                            ? "除公网外，对 RFC1918 内网网段同样执行程序级过滤规则"
+                            : "Apply program rules to private RFC1918 LAN subnets in addition to Internet";
                         checked <=> root.filter-local-net;
                         enabled: root.connected;
                         toggled(v) => { root.update-bool-setting("filterLocalNet", v); }
@@ -183,9 +200,8 @@ export component SettingsPage inherits VerticalLayout {
                 }
             }
 
-            // Appearance & Service
             Text {
-                text: "APPEARANCE & SYSTEM SERVICE";
+                text: I18n.set-sec-app;
                 color: Theme.text-muted;
                 font-size: 11px;
                 font-weight: 700;
@@ -193,15 +209,22 @@ export component SettingsPage inherits VerticalLayout {
             Card {
                 VerticalLayout {
                     SettingRow {
-                        title: "Dark Theme";
-                        subtitle: "Switch between ZeroWall Navy Dark and Crisp Light UI themes";
-                        checked <=> Theme.dark-mode;
+                        title: I18n.set-lang-title;
+                        subtitle: I18n.set-lang-sub;
+                        checked <=> I18n.zh;
+                        toggled(v) => { root.language-changed(v); }
                     }
                     SettingRow {
-                        title: "Start ZeroWall automatically on Windows sign-in";
+                        title: I18n.set-dark-title;
+                        subtitle: I18n.set-dark-sub;
+                        checked <=> Theme.dark-mode;
+                        toggled(v) => { root.theme-changed(v); }
+                    }
+                    SettingRow {
+                        title: I18n.zh ? "开机自动启动 ZeroWall（静默驻留托盘）" : "Start ZeroWall automatically on Windows sign-in";
                         subtitle: root.is-portable
-                            ? "Disabled in Portable Mode to keep zero startup or registry residue"
-                            : "Launches ZeroWallUI silently in the system tray on sign-in";
+                            ? (I18n.zh ? "便携模式下已禁用自启，保持零注册表与系统残留" : "Disabled in Portable Mode to keep zero startup or registry residue")
+                            : (I18n.zh ? "登录 Windows 后自动在系统托盘启动 ZeroWallUI（~3 MB 内存）" : "Launches ZeroWallUI silently in the system tray on sign-in");
                         checked <=> root.auto-run;
                         enabled: root.connected && !root.is-portable;
                         toggled(v) => { root.set-auto-run(v); }
@@ -217,8 +240,8 @@ export component SettingsPage inherits VerticalLayout {
                             horizontal-stretch: 1;
                             Text {
                                 text: root.is-portable
-                                    ? "Portable Engine Mode (Zero Windows Service)"
-                                    : "ZeroWall Windows Service (ZeroWallSvc)";
+                                    ? (I18n.zh ? "便携引擎模式（零 Windows 服务）" : "Portable Engine Mode (Zero Windows Service)")
+                                    : (I18n.zh ? "ZeroWall 后台服务（ZeroWallSvc）" : "ZeroWall Windows Service (ZeroWallSvc)");
                                 color: Theme.text-primary;
                                 font-size: 13px;
                                 font-weight: 600;
@@ -226,13 +249,16 @@ export component SettingsPage inherits VerticalLayout {
                             Text {
                                 text: root.is-portable
                                     ? (root.service-installed
-                                        ? "Warning: a Windows Service (ZeroWallSvc) is currently registered — remove it below for clean portable use"
+                                        ? (I18n.zh ? "注意：检测到本机存在已注册的 ZeroWallSvc 服务，建议点击右侧卸载以保持便携无残留"
+                                            : "Warning: a Windows Service (ZeroWallSvc) is currently registered — remove it below for clean portable use")
                                         : (root.connected
-                                            ? "Temporary headless engine running — exits & cleans up WFP automatically when you quit"
-                                            : "Not running — starts on demand without registering any Windows Service"))
-                                    : (root.service-running ? "Running with WFP & ETW privileges"
-                                        : root.service-installed ? "Installed, currently stopped"
-                                        : "Not installed — install service for non-admin UI control");
+                                            ? (I18n.zh ? "临时无头引擎运行中 — 退出托盘时自动清理所有 WFP 规则并退出"
+                                                : "Temporary headless engine running — exits & cleans up WFP automatically when you quit")
+                                            : (I18n.zh ? "未运行 — 按需临时启动，不注册任何 Windows 服务"
+                                                : "Not running — starts on demand without registering any Windows Service")))
+                                    : (root.service-running ? (I18n.zh ? "运行中（具备 WFP / ETW 完整防护权限）" : "Running with WFP & ETW privileges")
+                                        : root.service-installed ? (I18n.zh ? "已安装，当前已停止" : "Installed, currently stopped")
+                                        : (I18n.zh ? "未安装 — 安装后台服务后普通用户即可免提权管理规则" : "Not installed — install service for non-admin UI control"));
                                 color: Theme.text-secondary;
                                 font-size: 11px;
                                 overflow: elide;
@@ -242,31 +268,31 @@ export component SettingsPage inherits VerticalLayout {
                         HorizontalLayout {
                             spacing: 8px;
                             if root.is-portable && !root.connected && !root.service-installed : SoftButton {
-                                text: "Start Portable Engine (UAC)";
+                                text: I18n.btn-start-portable;
                                 primary: true;
                                 clicked => { root.start-portable-engine(); }
                             }
                             if root.is-portable && root.connected && !root.service-installed : PillBadge {
-                                text: "Portable Active";
+                                text: I18n.status-portable-active;
                                 fg: Theme.success;
                                 bg: Theme.success-soft;
                             }
                             if !root.is-portable && !root.service-installed : SoftButton {
-                                text: "Install Service (UAC)";
+                                text: I18n.btn-install-service;
                                 primary: true;
                                 clicked => { root.install-service(); }
                             }
                             if root.service-installed && !root.service-running : SoftButton {
-                                text: "Start Service (UAC)";
+                                text: I18n.btn-start-service;
                                 primary: true;
                                 clicked => { root.start-service(); }
                             }
                             if root.service-running : SoftButton {
-                                text: "Stop Service (UAC)";
+                                text: I18n.btn-stop-service;
                                 clicked => { root.stop-service(); }
                             }
                             if root.service-installed : SoftButton {
-                                text: "Uninstall Service (UAC)";
+                                text: I18n.btn-uninstall-service;
                                 danger: true;
                                 clicked => { root.uninstall-service(); }
                             }

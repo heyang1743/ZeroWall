@@ -1,0 +1,164 @@
+export global I18n {
+    in-out property <bool> zh: true;
+
+    // Navigation
+    out property <string> nav-dashboard: zh ? "安全概览" : "Dashboard";
+    out property <string> nav-programs: zh ? "程序与规则" : "Programs";
+    out property <string> nav-activity: zh ? "实时活动" : "Live Activity";
+    out property <string> nav-history: zh ? "连接日志与统计" : "History & Stats";
+    out property <string> nav-zones: zh ? "威胁情报源" : "Threat Feeds";
+    out property <string> nav-settings: zh ? "设置与引擎" : "Settings";
+
+    // Common buttons & labels
+    out property <string> btn-allow: zh ? "放行" : "Allow";
+    out property <string> btn-block: zh ? "拦截" : "Block";
+    out property <string> btn-ask: zh ? "询问" : "Ask";
+    out property <string> btn-edit: zh ? "规则" : "Edit";
+    out property <string> btn-remove: zh ? "删除" : "Remove";
+    out property <string> btn-refresh: zh ? "刷新" : "Refresh";
+    out property <string> btn-cancel: zh ? "取消" : "Cancel";
+    out property <string> btn-save: zh ? "保存规则" : "Save Rule";
+    out property <string> btn-close: zh ? "关闭" : "Close";
+    out property <string> btn-clear-alerts: zh ? "清除告警" : "Clear Alerts";
+    out property <string> btn-import-whitelist: zh ? "+ 导入白名单" : "+ Import Whitelist";
+    out property <string> btn-add-program: zh ? "+ 添加程序" : "+ Add Program";
+    out property <string> btn-update-feeds: zh ? "更新情报库" : "Update Feeds";
+
+    // Status pills
+    out property <string> status-allowed: zh ? "已放行" : "Allowed";
+    out property <string> status-blocked: zh ? "已拦截" : "Blocked";
+    out property <string> status-protected: zh ? "防护运行中" : "Protected";
+    out property <string> status-paused: zh ? "已暂停" : "Paused";
+    out property <string> status-connected-svc: zh ? "ZeroWallSvc 已连接" : "ZeroWallSvc Connected";
+    out property <string> status-disconnected-svc: zh ? "服务未连接" : "Service Disconnected";
+    out property <string> status-portable-active: zh ? "便携引擎运行中" : "Portable Engine Active";
+    out property <string> status-portable-idle: zh ? "便携模式（未启动）" : "Portable Mode (Idle)";
+    out property <string> status-portable-sub: zh ? "零 Windows 服务残留" : "No Windows Service installed";
+    out property <string> status-svc-sub: zh ? "点击启动服务开启防护" : "Click Start Service to protect";
+
+    // Banners
+    out property <string> banner-portable: zh
+        ? "便携模式 — 点击启动临时防火墙引擎（不注册任何 Windows 服务或开机自启）。"
+        : "Portable Mode — Start the temporary firewall engine (no Windows Service will be registered).";
+    out property <string> banner-svc-stopped: zh
+        ? "ZeroWall 后台服务（ZeroWallSvc）当前未运行。"
+        : "ZeroWall background service (ZeroWallSvc) is not running.";
+    out property <string> banner-svc-missing: zh
+        ? "未检测到 ZeroWall 后台服务，请安装并启动 ZeroWallSvc 以启用 WFP 过滤。"
+        : "ZeroWall backend service is not connected. Start or install ZeroWallSvc to enable WFP filtering.";
+    out property <string> btn-start-portable: zh ? "启动便携引擎 (UAC)" : "Start Portable Engine (UAC)";
+    out property <string> btn-start-service: zh ? "启动服务 (UAC)" : "Start Service (UAC)";
+    out property <string> btn-stop-service: zh ? "停止服务 (UAC)" : "Stop Service (UAC)";
+    out property <string> btn-install-service: zh ? "安装并启动服务 (UAC)" : "Install & Start Service (UAC)";
+    out property <string> btn-uninstall-service: zh ? "卸载服务 (UAC)" : "Uninstall Service (UAC)";
+
+    // Dashboard
+    out property <string> dash-title: zh ? "安全防护概览" : "Security Dashboard";
+    out property <string> dash-subtitle: zh
+        ? "纯用户态 WFP 智能防火墙 · 行为风险评分与离线 Authenticode 签名验证"
+        : "Pure user-mode WFP firewall with Smart Risk Guard & Authenticode verification";
+    out property <string> dash-hero-waiting: zh ? "等待 ZeroWall 引擎连接" : "Waiting for ZeroWall Engine";
+    out property <string> dash-hero-on: zh ? "ZeroWall 实时防护已开启" : "ZeroWall Protection Active";
+    out property <string> dash-hero-off: zh ? "防火墙防护已暂停" : "Firewall Protection Paused";
+    out property <string> dash-filter-mode: zh ? "过滤模式" : "Filter Mode";
+    out property <string> mode-allow-title: zh ? "智能放行（推荐）" : "Allow (Smart Default)";
+    out property <string> mode-allow-sub: zh ? "正常软件放行，高危可疑自动拦截告警" : "Allow normal apps, block & alert risks";
+    out property <string> mode-block-title: zh ? "严格白名单" : "Block Unknown";
+    out property <string> mode-block-sub: zh ? "仅放行已允许程序，其余一律拦截" : "Strict whitelist — block unless allowed";
+    out property <string> mode-ask-title: zh ? "询问连接" : "Ask to Connect";
+    out property <string> mode-ask-sub: zh ? "新程序外联时弹出确认提醒" : "Prompt on new outbound connections";
+    out property <string> mode-learn-title: zh ? "自动学习" : "Auto-Learn";
+    out property <string> mode-learn-sub: zh ? "自动放行并记录联网程序" : "Automatically allow & record programs";
+    out property <string> kpi-download: zh ? "实时下载速率" : "DOWNLOAD SPEED";
+    out property <string> kpi-upload: zh ? "实时上传速率" : "UPLOAD SPEED";
+    out property <string> kpi-programs: zh ? "程序规则总数" : "PROGRAM RULES";
+    out property <string> kpi-alerts: zh ? "风险告警" : "RISK ALERTS";
+    out property <string> kpi-no-threats: zh ? "当前无异常威胁" : "No threats detected";
+    out property <string> kpi-review-alerts: zh ? "点击查看高危标记程序" : "Review flagged binaries";
+    out property <string> dash-graph-title: zh ? "实时网络吞吐量（最近 40 秒）" : "Live Network Throughput (Last 40s)";
+    out property <string> label-download: zh ? "下载" : "Download";
+    out property <string> label-upload: zh ? "上传" : "Upload";
+
+    // Programs page
+    out property <string> prog-title: zh ? "程序与规则管理" : "Programs & Rules";
+    out property <string> prog-subtitle: zh
+        ? "按程序精细控制联网权限、局域网隔离、端口/IP规则、上传限速与数字签名"
+        : "Control per-app access, LAN isolation, port/IP filters, speed limits & signatures";
+    out property <string> prog-search-ph: zh ? "搜索程序名、路径或风险备注..." : "Search program name, path, or risk notes...";
+    out property <string> chip-all: zh ? "全部" : "All";
+    out property <string> chip-allowed: zh ? "已放行" : "Allowed";
+    out property <string> chip-blocked: zh ? "已拦截" : "Blocked";
+    out property <string> chip-alerts: zh ? "告警" : "Alerts";
+    out property <string> prog-empty: zh ? "当前筛选条件下没有程序规则" : "No programs match the current filter";
+    out property <string> prog-empty-sub: zh ? "点击「+ 导入白名单」或「+ 添加程序」快速配置规则" : "Use '+ Import Whitelist' or '+ Add Program' to add rules";
+
+    // App Edit Dialog
+    out property <string> edit-title: zh ? "程序细粒度规则设置" : "Program Rule Editor";
+    out property <string> edit-action: zh ? "访问策略" : "Access Action";
+    out property <string> edit-lan-only: zh ? "仅允许局域网 (LAN Only)" : "LAN Only (Block Internet)";
+    out property <string> edit-block-in: zh ? "拦截所有入站连接" : "Block Inbound Connections";
+    out property <string> edit-block-out: zh ? "拦截所有出站连接" : "Block Outbound Connections";
+    out property <string> edit-filters: zh ? "高级网络过滤规则（端口 / IP / CIDR，每行一条，如 tcp:443 或 !192.168.1.0/24）" : "Custom Filters (ports / IPs / CIDR, one per line, e.g. tcp:443)";
+    out property <string> edit-timer: zh ? "临时放行时长（到期自动切换为拦截）" : "Temporary Access Timer (auto-blocks on expiry)";
+    out property <string> edit-timer-perm: zh ? "永久" : "Permanent";
+    out property <string> edit-speed: zh ? "出站限速 (KB/s，0 表示不限速，基于系统 QoS)" : "Outbound Speed Limit (KB/s, 0 = Unlimited, Policy QoS)";
+    out property <string> edit-notes: zh ? "备注" : "Notes";
+    out property <string> edit-vt: zh ? "在 VirusTotal 检查 SHA-256" : "Check SHA-256 on VirusTotal";
+
+    // Activity page
+    out property <string> act-title: zh ? "实时网络活动" : "Live Network Activity";
+    out property <string> act-subtitle: zh
+        ? "基于 ETW 与 WFP 遥测的活跃进程、命令行溯源、父进程链与实时流量"
+        : "Real-time processes, command-line lineage, parent chain & live flows via ETW/WFP";
+    out property <string> act-empty: zh ? "暂未捕获到活跃网络流" : "No active network flows observed yet";
+    out property <string> act-empty-sub: zh ? "当程序发起 TCP/UDP 通信时将在此实时展示" : "Active TCP/UDP connections will appear here automatically";
+
+    // History & Stats page
+    out property <string> hist-title: zh ? "历史连接日志与流量统计" : "Connection History & Traffic Stats";
+    out property <string> hist-subtitle: zh
+        ? "回溯排查历史放行/拦截连接，统计今日、本月及累计程序流量排行"
+        : "Audit past allowed/blocked connections and inspect per-app bandwidth rankings";
+    out property <string> hist-tab-log: zh ? "历史连接/拦截日志" : "Connection Log";
+    out property <string> hist-tab-stats: zh ? "程序流量排行" : "Traffic Top Apps";
+    out property <string> hist-clear: zh ? "清空日志" : "Clear Log";
+    out property <string> hist-search-ph: zh ? "搜索程序名、路径或目标域名..." : "Search app name, path, or remote host...";
+    out property <string> hist-empty: zh ? "暂无历史连接记录" : "No connection history recorded yet";
+    out property <string> hist-lookup-ip: zh ? "查 IP 信誉" : "Check IP";
+    out property <string> stats-today: zh ? "今日" : "Today";
+    out property <string> stats-month: zh ? "本月" : "This Month";
+    out property <string> stats-total: zh ? "全部累计" : "All-Time";
+    out property <string> stats-empty: zh ? "该时间段暂无流量统计数据" : "No traffic statistics for this period yet";
+
+    // Zones page
+    out property <string> zones-title: zh ? "威胁情报黑名单源" : "Threat Intelligence Feeds";
+    out property <string> zones-subtitle: zh
+        ? "订阅恶意 IP 与域名黑名单（僵尸网络 C2、勒索恶意源、广告跟踪）"
+        : "Subscribe to live IP & domain blocklists (Botnet C2, Malware, Trackers)";
+    out property <string> zones-active: zh ? "已订阅情报源" : "Active Subscriptions";
+    out property <string> zones-catalog: zh ? "内置威胁情报库目录" : "Built-in Threat Intelligence Catalog";
+    out property <string> zones-empty: zh ? "尚未订阅任何威胁情报源，可从下方一键订阅并全局拉黑。" : "No threat intelligence feeds subscribed yet — pick any feed below.";
+    out property <string> zones-sub-btn: zh ? "订阅并拦截" : "Subscribe & Block";
+    out property <string> zones-sub-done: zh ? "已订阅" : "Subscribed";
+
+    // Settings page
+    out property <string> set-title: zh ? "设置与防护引擎" : "Settings & Engines";
+    out property <string> set-subtitle: zh
+        ? "配置智能风险防护、数字签名信任策略、WFP/WinFW 引擎、语言与系统服务"
+        : "Configure Smart Risk Guard, Authenticode trust policies, WFP/WinFW engines, language & service";
+    out property <string> set-sec-smart: zh ? "智能风险防护与数字签名" : "SMART RISK GUARD & AUTHENTICODE TRUST";
+    out property <string> set-sec-engine: zh ? "防火墙引擎（零内核驱动）" : "FIREWALL ENGINES (ZERO KERNEL DRIVER)";
+    out property <string> set-sec-app: zh ? "界面外观、语言与后台服务" : "APPEARANCE, LANGUAGE & SYSTEM SERVICE";
+    out property <string> set-lang-title: zh ? "界面语言：简体中文" : "Interface Language: English (Switch to 简体中文)";
+    out property <string> set-lang-sub: zh ? "开启显示简体中文界面，关闭切换为英文界面（同步更新系统托盘菜单）" : "Toggle between Simplified Chinese and English UI & system tray menu";
+    out property <string> set-dark-title: zh ? "深色主题" : "Dark Theme";
+    out property <string> set-dark-sub: zh ? "在深海蓝夜间主题与清爽浅色主题之间切换" : "Switch between ZeroWall Navy Dark and Crisp Light UI themes";
+
+    // Risk Alert Dialog
+    out property <string> alert-badge: zh ? "智能风险拦截 / 询问提醒" : "SMART RISK GUARD ALERT";
+    out property <string> alert-title: zh ? "检测到可疑或待确认的网络活动" : "Suspicious Network Activity Detected";
+    out property <string> alert-allow-15m: zh ? "临时放行 15 分钟" : "Allow 15 min";
+    out property <string> alert-trust: zh ? "信任并永久放行" : "Trust & Allow";
+    out property <string> alert-block: zh ? "立即拦截进程" : "Block Process";
+    out property <string> alert-dismiss: zh ? "忽略" : "Dismiss";
+    out property <string> alert-vt: zh ? "VirusTotal 查毒" : "Check VirusTotal";
+}

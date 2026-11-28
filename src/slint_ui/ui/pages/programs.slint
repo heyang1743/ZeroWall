@@ -1,5 +1,6 @@
 import { LineEdit, ListView } from "std-widgets.slint";
 import { Theme, Card, PillBadge, SoftButton, FilterChip } from "../theme.slint";
+import { I18n } from "../i18n.slint";
 import { AppItem } from "../types.slint";
 
 export component ProgramsPage inherits VerticalLayout {
@@ -10,6 +11,8 @@ export component ProgramsPage inherits VerticalLayout {
 
     callback refresh-apps(string, string);
     callback set-app-action(int, string);
+    callback edit-app(int);
+    callback add-program-dialog();
     callback delete-app(int);
     callback clear-alerts();
     callback open-whitelist-dialog();
@@ -17,19 +20,18 @@ export component ProgramsPage inherits VerticalLayout {
     spacing: 14px;
     padding: 20px;
 
-    // Header
     HorizontalLayout {
         alignment: space-between;
         VerticalLayout {
             spacing: 2px;
             Text {
-                text: "Programs & Rules";
+                text: I18n.prog-title;
                 color: Theme.text-primary;
                 font-size: 20px;
                 font-weight: 700;
             }
             Text {
-                text: "Control network access per application, inspect signatures and risk alerts";
+                text: I18n.prog-subtitle;
                 color: Theme.text-secondary;
                 font-size: 12px;
             }
@@ -38,31 +40,34 @@ export component ProgramsPage inherits VerticalLayout {
         HorizontalLayout {
             spacing: 8px;
             if root.alerted-count > 0 : SoftButton {
-                text: "Clear Alerts (" + root.alerted-count + ")";
+                text: I18n.btn-clear-alerts + " (" + root.alerted-count + ")";
                 clicked => { root.clear-alerts(); }
             }
             SoftButton {
-                text: "+ Import Whitelist";
+                text: I18n.btn-add-program;
+                clicked => { root.add-program-dialog(); }
+            }
+            SoftButton {
+                text: I18n.btn-import-whitelist;
                 primary: true;
                 clicked => { root.open-whitelist-dialog(); }
             }
         }
     }
 
-    // Toolbar: Search + Filter Chips
     HorizontalLayout {
         spacing: 10px;
 
         LineEdit {
             horizontal-stretch: 1;
-            placeholder-text: "Search program name, path, or risk notes...";
+            placeholder-text: I18n.prog-search-ph;
             text <=> root.search-text;
             edited(val) => { root.refresh-apps(val, root.active-filter); }
             accepted(val) => { root.refresh-apps(val, root.active-filter); }
         }
 
         FilterChip {
-            text: "All";
+            text: I18n.chip-all;
             active: root.active-filter == "all";
             clicked => {
                 root.active-filter = "all";
@@ -70,7 +75,7 @@ export component ProgramsPage inherits VerticalLayout {
             }
         }
         FilterChip {
-            text: "Allowed";
+            text: I18n.chip-allowed;
             active: root.active-filter == "allowed";
             clicked => {
                 root.active-filter = "allowed";
@@ -78,7 +83,7 @@ export component ProgramsPage inherits VerticalLayout {
             }
         }
         FilterChip {
-            text: "Blocked";
+            text: I18n.chip-blocked;
             active: root.active-filter == "blocked";
             clicked => {
                 root.active-filter = "blocked";
@@ -86,7 +91,7 @@ export component ProgramsPage inherits VerticalLayout {
             }
         }
         FilterChip {
-            text: "Alerts (" + root.alerted-count + ")";
+            text: I18n.chip-alerts + " (" + root.alerted-count + ")";
             active: root.active-filter == "alerted";
             clicked => {
                 root.active-filter = "alerted";
@@ -95,7 +100,6 @@ export component ProgramsPage inherits VerticalLayout {
         }
     }
 
-    // List Card
     Card {
         vertical-stretch: 1;
 
@@ -103,14 +107,14 @@ export component ProgramsPage inherits VerticalLayout {
             alignment: center;
             spacing: 6px;
             Text {
-                text: "No programs match the current filter";
+                text: I18n.prog-empty;
                 color: Theme.text-secondary;
                 font-size: 14px;
                 font-weight: 600;
                 horizontal-alignment: center;
             }
             Text {
-                text: "Use '+ Import Whitelist' to add built-in presets or scan installed apps";
+                text: I18n.prog-empty-sub;
                 color: Theme.text-muted;
                 font-size: 12px;
                 horizontal-alignment: center;
@@ -119,7 +123,7 @@ export component ProgramsPage inherits VerticalLayout {
 
         if root.apps.length > 0 : ListView {
             for app in root.apps : Rectangle {
-                height: 66px;
+                height: 68px;
                 background: row-ta.has-hover ? Theme.bg-elevated : transparent;
 
                 row-ta := TouchArea {}
@@ -137,7 +141,6 @@ export component ProgramsPage inherits VerticalLayout {
                     spacing: 12px;
                     alignment: space-between;
 
-                    // Left status dot + info
                     HorizontalLayout {
                         spacing: 12px;
                         horizontal-stretch: 1;
@@ -157,7 +160,7 @@ export component ProgramsPage inherits VerticalLayout {
                             horizontal-stretch: 1;
 
                             HorizontalLayout {
-                                spacing: 8px;
+                                spacing: 6px;
                                 alignment: start;
                                 Text {
                                     text: app.name;
@@ -167,12 +170,32 @@ export component ProgramsPage inherits VerticalLayout {
                                     overflow: elide;
                                 }
                                 if app.alerted : PillBadge {
-                                    text: "RISK ALERT";
+                                    text: I18n.zh ? "高危告警" : "RISK ALERT";
+                                    fg: Theme.warning;
+                                    bg: Theme.warning-soft;
+                                }
+                                if app.lan-only : PillBadge {
+                                    text: I18n.zh ? "仅局域网" : "LAN ONLY";
+                                    fg: Theme.accent;
+                                    bg: Theme.accent-soft;
+                                }
+                                if app.has-filters : PillBadge {
+                                    text: I18n.zh ? "自定义规则" : "FILTERS";
+                                    fg: Theme.accent;
+                                    bg: Theme.accent-soft;
+                                }
+                                if app.has-speed-limit : PillBadge {
+                                    text: I18n.zh ? "已限速" : "QoS LIMIT";
+                                    fg: Theme.upload-color;
+                                    bg: Theme.bg-elevated;
+                                }
+                                if app.has-timer : PillBadge {
+                                    text: I18n.zh ? "临时限时" : "TIMED";
                                     fg: Theme.warning;
                                     bg: Theme.warning-soft;
                                 }
                                 if app.is-wildcard : PillBadge {
-                                    text: "WILDCARD";
+                                    text: I18n.zh ? "通配符" : "WILDCARD";
                                     fg: Theme.accent;
                                     bg: Theme.accent-soft;
                                 }
@@ -199,7 +222,6 @@ export component ProgramsPage inherits VerticalLayout {
                         }
                     }
 
-                    // Right action buttons
                     HorizontalLayout {
                         spacing: 6px;
                         alignment: end;
@@ -208,37 +230,46 @@ export component ProgramsPage inherits VerticalLayout {
                             y: (parent.height - 22px) / 2;
                             height: 22px;
                             PillBadge {
-                                text: app.blocked ? "Blocked" : "Allowed";
+                                text: app.blocked ? I18n.status-blocked : I18n.status-allowed;
                                 fg: app.blocked ? Theme.danger : Theme.success;
                                 bg: app.blocked ? Theme.danger-soft : Theme.success-soft;
                             }
                         }
 
-                        if app.blocked || app.alerted : Rectangle {
-                            height: 32px;
+                        Rectangle {
+                            height: 30px;
                             y: (parent.height - self.height) / 2;
                             SoftButton {
-                                text: "Allow";
+                                text: I18n.btn-edit;
+                                clicked => { root.edit-app(app.app-id); }
+                            }
+                        }
+
+                        if app.blocked || app.alerted : Rectangle {
+                            height: 30px;
+                            y: (parent.height - self.height) / 2;
+                            SoftButton {
+                                text: I18n.btn-allow;
                                 success: true;
                                 clicked => { root.set-app-action(app.app-id, "allow"); }
                             }
                         }
 
                         if !app.blocked : Rectangle {
-                            height: 32px;
+                            height: 30px;
                             y: (parent.height - self.height) / 2;
                             SoftButton {
-                                text: "Block";
+                                text: I18n.btn-block;
                                 danger: true;
                                 clicked => { root.set-app-action(app.app-id, "block"); }
                             }
                         }
 
                         Rectangle {
-                            height: 32px;
+                            height: 30px;
                             y: (parent.height - self.height) / 2;
                             SoftButton {
-                                text: "Remove";
+                                text: I18n.btn-remove;
                                 clicked => { root.delete-app(app.app-id); }
                             }
                         }
