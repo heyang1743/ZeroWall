@@ -405,6 +405,14 @@ void FortSettings::processArguments(const QStringList &args)
             "service", "Run as the Windows service (set in the service's command line).");
     parser.addOption(serviceOption);
 
+    const QCommandLineOption headlessOption(
+            "headless", "Run as a standalone headless backend (no Qt UI, for portable mode).");
+    parser.addOption(headlessOption);
+
+    const QCommandLineOption parentPidOption(
+            "parent-pid", "Auto-exit when the specified parent UI process terminates.", "pid");
+    parser.addOption(parentPidOption);
+
     const QCommandLineOption controlOption(
             { "c", "control" }, "Control running instance by executing the command.", "command");
     parser.addOption(controlOption);
@@ -430,6 +438,12 @@ void FortSettings::processArguments(const QStringList &args)
     processLaunchOption(parser, restartedOption);
     processLaunchOption(parser, launchOption);
     processServiceOption(parser, serviceOption);
+    if (parser.isSet(headlessOption)) {
+        m_isHeadless = true;
+    }
+    if (parser.isSet(parentPidOption)) {
+        m_parentPid = parser.value(parentPidOption).toUInt();
+    }
     processControlOption(parser, controlOption);
     processOtherOptions(parser);
 }

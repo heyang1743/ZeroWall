@@ -41,8 +41,9 @@ OutputDir=out
 OutputBaseFilename={#APP_BASE}-{#APP_VERSION_STR}{#APP_VERSION_BUILD_STR}{#FILE_SUFFIX}
 Uninstallable=not WizardIsTaskSelected('portable')
 UninstallFilesDir={app}\uninst
-UninstallDisplayIcon={uninstallexe}
+UninstallDisplayIcon={app}\{#APP_UI_EXE_NAME}
 SetupIconFile={#SRC_PATH}\ui_bin\{#APP_ICO_NAME}
+CloseApplications=yes
 ArchitecturesInstallIn64BitMode=x64os arm64
 ArchitecturesAllowed={#PROC_ARCHS}
 Compression=lzma/normal
@@ -98,18 +99,18 @@ Name: "{commondesktop}\{#APP_NAME}"; Filename: "{#APP_UI_EXE}"; WorkingDir: "{ap
   Tasks: desktopicon
 
 [Run]
-; 1. Uninstall -> 2. Portable -> 3. Service
+; 1. Uninstall -> 2. Portable -> 3. Service (never install service/auto-run in portable mode)
 
-Filename: "{#APP_EXE}"; Parameters: "-u explorer"; Flags: runasoriginaluser
-Filename: "{#APP_EXE}"; Parameters: "-u most"
+Filename: "{#APP_EXE}"; Parameters: "-u explorer"; Flags: runasoriginaluser runhidden
+Filename: "{#APP_EXE}"; Parameters: "-u most"; Flags: runhidden
 
-Filename: "{#APP_EXE}"; Parameters: "-i portable"; Tasks: portable
-Filename: "{#APP_EXE}"; Parameters: "-i service"; Tasks: service
-Filename: "{#APP_EXE}"; Parameters: "-i auto-run"; Tasks: service; Check: (not IsUpgrade)
-Filename: "{#APP_EXE}"; Parameters: "-i explorer"; Flags: runasoriginaluser; Tasks: explorer
+Filename: "{#APP_EXE}"; Parameters: "-i portable"; Flags: runhidden; Tasks: portable
+Filename: "{#APP_EXE}"; Parameters: "-i service"; Flags: runhidden; Tasks: service and not portable
+Filename: "{#APP_EXE}"; Parameters: "-i auto-run"; Flags: runhidden; Tasks: service and not portable; Check: (not IsUpgrade)
+Filename: "{#APP_EXE}"; Parameters: "-i explorer"; Flags: runasoriginaluser runhidden; Tasks: explorer and not portable
 
 Filename: "sc.exe"; Parameters: "start {#APP_SVC_NAME}"; Description: "Start service"; \
-  Flags: nowait; Tasks: service
+  Flags: runhidden; Tasks: service and not portable
 
 Filename: "{#APP_UI_EXE}"; \
   Description: {cm:LaunchProgram,{#APP_NAME}}; Flags: nowait postinstall runasoriginaluser; Check: ShouldLaunch
@@ -118,7 +119,7 @@ Filename: "notepad"; Parameters: "{app}\README.portable"; Description: "README.p
   Flags: nowait postinstall skipifsilent runasoriginaluser; Tasks: portable
 
 [UninstallRun]
-Filename: "{#APP_EXE}"; Parameters: "-u"; RunOnceId: "Uninstall"
+Filename: "{#APP_EXE}"; Parameters: "-u"; Flags: runhidden; RunOnceId: "Uninstall"
 
 [InstallDelete]
 Type: filesandordirs; Name: "{app}\driver"
@@ -133,10 +134,14 @@ Type: files; Name: "{app}\delay-start.bat"
 
 [UninstallDelete]
 Type: files; Name: "{app}\restart.bat"
+Type: files; Name: "{app}\*.tmp"
+Type: filesandordirs; Name: "{app}\logs"
+Type: filesandordirs; Name: "{app}\cache"
 
 [Registry]
 Root: HKLM; Subkey: "SOFTWARE\{#APP_NAME}"; Flags: dontcreatekey uninsdeletekeyifempty
 Root: HKLM; Subkey: "SOFTWARE\{#APP_NAME}"; ValueName: "passwordHash"; Flags: dontcreatekey uninsdeletevalue
+Root: HKCU; Subkey: "SOFTWARE\{#APP_NAME}"; Flags: dontcreatekey uninsdeletekeyifempty
 
 [Code]
 var 
@@ -187,7 +192,7 @@ end;
 
 function UninstallKey(): String;
 begin
-  Result := ExpandConstant('Software\Microsoft\Windows\CurrentVersion\Uninstall\{#emit SetupSetting("AppName")}_is1');
+  Result := 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{a50873d6-3ad1-46d2-a891-abae18b16aa5}_is1';
 end;
 
 function GetUninstallString(): String;
@@ -315,7 +320,26 @@ begin
   Result := True;
 end;
 
-function StopFortService(const Restarting: Boolean): Boolean;
+procedure CloseZeroWallUI();
+var
+  Wnd: HWND;
+  Attempts: Integer;
+begin
+  Wnd := FindWindowByClassName('ZeroWallTrayHostWindow');
+  if Wnd = 0 then
+    Exit;
+
+  PostMessage(Wnd, $0010, 0, 0); { WM_CLOSE }
+
+  for Attempts := 1 to 25 do
+  begin
+    Sleep(100);
+    if FindWindowByClassName('ZeroWallTrayHostWindow') = 0 then
+      Break;
+  end;
+end;
+
+function StopZeroWallService(const Restarting: Boolean): Boolean;
 var
   path: String;
   params: String;
@@ -440,7 +464,8 @@ end;
 
 function PrepareToInstall(var NeedsRestart: Boolean): String;
 begin
-  StopFortService(True);
+  CloseZeroWallUI();
+  StopZeroWallService(True);
 
   UnregisterPrevious32BitInstall();
 
@@ -448,11 +473,22 @@ begin
 end;
 
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
+var
+  DeleteData: Boolean;
 begin
   case CurUninstallStep of
+    usUninstall:
+      begin
+        CloseZeroWallUI();
+      end;
     usPostUninstall:
       begin
-        if MsgBox(ExpandConstant('{cm:IsDeleteData}'), mbConfirmation, MB_YESNO or MB_DEFBUTTON2) = IDYES then
+        if UninstallSilent then
+          DeleteData := ParamExists('/DELDATA')
+        else
+          DeleteData := MsgBox(ExpandConstant('{cm:IsDeleteData}'), mbConfirmation, MB_YESNO or MB_DEFBUTTON2) = IDYES;
+
+        if DeleteData then
           begin
             DelTree(ExpandConstant('{%ProgramData}\{#APP_NAME}'), True, True, True);
             DelTree(ExpandConstant('{localappdata}\{#APP_NAME}'), True, True, True);

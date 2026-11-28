@@ -14,6 +14,7 @@
 #include <dns/dnsclientmanager.h>
 #include <dns/dnsmanager.h>
 #include <driver/drivercommon.h>
+#include <engine/qos/qospolicymanager.h>
 #include <engine/winfw/winfwbackend.h>
 #include <form/dialog/dialogutil.h>
 #include <form/dialog/passworddialog.h>
@@ -137,14 +138,14 @@ inline void setupServices(IocContainer *ioc, const FortSettings *settings)
         setupClientServices(ioc, settings);
     }
 
-    if (settings->hasService()) {
+    if (settings->hasService() && !settings->isHeadless()) {
         ioc->setService(new RpcManager());
     }
 
-    if (settings->isService()) {
+    if (settings->isService() || settings->isHeadless()) {
         ioc->setService<WindowManager>(new WindowManagerFake());
 
-        // For Service only
+        // For Service / Headless backend only
         ioc->setService(new DnsManager());
     } else {
         ioc->setService(new WindowManager());
@@ -332,16 +333,23 @@ void FortManager::uninstall(const char *arg)
     // COMPAT: Remove Global Windows Explorer integration
     StartupUtil::clearGlobalExplorerIntegrated();
 
+    StartupUtil::closeSlintUi(); // Gracefully close Slint UI before stopping service / deleting files
     StartupUtil::stopService(ServiceControlStopUninstall); // Quit clients & Stop service
     StartupUtil::setServiceInstalled(false); // Uninstall service
 
     DnsManager::removeNrptRule(); // Remove the DNS forwarding of a crashed service
     WinFwBackend::clearAllFortRules(); // Remove any user-enabled Windows Defender Firewall rules
+    {
+        QosPolicyManager qosCleanup;
+        qosCleanup.clearAllPolicies(); // Remove any residual ZeroWall_* QoS policies
+    }
 
     if (!arg) { // !"most"
         StartupUtil::setAutoRunMode(StartupUtil::StartupDisabled); // Remove auto-run
+        StartupUtil::setSoundsPanelIntegrated(false); // Remove sounds panel registration
+        StartupUtil::setRegistryPasswordHash(QString()); // Clear uninstall password hash
 
-        DriverCommon::provUnregister(); // Unregister booted provider
+        DriverCommon::provUnregister(); // Unregister booted provider, sublayer, and persistent filters
     }
 }
 

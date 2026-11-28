@@ -79,6 +79,7 @@ private:
 
     QJsonObject handleSettingsGet() const;
     QJsonObject handleSettingsSet(const QJsonObject &params, QString &errorOut);
+    QJsonObject handleBackendShutdown(QString &errorOut);
 
 private:
     QLocalServer *m_server = nullptr;

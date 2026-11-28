@@ -11,6 +11,7 @@
 
 #include <fort_version_l.h>
 
+#include <fortsettings.h>
 #include <util/fileutil.h>
 #include <util/regkey.h>
 #include <util/service/servicehandle.h>
@@ -110,6 +111,9 @@ bool installService(const CreateServiceArg &csa)
     if (!svc.createService(csa))
         return false;
 
+    if (csa.manualStart)
+        return true;
+
     return svc.setupServiceRestartConfig();
 }
 
@@ -175,6 +179,7 @@ void StartupUtil::setServiceInstalled(bool install)
     }
 
     const QString command = wrappedFilePath(nativeAppFilePath()) + " --service";
+    const bool isPortable = FortSettings::isPortable();
 
     const CreateServiceArg csa = {
         .serviceName = serviceNameStr,
@@ -183,6 +188,7 @@ void StartupUtil::setServiceInstalled(bool install)
         .serviceGroup = serviceGroupStr,
         .dependencies = serviceDependenciesStr,
         .command = (LPCWSTR) command.utf16(),
+        .manualStart = isPortable,
     };
 
     installService(csa);
@@ -228,6 +234,22 @@ bool StartupUtil::stopService(ServiceControlCode controlCode)
     return stopServiceByName(serviceNameStr, controlCode);
 }
 
+void StartupUtil::closeSlintUi(int waitMs)
+{
+    HWND trayHwnd = FindWindowW(L"ZeroWallTrayHostWindow", nullptr);
+    if (!trayHwnd)
+        return;
+
+    PostMessageW(trayHwnd, WM_CLOSE, 0, 0);
+
+    constexpr int stepMs = 50;
+    for (int waited = 0; waited < waitMs; waited += stepMs) {
+        if (!FindWindowW(L"ZeroWallTrayHostWindow", nullptr))
+            break;
+        QThread::msleep(stepMs);
+    }
+}
+
 StartupUtil::AutoRunMode StartupUtil::autoRunMode()
 {
     return isAutorunForCurrentUser() ? StartupCurrentUser
@@ -246,10 +268,16 @@ void StartupUtil::setAutoRunMode(int mode, const QString &defaultLanguage)
     if (mode == StartupDisabled)
         return;
 
-    QStringList commandList = { wrappedFilePath(nativeAppFilePath()), "--launch" };
-
-    if (!defaultLanguage.isEmpty()) {
-        commandList << "--lang" << defaultLanguage;
+    const QString slintUiPath = FileUtil::toNativeSeparators(
+            FileUtil::nativeAppBinLocation() + QLatin1Char('/') + APP_BASE + "UI.exe");
+    QStringList commandList;
+    if (FileUtil::fileExists(slintUiPath)) {
+        commandList = { wrappedFilePath(slintUiPath), "--tray" };
+    } else {
+        commandList = { wrappedFilePath(nativeAppFilePath()), "--launch" };
+        if (!defaultLanguage.isEmpty()) {
+            commandList << "--lang" << defaultLanguage;
+        }
     }
 
     const QString command = commandList.join(' ');

@@ -1,5 +1,9 @@
 #include <QApplication>
 #include <QDir>
+#include <QTimer>
+
+#define WIN32_LEAN_AND_MEAN
+#include <qt_windows.h>
 
 #ifdef USE_VISUAL_LEAK_DETECTOR
 #    include <vld.h>
@@ -144,7 +148,8 @@ int main(int argc, char *argv[])
     ioc.set<FortManager>(fortManager);
 
     // Check running instance
-    if (!fortManager.checkRunningInstance(settings.isService(), settings.isLaunch()))
+    const bool isHeadlessOrSvc = settings.isService() || settings.isHeadless();
+    if (!fortManager.checkRunningInstance(isHeadlessOrSvc, settings.isLaunch() || settings.isHeadless()))
         return FortErrorInstance;
 
     if (settings.isService()) {
@@ -162,9 +167,31 @@ int main(int argc, char *argv[])
 
     fortManager.start();
 
-    if (!settings.isService()) {
+    if (!isHeadlessOrSvc) {
         Fort::windowManager()->initialize();
     }
 
-    return QApplication::exec();
+    // Portable headless watchdog: auto-shutdown cleanly if the parent UI process exits
+    QTimer parentWatchdog;
+    HANDLE parentHandle = nullptr;
+    if (settings.isHeadless() && settings.parentPid() != 0) {
+        parentHandle = OpenProcess(SYNCHRONIZE, FALSE, settings.parentPid());
+        if (!parentHandle) {
+            return 0;
+        }
+        parentWatchdog.setInterval(1000);
+        QObject::connect(&parentWatchdog, &QTimer::timeout, &app, [&] {
+            if (WaitForSingleObject(parentHandle, 0) != WAIT_TIMEOUT) {
+                parentWatchdog.stop();
+                QCoreApplication::quit();
+            }
+        });
+        parentWatchdog.start();
+    }
+
+    const int rc = QApplication::exec();
+    if (parentHandle) {
+        CloseHandle(parentHandle);
+    }
+    return rc;
 }

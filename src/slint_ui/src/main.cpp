@@ -121,7 +121,10 @@ public:
 
     void start(bool startMinimized)
     {
-        if (!ApiClient::isServiceRunning() && ApiClient::isServiceInstalled()) {
+        m_isPortable = ApiClient::isPortableMode();
+
+        // Only auto-start ZeroWallSvc in installed mode (never register/start a service in portable mode)
+        if (!m_isPortable && !ApiClient::isServiceRunning() && ApiClient::isServiceInstalled()) {
             std::thread([] { ApiClient::requestStartService(); }).detach();
         }
 
@@ -159,7 +162,13 @@ public:
         };
         cbs.onQuit = [this] {
             slint::invoke_from_event_loop([this] {
+                if (m_quitting) {
+                    return;
+                }
                 m_quitting = true;
+                if (m_connected && m_isHeadless) {
+                    m_api.callAsync("backend.shutdown", minijson::Value::object(), nullptr);
+                }
                 releaseWindow();
                 slint::quit_event_loop();
             });
@@ -536,11 +545,30 @@ private:
                     });
         });
 
+        w->on_start_portable_engine([this]() {
+            showToast("Starting temporary portable engine (no Windows Service registered)...");
+            std::thread([this] {
+                ApiClient::requestStartPortableBackend();
+                slint::invoke_from_event_loop([this] { refreshServiceState(); });
+            }).detach();
+        });
+
         w->on_start_service([this]() {
             showToast("Requesting Administrator privileges to start ZeroWallSvc...");
             std::thread([this] {
                 ApiClient::requestStartService();
                 slint::invoke_from_event_loop([this] { refreshServiceState(); });
+            }).detach();
+        });
+
+        w->on_stop_service([this]() {
+            showToast("Requesting Administrator privileges to stop ZeroWallSvc...");
+            std::thread([this] {
+                ApiClient::requestStopService();
+                slint::invoke_from_event_loop([this] {
+                    refreshServiceState();
+                    showToast("ZeroWallSvc stopped");
+                });
             }).detach();
         });
 
@@ -553,6 +581,17 @@ private:
                 slint::invoke_from_event_loop([this] { refreshServiceState(); });
             }).detach();
         });
+
+        w->on_uninstall_service([this]() {
+            showToast("Requesting Administrator privileges to uninstall ZeroWallSvc...");
+            std::thread([this] {
+                ApiClient::requestUninstallService();
+                slint::invoke_from_event_loop([this] {
+                    refreshServiceState();
+                    showToast("ZeroWallSvc removed cleanly");
+                });
+            }).detach();
+        });
     }
 
     void syncWindowWithCachedState()
@@ -563,6 +602,8 @@ private:
         }
         refreshServiceState();
         w->set_connected(m_connected);
+        w->set_is_portable(m_isPortable);
+        w->set_is_headless(m_isHeadless);
         w->set_active_page(m_activePage);
         w->set_filter_enabled(m_filterEnabled);
         w->set_filter_mode(m_filterMode);
@@ -669,6 +710,7 @@ private:
         m_filterEnabled = r.get("filterEnabled").asBool(true);
         m_filterMode = r.get("filterMode").asInt(3);
         m_alertedApps = r.get("alertedApps").asInt(0);
+        m_isHeadless = r.get("isHeadless").asBool(false);
         m_tray.updateStatus(m_connected, m_filterEnabled, m_filterMode, m_alertedApps);
 
         auto *w = win();
@@ -679,6 +721,7 @@ private:
         if (!ver.empty()) {
             w->set_app_version(slint::SharedString(ver));
         }
+        w->set_is_headless(m_isHeadless);
         w->set_filter_enabled(m_filterEnabled);
         w->set_filter_mode(m_filterMode);
         w->set_wfp_active(r.get("wfpActive").asBool(false));
@@ -943,6 +986,8 @@ private:
 private:
     bool m_darkMode = true;
     bool m_connected = false;
+    bool m_isPortable = false;
+    bool m_isHeadless = false;
     bool m_filterEnabled = true;
     bool m_quitting = false;
     int m_filterMode = 3;

@@ -47,17 +47,20 @@ bool ServiceHandle::stopService(ServiceControlCode controlCode)
 
 bool ServiceHandle::stopServiceWait(ServiceControlCode controlCode)
 {
-    int n = 3; /* count of attempts to stop the service */
-    do {
+    if (queryIsStopped())
+        return true;
+
+    stopService(controlCode);
+
+    // Wait up to 5 seconds for clean WFP/ETW/QoS teardown & SQLite flush
+    for (int i = 0; i < 50; ++i) {
         if (queryIsStopped())
             return true;
 
-        stopService(controlCode);
-
         QThread::msleep(100);
-    } while (--n > 0);
+    }
 
-    return false;
+    return queryIsStopped();
 }
 
 bool ServiceHandle::changeServiceConfig(quint32 serviceType, const wchar_t *binaryPath)
@@ -68,8 +71,9 @@ bool ServiceHandle::changeServiceConfig(quint32 serviceType, const wchar_t *bina
 
 bool ServiceHandle::createService(const CreateServiceArg &csa)
 {
+    const DWORD startType = csa.manualStart ? SERVICE_DEMAND_START : SERVICE_AUTO_START;
     m_serviceHandle = CreateServiceW(SC_HANDLE(m_managerHandle), csa.serviceName,
-            csa.serviceDisplay, SERVICE_ALL_ACCESS, SERVICE_WIN32_OWN_PROCESS, SERVICE_AUTO_START,
+            csa.serviceDisplay, SERVICE_ALL_ACCESS, SERVICE_WIN32_OWN_PROCESS, startType,
             SERVICE_ERROR_NORMAL, csa.command, csa.serviceGroup, nullptr, csa.dependencies, nullptr,
             nullptr);
 

@@ -46,10 +46,10 @@
 2. 运行安装向导（支持简体中文），自动安装并启动 `ZeroWallSvc` 后台服务。
 3. 安装完成后自动打开 **ZeroWall** 主界面。
 
-### 方式 2：便携版
+### 方式 2：便携版（零服务、零残留）
 1. 下载并解压 `ZeroWall-1.0.0-windows-x64-portable.zip`。
 2. 双击运行 **`ZeroWallUI.exe`**。
-3. 根据顶部提示点击 **Install & Start Service (UAC)** 启动后台保护服务即可。
+3. 点击顶部 **Start Portable Engine (UAC)** 启动临时无头保护引擎（**不会注册任何 Windows 服务或开机自启项**，退出托盘时自动清理 WFP 规则并退出，直接删除文件夹即可彻底卸载）。
 
 ---
 

@@ -37,11 +37,15 @@ public:
     // Asynchronous JSON-RPC call (safe from UI thread; callback runs on reader/worker thread).
     void callAsync(const std::string &method, const minijson::Value &params, ResponseCallback cb);
 
-    // Checks Windows Service status and requests UAC start if installed & stopped.
+    // Portable & Windows Service lifecycle helpers.
+    static bool isPortableMode();
     static bool isServiceInstalled();
     static bool isServiceRunning();
+    static bool requestStartPortableBackend();
     static bool requestStartService();
+    static bool requestStopService();
     static bool requestInstallService();
+    static bool requestUninstallService();
 
 private:
     void ioThreadMain();

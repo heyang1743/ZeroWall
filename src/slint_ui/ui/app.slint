@@ -31,6 +31,8 @@ export component AppWindow inherits Window {
     in-out property <int> active-page: 0;
     in property <string> app-version: "1.0.0";
     in property <bool> connected: false;
+    in property <bool> is-portable: false;
+    in property <bool> is-headless: false;
     in property <bool> service-installed: false;
     in property <bool> service-running: false;
     in property <string> toast-message: "";
@@ -105,8 +107,11 @@ export component AppWindow inherits Window {
     callback update-all-zones();
     callback update-bool-setting(string, bool);
     callback set-auto-run(bool);
+    callback start-portable-engine();
     callback start-service();
+    callback stop-service();
     callback install-service();
+    callback uninstall-service();
     callback theme-changed(bool);
 
     HorizontalLayout {
@@ -231,7 +236,9 @@ export component AppWindow inherits Window {
                                 background: root.connected ? Theme.success : Theme.warning;
                             }
                             Text {
-                                text: root.connected ? "ZeroWallSvc Connected" : "Service Disconnected";
+                                text: root.connected
+                                    ? (root.is-portable ? "Portable Engine Active" : "ZeroWallSvc Connected")
+                                    : (root.is-portable ? "Portable Mode (Idle)" : "Service Disconnected");
                                 color: Theme.text-primary;
                                 font-size: 11px;
                                 font-weight: 600;
@@ -240,7 +247,7 @@ export component AppWindow inherits Window {
 
                         Text {
                             text: root.connected ? ("↓ " + root.in-speed-text + "  ↑ " + root.out-speed-text)
-                                : "Click Start Service to protect";
+                                : (root.is-portable ? "No Windows Service installed" : "Click Start Service to protect");
                             color: Theme.text-muted;
                             font-size: 10px;
                             overflow: elide;
@@ -265,9 +272,11 @@ export component AppWindow inherits Window {
                     alignment: space-between;
 
                     Text {
-                        text: root.service-installed
-                            ? "ZeroWall background service (ZeroWallSvc) is not running."
-                            : "ZeroWall backend service is not connected. Start or install ZeroWallSvc to enable WFP filtering.";
+                        text: root.is-portable
+                            ? "Portable Mode — Start the temporary firewall engine (no Windows Service will be registered)."
+                            : (root.service-installed
+                                ? "ZeroWall background service (ZeroWallSvc) is not running."
+                                : "ZeroWall backend service is not connected. Start or install ZeroWallSvc to enable WFP filtering.");
                         color: Theme.text-primary;
                         font-size: 12px;
                         font-weight: 600;
@@ -278,7 +287,16 @@ export component AppWindow inherits Window {
 
                     HorizontalLayout {
                         spacing: 8px;
-                        if root.service-installed : Rectangle {
+                        if root.is-portable : Rectangle {
+                            height: 32px;
+                            y: (parent.height - self.height) / 2;
+                            SoftButton {
+                                text: "Start Portable Engine (UAC)";
+                                primary: true;
+                                clicked => { root.start-portable-engine(); }
+                            }
+                        }
+                        if !root.is-portable && root.service-installed : Rectangle {
                             height: 32px;
                             y: (parent.height - self.height) / 2;
                             SoftButton {
@@ -287,7 +305,7 @@ export component AppWindow inherits Window {
                                 clicked => { root.start-service(); }
                             }
                         }
-                        if !root.service-installed : Rectangle {
+                        if !root.is-portable && !root.service-installed : Rectangle {
                             height: 32px;
                             y: (parent.height - self.height) / 2;
                             SoftButton {
@@ -370,6 +388,8 @@ export component AppWindow inherits Window {
             if root.active-page == 4 : SettingsPage {
                 vertical-stretch: 1;
                 connected: root.connected;
+                is-portable: root.is-portable;
+                is-headless: root.is-headless;
                 smart-risk-guard: root.smart-risk-guard;
                 trust-all-valid-signed: root.trust-all-valid-signed;
                 trust-microsoft-signed: root.trust-microsoft-signed;
@@ -384,8 +404,11 @@ export component AppWindow inherits Window {
 
                 update-bool-setting(k, v) => { root.update-bool-setting(k, v); }
                 set-auto-run(v) => { root.set-auto-run(v); }
+                start-portable-engine => { root.start-portable-engine(); }
                 start-service => { root.start-service(); }
+                stop-service => { root.stop-service(); }
                 install-service => { root.install-service(); }
+                uninstall-service => { root.uninstall-service(); }
             }
 
             // Bottom toast feedback bar

@@ -82,6 +82,7 @@ void TrayHost::start(Callbacks callbacks)
 
 void TrayHost::stop()
 {
+    m_stopping.store(true);
     if (m_hwnd) {
         PostMessageW(static_cast<HWND>(m_hwnd), WM_CLOSE, 0, 0);
     }
@@ -296,6 +297,9 @@ long long __stdcall TrayHost::wndProc(
     case WM_CLOSE:
         self->removeTrayIcon();
         DestroyWindow(hwnd);
+        if (!self->m_stopping.load() && self->m_callbacks.onQuit) {
+            self->m_callbacks.onQuit();
+        }
         return 0;
     case WM_DESTROY:
         PostQuitMessage(0);

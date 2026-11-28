@@ -11,24 +11,29 @@ namespace {
 constexpr wchar_t PipeName[] = L"\\\\.\\pipe\\ZeroWallApi";
 constexpr wchar_t ServiceName[] = L"ZeroWallSvc";
 
-std::wstring siblingBackendExe()
+std::wstring siblingFile(const wchar_t *fileName)
 {
     wchar_t buf[MAX_PATH] = {};
     DWORD len = GetModuleFileNameW(nullptr, buf, MAX_PATH);
     if (len == 0 || len >= MAX_PATH) {
-        return L"ZeroWall.exe";
+        return fileName;
     }
     std::filesystem::path p(buf);
-    p.replace_filename(L"ZeroWall.exe");
+    p.replace_filename(fileName);
     return p.wstring();
 }
 
-bool runBackendElevated(const wchar_t *args)
+std::wstring siblingBackendExe()
+{
+    return siblingFile(L"ZeroWall.exe");
+}
+
+bool runBackendElevated(const wchar_t *args, bool waitForExit = true)
 {
     const std::wstring exe = siblingBackendExe();
     SHELLEXECUTEINFOW sei = {};
     sei.cbSize = sizeof(sei);
-    sei.fMask = SEE_MASK_NOCLOSEPROCESS;
+    sei.fMask = waitForExit ? SEE_MASK_NOCLOSEPROCESS : 0;
     sei.lpVerb = L"runas";
     sei.lpFile = exe.c_str();
     sei.lpParameters = args;
@@ -37,8 +42,8 @@ bool runBackendElevated(const wchar_t *args)
     if (!ShellExecuteExW(&sei)) {
         return false;
     }
-    if (sei.hProcess) {
-        WaitForSingleObject(sei.hProcess, 8000);
+    if (waitForExit && sei.hProcess) {
+        WaitForSingleObject(sei.hProcess, 10000);
         CloseHandle(sei.hProcess);
     }
     return true;
@@ -330,6 +335,13 @@ void ApiClient::ioThreadMain()
     }
 }
 
+bool ApiClient::isPortableMode()
+{
+    const std::wstring marker = siblingFile(L"README.portable");
+    const DWORD attrs = GetFileAttributesW(marker.c_str());
+    return attrs != INVALID_FILE_ATTRIBUTES && (attrs & FILE_ATTRIBUTE_DIRECTORY) == 0;
+}
+
 bool ApiClient::isServiceInstalled()
 {
     SC_HANDLE scm = OpenSCManagerW(nullptr, nullptr, SC_MANAGER_CONNECT);
@@ -364,12 +376,28 @@ bool ApiClient::isServiceRunning()
     return running;
 }
 
+bool ApiClient::requestStartPortableBackend()
+{
+    const std::wstring args = L"--headless --parent-pid " + std::to_wstring(GetCurrentProcessId());
+    return runBackendElevated(args.c_str(), /*waitForExit=*/false);
+}
+
 bool ApiClient::requestStartService()
 {
-    return runBackendElevated(L"-i run-service");
+    return runBackendElevated(L"-i run-service", /*waitForExit=*/true);
+}
+
+bool ApiClient::requestStopService()
+{
+    return runBackendElevated(L"-s", /*waitForExit=*/true);
 }
 
 bool ApiClient::requestInstallService()
 {
-    return runBackendElevated(L"-i service");
+    return runBackendElevated(L"-i service", /*waitForExit=*/true);
+}
+
+bool ApiClient::requestUninstallService()
+{
+    return runBackendElevated(L"-u service", /*waitForExit=*/true);
 }

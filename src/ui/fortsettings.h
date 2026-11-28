@@ -51,8 +51,10 @@ public:
 
     bool isService() const { return m_isService; }
     bool hasService() const { return m_hasService; }
+    bool isHeadless() const { return m_isHeadless; }
+    quint32 parentPid() const { return m_parentPid; }
 
-    bool isMaster() const { return !hasService() || isService(); }
+    bool isMaster() const { return m_isHeadless || !hasService() || isService(); }
     bool hasMasterAdmin() const { return hasService() || isUserAdmin(); }
 
     bool isUserAdmin() const { return m_isUserAdmin; }
@@ -187,9 +189,12 @@ private:
     uint m_isLaunch : 1 = false;
     uint m_isService : 1 = false;
     uint m_hasService : 1 = false;
+    uint m_isHeadless : 1 = false;
     uint m_isUserAdmin : 1 = false;
     uint m_passwordTemporaryChecked : 1 = false;
     uint m_passwordChecked : 1 = false;
+
+    quint32 m_parentPid = 0;
 
     UnlockType m_passwordUnlockType = UnlockDisabled;
 

@@ -56,6 +56,8 @@ component SettingRow inherits Rectangle {
 
 export component SettingsPage inherits VerticalLayout {
     in property <bool> connected: false;
+    in property <bool> is-portable: false;
+    in property <bool> is-headless: false;
     in-out property <bool> smart-risk-guard: true;
     in-out property <bool> trust-all-valid-signed: true;
     in-out property <bool> trust-microsoft-signed: true;
@@ -70,8 +72,11 @@ export component SettingsPage inherits VerticalLayout {
 
     callback update-bool-setting(string, bool);
     callback set-auto-run(bool);
+    callback start-portable-engine();
     callback start-service();
+    callback stop-service();
     callback install-service();
+    callback uninstall-service();
 
     spacing: 14px;
     padding: 20px;
@@ -194,9 +199,11 @@ export component SettingsPage inherits VerticalLayout {
                     }
                     SettingRow {
                         title: "Start ZeroWall automatically on Windows sign-in";
-                        subtitle: "Registers startup entry for the current user";
+                        subtitle: root.is-portable
+                            ? "Disabled in Portable Mode to keep zero startup or registry residue"
+                            : "Launches ZeroWallUI silently in the system tray on sign-in";
                         checked <=> root.auto-run;
-                        enabled: root.connected;
+                        enabled: root.connected && !root.is-portable;
                         toggled(v) => { root.set-auto-run(v); }
                     }
 
@@ -207,24 +214,44 @@ export component SettingsPage inherits VerticalLayout {
 
                         VerticalLayout {
                             spacing: 2px;
+                            horizontal-stretch: 1;
                             Text {
-                                text: "ZeroWall Windows Service (ZeroWallSvc)";
+                                text: root.is-portable
+                                    ? "Portable Engine Mode (Zero Windows Service)"
+                                    : "ZeroWall Windows Service (ZeroWallSvc)";
                                 color: Theme.text-primary;
                                 font-size: 13px;
                                 font-weight: 600;
                             }
                             Text {
-                                text: root.service-running ? "Running with WFP & ETW privileges"
-                                    : root.service-installed ? "Installed, currently stopped"
-                                    : "Not installed — install service for non-admin UI control";
+                                text: root.is-portable
+                                    ? (root.service-installed
+                                        ? "Warning: a Windows Service (ZeroWallSvc) is currently registered — remove it below for clean portable use"
+                                        : (root.connected
+                                            ? "Temporary headless engine running — exits & cleans up WFP automatically when you quit"
+                                            : "Not running — starts on demand without registering any Windows Service"))
+                                    : (root.service-running ? "Running with WFP & ETW privileges"
+                                        : root.service-installed ? "Installed, currently stopped"
+                                        : "Not installed — install service for non-admin UI control");
                                 color: Theme.text-secondary;
                                 font-size: 11px;
+                                overflow: elide;
                             }
                         }
 
                         HorizontalLayout {
                             spacing: 8px;
-                            if !root.service-installed : SoftButton {
+                            if root.is-portable && !root.connected && !root.service-installed : SoftButton {
+                                text: "Start Portable Engine (UAC)";
+                                primary: true;
+                                clicked => { root.start-portable-engine(); }
+                            }
+                            if root.is-portable && root.connected && !root.service-installed : PillBadge {
+                                text: "Portable Active";
+                                fg: Theme.success;
+                                bg: Theme.success-soft;
+                            }
+                            if !root.is-portable && !root.service-installed : SoftButton {
                                 text: "Install Service (UAC)";
                                 primary: true;
                                 clicked => { root.install-service(); }
@@ -234,10 +261,14 @@ export component SettingsPage inherits VerticalLayout {
                                 primary: true;
                                 clicked => { root.start-service(); }
                             }
-                            if root.service-running : PillBadge {
-                                text: "Service Running";
-                                fg: Theme.success;
-                                bg: Theme.success-soft;
+                            if root.service-running : SoftButton {
+                                text: "Stop Service (UAC)";
+                                clicked => { root.stop-service(); }
+                            }
+                            if root.service-installed : SoftButton {
+                                text: "Uninstall Service (UAC)";
+                                danger: true;
+                                clicked => { root.uninstall-service(); }
                             }
                         }
                     }

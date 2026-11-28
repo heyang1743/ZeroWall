@@ -46,6 +46,7 @@ private:
     Callbacks m_callbacks;
     std::atomic<bool> m_connected { false };
     std::atomic<bool> m_filterEnabled { true };
+    std::atomic<bool> m_stopping { false };
     std::atomic<int> m_filterMode { 3 };
     std::atomic<int> m_alertCount { 0 };
 

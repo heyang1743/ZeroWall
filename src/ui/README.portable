@@ -1,19 +1,23 @@
 README.portable
 ===============
 
-This version of ZeroWall is portable, i.e. does not need to
-be installed. It will run from any directory you place it in, even
-from a USB thumbdrive.
+This version of ZeroWall is portable, i.e. it does not need to be installed
+and will NOT register any auto-start Windows Service or startup entry.
+All settings and databases are stored inside the local "Data" subfolder.
 
-Please DO NOT REMOVE the "README.portable" file, as this will reverse
-the portability of the application!
+Please DO NOT REMOVE this "README.portable" file, as its presence enables
+Portable Mode.
 
-ZeroWall needs administrator privileges (or its Windows Service) to
-manage Windows Filtering Platform (WFP) rules.
+How Portable Mode works:
+    - Run ZeroWallUI.exe and click "Start Portable Engine (UAC)".
+    - ZeroWall starts a temporary headless engine tied to ZeroWallUI.exe
+      without registering a persistent Windows Service.
+    - When you quit ZeroWallUI.exe from the system tray, the temporary
+      engine automatically removes all WFP/ETW/QoS rules and exits cleanly.
 
-How to UNINSTALL a portable installation:
-
-    - Run ZeroWall as Administrator.
-    - Open the Installation window and click Portable: Uninstall.
-    - Close the running ZeroWall processes.
-    - Delete the ZeroWall application folder.
+How to UNINSTALL a portable copy:
+    - Right-click the ZeroWall tray icon and click "Quit ZeroWall UI".
+    - Delete this ZeroWall folder — zero Windows Services or registry keys
+      are left behind.
+    - (If an older portable version previously registered ZeroWallSvc,
+      open Settings -> Uninstall Service before deleting the folder.)

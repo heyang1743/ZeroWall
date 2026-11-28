@@ -21,6 +21,9 @@ public:
     static bool startServiceAndWait(int timeoutMs = 5000);
     static bool stopService(ServiceControlCode controlCode = ServiceControlStop);
 
+    // Gracefully closes a running Slint ZeroWallUI.exe via its tray message window.
+    static void closeSlintUi(int waitMs = 2000);
+
     static AutoRunMode autoRunMode();
     static void setAutoRunMode(int mode, const QString &defaultLanguage = QString());
 

@@ -1,5 +1,6 @@
 #include "zerowallapiserver.h"
 
+#include <QCoreApplication>
 #include <QFileInfo>
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -561,6 +562,8 @@ QJsonObject ZeroWallApiServer::dispatchMethod(
         return handleSettingsGet();
     if (method == QLatin1String("settings.set"))
         return handleSettingsSet(params, errorOut);
+    if (method == QLatin1String("backend.shutdown"))
+        return handleBackendShutdown(errorOut);
 
     errorOut = QStringLiteral("Unknown method: ") + method;
     return {};
@@ -592,6 +595,8 @@ QJsonObject ZeroWallApiServer::handleStatusGet() const
     if (st) {
         const IniOptions &ini = st->iniOpt();
         r.insert("isService", st->isService());
+        r.insert("isHeadless", st->isHeadless());
+        r.insert("isPortable", FortSettings::isPortable());
         r.insert("isAdmin", st->isUserAdmin());
         r.insert("winFwEnabled", ini.winFirewallEnabled());
         r.insert("smartRiskGuard", ini.progSmartRiskGuard());
@@ -1190,6 +1195,8 @@ QJsonObject ZeroWallApiServer::handleSettingsGet() const
     r.insert("autoRunMode", int(StartupUtil::autoRunMode()));
     r.insert("isServiceInstalled", StartupUtil::isServiceInstalled());
     r.insert("isServiceRunning", StartupUtil::isServiceRunning());
+    r.insert("isPortable", FortSettings::isPortable());
+    r.insert("isHeadless", st ? st->isHeadless() : false);
     return r;
 }
 
@@ -1262,4 +1269,19 @@ QJsonObject ZeroWallApiServer::handleSettingsSet(const QJsonObject &params, QStr
     }
 
     return handleSettingsGet();
+}
+
+QJsonObject ZeroWallApiServer::handleBackendShutdown(QString &errorOut)
+{
+    auto *st = IoC<FortSettings>();
+    if (!st || st->isService()) {
+        errorOut = QStringLiteral("Shutdown RPC is only permitted for portable/headless backend");
+        return {};
+    }
+
+    QTimer::singleShot(50, QCoreApplication::instance(), &QCoreApplication::quit);
+
+    QJsonObject r;
+    r.insert("shuttingDown", true);
+    return r;
 }

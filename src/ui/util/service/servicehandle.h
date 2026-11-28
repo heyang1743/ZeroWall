@@ -15,6 +15,7 @@ struct CreateServiceArg
     const wchar_t *serviceGroup;
     const wchar_t *dependencies;
     const wchar_t *command;
+    bool manualStart = false;
 };
 
 class ServiceHandle final
