@@ -104,6 +104,7 @@ TEST_F(ZeroWallApiTest, historyAndStatsEmptySafeDispatch)
         "connections.list",
         "zones.list",
         "netguard.allowList",
+        "domains.list",
         "settings.get",
     };
     int id = 10;

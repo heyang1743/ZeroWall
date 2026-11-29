@@ -63,6 +63,10 @@ WfpCompileInput WfpBackend::buildCompileInputLocked(qint64 nowUnixTime) const
     input.tempAllows = m_tempAllows;
     input.dynamicApps = m_dynamicApps;
     input.removedAppKeys = m_removedAppKeys;
+    input.domainAllowIp4 = m_domainAllowIp4;
+    input.domainAllowIp6 = m_domainAllowIp6;
+    input.domainBlockIp4 = m_domainBlockIp4;
+    input.domainBlockIp6 = m_domainBlockIp6;
     return input;
 }
 
@@ -296,6 +300,18 @@ bool WfpBackend::removeTempAllowsForFlowIds(const QVector<quint64> &flowIds)
     if (m_tempAllows.size() == before)
         return true;
 
+    return syncAllLocked();
+}
+
+bool WfpBackend::updateDomainIps(const QVector<WfpIp4Range> &allow4,
+        const QVector<WfpIp6Range> &allow6, const QVector<WfpIp4Range> &block4,
+        const QVector<WfpIp6Range> &block6)
+{
+    QMutexLocker locker(&m_stateMutex);
+    m_domainAllowIp4 = allow4;
+    m_domainAllowIp6 = allow6;
+    m_domainBlockIp4 = block4;
+    m_domainBlockIp6 = block6;
     return syncAllLocked();
 }
 

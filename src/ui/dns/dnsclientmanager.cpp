@@ -27,12 +27,13 @@ void DnsClientManager::setUp()
             Qt::QueuedConnection);
 
     // Windows 7 has no answers' events
-    m_listener.open();
+    m_etwOpened = m_listener.open();
 }
 
 void DnsClientManager::tearDown()
 {
     m_listener.close();
+    m_etwOpened = false;
 
     if (hasHostsFile()) {
         saveHosts();
@@ -71,6 +72,9 @@ void DnsClientManager::addAnswer(const DnsClientAnswer &answer)
 {
     addHosts(answer.processId(), answer.addresses(), answer.name(),
             QDeadlineTimer(hostLifetimeMsecs));
+
+    emit dnsAnswerObserved(answer.processId(), answer.name(), answer.addresses().ip4Array(),
+            answer.addresses().ip6Array());
 }
 
 void DnsClientManager::addHosts(quint32 pid, const DnsAddresses &addresses, const QString &name,

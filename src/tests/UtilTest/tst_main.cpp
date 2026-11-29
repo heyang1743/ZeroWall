@@ -3,6 +3,7 @@
 #include "tst_connfilter.h"
 #include "tst_controlcommandutil.h"
 #include "tst_dateutil.h"
+#include "tst_domainfilter.h"
 #include "tst_enginebackends.h"
 #include "tst_expiringhash.h"
 #include "tst_fileutil.h"

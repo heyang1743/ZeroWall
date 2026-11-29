@@ -79,6 +79,7 @@ SOURCES += \
     dns/hostzonessyncjob.cpp \
     driver/drivercommon.cpp \
     driver/drivermanager.cpp \
+    engine/domain/domainfiltermanager.cpp \
     engine/qos/qospolicymanager.cpp \
     engine/risk/processriskanalyzer.cpp \
     engine/telemetry/etwmonitor.cpp \
@@ -481,6 +482,7 @@ HEADERS += \
     driver/drivercommon.h \
     driver/drivermanager.h \
     engine/ifirewallbackend.h \
+    engine/domain/domainfiltermanager.h \
     engine/qos/qospolicymanager.h \
     engine/risk/processriskanalyzer.h \
     engine/telemetry/etwmonitor.h \

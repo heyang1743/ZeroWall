@@ -88,6 +88,11 @@ private:
     QJsonObject handleNetGuardAddAllowIp(const QJsonObject &params, QString &errorOut);
     QJsonObject handleNetGuardRemoveAllowIp(const QJsonObject &params, QString &errorOut);
 
+    QJsonObject handleDomainsList() const;
+    QJsonObject handleDomainsUpsert(const QJsonObject &params, QString &errorOut);
+    QJsonObject handleDomainsToggle(const QJsonObject &params, QString &errorOut);
+    QJsonObject handleDomainsDelete(const QJsonObject &params, QString &errorOut);
+
     QJsonObject handleDiagnosticsCheckWebsite(const QJsonObject &params, QString &errorOut) const;
     QJsonObject handleDiagnosticsCleanNrpt();
 

@@ -9,6 +9,8 @@ import {
     StatTopAppItem,
     ZoneConfiguredItem,
     ZoneCatalogItem,
+    DomainRuleItem,
+    RecentDnsItem,
     TrafficSample,
 } from "types.slint";
 import { DashboardPage } from "pages/dashboard.slint";
@@ -34,7 +36,7 @@ export component AppWindow inherits Window {
 
     // Navigation & Connection
     in-out property <int> active-page: 0;
-    in property <string> app-version: "1.1.1";
+    in property <string> app-version: "1.1.2";
     in property <bool> connected: false;
     in property <bool> is-portable: false;
     in property <bool> is-headless: false;
@@ -84,6 +86,11 @@ export component AppWindow inherits Window {
     in-out property <string> stats-period: "today";
     in property <string> stats-grand-total: "0 B";
 
+    in-out property <int> zones-active-tab: 0;
+    in property <bool> dns-etw-active: false;
+    in property <[DomainRuleItem]> domain-rules: [];
+    in property <[RecentDnsItem]> recent-dns: [];
+    in-out property <string> new-domain-input: "";
     in property <[ZoneConfiguredItem]> zones-configured: [];
     in property <[ZoneCatalogItem]> zones-catalog: [];
     in-out property <string> diag-target: "";
@@ -158,6 +165,11 @@ export component AppWindow inherits Window {
     callback refresh-stats(string);
     callback open-virustotal(string);
     callback open-ip-lookup(string);
+    callback refresh-domains();
+    callback add-domain-rule(string, bool, bool);
+    callback toggle-domain-enabled(string, bool);
+    callback toggle-domain-audit(string, bool);
+    callback delete-domain-rule(string);
     callback refresh-zones();
     callback subscribe-zone(string);
     callback toggle-zone(int, bool);
@@ -413,6 +425,7 @@ export component AppWindow inherits Window {
                 pause-filter(m) => { root.pause-filter(m); }
                 toggle-lockdown(l) => { root.toggle-lockdown(l); }
                 open-website-diagnostics => {
+                    root.zones-active-tab = 1;
                     root.active-page = 4;
                     root.page-selected(4);
                 }
@@ -472,6 +485,11 @@ export component AppWindow inherits Window {
 
             if root.active-page == 4 : ZonesPage {
                 vertical-stretch: 1;
+                active-tab <=> root.zones-active-tab;
+                dns-etw-active: root.dns-etw-active;
+                domain-rules: root.domain-rules;
+                recent-dns: root.recent-dns;
+                new-domain-input <=> root.new-domain-input;
                 configured: root.zones-configured;
                 catalog: root.zones-catalog;
                 diag-target <=> root.diag-target;
@@ -483,6 +501,11 @@ export component AppWindow inherits Window {
                 allow-ips: root.allow-ips;
                 new-allow-ip <=> root.new-allow-ip;
 
+                refresh-domains => { root.refresh-domains(); }
+                add-domain-rule(d, blk, aud) => { root.add-domain-rule(d, blk, aud); }
+                toggle-domain-enabled(d, en) => { root.toggle-domain-enabled(d, en); }
+                toggle-domain-audit(d, aud) => { root.toggle-domain-audit(d, aud); }
+                delete-domain-rule(d) => { root.delete-domain-rule(d); }
                 refresh-zones => { root.refresh-zones(); }
                 subscribe-zone(c) => { root.subscribe-zone(c); }
                 toggle-zone(id, en) => { root.toggle-zone(id, en); }

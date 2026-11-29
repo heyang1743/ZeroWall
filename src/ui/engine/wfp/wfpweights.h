@@ -13,6 +13,7 @@ inline constexpr quint64 TierBlockDnsPorts = 0xE000000000000000ULL;
 inline constexpr quint64 TierBlockLanInet = 0xD800000000000000ULL;
 inline constexpr quint64 TierInetAllowList = 0xD600000000000000ULL;
 inline constexpr quint64 TierInetBlockList = 0xD400000000000000ULL;
+inline constexpr quint64 TierDomainBlock = 0xD200000000000000ULL;
 inline constexpr quint64 TierGlobalPreBase = 0xC000000000000000ULL;
 inline constexpr quint64 TierTempAllowOnce = 0xB800000000000000ULL;
 inline constexpr quint64 TierTempAllowProc = 0xB400000000000000ULL;

@@ -53,6 +53,11 @@ struct WfpCompileInput
     QVector<WfpTempAllow> tempAllows;
     QVector<WfpDynamicApp> dynamicApps;
     QSet<QString> removedAppKeys;
+
+    QVector<WfpIp4Range> domainAllowIp4;
+    QVector<WfpIp6Range> domainAllowIp6;
+    QVector<WfpIp4Range> domainBlockIp4;
+    QVector<WfpIp6Range> domainBlockIp6;
 };
 
 class WfpRuleCompiler

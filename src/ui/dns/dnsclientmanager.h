@@ -28,6 +28,8 @@ public:
     void setUp() override;
     void tearDown() override;
 
+    bool isEtwActive() const { return m_etwOpened; }
+
     struct ConnHostName
     {
         bool ofProcess = false; // by the DNS Client's answer to the process
@@ -49,6 +51,10 @@ signals:
     // the DNS forwarder's one
     void hostNameAdded(const ProcessIpKey &key, const QString &name);
 
+    // Passive Microsoft-Windows-DNS-Client ETW resolution observed (zero NRPT, zero port 53)
+    void dnsAnswerObserved(quint32 pid, const QString &name, const QVector<quint32> &ip4s,
+            const QVector<ip6_addr_t> &ip6s);
+
 private:
     bool hasHostsFile() const { return !m_hostsFilePath.isEmpty(); }
 
@@ -65,6 +71,7 @@ private:
     DnsHostsHash m_hosts; // the DNS forwarder's ones by the process id 0
 
     DnsEtwListener m_listener;
+    bool m_etwOpened = false;
 };
 
 #endif // DNSCLIENTMANAGER_H

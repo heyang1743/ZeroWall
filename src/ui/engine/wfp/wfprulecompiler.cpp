@@ -297,6 +297,27 @@ void compileAddressGroups(CompileCtx &ctx)
         alw.meta.reason = FORT_CONN_REASON_IP_ALLOW_INET;
         emitChunkedIps(ctx.specs, alw, allowIp4, allowIp6, true, true);
     }
+
+    // Passive ETW Domain Filter rules (zero NRPT): Allow overrides Block & Zones
+    if (!ctx.in.domainAllowIp4.isEmpty() || !ctx.in.domainAllowIp6.isEmpty()) {
+        WfpFilterSpec dalw;
+        dalw.tag = QStringLiteral("sys:domain_allow");
+        dalw.name = QStringLiteral("ZeroWall Protected Domain Allow");
+        dalw.action = WfpAction::Permit;
+        dalw.weight = WfpWeights::TierInetAllowList;
+        dalw.meta.reason = FORT_CONN_REASON_IP_ALLOW_INET;
+        emitChunkedIps(ctx.specs, dalw, ctx.in.domainAllowIp4, ctx.in.domainAllowIp6, true, true);
+    }
+
+    if (!ctx.in.domainBlockIp4.isEmpty() || !ctx.in.domainBlockIp6.isEmpty()) {
+        WfpFilterSpec dblk;
+        dblk.tag = QStringLiteral("sys:domain_block");
+        dblk.name = QStringLiteral("ZeroWall Passive Domain Block");
+        dblk.action = WfpAction::Block;
+        dblk.weight = WfpWeights::TierDomainBlock;
+        dblk.meta.reason = FORT_CONN_REASON_IP_BLOCK_INET;
+        emitChunkedIps(ctx.specs, dblk, ctx.in.domainBlockIp4, ctx.in.domainBlockIp6, true, true);
+    }
 }
 
 void extractPortList(PCFORT_CONF_PORT_LIST portList, QVector<WfpPortRange> &outPorts)

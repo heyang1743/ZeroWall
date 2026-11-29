@@ -1,0 +1,639 @@
+#include "domainfiltermanager.h"
+
+#include <QDir>
+#include <QFile>
+#include <QFileInfo>
+#include <QHostAddress>
+#include <QHostInfo>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QLoggingCategory>
+#include <QSet>
+#include <QUrl>
+
+#include <cstring>
+
+#include <dns/dnsclientmanager.h>
+#include <driver/drivermanager.h>
+#include <engine/wfp/wfpbackend.h>
+#include <fortglobal.h>
+#include <util/dateutil.h>
+#include <util/net/netformatutil.h>
+#include <util/processinfo.h>
+
+namespace {
+
+const QLoggingCategory LC("engine.domain");
+
+template<class T>
+T *safeIoC()
+{
+    auto *c = IoCPinned();
+    return c ? c->resolve<T>() : nullptr;
+}
+
+QString formatIp6Key(const std::array<quint8, 16> &a)
+{
+    return QString::fromLatin1(
+            QByteArray(reinterpret_cast<const char *>(a.data()), 16).toHex());
+}
+
+} // namespace
+
+DomainFilterManager::DomainFilterManager(const QString &filePath, QObject *parent) :
+    QObject(parent), m_filePath(filePath)
+{
+    m_purgeTimer.setInterval(5 * 60 * 1000);
+    connect(&m_purgeTimer, &QTimer::timeout, this, &DomainFilterManager::onPurgeTimer);
+}
+
+void DomainFilterManager::setUp()
+{
+    load();
+
+    if (auto *dcm = Fort::dependency<DnsClientManager>()) {
+        connect(dcm, &DnsClientManager::dnsAnswerObserved, this,
+                &DomainFilterManager::onDnsAnswerObserved);
+    }
+
+    m_purgeTimer.start();
+
+    // Pre-resolve enabled rules asynchronously so protection takes effect even for cached sites
+    const QVector<DomainRule> snapshot = rules();
+    for (const DomainRule &r : snapshot) {
+        if (r.enabled) {
+            scheduleLookupForDomain(r.domain);
+        }
+    }
+    syncToWfp();
+}
+
+void DomainFilterManager::tearDown()
+{
+    m_purgeTimer.stop();
+    save();
+}
+
+QString DomainFilterManager::normalizeDomain(const QString &input)
+{
+    QString s = input.trimmed().toLower();
+    if (s.isEmpty())
+        return {};
+
+    if (s.contains(QStringLiteral("://"))) {
+        const QUrl u(s);
+        if (!u.host().isEmpty()) {
+            s = u.host().toLower();
+        }
+    }
+
+    const int slash = s.indexOf(QLatin1Char('/'));
+    if (slash > 0) {
+        s = s.left(slash);
+    }
+
+    if (s.count(QLatin1Char(':')) == 1) {
+        s = s.left(s.indexOf(QLatin1Char(':')));
+    }
+
+    while (s.startsWith(QLatin1String("*."))) {
+        s.remove(0, 2);
+    }
+    while (s.startsWith(QLatin1Char('.'))) {
+        s.remove(0, 1);
+    }
+    while (s.endsWith(QLatin1Char('.'))) {
+        s.chop(1);
+    }
+
+    if (s.isEmpty() || !s.contains(QLatin1Char('.'))) {
+        return {};
+    }
+    return s;
+}
+
+bool DomainFilterManager::domainMatchesRule(const QString &queryDomain, const QString &ruleDomain)
+{
+    if (queryDomain.isEmpty() || ruleDomain.isEmpty())
+        return false;
+
+    if (queryDomain == ruleDomain)
+        return true;
+
+    return queryDomain.size() > ruleDomain.size()
+            && queryDomain.endsWith(ruleDomain)
+            && queryDomain.at(queryDomain.size() - ruleDomain.size() - 1) == QLatin1Char('.');
+}
+
+bool DomainFilterManager::load()
+{
+    if (m_filePath.isEmpty())
+        return false;
+
+    QFile f(m_filePath);
+    if (!f.exists())
+        return true;
+
+    if (!f.open(QIODevice::ReadOnly)) {
+        qCWarning(LC) << "Cannot open domain rules file:" << m_filePath;
+        return false;
+    }
+
+    QJsonParseError err;
+    const QJsonDocument doc = QJsonDocument::fromJson(f.readAll(), &err);
+    if (err.error != QJsonParseError::NoError || !doc.isObject()) {
+        qCWarning(LC) << "Invalid domain rules JSON:" << err.errorString();
+        return false;
+    }
+
+    QVector<DomainRule> loaded;
+    const QJsonArray arr = doc.object().value(QStringLiteral("rules")).toArray();
+    for (const QJsonValue &v : arr) {
+        const QJsonObject o = v.toObject();
+        const QString d = normalizeDomain(o.value(QStringLiteral("domain")).toString());
+        if (d.isEmpty())
+            continue;
+
+        DomainRule r;
+        r.domain = d;
+        r.blocked = o.value(QStringLiteral("blocked")).toBool(true);
+        r.enabled = o.value(QStringLiteral("enabled")).toBool(true);
+        r.auditOnly = o.value(QStringLiteral("auditOnly")).toBool(false);
+        r.notes = o.value(QStringLiteral("notes")).toString();
+        loaded.append(std::move(r));
+    }
+
+    {
+        QMutexLocker locker(&m_mutex);
+        m_rules = std::move(loaded);
+    }
+    return true;
+}
+
+bool DomainFilterManager::save() const
+{
+    if (m_filePath.isEmpty())
+        return false;
+
+    QJsonArray arr;
+    {
+        QMutexLocker locker(&m_mutex);
+        for (const DomainRule &r : m_rules) {
+            QJsonObject o;
+            o.insert(QStringLiteral("domain"), r.domain);
+            o.insert(QStringLiteral("blocked"), r.blocked);
+            o.insert(QStringLiteral("enabled"), r.enabled);
+            o.insert(QStringLiteral("auditOnly"), r.auditOnly);
+            o.insert(QStringLiteral("notes"), r.notes);
+            arr.append(o);
+        }
+    }
+
+    QJsonObject root;
+    root.insert(QStringLiteral("version"), 1);
+    root.insert(QStringLiteral("rules"), arr);
+
+    const QFileInfo fi(m_filePath);
+    QDir().mkpath(fi.absolutePath());
+
+    QFile f(m_filePath);
+    if (!f.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
+        qCWarning(LC) << "Cannot write domain rules file:" << m_filePath;
+        return false;
+    }
+
+    f.write(QJsonDocument(root).toJson(QJsonDocument::Indented));
+    return true;
+}
+
+bool DomainFilterManager::isEtwActive() const
+{
+    if (auto *dcm = safeIoC<DnsClientManager>()) {
+        return dcm->isEtwActive();
+    }
+    return false;
+}
+
+QVector<DomainRule> DomainFilterManager::rules() const
+{
+    QMutexLocker locker(&m_mutex);
+    return m_rules;
+}
+
+QStringList DomainFilterManager::resolvedIpsForRule(const QString &domain, qint64 nowUnixTime) const
+{
+    const QString norm = normalizeDomain(domain);
+    const qint64 now = (nowUnixTime > 0) ? nowUnixTime : DateUtil::getUnixTime();
+
+    QMutexLocker locker(&m_mutex);
+    const auto it = m_ipCache.constFind(norm);
+    if (it == m_ipCache.constEnd())
+        return {};
+
+    QStringList out;
+    for (const TimedIp4 &e : it->ip4s) {
+        if (e.expireAt > now) {
+            out.append(NetFormatUtil::ip4ToText(e.ip));
+        }
+    }
+    for (const TimedIp6 &e : it->ip6s) {
+        if (e.expireAt > now) {
+            ip6_addr_t ip6 = {};
+            std::memcpy(ip6.data, e.ip.data(), 16);
+            out.append(NetFormatUtil::ip6ToText(ip6));
+        }
+    }
+    return out;
+}
+
+int DomainFilterManager::findRuleIndexLocked(const QString &normDomain) const
+{
+    for (int i = 0; i < m_rules.size(); ++i) {
+        if (m_rules.at(i).domain == normDomain)
+            return i;
+    }
+    return -1;
+}
+
+bool DomainFilterManager::upsertRule(const DomainRule &input, bool triggerLookup)
+{
+    const QString norm = normalizeDomain(input.domain);
+    if (norm.isEmpty())
+        return false;
+
+    DomainRule r = input;
+    r.domain = norm;
+
+    {
+        QMutexLocker locker(&m_mutex);
+        const int idx = findRuleIndexLocked(norm);
+        if (idx >= 0) {
+            r.hitCount = m_rules.at(idx).hitCount;
+            r.lastHitTime = m_rules.at(idx).lastHitTime;
+            m_rules[idx] = r;
+        } else {
+            m_rules.prepend(r);
+        }
+    }
+
+    save();
+    if (triggerLookup && r.enabled) {
+        scheduleLookupForDomain(norm);
+    }
+    syncToWfp();
+    emit rulesChanged();
+    return true;
+}
+
+bool DomainFilterManager::setRuleEnabled(const QString &domain, bool enabled)
+{
+    const QString norm = normalizeDomain(domain);
+    if (norm.isEmpty())
+        return false;
+
+    bool found = false;
+    {
+        QMutexLocker locker(&m_mutex);
+        const int idx = findRuleIndexLocked(norm);
+        if (idx >= 0) {
+            m_rules[idx].enabled = enabled;
+            found = true;
+        }
+    }
+    if (!found)
+        return false;
+
+    save();
+    if (enabled) {
+        scheduleLookupForDomain(norm);
+    }
+    syncToWfp();
+    emit rulesChanged();
+    return true;
+}
+
+bool DomainFilterManager::setRuleAuditOnly(const QString &domain, bool auditOnly)
+{
+    const QString norm = normalizeDomain(domain);
+    if (norm.isEmpty())
+        return false;
+
+    bool found = false;
+    {
+        QMutexLocker locker(&m_mutex);
+        const int idx = findRuleIndexLocked(norm);
+        if (idx >= 0) {
+            m_rules[idx].auditOnly = auditOnly;
+            found = true;
+        }
+    }
+    if (!found)
+        return false;
+
+    save();
+    syncToWfp();
+    emit rulesChanged();
+    return true;
+}
+
+bool DomainFilterManager::removeRule(const QString &domain)
+{
+    const QString norm = normalizeDomain(domain);
+    if (norm.isEmpty())
+        return false;
+
+    bool removed = false;
+    {
+        QMutexLocker locker(&m_mutex);
+        const int idx = findRuleIndexLocked(norm);
+        if (idx >= 0) {
+            m_rules.removeAt(idx);
+            m_ipCache.remove(norm);
+            removed = true;
+        }
+    }
+    if (!removed)
+        return false;
+
+    save();
+    syncToWfp();
+    emit rulesChanged();
+    return true;
+}
+
+QVector<DnsRecentEvent> DomainFilterManager::recentDnsEvents(int limit) const
+{
+    QMutexLocker locker(&m_mutex);
+    const int n = qMin(qMax(1, limit), int(m_recentEvents.size()));
+    return m_recentEvents.mid(0, n);
+}
+
+const DomainRule *DomainFilterManager::matchBestRuleLocked(const QString &normDomain) const
+{
+    // Allow rules strictly take precedence over Block rules to guarantee zero false positives
+    // on protected domains. Within the same action, longest suffix wins.
+    const DomainRule *bestAllow = nullptr;
+    const DomainRule *bestBlock = nullptr;
+
+    for (const DomainRule &r : m_rules) {
+        if (!r.enabled)
+            continue;
+        if (!domainMatchesRule(normDomain, r.domain))
+            continue;
+
+        if (!r.blocked) {
+            if (!bestAllow || r.domain.size() > bestAllow->domain.size()) {
+                bestAllow = &r;
+            }
+        } else {
+            if (!bestBlock || r.domain.size() > bestBlock->domain.size()) {
+                bestBlock = &r;
+            }
+        }
+    }
+
+    return bestAllow ? bestAllow : bestBlock;
+}
+
+void DomainFilterManager::recordIpsLocked(const QString &ruleDomain, const QVector<quint32> &ip4s,
+        const QVector<ip6_addr_t> &ip6s, qint64 expireAt, qint64 nowUnixTime, bool &changed)
+{
+    RuleIpCache &cache = m_ipCache[ruleDomain];
+
+    // Prune expired
+    cache.ip4s.removeIf([nowUnixTime](const TimedIp4 &e) { return e.expireAt <= nowUnixTime; });
+    cache.ip6s.removeIf([nowUnixTime](const TimedIp6 &e) { return e.expireAt <= nowUnixTime; });
+
+    for (quint32 ip : ip4s) {
+        if (ip == 0)
+            continue;
+        bool exists = false;
+        for (TimedIp4 &e : cache.ip4s) {
+            if (e.ip == ip) {
+                e.expireAt = qMax(e.expireAt, expireAt);
+                exists = true;
+                break;
+            }
+        }
+        if (!exists && cache.ip4s.size() < 256) {
+            cache.ip4s.append({ ip, expireAt });
+            changed = true;
+        }
+    }
+
+    for (const ip6_addr_t &ip6 : ip6s) {
+        std::array<quint8, 16> arr = {};
+        std::memcpy(arr.data(), ip6.data, 16);
+        bool exists = false;
+        for (TimedIp6 &e : cache.ip6s) {
+            if (e.ip == arr) {
+                e.expireAt = qMax(e.expireAt, expireAt);
+                exists = true;
+                break;
+            }
+        }
+        if (!exists && cache.ip6s.size() < 256) {
+            cache.ip6s.append({ arr, expireAt });
+            changed = true;
+        }
+    }
+}
+
+QString DomainFilterManager::handleDnsAnswer(quint32 pid, const QString &rawDomain,
+        const QVector<quint32> &ip4s, const QVector<ip6_addr_t> &ip6s, qint64 nowUnixTime)
+{
+    const QString norm = normalizeDomain(rawDomain);
+    if (norm.isEmpty())
+        return {};
+
+    const qint64 now = (nowUnixTime > 0) ? nowUnixTime : DateUtil::getUnixTime();
+    const qint64 expireAt = now + DefaultIpTtlSeconds;
+
+    QStringList ipStrs;
+    for (quint32 ip : ip4s) {
+        if (ip != 0 && ipStrs.size() < 4) {
+            ipStrs.append(NetFormatUtil::ip4ToText(ip));
+        }
+    }
+    for (const ip6_addr_t &ip6 : ip6s) {
+        if (ipStrs.size() < 4) {
+            ipStrs.append(NetFormatUtil::ip6ToText(ip6));
+        }
+    }
+
+    QString procName;
+    if (pid != 0) {
+        const QString p = ProcessInfo(pid).path();
+        procName = p.isEmpty() ? QString("PID %1").arg(pid) : QFileInfo(p).fileName();
+    } else {
+        procName = QStringLiteral("ZeroWall");
+    }
+
+    QString matchedAction;
+    bool wfpChanged = false;
+
+    {
+        QMutexLocker locker(&m_mutex);
+        if (const DomainRule *matched = matchBestRuleLocked(norm)) {
+            const int idx = findRuleIndexLocked(matched->domain);
+            if (idx >= 0) {
+                m_rules[idx].hitCount += 1;
+                m_rules[idx].lastHitTime = now;
+            }
+
+            if (!matched->blocked) {
+                matchedAction = QStringLiteral("allow");
+                recordIpsLocked(matched->domain, ip4s, ip6s, expireAt, now, wfpChanged);
+            } else if (matched->auditOnly) {
+                matchedAction = QStringLiteral("audit");
+                bool unused = false;
+                recordIpsLocked(matched->domain, ip4s, ip6s, expireAt, now, unused);
+            } else {
+                matchedAction = QStringLiteral("block");
+                recordIpsLocked(matched->domain, ip4s, ip6s, expireAt, now, wfpChanged);
+            }
+        }
+
+        if (pid != 0 || !matchedAction.isEmpty()) {
+            DnsRecentEvent ev;
+            ev.timestamp = now;
+            ev.pid = pid;
+            ev.processName = procName;
+            ev.domain = norm;
+            ev.ipsText = ipStrs.join(QStringLiteral(", "));
+            ev.matchedAction = matchedAction;
+
+            m_recentEvents.prepend(std::move(ev));
+            while (m_recentEvents.size() > MaxRecentEvents) {
+                m_recentEvents.removeLast();
+            }
+        }
+    }
+
+    if (wfpChanged) {
+        syncToWfp();
+    }
+
+    return matchedAction;
+}
+
+void DomainFilterManager::computeEffectiveWfpIps(QVector<WfpIp4Range> &allow4,
+        QVector<WfpIp6Range> &allow6, QVector<WfpIp4Range> &block4, QVector<WfpIp6Range> &block6,
+        qint64 nowUnixTime) const
+{
+    const qint64 now = (nowUnixTime > 0) ? nowUnixTime : DateUtil::getUnixTime();
+
+    QSet<quint32> allowSet4;
+    QSet<QString> allowSet6;
+    QSet<quint32> blockSet4;
+    QSet<QString> blockSet6;
+
+    QMutexLocker locker(&m_mutex);
+
+    // 1. Collect all protected (allow) domain IPs first
+    for (const DomainRule &r : m_rules) {
+        if (!r.enabled || r.blocked)
+            continue;
+        const auto it = m_ipCache.constFind(r.domain);
+        if (it == m_ipCache.constEnd())
+            continue;
+
+        for (const TimedIp4 &e : it->ip4s) {
+            if (e.expireAt > now && !allowSet4.contains(e.ip)) {
+                allowSet4.insert(e.ip);
+                allow4.append({ e.ip, e.ip });
+            }
+        }
+        for (const TimedIp6 &e : it->ip6s) {
+            const QString k = formatIp6Key(e.ip);
+            if (e.expireAt > now && !allowSet6.contains(k)) {
+                allowSet6.insert(k);
+                blockSet6.remove(k);
+                allow6.append({ e.ip, e.ip });
+            }
+        }
+    }
+
+    // 2. Collect active non-audit block domain IPs, strictly skipping any IP shared with allow rules
+    for (const DomainRule &r : m_rules) {
+        if (!r.enabled || !r.blocked || r.auditOnly)
+            continue;
+        const auto it = m_ipCache.constFind(r.domain);
+        if (it == m_ipCache.constEnd())
+            continue;
+
+        for (const TimedIp4 &e : it->ip4s) {
+            if (e.expireAt > now && !allowSet4.contains(e.ip) && !blockSet4.contains(e.ip)) {
+                blockSet4.insert(e.ip);
+                block4.append({ e.ip, e.ip });
+            }
+        }
+        for (const TimedIp6 &e : it->ip6s) {
+            const QString k = formatIp6Key(e.ip);
+            if (e.expireAt > now && !allowSet6.contains(k) && !blockSet6.contains(k)) {
+                blockSet6.insert(k);
+                block6.append({ e.ip, e.ip });
+            }
+        }
+    }
+}
+
+void DomainFilterManager::syncToWfp()
+{
+    auto *dm = safeIoC<DriverManager>();
+    WfpBackend *wfp = dm ? dm->wfpBackend() : nullptr;
+    if (!wfp)
+        return;
+
+    QVector<WfpIp4Range> allow4;
+    QVector<WfpIp6Range> allow6;
+    QVector<WfpIp4Range> block4;
+    QVector<WfpIp6Range> block6;
+    computeEffectiveWfpIps(allow4, allow6, block4, block6);
+
+    wfp->updateDomainIps(allow4, allow6, block4, block6);
+}
+
+void DomainFilterManager::onDnsAnswerObserved(quint32 pid, const QString &name,
+        const QVector<quint32> &ip4s, const QVector<ip6_addr_t> &ip6s)
+{
+    handleDnsAnswer(pid, name, ip4s, ip6s);
+}
+
+void DomainFilterManager::onPurgeTimer()
+{
+    syncToWfp();
+}
+
+void DomainFilterManager::scheduleLookupForDomain(const QString &domain)
+{
+    const auto doLookup = [this](const QString &host) {
+        QHostInfo::lookupHost(host, this, [this, host](const QHostInfo &info) {
+            if (info.error() != QHostInfo::NoError || info.addresses().isEmpty())
+                return;
+
+            QVector<quint32> ip4s;
+            QVector<ip6_addr_t> ip6s;
+            for (const QHostAddress &addr : info.addresses()) {
+                ip_addr_t ip = {};
+                bool isV6 = false;
+                if (NetFormatUtil::textToIp(addr.toString(), ip, isV6)) {
+                    if (isV6) {
+                        ip6s.append(ip.v6);
+                    } else if (ip.v4 != 0) {
+                        ip4s.append(ip.v4);
+                    }
+                }
+            }
+            if (!ip4s.isEmpty() || !ip6s.isEmpty()) {
+                handleDnsAnswer(/*pid=*/0, host, ip4s, ip6s);
+            }
+        });
+    };
+
+    doLookup(domain);
+    if (!domain.startsWith(QLatin1String("www."))) {
+        doLookup(QStringLiteral("www.") + domain);
+    }
+}

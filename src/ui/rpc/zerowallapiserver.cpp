@@ -37,6 +37,7 @@
 #include <conf/zone.h>
 #include <dns/dnsmanager.h>
 #include <driver/drivermanager.h>
+#include <engine/domain/domainfiltermanager.h>
 #include <engine/wfp/wfprulecompiler.h>
 #include <engine/whitelist/whitelistmanager.h>
 #include <fortglobal.h>
@@ -752,6 +753,14 @@ QJsonObject ZeroWallApiServer::dispatchMethod(
         return handleNetGuardAddAllowIp(params, errorOut);
     if (method == QLatin1String("netguard.removeAllowIp"))
         return handleNetGuardRemoveAllowIp(params, errorOut);
+    if (method == QLatin1String("domains.list"))
+        return handleDomainsList();
+    if (method == QLatin1String("domains.upsert"))
+        return handleDomainsUpsert(params, errorOut);
+    if (method == QLatin1String("domains.toggle"))
+        return handleDomainsToggle(params, errorOut);
+    if (method == QLatin1String("domains.delete"))
+        return handleDomainsDelete(params, errorOut);
     if (method == QLatin1String("diagnostics.checkWebsite"))
         return handleDiagnosticsCheckWebsite(params, errorOut);
     if (method == QLatin1String("diagnostics.cleanNrpt"))
@@ -1881,6 +1890,113 @@ QJsonObject ZeroWallApiServer::handleNetGuardRemoveAllowIp(
     return handleNetGuardAllowList();
 }
 
+QJsonObject ZeroWallApiServer::handleDomainsList() const
+{
+    QJsonObject r;
+    QJsonArray rulesArr;
+    QJsonArray recentArr;
+    bool etwActive = false;
+
+    if (auto *dfm = safeIoC<DomainFilterManager>()) {
+        etwActive = dfm->isEtwActive();
+        for (const DomainRule &rule : dfm->rules()) {
+            QJsonObject o;
+            o.insert("domain", rule.domain);
+            o.insert("blocked", rule.blocked);
+            o.insert("enabled", rule.enabled);
+            o.insert("auditOnly", rule.auditOnly);
+            o.insert("notes", rule.notes);
+            o.insert("hitCount", rule.hitCount);
+            o.insert("resolvedCount", dfm->resolvedIpsForRule(rule.domain).size());
+            rulesArr.append(o);
+        }
+
+        for (const DnsRecentEvent &ev : dfm->recentDnsEvents(80)) {
+            QJsonObject eo;
+            eo.insert("timeText",
+                    QDateTime::fromSecsSinceEpoch(ev.timestamp)
+                            .toString(QStringLiteral("HH:mm:ss")));
+            eo.insert("pid", qint64(ev.pid));
+            eo.insert("processName", ev.processName);
+            eo.insert("domain", ev.domain);
+            eo.insert("ipsText", ev.ipsText);
+            eo.insert("matchedAction", ev.matchedAction);
+            recentArr.append(eo);
+        }
+    }
+
+    r.insert("etwActive", etwActive);
+    r.insert("rules", rulesArr);
+    r.insert("recentDns", recentArr);
+    return r;
+}
+
+QJsonObject ZeroWallApiServer::handleDomainsUpsert(const QJsonObject &params, QString &errorOut)
+{
+    auto *dfm = safeIoC<DomainFilterManager>();
+    if (!dfm) {
+        errorOut = QStringLiteral("DomainFilterManager unavailable");
+        return {};
+    }
+
+    const QString domain = DomainFilterManager::normalizeDomain(params.value("domain").toString());
+    if (domain.isEmpty()) {
+        errorOut = QStringLiteral("Invalid domain (example: bilibili.com or ads.example.com)");
+        return {};
+    }
+
+    DomainRule rule;
+    rule.domain = domain;
+    rule.blocked = params.value("blocked").toBool(true);
+    rule.enabled = params.value("enabled").toBool(true);
+    rule.auditOnly = params.value("auditOnly").toBool(false);
+    rule.notes = params.value("notes").toString().trimmed();
+
+    if (!dfm->upsertRule(rule)) {
+        errorOut = QStringLiteral("Failed to save domain rule");
+        return {};
+    }
+    return handleDomainsList();
+}
+
+QJsonObject ZeroWallApiServer::handleDomainsToggle(const QJsonObject &params, QString &errorOut)
+{
+    auto *dfm = safeIoC<DomainFilterManager>();
+    if (!dfm) {
+        errorOut = QStringLiteral("DomainFilterManager unavailable");
+        return {};
+    }
+
+    const QString domain = params.value("domain").toString();
+    bool ok = false;
+    if (params.contains("enabled")) {
+        ok = dfm->setRuleEnabled(domain, params.value("enabled").toBool(true));
+    }
+    if (params.contains("auditOnly")) {
+        ok = dfm->setRuleAuditOnly(domain, params.value("auditOnly").toBool(false)) || ok;
+    }
+    if (!ok) {
+        errorOut = QStringLiteral("Domain rule not found");
+        return {};
+    }
+    return handleDomainsList();
+}
+
+QJsonObject ZeroWallApiServer::handleDomainsDelete(const QJsonObject &params, QString &errorOut)
+{
+    auto *dfm = safeIoC<DomainFilterManager>();
+    if (!dfm) {
+        errorOut = QStringLiteral("DomainFilterManager unavailable");
+        return {};
+    }
+
+    if (!dfm->removeRule(params.value("domain").toString())) {
+        errorOut = QStringLiteral("Domain rule not found");
+        return {};
+    }
+    return handleDomainsList();
+}
+
 namespace {
 
 bool ip4MatchesRanges(quint32 ip, const QVector<WfpIp4Range> &ranges)
@@ -2057,6 +2173,41 @@ QJsonObject ZeroWallApiServer::handleDiagnosticsCheckWebsite(
 
     QJsonArray blockingZonesArr;
     QSet<int> reportedZoneIds;
+
+    // Check passive ETW Domain Filter rules
+    if (auto *dfm = safeIoC<DomainFilterManager>()) {
+        const QString normHost = DomainFilterManager::normalizeDomain(host);
+        if (!normHost.isEmpty()) {
+            for (const DomainRule &dr : dfm->rules()) {
+                if (!dr.enabled || !DomainFilterManager::domainMatchesRule(normHost, dr.domain))
+                    continue;
+                if (!dr.blocked) {
+                    findingsZh.append(QStringLiteral(
+                            "[已受域名白名单保护] %1 命中放行保护规则「*.%2」，自动优先放行。")
+                                              .arg(host, dr.domain));
+                    findingsEn.append(QStringLiteral(
+                            "[Protected Domain] %1 matches allow rule '*.%2' (auto-whitelisted).")
+                                              .arg(host, dr.domain));
+                } else if (dr.auditOnly) {
+                    hasWarning = true;
+                    findingsZh.append(QStringLiteral(
+                            "[观察模式] %1 命中域名规则「*.%2」（当前仅记录不拦截）。")
+                                              .arg(host, dr.domain));
+                    findingsEn.append(QStringLiteral(
+                            "[Audit Mode] %1 matches domain rule '*.%2' (observe-only, not blocked).")
+                                              .arg(host, dr.domain));
+                } else {
+                    hasBlocking = true;
+                    findingsZh.append(QStringLiteral(
+                            "[命中无侵入域名拦截] %1 被自定义域名规则「*.%2」拦截（ETW 动态规则）。")
+                                              .arg(host, dr.domain));
+                    findingsEn.append(QStringLiteral(
+                            "[Passive Domain Block] %1 is blocked by custom rule '*.%2'.")
+                                              .arg(host, dr.domain));
+                }
+            }
+        }
+    }
 
     // Check DNS Block Zones if DNS manager active
     if (dm && dnsFwdOn) {

@@ -48,6 +48,9 @@ public:
     bool addDynamicApp(const WfpDynamicApp &dynApp);
     bool removeDynamicAppsForProcess(quint32 processId);
 
+    bool updateDomainIps(const QVector<WfpIp4Range> &allow4, const QVector<WfpIp6Range> &allow6,
+            const QVector<WfpIp4Range> &block4, const QVector<WfpIp6Range> &block6);
+
     void purgeExpired();
 
     bool findMetaByFilterId(quint64 filterId, WfpFilterMeta &outMeta) const;
@@ -80,6 +83,11 @@ private:
     QVector<WfpTempAllow> m_tempAllows;
     QVector<WfpDynamicApp> m_dynamicApps;
     QSet<QString> m_removedAppKeys;
+
+    QVector<WfpIp4Range> m_domainAllowIp4;
+    QVector<WfpIp6Range> m_domainAllowIp6;
+    QVector<WfpIp4Range> m_domainBlockIp4;
+    QVector<WfpIp6Range> m_domainBlockIp6;
 
     WfpSession m_session;
 };

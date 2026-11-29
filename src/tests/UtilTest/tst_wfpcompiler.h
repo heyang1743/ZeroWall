@@ -28,7 +28,8 @@ TEST_F(WfpCompilerTest, weightTiersStrictlyOrdered)
     ASSERT_GT(WfpWeights::TierBlockDnsPorts, WfpWeights::TierBlockLanInet);
     ASSERT_GT(WfpWeights::TierBlockLanInet, WfpWeights::TierInetAllowList);
     ASSERT_GT(WfpWeights::TierInetAllowList, WfpWeights::TierInetBlockList);
-    ASSERT_GT(WfpWeights::TierInetBlockList, WfpWeights::TierGlobalPreBase);
+    ASSERT_GT(WfpWeights::TierInetBlockList, WfpWeights::TierDomainBlock);
+    ASSERT_GT(WfpWeights::TierDomainBlock, WfpWeights::TierGlobalPreBase);
     ASSERT_GT(WfpWeights::TierGlobalPreBase, WfpWeights::TierTempAllowOnce);
     ASSERT_GT(WfpWeights::TierTempAllowOnce, WfpWeights::TierTempAllowProc);
     ASSERT_GT(WfpWeights::TierTempAllowProc, WfpWeights::TierAppHardBlock);

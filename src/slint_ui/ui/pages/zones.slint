@@ -1,9 +1,18 @@
 import { LineEdit, ScrollView } from "std-widgets.slint";
-import { Theme, Card, PillBadge, SoftButton, ToggleSwitch } from "../theme.slint";
+import { Theme, Card, PillBadge, SoftButton, ToggleSwitch, FilterChip } from "../theme.slint";
 import { I18n } from "../i18n.slint";
-import { ZoneConfiguredItem, ZoneCatalogItem } from "../types.slint";
+import { ZoneConfiguredItem, ZoneCatalogItem, DomainRuleItem, RecentDnsItem } from "../types.slint";
 
 export component ZonesPage inherits VerticalLayout {
+    in-out property <int> active-tab: 0; // 0 = Passive ETW Domains, 1 = Diagnostics & IP Exceptions, 2 = Threat Feeds
+
+    // Passive ETW Domain Rules (Zero-NRPT)
+    in property <bool> dns-etw-active: false;
+    in property <[DomainRuleItem]> domain-rules: [];
+    in property <[RecentDnsItem]> recent-dns: [];
+    in-out property <string> new-domain-input: "";
+
+    // Threat Feeds
     in property <[ZoneConfiguredItem]> configured: [];
     in property <[ZoneCatalogItem]> catalog: [];
 
@@ -19,6 +28,12 @@ export component ZonesPage inherits VerticalLayout {
     in property <[string]> allow-ips: [];
     in-out property <string> new-allow-ip: "";
 
+    callback refresh-domains();
+    callback add-domain-rule(string, bool, bool); // domain, blocked, auditOnly
+    callback toggle-domain-enabled(string, bool);
+    callback toggle-domain-audit(string, bool);
+    callback delete-domain-rule(string);
+
     callback refresh-zones();
     callback subscribe-zone(string);
     callback toggle-zone(int, bool);
@@ -31,7 +46,7 @@ export component ZonesPage inherits VerticalLayout {
     callback add-allow-ip(string);
     callback remove-allow-ip(string);
 
-    spacing: 14px;
+    spacing: 12px;
     padding: 20px;
 
     HorizontalLayout {
@@ -39,15 +54,15 @@ export component ZonesPage inherits VerticalLayout {
         VerticalLayout {
             spacing: 2px;
             Text {
-                text: I18n.zones-title;
+                text: I18n.zh ? "网站控制与威胁防护" : "Websites & Threat Guard";
                 color: Theme.text-primary;
                 font-size: 20px;
                 font-weight: 700;
             }
             Text {
                 text: I18n.zh
-                    ? "网站访问诊断、防误杀全局放行例外，以及按风险分级的威胁情报源（默认不启用任何网站过滤）"
-                    : "Website diagnostics, false-positive IP exceptions, and risk-graded threat feeds (all off by default)";
+                    ? "无侵入 ETW 域名感知（零 NRPT / 兼容代理）、网站打不开一键诊断、防误杀白名单与威胁情报源"
+                    : "Zero-NRPT passive ETW domain filter, website diagnostics, IP allowlist exceptions & threat feeds";
                 color: Theme.text-secondary;
                 font-size: 12px;
             }
@@ -55,12 +70,17 @@ export component ZonesPage inherits VerticalLayout {
 
         HorizontalLayout {
             spacing: 8px;
-            if root.configured.length > 0 : SoftButton {
+            if root.active-tab == 0 : SoftButton {
+                text: I18n.btn-refresh;
+                primary: true;
+                clicked => { root.refresh-domains(); }
+            }
+            if root.active-tab == 2 && root.configured.length > 0 : SoftButton {
                 text: I18n.zh ? "一键停用全部源" : "Disable All Feeds";
                 danger: true;
                 clicked => { root.disable-all-zones(); }
             }
-            SoftButton {
+            if root.active-tab == 2 : SoftButton {
                 text: I18n.btn-update-feeds;
                 primary: true;
                 clicked => { root.update-all-zones(); }
@@ -68,14 +88,42 @@ export component ZonesPage inherits VerticalLayout {
         }
     }
 
-    ScrollView {
+    // Sub-tabs
+    HorizontalLayout {
+        spacing: 8px;
+        FilterChip {
+            text: (I18n.zh ? "域名规则 · ETW 无侵入 (" : "Domain Rules · ETW (") + root.domain-rules.length + ")";
+            active: root.active-tab == 0;
+            clicked => {
+                root.active-tab = 0;
+                root.refresh-domains();
+            }
+        }
+        FilterChip {
+            text: I18n.zh ? "网站诊断与 IP 例外" : "Diagnostics & IP Exceptions";
+            active: root.active-tab == 1;
+            clicked => {
+                root.active-tab = 1;
+            }
+        }
+        FilterChip {
+            text: (I18n.zh ? "威胁情报源 (" : "Threat Feeds (") + root.configured.length + ")";
+            active: root.active-tab == 2;
+            clicked => {
+                root.active-tab = 2;
+                root.refresh-zones();
+            }
+        }
+    }
+
+    // TAB 0: Passive ETW Domain Filter (Zero-NRPT)
+    if root.active-tab == 0 : ScrollView {
         vertical-stretch: 1;
 
         VerticalLayout {
-            spacing: 16px;
+            spacing: 14px;
             padding-right: 6px;
 
-            // Section 1: Website Diagnostics ("Why is this site blocked?")
             Card {
                 VerticalLayout {
                     padding: 14px;
@@ -83,21 +131,295 @@ export component ZonesPage inherits VerticalLayout {
 
                     HorizontalLayout {
                         alignment: space-between;
-                        VerticalLayout {
-                            spacing: 2px;
+                        HorizontalLayout {
+                            spacing: 8px;
                             Text {
-                                text: I18n.zh ? "网站打不开？一键诊断（Why Blocked?）" : "Website Unreachable? Instant Diagnostics";
+                                text: I18n.zh ? "无侵入 ETW 域名拦截 / 防误杀保护" : "Passive ETW Domain Block & Protection";
                                 color: Theme.text-primary;
                                 font-size: 14px;
                                 font-weight: 700;
+                                vertical-alignment: center;
+                            }
+                            PillBadge {
+                                text: root.dns-etw-active
+                                    ? (I18n.zh ? "DNS-Client ETW 监听中 · 零 NRPT" : "DNS-Client ETW Active · Zero NRPT")
+                                    : (I18n.zh ? "ETW 未激活（需管理员/服务权限）" : "ETW Inactive (Needs Admin/Service)");
+                                fg: root.dns-etw-active ? Theme.success : Theme.warning;
+                                bg: root.dns-etw-active ? Theme.success-soft : Theme.warning-soft;
+                            }
+                        }
+                    }
+
+                    Text {
+                        text: I18n.zh
+                            ? "原理：被动监听 Windows 原生 DNS-Client ETW 解析事件，绝不修改注册表 NRPT、绝不抢占 53 端口，完美兼容 Clash/VPN；放行保护域名自动优先于拦截规则，共享 CDN IP 零误杀。（注：浏览器若开启内置 DoH 加密 DNS，其查询不经系统 DNS）"
+                            : "Passively observes Windows DNS-Client ETW without NRPT hijacking or port 53 conflicts (proxy/VPN friendly). Protected domains always override block rules even on shared CDNs. (Note: browser built-in DoH bypasses system DNS.)";
+                        color: Theme.text-secondary;
+                        font-size: 11px;
+                        wrap: word-wrap;
+                    }
+
+                    HorizontalLayout {
+                        spacing: 8px;
+                        LineEdit {
+                            horizontal-stretch: 1;
+                            placeholder-text: I18n.zh
+                                ? "输入域名（自动包含子域名），如 doubleclick.net 或 bilibili.com"
+                                : "Domain (includes subdomains), e.g. doubleclick.net or bilibili.com";
+                            text <=> root.new-domain-input;
+                            accepted(v) => { root.add-domain-rule(v, true, false); }
+                        }
+                        SoftButton {
+                            text: I18n.zh ? "防误杀保护" : "Protect (Allow)";
+                            success: true;
+                            clicked => { root.add-domain-rule(root.new-domain-input, false, false); }
+                        }
+                        SoftButton {
+                            text: I18n.zh ? "观察模式" : "Observe Only";
+                            clicked => { root.add-domain-rule(root.new-domain-input, true, true); }
+                        }
+                        SoftButton {
+                            text: I18n.zh ? "拦截网站" : "Block Domain";
+                            danger: true;
+                            clicked => { root.add-domain-rule(root.new-domain-input, true, false); }
+                        }
+                    }
+                }
+            }
+
+            // Active domain rules
+            VerticalLayout {
+                spacing: 8px;
+                Text {
+                    text: (I18n.zh ? "已配置域名规则 (" : "Configured Domain Rules (") + root.domain-rules.length + ")";
+                    color: Theme.text-secondary;
+                    font-size: 12px;
+                    font-weight: 700;
+                }
+
+                if root.domain-rules.length == 0 : Card {
+                    height: 54px;
+                    HorizontalLayout {
+                        padding: 14px;
+                        alignment: center;
+                        Text {
+                            text: I18n.zh
+                                ? "暂无自定义域名规则（默认零网站拦截）。可在上方输入域名，或在下方实时 DNS 流中一键操作。"
+                                : "No custom domain rules (zero website blocking by default). Add above or pick from live DNS below.";
+                            color: Theme.text-muted;
+                            font-size: 12px;
+                            vertical-alignment: center;
+                        }
+                    }
+                }
+
+                for dr in root.domain-rules : Card {
+                    height: 58px;
+                    HorizontalLayout {
+                        padding-left: 14px;
+                        padding-right: 14px;
+                        spacing: 10px;
+                        alignment: space-between;
+
+                        VerticalLayout {
+                            alignment: center;
+                            spacing: 2px;
+                            horizontal-stretch: 1;
+
+                            HorizontalLayout {
+                                spacing: 7px;
+                                alignment: start;
+                                Text {
+                                    text: "*." + dr.domain;
+                                    color: Theme.text-primary;
+                                    font-size: 13px;
+                                    font-weight: 600;
+                                }
+                                PillBadge {
+                                    text: !dr.blocked
+                                        ? (I18n.zh ? "放行保护" : "PROTECTED")
+                                        : (dr.audit-only
+                                            ? (I18n.zh ? "仅观察" : "AUDIT ONLY")
+                                            : (I18n.zh ? "拦截中" : "BLOCKING"));
+                                    fg: !dr.blocked ? Theme.success : (dr.audit-only ? Theme.warning : Theme.danger);
+                                    bg: !dr.blocked ? Theme.success-soft : (dr.audit-only ? Theme.warning-soft : Theme.danger-soft);
+                                }
                             }
                             Text {
-                                text: I18n.zh
-                                    ? "输入打不开的域名或 IP（如 bilibili.com / microsoft.com），自动检测 NRPT 残留、威胁情报误杀、程序拦截与白名单状态"
-                                    : "Enter a domain or IP (e.g. bilibili.com / microsoft.com) to inspect NRPT rules, threat feeds, and blocked apps";
-                                color: Theme.text-secondary;
+                                text: (I18n.zh ? "命中 " : "Hits: ") + dr.hit-count
+                                    + (I18n.zh ? " 次  ·  已同步动态 IP: " : "  ·  Active WFP IPs: ") + dr.resolved-count;
+                                color: Theme.text-muted;
                                 font-size: 11px;
                             }
+                        }
+
+                        HorizontalLayout {
+                            spacing: 8px;
+                            alignment: end;
+
+                            if dr.blocked : Rectangle {
+                                height: 28px;
+                                y: (parent.height - self.height) / 2;
+                                SoftButton {
+                                    text: dr.audit-only
+                                        ? (I18n.zh ? "转为拦截" : "Enforce Block")
+                                        : (I18n.zh ? "切为观察" : "Audit Mode");
+                                    clicked => { root.toggle-domain-audit(dr.domain, !dr.audit-only); }
+                                }
+                            }
+
+                            Rectangle {
+                                width: 44px;
+                                height: 24px;
+                                y: (parent.height - self.height) / 2;
+                                ToggleSwitch {
+                                    checked: dr.enabled;
+                                    toggled(v) => { root.toggle-domain-enabled(dr.domain, v); }
+                                }
+                            }
+
+                            Rectangle {
+                                height: 28px;
+                                y: (parent.height - self.height) / 2;
+                                SoftButton {
+                                    text: I18n.btn-remove;
+                                    clicked => { root.delete-domain-rule(dr.domain); }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Live ETW DNS Resolution Stream
+            VerticalLayout {
+                spacing: 8px;
+                Text {
+                    text: (I18n.zh ? "实时 DNS 解析流（ETW 被动监听，点击右侧一键拦截或保护 · 最近 " : "Live ETW DNS Resolutions (Recent ")
+                        + root.recent-dns.length + (I18n.zh ? " 条）" : ")");
+                    color: Theme.text-secondary;
+                    font-size: 12px;
+                    font-weight: 700;
+                }
+
+                if root.recent-dns.length == 0 : Card {
+                    height: 54px;
+                    HorizontalLayout {
+                        padding: 14px;
+                        alignment: center;
+                        Text {
+                            text: I18n.zh
+                                ? "暂未捕获到系统 DNS 解析事件（打开网页或点击刷新后将实时显示各进程访问的真实域名）"
+                                : "No DNS events captured yet — browse websites or click Refresh to inspect real-time domains.";
+                            color: Theme.text-muted;
+                            font-size: 12px;
+                            vertical-alignment: center;
+                        }
+                    }
+                }
+
+                for ev in root.recent-dns : Card {
+                    height: 52px;
+                    HorizontalLayout {
+                        padding-left: 12px;
+                        padding-right: 12px;
+                        spacing: 10px;
+                        alignment: space-between;
+
+                        VerticalLayout {
+                            alignment: center;
+                            spacing: 2px;
+                            horizontal-stretch: 1;
+
+                            HorizontalLayout {
+                                spacing: 7px;
+                                alignment: start;
+                                Text {
+                                    text: ev.time-text;
+                                    color: Theme.text-muted;
+                                    font-size: 11px;
+                                    vertical-alignment: center;
+                                }
+                                Text {
+                                    text: ev.domain;
+                                    color: Theme.text-primary;
+                                    font-size: 12px;
+                                    font-weight: 600;
+                                    overflow: elide;
+                                }
+                                if ev.matched-action != "" : PillBadge {
+                                    text: ev.matched-action == "allow" ? (I18n.zh ? "保护" : "ALLOW")
+                                        : (ev.matched-action == "audit" ? (I18n.zh ? "观察" : "AUDIT")
+                                            : (I18n.zh ? "拦截" : "BLOCK"));
+                                    fg: ev.matched-action == "allow" ? Theme.success
+                                        : (ev.matched-action == "audit" ? Theme.warning : Theme.danger);
+                                    bg: ev.matched-action == "allow" ? Theme.success-soft
+                                        : (ev.matched-action == "audit" ? Theme.warning-soft : Theme.danger-soft);
+                                }
+                            }
+                            Text {
+                                text: ev.process-name + "  →  " + (ev.ips-text != "" ? ev.ips-text : "-");
+                                color: Theme.text-muted;
+                                font-size: 11px;
+                                overflow: elide;
+                            }
+                        }
+
+                        HorizontalLayout {
+                            spacing: 6px;
+                            alignment: end;
+                            Rectangle {
+                                height: 26px;
+                                y: (parent.height - self.height) / 2;
+                                SoftButton {
+                                    text: I18n.zh ? "保护" : "Protect";
+                                    success: true;
+                                    clicked => { root.add-domain-rule(ev.domain, false, false); }
+                                }
+                            }
+                            Rectangle {
+                                height: 26px;
+                                y: (parent.height - self.height) / 2;
+                                SoftButton {
+                                    text: I18n.zh ? "拦截" : "Block";
+                                    danger: true;
+                                    clicked => { root.add-domain-rule(ev.domain, true, false); }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // TAB 1: Website Diagnostics & Global IP Allowlist Exceptions
+    if root.active-tab == 1 : ScrollView {
+        vertical-stretch: 1;
+
+        VerticalLayout {
+            spacing: 16px;
+            padding-right: 6px;
+
+            Card {
+                VerticalLayout {
+                    padding: 14px;
+                    spacing: 10px;
+
+                    VerticalLayout {
+                        spacing: 2px;
+                        Text {
+                            text: I18n.zh ? "网站打不开？一键诊断（Why Blocked?）" : "Website Unreachable? Instant Diagnostics";
+                            color: Theme.text-primary;
+                            font-size: 14px;
+                            font-weight: 700;
+                        }
+                        Text {
+                            text: I18n.zh
+                                ? "输入打不开的域名或 IP（如 bilibili.com / microsoft.com），自动检测 NRPT 残留、域名规则、威胁情报误杀、程序拦截与白名单状态"
+                                : "Enter a domain or IP (e.g. bilibili.com / microsoft.com) to inspect NRPT rules, domain rules, threat feeds & blocked apps";
+                            color: Theme.text-secondary;
+                            font-size: 11px;
                         }
                     }
 
@@ -181,7 +503,6 @@ export component ZonesPage inherits VerticalLayout {
                 }
             }
 
-            // Section 2: Global IP Allowlist Exceptions (Overrides All Blocklists)
             Card {
                 VerticalLayout {
                     padding: 14px;
@@ -250,8 +571,17 @@ export component ZonesPage inherits VerticalLayout {
                     }
                 }
             }
+        }
+    }
 
-            // Section 3: Active Subscriptions
+    // TAB 2: Risk-Graded Threat Intelligence Feeds
+    if root.active-tab == 2 : ScrollView {
+        vertical-stretch: 1;
+
+        VerticalLayout {
+            spacing: 16px;
+            padding-right: 6px;
+
             VerticalLayout {
                 spacing: 8px;
                 Text {
@@ -337,7 +667,6 @@ export component ZonesPage inherits VerticalLayout {
                 }
             }
 
-            // Section 4: Risk-Graded Threat Intelligence Catalog
             VerticalLayout {
                 spacing: 8px;
                 Text {

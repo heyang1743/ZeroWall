@@ -7,6 +7,7 @@ HEADERS += \
     tst_connfilter.h \
     tst_controlcommandutil.h \
     tst_dateutil.h \
+    tst_domainfilter.h \
     tst_enginebackends.h \
     tst_expiringhash.h \
     tst_fileutil.h \

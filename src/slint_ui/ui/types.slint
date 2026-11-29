@@ -90,6 +90,23 @@ export struct ZoneCatalogItem {
     subscribed: bool,
 }
 
+export struct DomainRuleItem {
+    domain: string,
+    blocked: bool,
+    enabled: bool,
+    audit-only: bool,
+    hit-count: int,
+    resolved-count: int,
+}
+
+export struct RecentDnsItem {
+    time-text: string,
+    process-name: string,
+    domain: string,
+    ips-text: string,
+    matched-action: string,
+}
+
 export struct TrafficSample {
     in-ratio: float,
     out-ratio: float,

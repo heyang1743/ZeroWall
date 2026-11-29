@@ -852,6 +852,87 @@ private:
             TrayHost::styleTopLevelWindow(m_darkMode);
         });
 
+        w->on_refresh_domains([this]() { refreshDomains(); });
+
+        w->on_add_domain_rule(
+                [this](slint::SharedString domain, bool blocked, bool auditOnly) {
+                    const std::string d(domain);
+                    if (d.empty()) {
+                        showToast(tr("请输入域名（如 bilibili.com）",
+                                "Please enter a domain (e.g. bilibili.com)"));
+                        return;
+                    }
+                    minijson::Value p = minijson::Value::object();
+                    p.set("domain", d);
+                    p.set("blocked", blocked);
+                    p.set("enabled", true);
+                    p.set("auditOnly", auditOnly);
+                    m_api.callAsync("domains.upsert", p,
+                            [this, blocked, auditOnly](
+                                    bool ok, const minijson::Value &res, const std::string &err) {
+                                slint::invoke_from_event_loop(
+                                        [this, ok, blocked, auditOnly, res, err] {
+                                            if (ok) {
+                                                applyDomains(res);
+                                                if (auto *cur = win()) {
+                                                    cur->set_new_domain_input(
+                                                            slint::SharedString(""));
+                                                }
+                                                if (!blocked) {
+                                                    showToast(tr("已加入防误杀保护域名（优先放行）",
+                                                            "Domain protected (allow overrides block)"));
+                                                } else if (auditOnly) {
+                                                    showToast(tr("已添加域名观察规则（仅记录不拦截）",
+                                                            "Domain added in Observe-Only mode"));
+                                                } else {
+                                                    showToast(tr("已添加无侵入域名拦截规则（ETW 动态同步）",
+                                                            "Passive ETW domain block added"));
+                                                }
+                                            } else {
+                                                showToast(tr("添加失败: ", "Failed: ") + err);
+                                            }
+                                        });
+                            });
+                });
+
+        w->on_toggle_domain_enabled([this](slint::SharedString domain, bool enabled) {
+            minijson::Value p = minijson::Value::object();
+            p.set("domain", std::string(domain));
+            p.set("enabled", enabled);
+            m_api.callAsync("domains.toggle", p,
+                    [this](bool ok, const minijson::Value &res, const std::string &) {
+                        if (ok) {
+                            slint::invoke_from_event_loop([this, res] { applyDomains(res); });
+                        }
+                    });
+        });
+
+        w->on_toggle_domain_audit([this](slint::SharedString domain, bool auditOnly) {
+            minijson::Value p = minijson::Value::object();
+            p.set("domain", std::string(domain));
+            p.set("auditOnly", auditOnly);
+            m_api.callAsync("domains.toggle", p,
+                    [this](bool ok, const minijson::Value &res, const std::string &) {
+                        if (ok) {
+                            slint::invoke_from_event_loop([this, res] { applyDomains(res); });
+                        }
+                    });
+        });
+
+        w->on_delete_domain_rule([this](slint::SharedString domain) {
+            minijson::Value p = minijson::Value::object();
+            p.set("domain", std::string(domain));
+            m_api.callAsync("domains.delete", p,
+                    [this](bool ok, const minijson::Value &res, const std::string &) {
+                        if (ok) {
+                            slint::invoke_from_event_loop([this, res] {
+                                applyDomains(res);
+                                showToast(tr("域名规则已移除", "Domain rule removed"));
+                            });
+                        }
+                    });
+        });
+
         w->on_refresh_zones([this]() { refreshZones(); });
 
         w->on_subscribe_zone([this](slint::SharedString code) {
@@ -1302,6 +1383,7 @@ private:
             refreshConnections();
             refreshStats();
         } else if (m_activePage == 4) {
+            refreshDomains();
             refreshZones();
             refreshAllowIps();
         } else if (m_activePage == 5) {
@@ -1497,6 +1579,52 @@ private:
                                 std::make_shared<slint::VectorModel<StatTopAppItem>>(
                                         std::move(list)));
                     });
+                });
+    }
+
+    void applyDomains(const minijson::Value &res)
+    {
+        auto *w = win();
+        if (!w)
+            return;
+
+        w->set_dns_etw_active(res.get("etwActive").asBool(false));
+
+        std::vector<DomainRuleItem> rules;
+        for (const auto &v : res.get("rules").asArray()) {
+            DomainRuleItem r;
+            r.domain = slint::SharedString(v.get("domain").asString());
+            r.blocked = v.get("blocked").asBool(true);
+            r.enabled = v.get("enabled").asBool(true);
+            r.audit_only = v.get("auditOnly").asBool(false);
+            r.hit_count = v.get("hitCount").asInt(0);
+            r.resolved_count = v.get("resolvedCount").asInt(0);
+            rules.push_back(std::move(r));
+        }
+        w->set_domain_rules(
+                std::make_shared<slint::VectorModel<DomainRuleItem>>(std::move(rules)));
+
+        std::vector<RecentDnsItem> recent;
+        for (const auto &v : res.get("recentDns").asArray()) {
+            RecentDnsItem e;
+            e.time_text = slint::SharedString(v.get("timeText").asString());
+            e.process_name = slint::SharedString(v.get("processName").asString());
+            e.domain = slint::SharedString(v.get("domain").asString());
+            e.ips_text = slint::SharedString(v.get("ipsText").asString());
+            e.matched_action = slint::SharedString(v.get("matchedAction").asString());
+            recent.push_back(std::move(e));
+        }
+        w->set_recent_dns(
+                std::make_shared<slint::VectorModel<RecentDnsItem>>(std::move(recent)));
+    }
+
+    void refreshDomains()
+    {
+        m_api.callAsync("domains.list", minijson::Value::object(),
+                [this](bool ok, const minijson::Value &res, const std::string &) {
+                    if (ok) {
+                        slint::invoke_from_event_loop([this, res] { applyDomains(res); });
+                    }
                 });
     }
 
