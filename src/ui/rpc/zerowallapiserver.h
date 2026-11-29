@@ -56,6 +56,7 @@ private:
 
     QJsonObject handleStatusGet() const;
     QJsonObject handleFilterSetEnabled(const QJsonObject &params, QString &errorOut);
+    QJsonObject handleFilterPause(const QJsonObject &params, QString &errorOut);
     QJsonObject handleFilterSetMode(const QJsonObject &params, QString &errorOut);
     QJsonObject handleFilterSetBlockTraffic(const QJsonObject &params, QString &errorOut);
 
@@ -81,6 +82,14 @@ private:
     QJsonObject handleZonesToggle(const QJsonObject &params, QString &errorOut);
     QJsonObject handleZonesDelete(const QJsonObject &params, QString &errorOut);
     QJsonObject handleZonesUpdateAll();
+    QJsonObject handleZonesDisableAll(QString &errorOut);
+
+    QJsonObject handleNetGuardAllowList() const;
+    QJsonObject handleNetGuardAddAllowIp(const QJsonObject &params, QString &errorOut);
+    QJsonObject handleNetGuardRemoveAllowIp(const QJsonObject &params, QString &errorOut);
+
+    QJsonObject handleDiagnosticsCheckWebsite(const QJsonObject &params, QString &errorOut) const;
+    QJsonObject handleDiagnosticsCleanNrpt();
 
     QJsonObject handleSettingsGet() const;
     QJsonObject handleSettingsSet(const QJsonObject &params, QString &errorOut);
@@ -90,6 +99,8 @@ private:
     QLocalServer *m_server = nullptr;
     QHash<QLocalSocket *, QByteArray> m_clients;
     QTimer m_trafficTimer;
+    QTimer m_pauseTimer;
+    qint64 m_pauseEndEpoch = 0;
 };
 
 #endif // ZEROWALLAPISERVER_H

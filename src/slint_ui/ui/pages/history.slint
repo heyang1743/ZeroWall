@@ -17,6 +17,7 @@ export component HistoryPage inherits VerticalLayout {
     callback clear-connections();
     callback block-app-path(string);
     callback allow-app-path(string);
+    callback allow-ip(string);
     callback lookup-ip(string);
     callback refresh-stats(string);
 
@@ -207,6 +208,15 @@ export component HistoryPage inherits VerticalLayout {
                         HorizontalLayout {
                             spacing: 6px;
                             alignment: end;
+                            if c.remote-ip != "" && c.blocked : Rectangle {
+                                height: 30px;
+                                y: (parent.height - self.height) / 2;
+                                SoftButton {
+                                    text: I18n.zh ? "放行此 IP" : "Allow IP";
+                                    success: true;
+                                    clicked => { root.allow-ip(c.remote-ip); }
+                                }
+                            }
                             if c.remote-ip != "" : Rectangle {
                                 height: 30px;
                                 y: (parent.height - self.height) / 2;

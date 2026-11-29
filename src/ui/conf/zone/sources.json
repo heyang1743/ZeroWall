@@ -39,6 +39,9 @@
         "code": "winspyblock",
         "title": "WindowsSpyBlocker",
         "zoneType": "gen",
+        "riskLevel": "aggressive",
+        "warning": "High false-positive risk: blocks Microsoft websites, Bing, Edge, OneDrive, and Windows Update.",
+        "warningZh": "高误杀警告：会拦截微软官网、Bing、Edge、OneDrive 与 Windows Update！",
         "url": "https://raw.githubusercontent.com/crazy-max/WindowsSpyBlocker/master/data/firewall/spy.txt",
         "formData": ""
     },
@@ -46,6 +49,9 @@
         "code": "firehol_level1",
         "title": "FireHOL Level-1 (attacks)",
         "zoneType": "gen",
+        "riskLevel": "aggressive",
+        "warning": "High false-positive risk: IP ranges may block shared CDNs (Alibaba/Cloudflare/Akamai) and break normal websites.",
+        "warningZh": "高误杀警告：IP 黑名单可能误杀共享 CDN（阿里云/Cloudflare 等），导致 B 站/GitHub 等正常网站打不开！",
         "url": "https://iplists.firehol.org/files/firehol_level1.netset",
         "formData": ""
     },
@@ -53,6 +59,9 @@
         "code": "tasix",
         "title": "TAS-IX Addresses",
         "zoneType": "bgp",
+        "riskLevel": "moderate",
+        "warning": "Regional Uzbekistan peering IP list (only for regional routing rules, not a threat list).",
+        "warningZh": "地区路由 IP 表（非威胁黑名单，请勿作为全局拦截使用）。",
         "url": "http://mrlg.tas-ix.uz/index.php",
         "formData": "bgpr=MRLG&show=2&sort=1"
     },
@@ -60,6 +69,9 @@
         "code": "netapi_attackers",
         "title": "NetAPI Honeypot Attackers (attacks)",
         "zoneType": "gen",
+        "riskLevel": "aggressive",
+        "warning": "May contain dynamic cloud/CDN IPs that break normal websites.",
+        "warningZh": "高误杀警告：动态云/CDN 节点较多，可能误杀正常网站。",
         "url": "https://netapi.com/api2/?method=compromised&dataset_type=ip",
         "formData": ""
     },
@@ -67,6 +79,9 @@
         "code": "oisd_big",
         "title": "OISD Big",
         "zoneType": "host",
+        "riskLevel": "moderate",
+        "warning": "Broad ad/tracker DNS blocklist (requires DNS Forwarder; may affect some analytics/login widgets).",
+        "warningZh": "广告/追踪域名拦截表（需开启 DNS 转发；可能影响少数页面统计或登录组件）。",
         "subdomains": true,
         "url": "https://big.oisd.nl/domainswild2",
         "formData": ""
@@ -75,6 +90,9 @@
         "code": "stevenblack_hosts",
         "title": "StevenBlack Hosts",
         "zoneType": "hosts_file",
+        "riskLevel": "moderate",
+        "warning": "Popular adware & malware hosts list (may block some ad-linked redirects).",
+        "warningZh": "常见广告/恶意域名拦截表（可能拦截部分推广跳转链接）。",
         "subdomains": true,
         "url": "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts",
         "formData": ""
@@ -83,6 +101,9 @@
         "code": "feodo_tracker",
         "title": "Abuse.ch Feodo Tracker (Botnet C2)",
         "zoneType": "gen",
+        "riskLevel": "safe",
+        "warning": "Recommended low false-positive list: high-confidence botnet C2 IPs only.",
+        "warningZh": "推荐（低误杀）：仅拦截高置信度僵尸网络 C2 服务器 IP。",
         "url": "https://feodotracker.abuse.ch/downloads/ipblocklist.txt",
         "formData": ""
     },
@@ -90,6 +111,9 @@
         "code": "spamhaus_drop",
         "title": "Spamhaus DROP (Malicious IP Ranges)",
         "zoneType": "gen",
+        "riskLevel": "safe",
+        "warning": "Recommended low false-positive list: hijacked/cybercrime-controlled netblocks only.",
+        "warningZh": "推荐（低误杀）：仅拦截被黑客完全控制的恶意网段。",
         "url": "https://www.spamhaus.org/drop/drop.txt",
         "formData": ""
     },
@@ -97,6 +121,9 @@
         "code": "tor_exit_nodes",
         "title": "Tor Exit Nodes",
         "zoneType": "gen",
+        "riskLevel": "moderate",
+        "warning": "Blocks Tor exit nodes (may block privacy relays).",
+        "warningZh": "拦截 Tor 出口节点 IP。",
         "url": "https://check.torproject.org/torbulkexitlist",
         "formData": ""
     },
@@ -104,6 +131,9 @@
         "code": "hagezi_tif",
         "title": "HaGeZi Threat Intelligence (Malware/Phishing)",
         "zoneType": "host",
+        "riskLevel": "safe",
+        "warning": "Recommended low false-positive list: malware, phishing & scam domains only.",
+        "warningZh": "推荐（低误杀）：仅拦截恶意软件、钓鱼和诈骗域名，不误杀正常网站。",
         "subdomains": true,
         "url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/tif.medium-onlydomains.txt",
         "formData": ""
@@ -112,6 +142,9 @@
         "code": "hagezi_pro",
         "title": "HaGeZi Multi PRO (Ads/Trackers/Malware)",
         "zoneType": "host",
+        "riskLevel": "moderate",
+        "warning": "Ad, tracker & telemetry blocker (may break some shopping/video tracking pixels).",
+        "warningZh": "广告、追踪与遥测拦截表（可能影响少数电商/视频站的统计组件）。",
         "subdomains": true,
         "url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/pro-onlydomains.txt",
         "formData": ""

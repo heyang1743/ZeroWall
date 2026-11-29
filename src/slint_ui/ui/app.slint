@@ -34,7 +34,7 @@ export component AppWindow inherits Window {
 
     // Navigation & Connection
     in-out property <int> active-page: 0;
-    in property <string> app-version: "1.1.0";
+    in property <string> app-version: "1.1.1";
     in property <bool> connected: false;
     in property <bool> is-portable: false;
     in property <bool> is-headless: false;
@@ -45,6 +45,9 @@ export component AppWindow inherits Window {
     // Dashboard status
     in property <bool> filter-enabled: true;
     in property <int> filter-mode: 3;
+    in property <int> block-traffic: 0;
+    in property <int> paused-minutes-left: 0;
+    in property <bool> has-nrpt-rule: false;
     in property <bool> wfp-active: false;
     in property <bool> smart-risk-guard: true;
     in property <bool> trust-all-valid-signed: true;
@@ -83,6 +86,14 @@ export component AppWindow inherits Window {
 
     in property <[ZoneConfiguredItem]> zones-configured: [];
     in property <[ZoneCatalogItem]> zones-catalog: [];
+    in-out property <string> diag-target: "";
+    in property <string> diag-status: "";
+    in property <string> diag-ips-text: "";
+    in property <[string]> diag-findings: [];
+    in property <bool> diag-has-stale-nrpt: false;
+    in property <bool> diag-can-whitelist: false;
+    in property <[string]> allow-ips: [];
+    in-out property <string> new-allow-ip: "";
 
     // Modals: Whitelist
     in-out property <bool> show-whitelist-dialog: false;
@@ -122,6 +133,8 @@ export component AppWindow inherits Window {
     callback page-selected(int);
     callback set-filter-enabled(bool);
     callback set-filter-mode(int);
+    callback pause-filter(int);
+    callback toggle-lockdown(bool);
     callback refresh-apps(string, string);
     callback set-app-action(int, string);
     callback allow-app-temp(int, int);
@@ -150,6 +163,12 @@ export component AppWindow inherits Window {
     callback toggle-zone(int, bool);
     callback delete-zone(int);
     callback update-all-zones();
+    callback disable-all-zones();
+    callback run-website-diag(string);
+    callback whitelist-diag-ips();
+    callback clean-nrpt();
+    callback add-allow-ip(string);
+    callback remove-allow-ip(string);
     callback update-bool-setting(string, bool);
     callback set-auto-run(bool);
     callback start-portable-engine();
@@ -372,6 +391,9 @@ export component AppWindow inherits Window {
                 connected: root.connected;
                 filter-enabled: root.filter-enabled;
                 filter-mode: root.filter-mode;
+                block-traffic: root.block-traffic;
+                paused-minutes-left: root.paused-minutes-left;
+                has-nrpt-rule: root.has-nrpt-rule;
                 wfp-active: root.wfp-active;
                 smart-risk-guard: root.smart-risk-guard;
                 trust-all-signed: root.trust-all-valid-signed;
@@ -388,6 +410,13 @@ export component AppWindow inherits Window {
 
                 set-filter-enabled(v) => { root.set-filter-enabled(v); }
                 set-filter-mode(m) => { root.set-filter-mode(m); }
+                pause-filter(m) => { root.pause-filter(m); }
+                toggle-lockdown(l) => { root.toggle-lockdown(l); }
+                open-website-diagnostics => {
+                    root.active-page = 4;
+                    root.page-selected(4);
+                }
+                clean-nrpt => { root.clean-nrpt(); }
                 open-whitelist-dialog => { root.open-whitelist-dialog(); }
                 open-programs-alerts => {
                     root.app-filter = "alerted";
@@ -436,6 +465,7 @@ export component AppWindow inherits Window {
                 clear-connections => { root.clear-connections(); }
                 block-app-path(p) => { root.block-process-path(p); }
                 allow-app-path(p) => { root.allow-process-path(p); }
+                allow-ip(ip) => { root.add-allow-ip(ip); }
                 lookup-ip(ip) => { root.open-ip-lookup(ip); }
                 refresh-stats(per) => { root.refresh-stats(per); }
             }
@@ -444,12 +474,26 @@ export component AppWindow inherits Window {
                 vertical-stretch: 1;
                 configured: root.zones-configured;
                 catalog: root.zones-catalog;
+                diag-target <=> root.diag-target;
+                diag-status: root.diag-status;
+                diag-ips-text: root.diag-ips-text;
+                diag-findings: root.diag-findings;
+                diag-has-stale-nrpt: root.diag-has-stale-nrpt;
+                diag-can-whitelist: root.diag-can-whitelist;
+                allow-ips: root.allow-ips;
+                new-allow-ip <=> root.new-allow-ip;
 
                 refresh-zones => { root.refresh-zones(); }
                 subscribe-zone(c) => { root.subscribe-zone(c); }
                 toggle-zone(id, en) => { root.toggle-zone(id, en); }
                 delete-zone(id) => { root.delete-zone(id); }
                 update-all-zones => { root.update-all-zones(); }
+                disable-all-zones => { root.disable-all-zones(); }
+                run-website-diag(t) => { root.run-website-diag(t); }
+                whitelist-diag-ips => { root.whitelist-diag-ips(); }
+                clean-nrpt => { root.clean-nrpt(); }
+                add-allow-ip(ip) => { root.add-allow-ip(ip); }
+                remove-allow-ip(ip) => { root.remove-allow-ip(ip); }
             }
 
             if root.active-page == 5 : SettingsPage {

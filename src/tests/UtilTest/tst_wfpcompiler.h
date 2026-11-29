@@ -26,15 +26,47 @@ TEST_F(WfpCompilerTest, weightTiersStrictlyOrdered)
     ASSERT_GT(WfpWeights::TierLoopbackAllow, WfpWeights::TierBlockAll);
     ASSERT_GT(WfpWeights::TierBlockAll, WfpWeights::TierBlockDnsPorts);
     ASSERT_GT(WfpWeights::TierBlockDnsPorts, WfpWeights::TierBlockLanInet);
-    ASSERT_GT(WfpWeights::TierBlockLanInet, WfpWeights::TierInetBlockList);
-    ASSERT_GT(WfpWeights::TierInetBlockList, WfpWeights::TierInetAllowList);
-    ASSERT_GT(WfpWeights::TierInetAllowList, WfpWeights::TierGlobalPreBase);
+    ASSERT_GT(WfpWeights::TierBlockLanInet, WfpWeights::TierInetAllowList);
+    ASSERT_GT(WfpWeights::TierInetAllowList, WfpWeights::TierInetBlockList);
+    ASSERT_GT(WfpWeights::TierInetBlockList, WfpWeights::TierGlobalPreBase);
     ASSERT_GT(WfpWeights::TierGlobalPreBase, WfpWeights::TierTempAllowOnce);
     ASSERT_GT(WfpWeights::TierTempAllowOnce, WfpWeights::TierTempAllowProc);
     ASSERT_GT(WfpWeights::TierTempAllowProc, WfpWeights::TierAppHardBlock);
-    ASSERT_GT(WfpWeights::TierAppHardBlock, WfpWeights::TierAppDefaultAllow);
+    ASSERT_GT(WfpWeights::TierAppHardBlock, WfpWeights::TierAppZonesAccept);
+    ASSERT_GT(WfpWeights::TierAppZonesAccept, WfpWeights::TierAppZonesReject);
+    ASSERT_GT(WfpWeights::TierAppZonesReject, WfpWeights::TierAppDefaultAllow);
     ASSERT_GT(WfpWeights::TierAppDefaultAllow, WfpWeights::TierGlobalPostBase);
     ASSERT_GT(WfpWeights::TierGlobalPostBase, WfpWeights::TierFilterModeCatchAll);
+}
+
+TEST_F(WfpCompilerTest, inetAllowOverridesInetBlock)
+{
+    FirewallConf conf;
+    conf.setFilterEnabled(true);
+    conf.setAddressListText(FirewallConf::AddressListAllowInet, QStringLiteral("1.1.1.1\n"));
+    conf.setAddressListText(FirewallConf::AddressListBlockInet, QStringLiteral("1.1.1.0/24\n"));
+
+    EnvManager envManager;
+    ConfBuffer confBuf;
+    ASSERT_TRUE(confBuf.writeConf(conf, nullptr, &envManager));
+
+    WfpCompileInput input;
+    input.drvConfIo = confBuf.data();
+    input.nowUnixTime = 1000;
+
+    const auto specs = WfpRuleCompiler::compile(input);
+    quint64 allowWeight = 0;
+    quint64 blockWeight = 0;
+    for (const WfpFilterSpec &s : specs) {
+        if (s.tag.startsWith("sys:inet_allow")) {
+            allowWeight = s.weight;
+        } else if (s.tag.startsWith("sys:inet_block")) {
+            blockWeight = s.weight;
+        }
+    }
+    ASSERT_GT(allowWeight, 0ULL);
+    ASSERT_GT(blockWeight, 0ULL);
+    ASSERT_GT(allowWeight, blockWeight);
 }
 
 TEST_F(WfpCompilerTest, filterDisabledProducesNoSpecs)

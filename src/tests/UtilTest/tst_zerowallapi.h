@@ -103,6 +103,7 @@ TEST_F(ZeroWallApiTest, historyAndStatsEmptySafeDispatch)
         "activity.snapshot",
         "connections.list",
         "zones.list",
+        "netguard.allowList",
         "settings.get",
     };
     int id = 10;
@@ -113,6 +114,17 @@ TEST_F(ZeroWallApiTest, historyAndStatsEmptySafeDispatch)
         const QJsonObject resp = server.dispatchRequest(req);
         ASSERT_TRUE(resp.value("ok").toBool()) << "Method failed: " << m;
     }
+
+    QJsonObject diagReq;
+    diagReq.insert("id", 40);
+    diagReq.insert("method", "diagnostics.checkWebsite");
+    QJsonObject diagParams;
+    diagParams.insert("target", "127.0.0.1");
+    diagReq.insert("params", diagParams);
+    const QJsonObject diagResp = server.dispatchRequest(diagReq);
+    ASSERT_TRUE(diagResp.value("ok").toBool());
+    ASSERT_EQ(diagResp.value("result").toObject().value("host").toString(),
+            QStringLiteral("127.0.0.1"));
 
     QJsonObject statsReq;
     statsReq.insert("id", 50);

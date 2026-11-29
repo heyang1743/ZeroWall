@@ -5,12 +5,19 @@
 #include <QDateTime>
 #include <QFile>
 #include <QFileInfo>
+#include <QHostAddress>
+#include <QHostInfo>
 #include <QJsonArray>
 #include <QJsonDocument>
+#include <QLibrary>
 #include <QLocalServer>
 #include <QLocalSocket>
 #include <QLoggingCategory>
+#include <QRegularExpression>
 #include <QSet>
+#include <QUrl>
+
+#include <cstring>
 
 #include <fort_version.h>
 
@@ -28,7 +35,9 @@
 #include <conf/inioptions.h>
 #include <conf/speedlimit.h>
 #include <conf/zone.h>
+#include <dns/dnsmanager.h>
 #include <driver/drivermanager.h>
+#include <engine/wfp/wfprulecompiler.h>
 #include <engine/whitelist/whitelistmanager.h>
 #include <fortglobal.h>
 #include <fortsettings.h>
@@ -36,10 +45,12 @@
 #include <stat/statconnmanager.h>
 #include <stat/statmanager.h>
 #include <task/taskinfo.h>
+#include <task/taskinfozonedownloader.h>
 #include <task/taskmanager.h>
 #include <util/codesignutil.h>
 #include <util/dateutil.h>
 #include <util/json/jsonutil.h>
+#include <util/net/iprange.h>
 #include <util/net/netdbutil.h>
 #include <util/net/netformatutil.h>
 #include <util/net/netutil.h>
@@ -382,6 +393,9 @@ QJsonArray loadZoneSourcesCatalog()
         item.insert("code", m.value("code").toString());
         item.insert("title", m.value("title").toString());
         item.insert("zoneType", m.value("zoneType").toString());
+        item.insert("riskLevel", m.value("riskLevel", QStringLiteral("moderate")).toString());
+        item.insert("warning", m.value("warning").toString());
+        item.insert("warningZh", m.value("warningZh").toString());
         item.insert("url", url);
         item.insert("formData", m.value("formData").toString());
         catalog.append(item);
@@ -409,6 +423,17 @@ ZeroWallApiServer::ZeroWallApiServer(QObject *parent) : QObject(parent)
 {
     m_trafficTimer.setInterval(TrafficTickIntervalMs);
     connect(&m_trafficTimer, &QTimer::timeout, this, &ZeroWallApiServer::onTrafficTick);
+
+    m_pauseTimer.setSingleShot(true);
+    connect(&m_pauseTimer, &QTimer::timeout, this, [this] {
+        m_pauseEndEpoch = 0;
+        if (auto *cm = safeIoC<ConfManager>()) {
+            cm->conf().setFilterEnabled(true);
+            cm->conf().setFlagsEdited(FirewallConf::FlagFilterEnabled);
+            cm->saveFlags();
+        }
+        onStatusChanged();
+    });
 }
 
 ZeroWallApiServer::~ZeroWallApiServer()
@@ -675,6 +700,8 @@ QJsonObject ZeroWallApiServer::dispatchMethod(
         return handleStatusGet();
     if (method == QLatin1String("filter.setEnabled"))
         return handleFilterSetEnabled(params, errorOut);
+    if (method == QLatin1String("filter.pause"))
+        return handleFilterPause(params, errorOut);
     if (method == QLatin1String("filter.setMode"))
         return handleFilterSetMode(params, errorOut);
     if (method == QLatin1String("filter.setBlockTraffic"))
@@ -717,6 +744,18 @@ QJsonObject ZeroWallApiServer::dispatchMethod(
         return handleZonesDelete(params, errorOut);
     if (method == QLatin1String("zones.updateAll"))
         return handleZonesUpdateAll();
+    if (method == QLatin1String("zones.disableAll"))
+        return handleZonesDisableAll(errorOut);
+    if (method == QLatin1String("netguard.allowList"))
+        return handleNetGuardAllowList();
+    if (method == QLatin1String("netguard.addAllowIp"))
+        return handleNetGuardAddAllowIp(params, errorOut);
+    if (method == QLatin1String("netguard.removeAllowIp"))
+        return handleNetGuardRemoveAllowIp(params, errorOut);
+    if (method == QLatin1String("diagnostics.checkWebsite"))
+        return handleDiagnosticsCheckWebsite(params, errorOut);
+    if (method == QLatin1String("diagnostics.cleanNrpt"))
+        return handleDiagnosticsCleanNrpt();
     if (method == QLatin1String("settings.get"))
         return handleSettingsGet();
     if (method == QLatin1String("settings.set"))
@@ -764,6 +803,16 @@ QJsonObject ZeroWallApiServer::handleStatusGet() const
 
     r.insert("wfpActive", dm ? dm->isDeviceOpened() : false);
 
+    int pausedMinsLeft = 0;
+    if (m_pauseEndEpoch > 0) {
+        const qint64 rem = m_pauseEndEpoch - DateUtil::getUnixTime();
+        if (rem > 0) {
+            pausedMinsLeft = int((rem + 59) / 60);
+        }
+    }
+    r.insert("pausedMinutesLeft", pausedMinsLeft);
+    r.insert("hasNrptRule", DnsManager::hasNrptRule());
+
     const LiveTrafficSummary traf = queryLiveTraffic(am ? am->sqliteDb() : nullptr);
     r.insert("inSpeed", traf.inSpeed);
     r.insert("outSpeed", traf.outSpeed);
@@ -781,10 +830,41 @@ QJsonObject ZeroWallApiServer::handleFilterSetEnabled(const QJsonObject &params,
     }
 
     const bool enabled = params.value("enabled").toBool(true);
+    if (enabled) {
+        m_pauseTimer.stop();
+        m_pauseEndEpoch = 0;
+    }
     cm->conf().setFilterEnabled(enabled);
     cm->conf().setFlagsEdited(FirewallConf::FlagFilterEnabled);
     if (!cm->saveFlags()) {
         errorOut = QStringLiteral("Failed to save filter state");
+        return {};
+    }
+    return handleStatusGet();
+}
+
+QJsonObject ZeroWallApiServer::handleFilterPause(const QJsonObject &params, QString &errorOut)
+{
+    auto *cm = safeIoC<ConfManager>();
+    if (!cm) {
+        errorOut = QStringLiteral("ConfManager unavailable");
+        return {};
+    }
+
+    const int minutes = qBound(0, params.value("minutes").toInt(15), 240);
+    if (minutes <= 0) {
+        m_pauseTimer.stop();
+        m_pauseEndEpoch = 0;
+        cm->conf().setFilterEnabled(true);
+    } else {
+        m_pauseEndEpoch = DateUtil::getUnixTime() + qint64(minutes) * 60;
+        m_pauseTimer.start(minutes * 60 * 1000);
+        cm->conf().setFilterEnabled(false);
+    }
+
+    cm->conf().setFlagsEdited(FirewallConf::FlagFilterEnabled);
+    if (!cm->saveFlags()) {
+        errorOut = QStringLiteral("Failed to pause/resume filter");
         return {};
     }
     return handleStatusGet();
@@ -1646,6 +1726,501 @@ QJsonObject ZeroWallApiServer::handleZonesUpdateAll()
 
     QJsonObject r;
     r.insert("started", true);
+    return r;
+}
+
+QJsonObject ZeroWallApiServer::handleZonesDisableAll(QString &errorOut)
+{
+    auto *cm = safeIoC<ConfManager>();
+    auto *czm = safeIoC<ConfZoneManager>();
+    auto *st = safeIoC<FortSettings>();
+    if (!cm || !czm) {
+        errorOut = QStringLiteral("Zone manager unavailable");
+        return {};
+    }
+
+    int disabledCount = 0;
+    if (SqliteDb *db = cm->sqliteDb()) {
+        SqliteStmt stmt;
+        QVector<quint8> enabledIds;
+        if (DbQuery(db).sql("SELECT zone_id FROM zone WHERE enabled != 0;").prepare(stmt)) {
+            while (stmt.step() == SqliteStmt::StepRow) {
+                enabledIds.append(quint8(stmt.columnInt(0)));
+            }
+        }
+        for (quint8 zid : enabledIds) {
+            if (czm->updateZoneEnabled(zid, false)) {
+                ++disabledCount;
+            }
+        }
+    }
+
+    cm->conf().setAddressListZones(FirewallConf::AddressListBlockInet, 0);
+    cm->conf().setOptEdited();
+    if (st) {
+        st->iniOpt().setDnsBlockZones(0);
+        cm->conf().setIniEdited();
+        cm->saveConf(cm->conf(), st->iniOpt());
+    }
+
+    QJsonObject r;
+    r.insert("disabledCount", disabledCount);
+    return r;
+}
+
+QJsonObject ZeroWallApiServer::handleNetGuardAllowList() const
+{
+    QJsonObject r;
+    QJsonArray items;
+    if (auto *cm = safeIoC<ConfManager>()) {
+        const QString text = cm->conf().addressListText(FirewallConf::AddressListAllowInet);
+        const QStringList lines = text.split(QLatin1Char('\n'), Qt::SkipEmptyParts);
+        for (const QString &line : lines) {
+            const QString trimmed = line.trimmed();
+            if (!trimmed.isEmpty() && !trimmed.startsWith(QLatin1Char('#'))) {
+                items.append(trimmed);
+            }
+        }
+    }
+    r.insert("items", items);
+    return r;
+}
+
+QJsonObject ZeroWallApiServer::handleNetGuardAddAllowIp(
+        const QJsonObject &params, QString &errorOut)
+{
+    auto *cm = safeIoC<ConfManager>();
+    auto *st = safeIoC<FortSettings>();
+    if (!cm || !st) {
+        errorOut = QStringLiteral("ConfManager unavailable");
+        return {};
+    }
+
+    const QString raw = params.value("ip").toString().trimmed();
+    if (raw.isEmpty()) {
+        errorOut = QStringLiteral("IP address or CIDR is empty");
+        return {};
+    }
+
+    QStringList existing;
+    QSet<QString> seen;
+    const QString curText = cm->conf().addressListText(FirewallConf::AddressListAllowInet);
+    for (const QString &l : curText.split(QLatin1Char('\n'), Qt::SkipEmptyParts)) {
+        const QString t = l.trimmed();
+        if (!t.isEmpty()) {
+            existing.append(t);
+            seen.insert(t.toLower());
+        }
+    }
+
+    QStringList incoming;
+    for (const QString &part : raw.split(QRegularExpression(QStringLiteral("[,;\\s]+")),
+                 Qt::SkipEmptyParts)) {
+        const QString t = part.trimmed();
+        if (t.isEmpty())
+            continue;
+        IpRange testRange;
+        if (!testRange.fromText(t)) {
+            errorOut = QStringLiteral("Invalid IP/CIDR: ") + t;
+            return {};
+        }
+        if (!seen.contains(t.toLower())) {
+            existing.append(t);
+            seen.insert(t.toLower());
+            incoming.append(t);
+        }
+    }
+
+    if (!incoming.isEmpty()) {
+        cm->conf().setAddressListText(
+                FirewallConf::AddressListAllowInet, existing.join(QLatin1Char('\n')) + QLatin1Char('\n'));
+        cm->conf().setOptEdited();
+        if (!cm->save(cm->conf(), st->iniOpt())) {
+            errorOut = QStringLiteral("Failed to save IP allowlist");
+            return {};
+        }
+    }
+
+    QJsonObject r = handleNetGuardAllowList();
+    r.insert("addedCount", incoming.size());
+    return r;
+}
+
+QJsonObject ZeroWallApiServer::handleNetGuardRemoveAllowIp(
+        const QJsonObject &params, QString &errorOut)
+{
+    auto *cm = safeIoC<ConfManager>();
+    auto *st = safeIoC<FortSettings>();
+    if (!cm || !st) {
+        errorOut = QStringLiteral("ConfManager unavailable");
+        return {};
+    }
+
+    const QString target = params.value("ip").toString().trimmed().toLower();
+    if (target.isEmpty()) {
+        errorOut = QStringLiteral("Missing IP entry");
+        return {};
+    }
+
+    QStringList kept;
+    const QString curText = cm->conf().addressListText(FirewallConf::AddressListAllowInet);
+    for (const QString &l : curText.split(QLatin1Char('\n'), Qt::SkipEmptyParts)) {
+        const QString t = l.trimmed();
+        if (!t.isEmpty() && t.toLower() != target) {
+            kept.append(t);
+        }
+    }
+
+    cm->conf().setAddressListText(FirewallConf::AddressListAllowInet,
+            kept.isEmpty() ? QString() : (kept.join(QLatin1Char('\n')) + QLatin1Char('\n')));
+    cm->conf().setOptEdited();
+    if (!cm->save(cm->conf(), st->iniOpt())) {
+        errorOut = QStringLiteral("Failed to update IP allowlist");
+        return {};
+    }
+    return handleNetGuardAllowList();
+}
+
+namespace {
+
+bool ip4MatchesRanges(quint32 ip, const QVector<WfpIp4Range> &ranges)
+{
+    for (const WfpIp4Range &r : ranges) {
+        if (ip >= r.from && ip <= r.to)
+            return true;
+    }
+    return false;
+}
+
+bool ip6MatchesRanges(const ip6_addr_t &ip, const QVector<WfpIp6Range> &ranges)
+{
+    for (const WfpIp6Range &r : ranges) {
+        if (std::memcmp(ip.data, r.from.data(), 16) >= 0
+                && std::memcmp(ip.data, r.to.data(), 16) <= 0) {
+            return true;
+        }
+    }
+    return false;
+}
+
+bool ipMatchesRangeObj(const IpRange &range, const ip_addr_t &ip, bool isV6)
+{
+    if (!isV6) {
+        for (int i = 0; i < range.ip4Size(); ++i) {
+            if (range.ip4At(i) == ip.v4)
+                return true;
+        }
+        for (int i = 0; i < range.pair4Size(); ++i) {
+            const Ip4Pair p = range.pair4At(i);
+            if (ip.v4 >= p.from && ip.v4 <= p.to)
+                return true;
+        }
+    } else {
+        for (int i = 0; i < range.ip6Size(); ++i) {
+            const ip6_addr_t a = range.ip6At(i);
+            if (std::memcmp(ip.v6.data, a.data, 16) == 0)
+                return true;
+        }
+        for (int i = 0; i < range.pair6Size(); ++i) {
+            const Ip6Pair p = range.pair6At(i);
+            if (std::memcmp(ip.v6.data, p.from.data, 16) >= 0
+                    && std::memcmp(ip.v6.data, p.to.data, 16) <= 0) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+QString normalizeDiagnosticHost(const QString &input)
+{
+    QString s = input.trimmed();
+    if (s.isEmpty())
+        return {};
+    if (s.contains(QStringLiteral("://"))) {
+        const QUrl u(s);
+        if (!u.host().isEmpty()) {
+            return u.host().trimmed();
+        }
+    }
+    const int slash = s.indexOf(QLatin1Char('/'));
+    if (slash > 0) {
+        s = s.left(slash);
+    }
+    // Strip :port for IPv4/hostnames (not raw IPv6)
+    if (s.count(QLatin1Char(':')) == 1) {
+        s = s.left(s.indexOf(QLatin1Char(':')));
+    }
+    return s.trimmed();
+}
+
+} // namespace
+
+QJsonObject ZeroWallApiServer::handleDiagnosticsCheckWebsite(
+        const QJsonObject &params, QString &errorOut) const
+{
+    const QString host = normalizeDiagnosticHost(params.value("target").toString());
+    if (host.isEmpty()) {
+        errorOut = QStringLiteral("Please enter a domain or IP address");
+        return {};
+    }
+
+    QJsonObject r;
+    r.insert("host", host);
+
+    auto *cm = safeIoC<ConfManager>();
+    auto *czm = safeIoC<ConfZoneManager>();
+    auto *tm = safeIoC<TaskManager>();
+    auto *dm = safeIoC<DnsManager>();
+
+    const bool hasNrpt = DnsManager::hasNrptRule();
+    const bool dnsFwdOn = cm ? cm->conf().dnsForwarderEnabled() : false;
+    const bool hasStaleNrpt = hasNrpt && !dnsFwdOn;
+
+    QStringList findingsZh;
+    QStringList findingsEn;
+    bool hasBlocking = false;
+    bool hasWarning = false;
+
+    if (hasStaleNrpt) {
+        hasBlocking = true;
+        findingsZh.append(QStringLiteral(
+                "[严重] 检测到系统存在旧版 Fort/ZeroWall 残留的 NRPT DNS 劫持规则，可能导致大量网页无法解析或打开！请点击下方「清理残留 NRPT」。"));
+        findingsEn.append(QStringLiteral(
+                "[Critical] Stale Windows NRPT DNS hijack rule detected while DNS Forwarder is off. Click 'Clean Stale NRPT' below."));
+    }
+
+    if (cm) {
+        const FirewallConf &c = cm->conf();
+        if (c.blockTraffic() || c.blockInetTraffic()) {
+            hasBlocking = true;
+            findingsZh.append(QStringLiteral(
+                    "[拦截] 当前已开启全局断网 / 拦截互联网流量（紧急锁定模式）。"));
+            findingsEn.append(QStringLiteral(
+                    "[Blocked] Global Internet / All Traffic lockdown is currently active."));
+        }
+        if (c.filterEnabled() && c.filterMode() == FirewallConf::ModeBlockAll) {
+            hasWarning = true;
+            findingsZh.append(QStringLiteral(
+                    "[提示] 当前为「默认拦截（白名单）」模式，未加入白名单的浏览器、代理或 Dnscache 服务将被阻止访问网站。"));
+            findingsEn.append(QStringLiteral(
+                    "[Notice] Firewall is in strict Block-All mode; browsers, proxies, or Dnscache must be explicitly allowed."));
+        }
+    }
+
+    // Resolve host -> IPv4 / IPv6
+    QStringList resolvedIpStrings;
+    QVector<QPair<ip_addr_t, bool>> resolvedAddrs;
+
+    QHostAddress directAddr;
+    if (directAddr.setAddress(host)) {
+        ip_addr_t ip = {};
+        bool isV6 = false;
+        if (NetFormatUtil::textToIp(host, ip, isV6)) {
+            resolvedIpStrings.append(host);
+            resolvedAddrs.append({ ip, isV6 });
+        }
+    } else {
+        const QHostInfo hi = QHostInfo::fromName(host);
+        if (hi.error() != QHostInfo::NoError || hi.addresses().isEmpty()) {
+            hasWarning = true;
+            findingsZh.append(QStringLiteral("[DNS] 无法解析域名 %1：%2（请检查网络、代理或残留 NRPT）。")
+                                      .arg(host, hi.errorString()));
+            findingsEn.append(QStringLiteral("[DNS] Failed to resolve %1: %2.")
+                                      .arg(host, hi.errorString()));
+        } else {
+            QSet<QString> seenIps;
+            for (const QHostAddress &addr : hi.addresses()) {
+                const QString ipStr = addr.toString();
+                if (seenIps.contains(ipStr))
+                    continue;
+                seenIps.insert(ipStr);
+                ip_addr_t ip = {};
+                bool isV6 = false;
+                if (NetFormatUtil::textToIp(ipStr, ip, isV6)) {
+                    resolvedIpStrings.append(ipStr);
+                    resolvedAddrs.append({ ip, isV6 });
+                }
+            }
+        }
+    }
+
+    // Check Allow/Block text lists & active IP Zones
+    IpRange allowRange;
+    IpRange blockRange;
+    quint32 blockInetZoneMask = 0;
+    if (cm) {
+        allowRange.fromText(cm->conf().addressListText(FirewallConf::AddressListAllowInet));
+        blockRange.fromText(cm->conf().addressListText(FirewallConf::AddressListBlockInet));
+        blockInetZoneMask = cm->conf().addressListZones(FirewallConf::AddressListBlockInet);
+    }
+
+    QJsonArray blockingZonesArr;
+    QSet<int> reportedZoneIds;
+
+    // Check DNS Block Zones if DNS manager active
+    if (dm && dnsFwdOn) {
+        HostMatch hm;
+        const quint32 dnsBlkMask = dm->matchName(host, /*matchRefs=*/false, hm);
+        if (dnsBlkMask != 0) {
+            hasBlocking = true;
+            for (int i = 0; i < FORT_CONF_ZONE_MAX; ++i) {
+                if ((dnsBlkMask & (1u << i)) == 0)
+                    continue;
+                const int zid = i + 1;
+                const QString zname = czm ? czm->zoneNameById(quint8(zid)) : QString("Zone #%1").arg(zid);
+                if (!reportedZoneIds.contains(zid)) {
+                    reportedZoneIds.insert(zid);
+                    QJsonObject zo;
+                    zo.insert("zoneId", zid);
+                    zo.insert("name", zname);
+                    blockingZonesArr.append(zo);
+                }
+                findingsZh.append(QStringLiteral("[命中域名黑名单] %1 被威胁情报源「%2」拦截！").arg(host, zname));
+                findingsEn.append(QStringLiteral("[DNS Zone Block] %1 is blocked by feed '%2'.").arg(host, zname));
+            }
+        }
+    }
+
+    // Check active IP Zones against resolved IPs
+    bool allWhitelisted = !resolvedAddrs.isEmpty();
+    QVector<QPair<int, QPair<QVector<WfpIp4Range>, QVector<WfpIp6Range>>>> zoneRanges;
+    if (blockInetZoneMask != 0 && tm && tm->taskInfoZoneDownloader()) {
+        const ZonesData zd = tm->taskInfoZoneDownloader()->loadZonesData();
+        const quint32 activeMask = blockInetZoneMask & zd.dataZonesMask & zd.enabledMask;
+        int dataIdx = 0;
+        for (int i = 0; i < FORT_CONF_ZONE_MAX; ++i) {
+            const quint32 bit = (1u << i);
+            if ((zd.dataZonesMask & bit) == 0)
+                continue;
+            const QByteArray zbuf = (dataIdx < zd.zonesData.size()) ? zd.zonesData.at(dataIdx) : QByteArray();
+            ++dataIdx;
+            if ((activeMask & bit) == 0 || zbuf.size() < int(sizeof(FORT_CONF_ADDR_LIST)))
+                continue;
+            QVector<WfpIp4Range> ip4s;
+            QVector<WfpIp6Range> ip6s;
+            WfpRuleCompiler::extractAddrList(
+                    reinterpret_cast<PCFORT_CONF_ADDR_LIST>(zbuf.constData()), ip4s, ip6s);
+            zoneRanges.append({ i + 1, { std::move(ip4s), std::move(ip6s) } });
+        }
+    }
+
+    for (int idx = 0; idx < resolvedAddrs.size(); ++idx) {
+        const auto &[ip, isV6] = resolvedAddrs.at(idx);
+        const QString &ipStr = resolvedIpStrings.at(idx);
+        const bool isAllowed = ipMatchesRangeObj(allowRange, ip, isV6);
+        if (!isAllowed) {
+            allWhitelisted = false;
+        } else {
+            findingsZh.append(QStringLiteral("[已加白] %1 已在全局放行白名单中，优先于黑名单放行。").arg(ipStr));
+            findingsEn.append(QStringLiteral("[Whitelisted] %1 is explicitly allowed in global exceptions.").arg(ipStr));
+            continue;
+        }
+
+        if (ipMatchesRangeObj(blockRange, ip, isV6)) {
+            hasBlocking = true;
+            findingsZh.append(QStringLiteral("[拦截] IP %1 命中了手动配置的全局 IP 黑名单。").arg(ipStr));
+            findingsEn.append(QStringLiteral("[Blocked] IP %1 matches manual global IP blocklist.").arg(ipStr));
+        }
+
+        for (const auto &zr : zoneRanges) {
+            const int zid = zr.first;
+            const bool hit = isV6 ? ip6MatchesRanges(ip.v6, zr.second.second)
+                                  : ip4MatchesRanges(ip.v4, zr.second.first);
+            if (hit) {
+                hasBlocking = true;
+                const QString zname =
+                        czm ? czm->zoneNameById(quint8(zid)) : QString("Zone #%1").arg(zid);
+                if (!reportedZoneIds.contains(zid)) {
+                    reportedZoneIds.insert(zid);
+                    QJsonObject zo;
+                    zo.insert("zoneId", zid);
+                    zo.insert("name", zname);
+                    blockingZonesArr.append(zo);
+                }
+                findingsZh.append(QStringLiteral(
+                        "[命中 IP 黑名单] %1 解析到的 IP (%2) 被威胁情报源「%3」拦截！可点击下方「放行该网站 IP」或停用该源。")
+                                          .arg(host, ipStr, zname));
+                findingsEn.append(QStringLiteral(
+                        "[IP Zone Block] %1 (%2) is blocked by feed '%3'. Click 'Whitelist Website IPs' or disable the feed.")
+                                          .arg(host, ipStr, zname));
+            }
+        }
+    }
+
+    // Check if any browser, proxy, or DNS service is currently blocked in app table
+    QJsonArray blockedAppsArr;
+    if (cm && cm->sqliteDb()) {
+        SqliteStmt stmt;
+        const char *sql =
+                "SELECT app_id, name, origin_path FROM app WHERE blocked != 0"
+                " AND (lower(origin_path) LIKE '%chrome%' OR lower(origin_path) LIKE '%msedge%'"
+                "  OR lower(origin_path) LIKE '%firefox%' OR lower(origin_path) LIKE '%brave%'"
+                "  OR lower(origin_path) LIKE '%clash%' OR lower(origin_path) LIKE '%mihomo%'"
+                "  OR lower(origin_path) LIKE '%v2ray%' OR lower(origin_path) LIKE '%sing-box%'"
+                "  OR lower(origin_path) LIKE '%dnscache%' OR lower(name) LIKE '%dns%')"
+                " LIMIT 10;";
+        if (DbQuery(cm->sqliteDb()).sql(sql).prepare(stmt)) {
+            while (stmt.step() == SqliteStmt::StepRow) {
+                hasBlocking = true;
+                const qint64 aid = stmt.columnInt64(0);
+                const QString aname = stmt.columnText(1);
+                const QString apath = stmt.columnText(2);
+                QJsonObject ao;
+                ao.insert("appId", aid);
+                ao.insert("name", aname.isEmpty() ? QFileInfo(apath).fileName() : aname);
+                ao.insert("path", apath);
+                blockedAppsArr.append(ao);
+                findingsZh.append(QStringLiteral("[程序被拦截] 检测到浏览器/代理/DNS 程序被拦截：%1 (%2)")
+                                          .arg(ao.value("name").toString(), apath));
+                findingsEn.append(QStringLiteral("[App Blocked] Browser/Proxy/DNS app is blocked: %1 (%2)")
+                                          .arg(ao.value("name").toString(), apath));
+            }
+        }
+    }
+
+    if (!hasBlocking && !hasWarning) {
+        findingsZh.append(QStringLiteral(
+                "[正常] 未发现 ZeroWall 规则、威胁情报源或残留 NRPT 拦截 %1（解析 IP：%2）。如仍打不开，请排查代理软件分流或本机网络。")
+                                  .arg(host,
+                                          resolvedIpStrings.isEmpty()
+                                                  ? QStringLiteral("无")
+                                                  : resolvedIpStrings.join(QStringLiteral(", "))));
+        findingsEn.append(QStringLiteral(
+                "[OK] No ZeroWall rule, threat feed, or stale NRPT blocks %1 (IPs: %2). Check proxy/network if still unreachable.")
+                                  .arg(host,
+                                          resolvedIpStrings.isEmpty()
+                                                  ? QStringLiteral("none")
+                                                  : resolvedIpStrings.join(QStringLiteral(", "))));
+    }
+
+    r.insert("status", hasBlocking ? QStringLiteral("blocked")
+                                   : (hasWarning ? QStringLiteral("warning") : QStringLiteral("ok")));
+    r.insert("hasNrptRule", hasNrpt);
+    r.insert("hasStaleNrpt", hasStaleNrpt);
+    r.insert("allWhitelisted", allWhitelisted);
+    r.insert("resolvedIps", QJsonArray::fromStringList(resolvedIpStrings));
+    r.insert("blockingZones", blockingZonesArr);
+    r.insert("blockedApps", blockedAppsArr);
+    r.insert("findingsZh", QJsonArray::fromStringList(findingsZh));
+    r.insert("findingsEn", QJsonArray::fromStringList(findingsEn));
+    return r;
+}
+
+QJsonObject ZeroWallApiServer::handleDiagnosticsCleanNrpt()
+{
+    const bool removed = DnsManager::removeNrptRule();
+
+    // Flush Windows DNS client resolver cache immediately
+    QLibrary dnsApi(QStringLiteral("dnsapi"));
+    using DnsFlushFn = int(__stdcall *)();
+    if (auto fn = reinterpret_cast<DnsFlushFn>(dnsApi.resolve("DnsFlushResolverCache"))) {
+        fn();
+    }
+
+    QJsonObject r;
+    r.insert("cleaned", removed);
+    r.insert("hasNrptRule", DnsManager::hasNrptRule());
     return r;
 }
 

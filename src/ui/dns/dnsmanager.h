@@ -63,6 +63,7 @@ public:
     const DnsForwarderStatus &status() const { return m_status; }
 
     // The rule of a crashed service is removed by the uninstall
+    static bool hasNrptRule();
     static bool removeNrptRule();
 
     void setUp() override;

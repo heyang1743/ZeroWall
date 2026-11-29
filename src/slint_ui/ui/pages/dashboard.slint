@@ -78,6 +78,9 @@ export component DashboardPage inherits VerticalLayout {
     in property <bool> connected: false;
     in property <bool> filter-enabled: true;
     in property <int> filter-mode: 3;
+    in property <int> block-traffic: 0;
+    in property <int> paused-minutes-left: 0;
+    in property <bool> has-nrpt-rule: false;
     in property <bool> wfp-active: false;
     in property <bool> smart-risk-guard: true;
     in property <bool> trust-all-signed: true;
@@ -96,6 +99,10 @@ export component DashboardPage inherits VerticalLayout {
 
     callback set-filter-enabled(bool);
     callback set-filter-mode(int);
+    callback pause-filter(int);
+    callback toggle-lockdown(bool);
+    callback open-website-diagnostics();
+    callback clean-nrpt();
     callback open-whitelist-dialog();
     callback open-programs-alerts();
     callback update-threat-zones();
@@ -124,13 +131,65 @@ export component DashboardPage inherits VerticalLayout {
             spacing: 8px;
             alignment: end;
             SoftButton {
+                text: I18n.zh ? "网站打不开？诊断" : "Website Diagnostics";
+                clicked => { root.open-website-diagnostics(); }
+            }
+            SoftButton {
+                text: root.paused-minutes-left > 0
+                    ? (I18n.zh ? ("恢复防护 (" + root.paused-minutes-left + "m)") : ("Resume (" + root.paused-minutes-left + "m)"))
+                    : (I18n.zh ? "暂停 15 分钟" : "Pause 15m");
+                enabled: root.connected;
+                clicked => { root.pause-filter(root.paused-minutes-left > 0 ? 0 : 15); }
+            }
+            SoftButton {
+                text: root.block-traffic == 4
+                    ? (I18n.zh ? "解除断网锁定" : "Unlock Network")
+                    : (I18n.zh ? "紧急锁定" : "Lockdown");
+                danger: root.block-traffic != 4;
+                success: root.block-traffic == 4;
+                enabled: root.connected;
+                clicked => { root.toggle-lockdown(root.block-traffic != 4); }
+            }
+            SoftButton {
                 text: I18n.btn-import-whitelist;
                 primary: true;
                 clicked => { root.open-whitelist-dialog(); }
             }
-            SoftButton {
-                text: I18n.btn-update-feeds;
-                clicked => { root.update-threat-zones(); }
+        }
+    }
+
+    if root.has-nrpt-rule : Rectangle {
+        height: 40px;
+        border-radius: 8px;
+        background: Theme.warning-soft;
+        border-width: 1px;
+        border-color: Theme.warning;
+
+        HorizontalLayout {
+            padding-left: 14px;
+            padding-right: 12px;
+            spacing: 10px;
+            alignment: space-between;
+
+            Text {
+                text: I18n.zh
+                    ? "检测到系统存在 Fort/ZeroWall NRPT DNS 转发规则 — 如遇到网页无法解析或仅部分网站可打开，请一键清理"
+                    : "Windows NRPT DNS policy rule detected — clean it if websites fail to resolve";
+                color: Theme.text-primary;
+                font-size: 11px;
+                font-weight: 600;
+                vertical-alignment: center;
+                horizontal-stretch: 1;
+                overflow: elide;
+            }
+            Rectangle {
+                height: 28px;
+                y: (parent.height - self.height) / 2;
+                SoftButton {
+                    text: I18n.zh ? "一键清理 NRPT" : "Clean NRPT";
+                    danger: true;
+                    clicked => { root.clean-nrpt(); }
+                }
             }
         }
     }

@@ -68,6 +68,16 @@ bool DnsManager::addNrptRule()
             && reg.setValue("IPSECCARestriction", QString());
 }
 
+bool DnsManager::hasNrptRule()
+{
+    const RegKey policyReg(RegKey::HKLM, nrptPolicyKey, RegKey::DefaultReadOnly);
+    if (policyReg.isNull())
+        return false;
+
+    const RegKey reg(policyReg, nrptRuleKey, RegKey::DefaultReadOnly);
+    return !reg.isNull();
+}
+
 bool DnsManager::removeNrptRule()
 {
     RegKey policyReg(RegKey::HKLM, nrptPolicyKey, RegKey::DefaultReadWrite);

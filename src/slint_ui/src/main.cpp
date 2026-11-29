@@ -403,6 +403,50 @@ private:
                     });
         });
 
+        w->on_pause_filter([this](int mins) {
+            minijson::Value p = minijson::Value::object();
+            p.set("minutes", mins);
+            m_api.callAsync("filter.pause", p,
+                    [this, mins](bool ok, const minijson::Value &res, const std::string &err) {
+                        slint::invoke_from_event_loop([this, ok, mins, res, err] {
+                            if (ok) {
+                                applyStatus(res);
+                                if (mins > 0) {
+                                    showToast(m_zh
+                                            ? ("已暂停防火墙保护 " + std::to_string(mins)
+                                                    + " 分钟（到期自动恢复）")
+                                            : ("Protection paused for " + std::to_string(mins)
+                                                    + " min (auto-resumes)"));
+                                } else {
+                                    showToast(tr("防火墙保护已立即恢复",
+                                            "Firewall protection resumed"));
+                                }
+                            } else {
+                                showToast(tr("错误: ", "Error: ") + err);
+                            }
+                        });
+                    });
+        });
+
+        w->on_toggle_lockdown([this](bool lock) {
+            minijson::Value p = minijson::Value::object();
+            p.set("index", lock ? 4 : 0);
+            m_api.callAsync("filter.setBlockTraffic", p,
+                    [this, lock](bool ok, const minijson::Value &res, const std::string &err) {
+                        slint::invoke_from_event_loop([this, ok, lock, res, err] {
+                            if (ok) {
+                                applyStatus(res);
+                                showToast(lock ? tr("已开启紧急断网锁定（所有网络已切断）",
+                                                         "Emergency Lockdown ON (all traffic blocked)")
+                                               : tr("已解除断网锁定，网络已恢复",
+                                                         "Lockdown disabled, network restored"));
+                            } else {
+                                showToast(tr("错误: ", "Error: ") + err);
+                            }
+                        });
+                    });
+        });
+
         w->on_refresh_apps([this](slint::SharedString search, slint::SharedString filter) {
             m_appSearch = std::string(search);
             m_appFilter = std::string(filter);
@@ -866,6 +910,126 @@ private:
                     });
         });
 
+        w->on_disable_all_zones([this]() {
+            m_api.callAsync("zones.disableAll", minijson::Value::object(),
+                    [this](bool ok, const minijson::Value &, const std::string &err) {
+                        slint::invoke_from_event_loop([this, ok, err] {
+                            if (ok) {
+                                refreshZones();
+                                refreshStatus();
+                                showToast(tr("已停用全部威胁情报拦截源，网页访问立即恢复",
+                                        "All threat feeds disabled — website blocks cleared"));
+                            } else {
+                                showToast(tr("操作失败: ", "Failed: ") + err);
+                            }
+                        });
+                    });
+        });
+
+        w->on_run_website_diag([this](slint::SharedString target) {
+            const std::string t(target);
+            if (t.empty()) {
+                showToast(tr("请输入要诊断的域名或 IP", "Please enter a domain or IP"));
+                return;
+            }
+            minijson::Value p = minijson::Value::object();
+            p.set("target", t);
+            m_api.callAsync("diagnostics.checkWebsite", p,
+                    [this](bool ok, const minijson::Value &res, const std::string &err) {
+                        slint::invoke_from_event_loop([this, ok, res, err] {
+                            if (!ok) {
+                                showToast(tr("诊断失败: ", "Diagnostics failed: ") + err);
+                                return;
+                            }
+                            auto *cur = win();
+                            if (!cur)
+                                return;
+
+                            cur->set_diag_status(
+                                    slint::SharedString(res.get("status").asString()));
+                            cur->set_diag_has_stale_nrpt(res.get("hasStaleNrpt").asBool(false));
+
+                            m_lastDiagIps.clear();
+                            std::string ipsJoined;
+                            for (const auto &v : res.get("resolvedIps").asArray()) {
+                                const std::string ip = v.asString();
+                                if (!ip.empty()) {
+                                    m_lastDiagIps.push_back(ip);
+                                    if (!ipsJoined.empty()) {
+                                        ipsJoined += ", ";
+                                    }
+                                    ipsJoined += ip;
+                                }
+                            }
+                            cur->set_diag_ips_text(slint::SharedString(ipsJoined));
+                            cur->set_diag_can_whitelist(
+                                    !m_lastDiagIps.empty()
+                                    && !res.get("allWhitelisted").asBool(false));
+
+                            std::vector<slint::SharedString> findings;
+                            const char *key = m_zh ? "findingsZh" : "findingsEn";
+                            for (const auto &v : res.get(key).asArray()) {
+                                findings.emplace_back(v.asString());
+                            }
+                            cur->set_diag_findings(
+                                    std::make_shared<slint::VectorModel<slint::SharedString>>(
+                                            std::move(findings)));
+                        });
+                    });
+        });
+
+        w->on_whitelist_diag_ips([this]() {
+            if (m_lastDiagIps.empty()) {
+                return;
+            }
+            std::string joined;
+            for (const auto &ip : m_lastDiagIps) {
+                if (!joined.empty()) {
+                    joined += "\n";
+                }
+                joined += ip;
+            }
+            addAllowIpInternal(joined, true);
+        });
+
+        w->on_clean_nrpt([this]() {
+            m_api.callAsync("diagnostics.cleanNrpt", minijson::Value::object(),
+                    [this](bool ok, const minijson::Value &res, const std::string &err) {
+                        slint::invoke_from_event_loop([this, ok, res, err] {
+                            if (ok) {
+                                refreshStatus();
+                                if (auto *cur = win()) {
+                                    cur->set_diag_has_stale_nrpt(false);
+                                }
+                                showToast(tr("已清理系统 NRPT 规则并刷新 DNS 缓存",
+                                        "Cleared NRPT rule and flushed Windows DNS cache"));
+                            } else {
+                                showToast(tr("清理失败: ", "Cleanup failed: ") + err);
+                            }
+                        });
+                    });
+        });
+
+        w->on_add_allow_ip([this](slint::SharedString ip) {
+            addAllowIpInternal(std::string(ip), false);
+        });
+
+        w->on_remove_allow_ip([this](slint::SharedString ip) {
+            minijson::Value p = minijson::Value::object();
+            p.set("ip", std::string(ip));
+            m_api.callAsync("netguard.removeAllowIp", p,
+                    [this](bool ok, const minijson::Value &res, const std::string &err) {
+                        slint::invoke_from_event_loop([this, ok, res, err] {
+                            if (ok) {
+                                applyAllowIps(res);
+                                showToast(tr("已移除放行例外", "IP exception removed"));
+                            } else {
+                                showToast(tr("移除失败: ", "Remove failed: ") + err);
+                            }
+                        });
+                    });
+        });
+
         w->on_update_bool_setting([this](slint::SharedString key, bool val) {
             minijson::Value p = minijson::Value::object();
             p.set(std::string(key), val);
@@ -1090,6 +1254,9 @@ private:
         w->set_is_headless(m_isHeadless);
         w->set_filter_enabled(m_filterEnabled);
         w->set_filter_mode(m_filterMode);
+        w->set_block_traffic(r.get("blockTraffic").asInt(0));
+        w->set_paused_minutes_left(r.get("pausedMinutesLeft").asInt(0));
+        w->set_has_nrpt_rule(r.get("hasNrptRule").asBool(false));
         w->set_wfp_active(r.get("wfpActive").asBool(false));
         w->set_smart_risk_guard(r.get("smartRiskGuard").asBool(true));
         w->set_trust_all_valid_signed(r.get("trustAllValidSigned").asBool(true));
@@ -1136,6 +1303,7 @@ private:
             refreshStats();
         } else if (m_activePage == 4) {
             refreshZones();
+            refreshAllowIps();
         } else if (m_activePage == 5) {
             refreshSettings();
         }
@@ -1364,6 +1532,10 @@ private:
                             c.code = slint::SharedString(code);
                             c.title = slint::SharedString(v.get("title").asString());
                             c.zone_type = slint::SharedString(v.get("zoneType").asString());
+                            c.risk_level = slint::SharedString(v.get("riskLevel").asString());
+                            const std::string warn =
+                                    m_zh ? v.get("warningZh").asString() : v.get("warning").asString();
+                            c.warning = slint::SharedString(warn);
                             c.subscribed = subscribedCodes.count(code) > 0;
                             catalog.push_back(std::move(c));
                         }
@@ -1374,6 +1546,56 @@ private:
                         w->set_zones_catalog(
                                 std::make_shared<slint::VectorModel<ZoneCatalogItem>>(
                                         std::move(catalog)));
+                    });
+                });
+    }
+
+    void applyAllowIps(const minijson::Value &res)
+    {
+        auto *w = win();
+        if (!w)
+            return;
+        std::vector<slint::SharedString> items;
+        for (const auto &v : res.get("items").asArray()) {
+            items.emplace_back(v.asString());
+        }
+        w->set_allow_ips(
+                std::make_shared<slint::VectorModel<slint::SharedString>>(std::move(items)));
+    }
+
+    void refreshAllowIps()
+    {
+        m_api.callAsync("netguard.allowList", minijson::Value::object(),
+                [this](bool ok, const minijson::Value &res, const std::string &) {
+                    if (ok) {
+                        slint::invoke_from_event_loop([this, res] { applyAllowIps(res); });
+                    }
+                });
+    }
+
+    void addAllowIpInternal(const std::string &ipText, bool reRunDiag)
+    {
+        if (ipText.empty()) {
+            return;
+        }
+        minijson::Value p = minijson::Value::object();
+        p.set("ip", ipText);
+        m_api.callAsync("netguard.addAllowIp", p,
+                [this, reRunDiag](bool ok, const minijson::Value &res, const std::string &err) {
+                    slint::invoke_from_event_loop([this, ok, reRunDiag, res, err] {
+                        if (ok) {
+                            applyAllowIps(res);
+                            if (auto *cur = win()) {
+                                cur->set_new_allow_ip(slint::SharedString(""));
+                                if (reRunDiag) {
+                                    cur->set_diag_can_whitelist(false);
+                                }
+                            }
+                            showToast(tr("已加入全局放行例外并即时生效（优先于黑名单）",
+                                    "Added to global IP allowlist (overrides blocklists)"));
+                        } else {
+                            showToast(tr("添加失败: ", "Failed to add IP: ") + err);
+                        }
                     });
                 });
     }
@@ -1475,6 +1697,7 @@ private:
     std::deque<RawTrafficSample> m_trafficRaw;
     std::vector<PresetCategoryCache> m_presetsCache;
     std::vector<ScanEntryItem> m_scannedCache;
+    std::vector<std::string> m_lastDiagIps;
 
     ApiClient m_api;
     TrayHost m_tray;

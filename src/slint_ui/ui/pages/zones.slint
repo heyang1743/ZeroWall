@@ -1,4 +1,4 @@
-import { ScrollView } from "std-widgets.slint";
+import { LineEdit, ScrollView } from "std-widgets.slint";
 import { Theme, Card, PillBadge, SoftButton, ToggleSwitch } from "../theme.slint";
 import { I18n } from "../i18n.slint";
 import { ZoneConfiguredItem, ZoneCatalogItem } from "../types.slint";
@@ -7,11 +7,29 @@ export component ZonesPage inherits VerticalLayout {
     in property <[ZoneConfiguredItem]> configured: [];
     in property <[ZoneCatalogItem]> catalog: [];
 
+    // Website Diagnostics ("Why Blocked?")
+    in-out property <string> diag-target: "";
+    in property <string> diag-status: "";
+    in property <string> diag-ips-text: "";
+    in property <[string]> diag-findings: [];
+    in property <bool> diag-has-stale-nrpt: false;
+    in property <bool> diag-can-whitelist: false;
+
+    // Global Allow IP Exceptions (Net Guard Allowlist)
+    in property <[string]> allow-ips: [];
+    in-out property <string> new-allow-ip: "";
+
     callback refresh-zones();
     callback subscribe-zone(string);
     callback toggle-zone(int, bool);
     callback delete-zone(int);
     callback update-all-zones();
+    callback disable-all-zones();
+    callback run-website-diag(string);
+    callback whitelist-diag-ips();
+    callback clean-nrpt();
+    callback add-allow-ip(string);
+    callback remove-allow-ip(string);
 
     spacing: 14px;
     padding: 20px;
@@ -27,7 +45,9 @@ export component ZonesPage inherits VerticalLayout {
                 font-weight: 700;
             }
             Text {
-                text: I18n.zones-subtitle;
+                text: I18n.zh
+                    ? "网站访问诊断、防误杀全局放行例外，以及按风险分级的威胁情报源（默认不启用任何网站过滤）"
+                    : "Website diagnostics, false-positive IP exceptions, and risk-graded threat feeds (all off by default)";
                 color: Theme.text-secondary;
                 font-size: 12px;
             }
@@ -35,6 +55,11 @@ export component ZonesPage inherits VerticalLayout {
 
         HorizontalLayout {
             spacing: 8px;
+            if root.configured.length > 0 : SoftButton {
+                text: I18n.zh ? "一键停用全部源" : "Disable All Feeds";
+                danger: true;
+                clicked => { root.disable-all-zones(); }
+            }
             SoftButton {
                 text: I18n.btn-update-feeds;
                 primary: true;
@@ -50,6 +75,183 @@ export component ZonesPage inherits VerticalLayout {
             spacing: 16px;
             padding-right: 6px;
 
+            // Section 1: Website Diagnostics ("Why is this site blocked?")
+            Card {
+                VerticalLayout {
+                    padding: 14px;
+                    spacing: 10px;
+
+                    HorizontalLayout {
+                        alignment: space-between;
+                        VerticalLayout {
+                            spacing: 2px;
+                            Text {
+                                text: I18n.zh ? "网站打不开？一键诊断（Why Blocked?）" : "Website Unreachable? Instant Diagnostics";
+                                color: Theme.text-primary;
+                                font-size: 14px;
+                                font-weight: 700;
+                            }
+                            Text {
+                                text: I18n.zh
+                                    ? "输入打不开的域名或 IP（如 bilibili.com / microsoft.com），自动检测 NRPT 残留、威胁情报误杀、程序拦截与白名单状态"
+                                    : "Enter a domain or IP (e.g. bilibili.com / microsoft.com) to inspect NRPT rules, threat feeds, and blocked apps";
+                                color: Theme.text-secondary;
+                                font-size: 11px;
+                            }
+                        }
+                    }
+
+                    HorizontalLayout {
+                        spacing: 8px;
+                        LineEdit {
+                            horizontal-stretch: 1;
+                            placeholder-text: I18n.zh
+                                ? "输入域名或 IP，例如 bilibili.com 或 microsoft.com"
+                                : "Domain or IP, e.g. bilibili.com or microsoft.com";
+                            text <=> root.diag-target;
+                            accepted(v) => { root.run-website-diag(v); }
+                        }
+                        SoftButton {
+                            text: I18n.zh ? "开始诊断" : "Diagnose";
+                            primary: true;
+                            clicked => { root.run-website-diag(root.diag-target); }
+                        }
+                    }
+
+                    if root.diag-status != "" : Rectangle {
+                        border-radius: 6px;
+                        background: Theme.bg-canvas;
+                        border-width: 1px;
+                        border-color: root.diag-status == "blocked" ? Theme.danger
+                            : (root.diag-status == "warning" ? Theme.warning : Theme.success);
+
+                        VerticalLayout {
+                            padding: 12px;
+                            spacing: 6px;
+
+                            HorizontalLayout {
+                                spacing: 8px;
+                                alignment: space-between;
+
+                                HorizontalLayout {
+                                    spacing: 8px;
+                                    PillBadge {
+                                        text: root.diag-status == "blocked"
+                                            ? (I18n.zh ? "发现拦截原因" : "BLOCK DETECTED")
+                                            : (root.diag-status == "warning"
+                                                ? (I18n.zh ? "存在注意事项" : "WARNING")
+                                                : (I18n.zh ? "未发现拦截" : "NO BLOCK FOUND"));
+                                        fg: root.diag-status == "blocked" ? Theme.danger
+                                            : (root.diag-status == "warning" ? Theme.warning : Theme.success);
+                                        bg: root.diag-status == "blocked" ? Theme.danger-soft
+                                            : (root.diag-status == "warning" ? Theme.warning-soft : Theme.success-soft);
+                                    }
+                                    if root.diag-ips-text != "" : Text {
+                                        text: (I18n.zh ? "解析 IP: " : "Resolved IPs: ") + root.diag-ips-text;
+                                        color: Theme.text-secondary;
+                                        font-size: 11px;
+                                        vertical-alignment: center;
+                                        overflow: elide;
+                                    }
+                                }
+
+                                HorizontalLayout {
+                                    spacing: 6px;
+                                    if root.diag-has-stale-nrpt : SoftButton {
+                                        text: I18n.zh ? "清理残留 NRPT" : "Clean NRPT";
+                                        danger: true;
+                                        clicked => { root.clean-nrpt(); }
+                                    }
+                                    if root.diag-can-whitelist : SoftButton {
+                                        text: I18n.zh ? "一键放行该网站 IP" : "Whitelist Site IPs";
+                                        success: true;
+                                        clicked => { root.whitelist-diag-ips(); }
+                                    }
+                                }
+                            }
+
+                            for line in root.diag-findings : Text {
+                                text: "• " + line;
+                                color: Theme.text-primary;
+                                font-size: 12px;
+                                wrap: word-wrap;
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Section 2: Global IP Allowlist Exceptions (Overrides All Blocklists)
+            Card {
+                VerticalLayout {
+                    padding: 14px;
+                    spacing: 10px;
+
+                    Text {
+                        text: I18n.zh
+                            ? "防误杀全局放行例外（IP / 网段白名单 · 优先级高于所有黑名单）"
+                            : "Global IP Exceptions (Allowlist · Always Overrides Blocklists)";
+                        color: Theme.text-primary;
+                        font-size: 13px;
+                        font-weight: 700;
+                    }
+
+                    HorizontalLayout {
+                        spacing: 8px;
+                        LineEdit {
+                            horizontal-stretch: 1;
+                            placeholder-text: I18n.zh
+                                ? "输入要放行的 IP 或 CIDR 网段，如 1.1.1.1 或 13.107.0.0/16"
+                                : "Enter IP or CIDR to allow, e.g. 1.1.1.1 or 13.107.0.0/16";
+                            text <=> root.new-allow-ip;
+                            accepted(v) => { root.add-allow-ip(v); }
+                        }
+                        SoftButton {
+                            text: I18n.zh ? "+ 添加放行例外" : "+ Add Exception";
+                            success: true;
+                            clicked => { root.add-allow-ip(root.new-allow-ip); }
+                        }
+                    }
+
+                    if root.allow-ips.length == 0 : Text {
+                        text: I18n.zh ? "暂无手动放行例外。遇到某网站被情报源误杀时，可在此加白或在连接历史中点击「放行此 IP」。"
+                            : "No IP exceptions yet. Whitelist falsely blocked IPs here or click 'Allow IP' in Connection History.";
+                        color: Theme.text-muted;
+                        font-size: 11px;
+                    }
+
+                    for entry in root.allow-ips : Rectangle {
+                        height: 36px;
+                        border-radius: 6px;
+                        background: Theme.bg-canvas;
+                        border-width: 1px;
+                        border-color: Theme.border;
+
+                        HorizontalLayout {
+                            padding-left: 12px;
+                            padding-right: 8px;
+                            alignment: space-between;
+                            Text {
+                                text: entry;
+                                color: Theme.text-primary;
+                                font-size: 12px;
+                                font-weight: 600;
+                                vertical-alignment: center;
+                            }
+                            Rectangle {
+                                height: 26px;
+                                y: (parent.height - self.height) / 2;
+                                SoftButton {
+                                    text: I18n.btn-remove;
+                                    clicked => { root.remove-allow-ip(entry); }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Section 3: Active Subscriptions
             VerticalLayout {
                 spacing: 8px;
                 Text {
@@ -60,9 +262,9 @@ export component ZonesPage inherits VerticalLayout {
                 }
 
                 if root.configured.length == 0 : Card {
-                    height: 60px;
+                    height: 54px;
                     HorizontalLayout {
-                        padding: 16px;
+                        padding: 14px;
                         alignment: center;
                         Text {
                             text: I18n.zones-empty;
@@ -135,6 +337,7 @@ export component ZonesPage inherits VerticalLayout {
                 }
             }
 
+            // Section 4: Risk-Graded Threat Intelligence Catalog
             VerticalLayout {
                 spacing: 8px;
                 Text {
@@ -145,7 +348,7 @@ export component ZonesPage inherits VerticalLayout {
                 }
 
                 for item in root.catalog : Card {
-                    height: 56px;
+                    height: 66px;
                     HorizontalLayout {
                         padding-left: 14px;
                         padding-right: 14px;
@@ -154,17 +357,28 @@ export component ZonesPage inherits VerticalLayout {
 
                         VerticalLayout {
                             alignment: center;
-                            spacing: 2px;
+                            spacing: 3px;
                             horizontal-stretch: 1;
 
                             HorizontalLayout {
-                                spacing: 8px;
+                                spacing: 7px;
                                 alignment: start;
                                 Text {
                                     text: item.title;
                                     color: Theme.text-primary;
                                     font-size: 13px;
                                     font-weight: 600;
+                                }
+                                PillBadge {
+                                    text: item.risk-level == "safe"
+                                        ? (I18n.zh ? "低误杀推荐" : "LOW RISK")
+                                        : (item.risk-level == "aggressive"
+                                            ? (I18n.zh ? "高误杀警告" : "HIGH FALSE-POSITIVE")
+                                            : (I18n.zh ? "中等误杀" : "MODERATE"));
+                                    fg: item.risk-level == "safe" ? Theme.success
+                                        : (item.risk-level == "aggressive" ? Theme.danger : Theme.warning);
+                                    bg: item.risk-level == "safe" ? Theme.success-soft
+                                        : (item.risk-level == "aggressive" ? Theme.danger-soft : Theme.warning-soft);
                                 }
                                 PillBadge {
                                     text: item.zone-type == "gen"
@@ -175,9 +389,10 @@ export component ZonesPage inherits VerticalLayout {
                                 }
                             }
                             Text {
-                                text: "Feed ID: " + item.code;
-                                color: Theme.text-muted;
+                                text: item.warning != "" ? item.warning : ("Feed ID: " + item.code);
+                                color: item.risk-level == "aggressive" ? Theme.danger : Theme.text-muted;
                                 font-size: 11px;
+                                overflow: elide;
                             }
                         }
 
@@ -186,7 +401,8 @@ export component ZonesPage inherits VerticalLayout {
                             y: (parent.height - self.height) / 2;
                             SoftButton {
                                 text: item.subscribed ? I18n.zones-sub-done : I18n.zones-sub-btn;
-                                primary: !item.subscribed;
+                                primary: !item.subscribed && item.risk-level == "safe";
+                                danger: !item.subscribed && item.risk-level == "aggressive";
                                 enabled: !item.subscribed;
                                 clicked => { root.subscribe-zone(item.code); }
                             }
