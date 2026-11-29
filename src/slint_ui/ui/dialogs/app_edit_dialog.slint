@@ -132,9 +132,12 @@ export component AppEditDialog inherits Rectangle {
                 }
             }
 
-            ScrollView {
+            edit-sv := ScrollView {
                 vertical-stretch: 1;
+                content-width: self.visible-width;
                 VerticalLayout {
+                    width: edit-sv.visible-width;
+                    alignment: start;
                     spacing: 12px;
                     padding-right: 6px;
 

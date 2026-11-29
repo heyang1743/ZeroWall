@@ -160,12 +160,16 @@ export component ZonesPage inherits VerticalLayout {
     }
 
     // TAB 0: Passive ETW Domain Filter (Zero-NRPT)
-    if root.active-tab == 0 : ScrollView {
+    if root.active-tab == 0 : sv0 := ScrollView {
         vertical-stretch: 1;
+        content-width: self.visible-width;
 
         VerticalLayout {
+            width: sv0.visible-width;
+            alignment: start;
             spacing: 12px;
             padding-right: 6px;
+            padding-bottom: 12px;
 
             Card {
                 VerticalLayout {
@@ -509,12 +513,16 @@ export component ZonesPage inherits VerticalLayout {
     }
 
     // TAB 1: Built-in Offline Website Presets + Incremental Auto-Update + Expandable Domain Preview
-    if root.active-tab == 1 : ScrollView {
+    if root.active-tab == 1 : sv1 := ScrollView {
         vertical-stretch: 1;
+        content-width: self.visible-width;
 
         VerticalLayout {
+            width: sv1.visible-width;
+            alignment: start;
             spacing: 12px;
             padding-right: 6px;
+            padding-bottom: 12px;
 
             Card {
                 VerticalLayout {
@@ -738,12 +746,16 @@ export component ZonesPage inherits VerticalLayout {
     }
 
     // TAB 2: Website Diagnostics & Global IP Allowlist Exceptions
-    if root.active-tab == 2 : ScrollView {
+    if root.active-tab == 2 : sv2 := ScrollView {
         vertical-stretch: 1;
+        content-width: self.visible-width;
 
         VerticalLayout {
+            width: sv2.visible-width;
+            alignment: start;
             spacing: 14px;
             padding-right: 6px;
+            padding-bottom: 12px;
 
             Card {
                 VerticalLayout {
@@ -961,12 +973,16 @@ export component ZonesPage inherits VerticalLayout {
     }
 
     // TAB 3: Risk-Graded Threat Intelligence Feeds
-    if root.active-tab == 3 : ScrollView {
+    if root.active-tab == 3 : sv3 := ScrollView {
         vertical-stretch: 1;
+        content-width: self.visible-width;
 
         VerticalLayout {
+            width: sv3.visible-width;
+            alignment: start;
             spacing: 14px;
             padding-right: 6px;
+            padding-bottom: 12px;
 
             VerticalLayout {
                 spacing: 8px;

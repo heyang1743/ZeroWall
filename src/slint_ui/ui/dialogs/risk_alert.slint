@@ -72,8 +72,11 @@ export component RiskAlertDialog inherits Rectangle {
                 border-width: 1px;
                 border-color: Theme.border;
 
-                ScrollView {
+                alert-sv := ScrollView {
+                    content-width: self.visible-width;
                     VerticalLayout {
+                        width: alert-sv.visible-width;
+                        alignment: start;
                         padding: 12px;
                         spacing: 7px;
                         HorizontalLayout {

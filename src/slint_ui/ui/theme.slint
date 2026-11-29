@@ -97,6 +97,7 @@ export component PillBadge inherits Rectangle {
     in property <color> bg: Theme.accent-soft;
 
     height: 21px;
+    horizontal-stretch: 0;
     border-radius: 10px;
     background: bg;
 
@@ -126,6 +127,7 @@ export component SoftButton inherits Rectangle {
     callback clicked;
 
     height: compact ? 27px : 32px;
+    horizontal-stretch: 0;
     border-radius: compact ? 6px : 7px;
     border-width: (primary || danger || success || ghost) ? 0px : 1px;
     border-color: ta.has-hover ? Theme.accent : Theme.border-strong;
@@ -178,6 +180,7 @@ export component ToggleSwitch inherits Rectangle {
 
     width: 44px;
     height: 24px;
+    horizontal-stretch: 0;
     border-radius: 12px;
     background: !enabled ? Theme.border
         : checked ? Theme.accent : Theme.border-strong;
@@ -209,6 +212,7 @@ export component FilterChip inherits Rectangle {
     callback clicked;
 
     height: 28px;
+    horizontal-stretch: 0;
     border-radius: 14px;
     border-width: 1px;
     border-color: active ? Theme.accent : Theme.border;
@@ -239,6 +243,7 @@ export component SegmentedTab inherits Rectangle {
     callback clicked;
 
     height: 30px;
+    horizontal-stretch: 0;
     border-radius: 7px;
     border-width: active ? 1px : 0px;
     border-color: active ? Theme.border-strong : transparent;
@@ -258,6 +263,7 @@ export component SegmentedTab inherits Rectangle {
             color: active ? Theme.text-primary : Theme.text-secondary;
             font-size: 12px;
             font-weight: active ? 700 : 500;
+            horizontal-alignment: center;
             vertical-alignment: center;
         }
     }
@@ -265,6 +271,7 @@ export component SegmentedTab inherits Rectangle {
 
 export component SegmentedBar inherits Rectangle {
     height: 36px;
+    horizontal-stretch: 0;
     border-radius: 9px;
     background: Theme.bg-elevated;
     border-width: 1px;
