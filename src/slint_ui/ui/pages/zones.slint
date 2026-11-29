@@ -1,16 +1,20 @@
 import { LineEdit, ScrollView } from "std-widgets.slint";
-import { Theme, Card, PillBadge, SoftButton, ToggleSwitch, FilterChip } from "../theme.slint";
+import { Theme, Card, PillBadge, SoftButton, ToggleSwitch, FilterChip, SegmentedBar, SegmentedTab, SearchBox, VectorIcon } from "../theme.slint";
 import { I18n } from "../i18n.slint";
 import { ZoneConfiguredItem, ZoneCatalogItem, DomainRuleItem, RecentDnsItem, DomainPresetItem } from "../types.slint";
 
 export component ZonesPage inherits VerticalLayout {
-    in-out property <int> active-tab: 0; // 0 = Domain Rules, 1 = Domain Presets, 2 = Diagnostics & IP Exceptions, 3 = Threat Feeds
+    in-out property <int> active-tab: 0; // 0 = Domain Rules, 1 = Website Presets, 2 = Diagnostics & IP Exceptions, 3 = Threat Feeds
 
     // Passive ETW Domain Rules (Zero-NRPT)
     in property <bool> dns-etw-active: false;
     in property <[DomainRuleItem]> domain-rules: [];
     in property <[RecentDnsItem]> recent-dns: [];
     in-out property <string> new-domain-input: "";
+    in-out property <string> domain-rule-search: "";
+    in-out property <string> domain-rule-filter: "all"; // "all" | "allow" | "block" | "audit"
+    in-out property <string> dns-stream-search: "";
+    in-out property <bool> dns-stream-paused: false;
 
     // Built-in Offline Domain Presets & Incremental Auto-Update
     in property <[DomainPresetItem]> domain-presets: [];
@@ -37,13 +41,16 @@ export component ZonesPage inherits VerticalLayout {
     in-out property <string> new-allow-ip: "";
 
     callback refresh-domains();
+    callback domain-filter-changed(string, string, string, bool);
     callback add-domain-rule(string, bool, bool); // domain, blocked, auditOnly
     callback toggle-domain-enabled(string, bool);
     callback toggle-domain-audit(string, bool);
     callback delete-domain-rule(string);
 
     callback refresh-domain-presets();
+    callback toggle-preset-expanded(int);
     callback apply-domain-preset(string, bool, bool); // categoryId, blocked, auditOnly
+    callback remove-domain-preset(string); // categoryId
     callback set-preset-interval(int);
     callback update-domain-presets-now();
 
@@ -60,48 +67,55 @@ export component ZonesPage inherits VerticalLayout {
     callback remove-allow-ip(string);
 
     spacing: 12px;
-    padding: 20px;
+    padding: 18px;
 
     HorizontalLayout {
         alignment: space-between;
+        spacing: 10px;
         VerticalLayout {
             spacing: 2px;
+            horizontal-stretch: 1;
             Text {
                 text: I18n.zh ? "网站控制与威胁防护" : "Websites & Threat Guard";
                 color: Theme.text-primary;
-                font-size: 20px;
+                font-size: 19px;
                 font-weight: 700;
             }
             Text {
                 text: I18n.zh
-                    ? "无侵入 ETW 域名感知（零 NRPT / 兼容代理）、网站打不开一键诊断、防误杀白名单与威胁情报源"
-                    : "Zero-NRPT passive ETW domain filter, website diagnostics, IP allowlist exceptions & threat feeds";
+                    ? "无侵入 ETW 域名感知（零 NRPT / 兼容代理）、内置常用网站预设、打不开诊断与威胁情报源"
+                    : "Zero-NRPT passive ETW domain filter, offline website presets, diagnostics & threat feeds";
                 color: Theme.text-secondary;
-                font-size: 12px;
+                font-size: 11px;
+                overflow: elide;
             }
         }
 
         HorizontalLayout {
-            spacing: 8px;
+            spacing: 6px;
             if root.active-tab == 0 : SoftButton {
+                compact: true;
                 text: I18n.btn-refresh;
                 primary: true;
                 clicked => { root.refresh-domains(); }
             }
             if root.active-tab == 1 : SoftButton {
+                compact: true;
                 text: root.preset-updating
-                    ? (I18n.zh ? "正在增量更新..." : "Updating...")
+                    ? (I18n.zh ? "增量更新中..." : "Updating...")
                     : (I18n.zh ? "立即增量更新预设" : "Update Presets Now");
                 primary: true;
                 enabled: !root.preset-updating;
                 clicked => { root.update-domain-presets-now(); }
             }
             if root.active-tab == 3 && root.configured.length > 0 : SoftButton {
-                text: I18n.zh ? "一键停用全部源" : "Disable All Feeds";
+                compact: true;
+                text: I18n.zh ? "停用全部源" : "Disable All";
                 danger: true;
                 clicked => { root.disable-all-zones(); }
             }
             if root.active-tab == 3 : SoftButton {
+                compact: true;
                 text: I18n.btn-update-feeds;
                 primary: true;
                 clicked => { root.update-all-zones(); }
@@ -109,38 +123,38 @@ export component ZonesPage inherits VerticalLayout {
         }
     }
 
-    // Sub-tabs
+    // Segmented Sub-tabs
     HorizontalLayout {
-        spacing: 8px;
-        FilterChip {
-            text: (I18n.zh ? "域名规则 · ETW (" : "Domain Rules · ETW (") + root.domain-rules.length + ")";
-            active: root.active-tab == 0;
-            clicked => {
-                root.active-tab = 0;
-                root.refresh-domains();
+        alignment: start;
+        SegmentedBar {
+            SegmentedTab {
+                text: (I18n.zh ? "域名规则 (" : "Domain Rules (") + root.domain-rules.length + ")";
+                active: root.active-tab == 0;
+                clicked => {
+                    root.active-tab = 0;
+                    root.refresh-domains();
+                }
             }
-        }
-        FilterChip {
-            text: (I18n.zh ? "常用网站预设 (" : "Website Presets (") + root.domain-presets.length + ")";
-            active: root.active-tab == 1;
-            clicked => {
-                root.active-tab = 1;
-                root.refresh-domain-presets();
+            SegmentedTab {
+                text: (I18n.zh ? "网站预设 (" : "Presets (") + root.domain-presets.length + ")";
+                active: root.active-tab == 1;
+                clicked => {
+                    root.active-tab = 1;
+                    root.refresh-domain-presets();
+                }
             }
-        }
-        FilterChip {
-            text: I18n.zh ? "网站诊断与 IP 例外" : "Diagnostics & IP Exceptions";
-            active: root.active-tab == 2;
-            clicked => {
-                root.active-tab = 2;
+            SegmentedTab {
+                text: I18n.zh ? "诊断与 IP 例外" : "Diagnostics & IPs";
+                active: root.active-tab == 2;
+                clicked => { root.active-tab = 2; }
             }
-        }
-        FilterChip {
-            text: (I18n.zh ? "威胁情报源 (" : "Threat Feeds (") + root.configured.length + ")";
-            active: root.active-tab == 3;
-            clicked => {
-                root.active-tab = 3;
-                root.refresh-zones();
+            SegmentedTab {
+                text: (I18n.zh ? "威胁情报 (" : "Threat Feeds (") + root.configured.length + ")";
+                active: root.active-tab == 3;
+                clicked => {
+                    root.active-tab = 3;
+                    root.refresh-zones();
+                }
             }
         }
     }
@@ -150,13 +164,13 @@ export component ZonesPage inherits VerticalLayout {
         vertical-stretch: 1;
 
         VerticalLayout {
-            spacing: 14px;
+            spacing: 12px;
             padding-right: 6px;
 
             Card {
                 VerticalLayout {
                     padding: 14px;
-                    spacing: 10px;
+                    spacing: 9px;
 
                     HorizontalLayout {
                         alignment: space-between;
@@ -165,14 +179,14 @@ export component ZonesPage inherits VerticalLayout {
                             Text {
                                 text: I18n.zh ? "无侵入 ETW 域名拦截 / 防误杀保护" : "Passive ETW Domain Block & Protection";
                                 color: Theme.text-primary;
-                                font-size: 14px;
+                                font-size: 13px;
                                 font-weight: 700;
                                 vertical-alignment: center;
                             }
                             PillBadge {
                                 text: root.dns-etw-active
-                                    ? (I18n.zh ? "DNS-Client ETW 监听中 · 零 NRPT" : "DNS-Client ETW Active · Zero NRPT")
-                                    : (I18n.zh ? "ETW 未激活（需管理员/服务权限）" : "ETW Inactive (Needs Admin/Service)");
+                                    ? (I18n.zh ? "DNS-Client ETW 监听中 · 零 NRPT" : "ETW Active · Zero NRPT")
+                                    : (I18n.zh ? "ETW 未激活（需管理员/服务权限）" : "ETW Inactive");
                                 fg: root.dns-etw-active ? Theme.success : Theme.warning;
                                 bg: root.dns-etw-active ? Theme.success-soft : Theme.warning-soft;
                             }
@@ -181,34 +195,34 @@ export component ZonesPage inherits VerticalLayout {
 
                     Text {
                         text: I18n.zh
-                            ? "原理：被动监听 Windows 原生 DNS-Client ETW 解析事件，绝不修改注册表 NRPT、绝不抢占 53 端口，完美兼容 Clash/VPN；放行保护域名自动优先于拦截规则，共享 CDN IP 零误杀。（注：浏览器若开启内置 DoH 加密 DNS，其查询不经系统 DNS）"
-                            : "Passively observes Windows DNS-Client ETW without NRPT hijacking or port 53 conflicts (proxy/VPN friendly). Protected domains always override block rules even on shared CDNs. (Note: browser built-in DoH bypasses system DNS.)";
+                            ? "被动监听 Windows DNS-Client ETW，零 NRPT、零 53 端口冲突、兼容 Clash/VPN；保护规则优先于拦截规则，共享 CDN 零误杀。"
+                            : "Passively observes Windows DNS-Client ETW without NRPT hijacking or port 53 conflicts. Protect rules always override blocks even on shared CDNs.";
                         color: Theme.text-secondary;
                         font-size: 11px;
                         wrap: word-wrap;
                     }
 
                     HorizontalLayout {
-                        spacing: 8px;
+                        spacing: 6px;
                         LineEdit {
                             horizontal-stretch: 1;
                             placeholder-text: I18n.zh
-                                ? "输入域名（自动包含子域名），如 doubleclick.net 或 bilibili.com"
+                                ? "输入域名（自动含子域名），如 doubleclick.net 或 bilibili.com"
                                 : "Domain (includes subdomains), e.g. doubleclick.net or bilibili.com";
                             text <=> root.new-domain-input;
                             accepted(v) => { root.add-domain-rule(v, true, false); }
                         }
                         SoftButton {
-                            text: I18n.zh ? "防误杀保护" : "Protect (Allow)";
+                            text: I18n.zh ? "防误杀保护" : "Protect";
                             success: true;
                             clicked => { root.add-domain-rule(root.new-domain-input, false, false); }
                         }
                         SoftButton {
-                            text: I18n.zh ? "观察模式" : "Observe Only";
+                            text: I18n.zh ? "观察模式" : "Observe";
                             clicked => { root.add-domain-rule(root.new-domain-input, true, true); }
                         }
                         SoftButton {
-                            text: I18n.zh ? "拦截网站" : "Block Domain";
+                            text: I18n.zh ? "拦截网站" : "Block";
                             danger: true;
                             clicked => { root.add-domain-rule(root.new-domain-input, true, false); }
                         }
@@ -216,25 +230,72 @@ export component ZonesPage inherits VerticalLayout {
                 }
             }
 
-            // Active domain rules
+            // Configured domain rules with search + filter chips
             VerticalLayout {
                 spacing: 8px;
-                Text {
-                    text: (I18n.zh ? "已配置域名规则 (" : "Configured Domain Rules (") + root.domain-rules.length + ")";
-                    color: Theme.text-secondary;
-                    font-size: 12px;
-                    font-weight: 700;
+
+                HorizontalLayout {
+                    spacing: 8px;
+                    alignment: space-between;
+                    Text {
+                        text: (I18n.zh ? "已配置域名规则 (" : "Configured Domain Rules (") + root.domain-rules.length + ")";
+                        color: Theme.text-secondary;
+                        font-size: 12px;
+                        font-weight: 700;
+                        vertical-alignment: center;
+                    }
+                    HorizontalLayout {
+                        spacing: 5px;
+                        FilterChip {
+                            text: I18n.chip-all;
+                            active: root.domain-rule-filter == "all";
+                            clicked => {
+                                root.domain-rule-filter = "all";
+                                root.domain-filter-changed(root.domain-rule-search, "all", root.dns-stream-search, root.dns-stream-paused);
+                            }
+                        }
+                        FilterChip {
+                            text: I18n.zh ? "保护" : "Protect";
+                            active: root.domain-rule-filter == "allow";
+                            clicked => {
+                                root.domain-rule-filter = "allow";
+                                root.domain-filter-changed(root.domain-rule-search, "allow", root.dns-stream-search, root.dns-stream-paused);
+                            }
+                        }
+                        FilterChip {
+                            text: I18n.zh ? "拦截" : "Block";
+                            active: root.domain-rule-filter == "block";
+                            clicked => {
+                                root.domain-rule-filter = "block";
+                                root.domain-filter-changed(root.domain-rule-search, "block", root.dns-stream-search, root.dns-stream-paused);
+                            }
+                        }
+                        FilterChip {
+                            text: I18n.zh ? "观察" : "Audit";
+                            active: root.domain-rule-filter == "audit";
+                            clicked => {
+                                root.domain-rule-filter = "audit";
+                                root.domain-filter-changed(root.domain-rule-search, "audit", root.dns-stream-search, root.dns-stream-paused);
+                            }
+                        }
+                    }
+                }
+
+                SearchBox {
+                    placeholder: I18n.zh ? "搜索已配置的域名规则..." : "Search configured domain rules...";
+                    text <=> root.domain-rule-search;
+                    edited(v) => { root.domain-filter-changed(v, root.domain-rule-filter, root.dns-stream-search, root.dns-stream-paused); }
                 }
 
                 if root.domain-rules.length == 0 : Card {
-                    height: 54px;
+                    height: 50px;
                     HorizontalLayout {
-                        padding: 14px;
+                        padding: 12px;
                         alignment: center;
                         Text {
                             text: I18n.zh
-                                ? "暂无自定义域名规则（默认零网站拦截）。可在上方输入域名，或在下方实时 DNS 流中一键操作。"
-                                : "No custom domain rules (zero website blocking by default). Add above or pick from live DNS below.";
+                                ? "当前筛选下暂无域名规则（默认零网站拦截）。可在上方输入域名或切换到「网站预设」一键导入。"
+                                : "No matching domain rules (zero website blocking by default). Add above or use Website Presets.";
                             color: Theme.text-muted;
                             font-size: 12px;
                             vertical-alignment: center;
@@ -243,10 +304,10 @@ export component ZonesPage inherits VerticalLayout {
                 }
 
                 for dr in root.domain-rules : Card {
-                    height: 58px;
+                    height: 54px;
                     HorizontalLayout {
                         padding-left: 14px;
-                        padding-right: 14px;
+                        padding-right: 12px;
                         spacing: 10px;
                         alignment: space-between;
 
@@ -276,23 +337,24 @@ export component ZonesPage inherits VerticalLayout {
                             }
                             Text {
                                 text: (I18n.zh ? "命中 " : "Hits: ") + dr.hit-count
-                                    + (I18n.zh ? " 次  ·  已同步动态 IP: " : "  ·  Active WFP IPs: ") + dr.resolved-count;
+                                    + (I18n.zh ? " 次  ·  动态 WFP IP: " : "  ·  Active WFP IPs: ") + dr.resolved-count;
                                 color: Theme.text-muted;
                                 font-size: 11px;
                             }
                         }
 
                         HorizontalLayout {
-                            spacing: 8px;
+                            spacing: 6px;
                             alignment: end;
 
                             if dr.blocked : Rectangle {
-                                height: 28px;
+                                height: 27px;
                                 y: (parent.height - self.height) / 2;
                                 SoftButton {
+                                    compact: true;
                                     text: dr.audit-only
-                                        ? (I18n.zh ? "转为拦截" : "Enforce Block")
-                                        : (I18n.zh ? "切为观察" : "Audit Mode");
+                                        ? (I18n.zh ? "转为拦截" : "Enforce")
+                                        : (I18n.zh ? "切为观察" : "Audit");
                                     clicked => { root.toggle-domain-audit(dr.domain, !dr.audit-only); }
                                 }
                             }
@@ -308,9 +370,10 @@ export component ZonesPage inherits VerticalLayout {
                             }
 
                             Rectangle {
-                                height: 28px;
+                                height: 27px;
                                 y: (parent.height - self.height) / 2;
                                 SoftButton {
+                                    compact: true;
                                     text: I18n.btn-remove;
                                     clicked => { root.delete-domain-rule(dr.domain); }
                                 }
@@ -320,26 +383,47 @@ export component ZonesPage inherits VerticalLayout {
                 }
             }
 
-            // Live ETW DNS Resolution Stream
+            // Live ETW DNS Resolution Stream with Search & Pause
             VerticalLayout {
                 spacing: 8px;
-                Text {
-                    text: (I18n.zh ? "实时 DNS 解析流（ETW 被动监听，点击右侧一键拦截或保护 · 最近 " : "Live ETW DNS Resolutions (Recent ")
-                        + root.recent-dns.length + (I18n.zh ? " 条）" : ")");
-                    color: Theme.text-secondary;
-                    font-size: 12px;
-                    font-weight: 700;
+
+                HorizontalLayout {
+                    spacing: 8px;
+                    alignment: space-between;
+                    Text {
+                        text: (I18n.zh ? "实时 DNS 解析流（最近 " : "Live ETW DNS Stream (") + root.recent-dns.length + (I18n.zh ? " 条）" : ")");
+                        color: Theme.text-secondary;
+                        font-size: 12px;
+                        font-weight: 700;
+                        vertical-alignment: center;
+                    }
+                    SoftButton {
+                        compact: true;
+                        icon-name: root.dns-stream-paused ? "play" : "pause";
+                        text: root.dns-stream-paused ? (I18n.zh ? "恢复流" : "Resume") : (I18n.zh ? "暂停滚动" : "Pause Stream");
+                        primary: root.dns-stream-paused;
+                        clicked => {
+                            root.dns-stream-paused = !root.dns-stream-paused;
+                            root.domain-filter-changed(root.domain-rule-search, root.domain-rule-filter, root.dns-stream-search, root.dns-stream-paused);
+                        }
+                    }
+                }
+
+                SearchBox {
+                    placeholder: I18n.zh ? "过滤实时 DNS 域名或进程名..." : "Filter live DNS domains or process names...";
+                    text <=> root.dns-stream-search;
+                    edited(v) => { root.domain-filter-changed(root.domain-rule-search, root.domain-rule-filter, v, root.dns-stream-paused); }
                 }
 
                 if root.recent-dns.length == 0 : Card {
-                    height: 54px;
+                    height: 50px;
                     HorizontalLayout {
-                        padding: 14px;
+                        padding: 12px;
                         alignment: center;
                         Text {
                             text: I18n.zh
-                                ? "暂未捕获到系统 DNS 解析事件（打开网页或点击刷新后将实时显示各进程访问的真实域名）"
-                                : "No DNS events captured yet — browse websites or click Refresh to inspect real-time domains.";
+                                ? "暂未捕获到匹配的 DNS 解析事件（打开网页或点击刷新后实时显示）"
+                                : "No matching DNS events yet — browse websites or click Refresh.";
                             color: Theme.text-muted;
                             font-size: 12px;
                             vertical-alignment: center;
@@ -348,10 +432,10 @@ export component ZonesPage inherits VerticalLayout {
                 }
 
                 for ev in root.recent-dns : Card {
-                    height: 52px;
+                    height: 50px;
                     HorizontalLayout {
                         padding-left: 12px;
-                        padding-right: 12px;
+                        padding-right: 10px;
                         spacing: 10px;
                         alignment: space-between;
 
@@ -395,21 +479,23 @@ export component ZonesPage inherits VerticalLayout {
                         }
 
                         HorizontalLayout {
-                            spacing: 6px;
+                            spacing: 5px;
                             alignment: end;
                             Rectangle {
-                                height: 26px;
+                                height: 27px;
                                 y: (parent.height - self.height) / 2;
                                 SoftButton {
+                                    compact: true;
                                     text: I18n.zh ? "保护" : "Protect";
                                     success: true;
                                     clicked => { root.add-domain-rule(ev.domain, false, false); }
                                 }
                             }
                             Rectangle {
-                                height: 26px;
+                                height: 27px;
                                 y: (parent.height - self.height) / 2;
                                 SoftButton {
+                                    compact: true;
                                     text: I18n.zh ? "拦截" : "Block";
                                     danger: true;
                                     clicked => { root.add-domain-rule(ev.domain, true, false); }
@@ -422,18 +508,18 @@ export component ZonesPage inherits VerticalLayout {
         }
     }
 
-    // TAB 1: Built-in Offline Website Presets + Incremental Auto-Update Schedule
+    // TAB 1: Built-in Offline Website Presets + Incremental Auto-Update + Expandable Domain Preview
     if root.active-tab == 1 : ScrollView {
         vertical-stretch: 1;
 
         VerticalLayout {
-            spacing: 14px;
+            spacing: 12px;
             padding-right: 6px;
 
             Card {
                 VerticalLayout {
                     padding: 14px;
-                    spacing: 10px;
+                    spacing: 9px;
 
                     HorizontalLayout {
                         alignment: space-between;
@@ -442,7 +528,7 @@ export component ZonesPage inherits VerticalLayout {
                             Text {
                                 text: I18n.zh ? "离线常用网站预设 & 增量自动更新" : "Offline Website Presets & Incremental Auto-Update";
                                 color: Theme.text-primary;
-                                font-size: 14px;
+                                font-size: 13px;
                                 font-weight: 700;
                                 vertical-alignment: center;
                             }
@@ -462,18 +548,18 @@ export component ZonesPage inherits VerticalLayout {
 
                     Text {
                         text: I18n.zh
-                            ? "内置 10 大类国内与全球常用网站（含主站与关键 CDN 域名），离线即用。自动更新采用「增量合并」机制：仅向已启用分类补充新增域名，绝不删除或覆盖您的自定义规则和修改。"
-                            : "Includes 10 curated categories (main domains + essential CDNs) offline. Auto-updates merge incrementally: only newly added domains are appended, never deleting or overwriting your custom rules.";
+                            ? "内置 10 大类常用网站（含主站与必备 CDN），点击任意分类可展开查看包含的域名。自动更新采用纯增量合并，绝不删除或覆盖您的自定义规则。"
+                            : "Includes 10 curated categories (main domains + CDNs). Click any category to inspect included domains. Auto-updates merge incrementally without overwriting user rules.";
                         color: Theme.text-secondary;
                         font-size: 11px;
                         wrap: word-wrap;
                     }
 
                     HorizontalLayout {
-                        spacing: 8px;
+                        spacing: 6px;
                         alignment: start;
                         Text {
-                            text: I18n.zh ? "预设自动更新周期：" : "Preset update interval:";
+                            text: I18n.zh ? "自动更新周期：" : "Update interval:";
                             color: Theme.text-secondary;
                             font-size: 12px;
                             font-weight: 600;
@@ -490,7 +576,7 @@ export component ZonesPage inherits VerticalLayout {
                             clicked => { root.set-preset-interval(1); }
                         }
                         FilterChip {
-                            text: I18n.zh ? "每 3 天" : "Every 3d";
+                            text: I18n.zh ? "每 3 天" : "3d";
                             active: root.preset-interval-days == 3;
                             clicked => { root.set-preset-interval(3); }
                         }
@@ -508,77 +594,141 @@ export component ZonesPage inherits VerticalLayout {
                 }
             }
 
-            for cat in root.domain-presets : Card {
-                height: 68px;
-                HorizontalLayout {
+            for cat[idx] in root.domain-presets : Card {
+                border-color: cat.applied-action == "allow" ? Theme.success
+                    : cat.applied-action == "block" ? Theme.danger : Theme.border;
+
+                VerticalLayout {
                     padding-left: 14px;
-                    padding-right: 14px;
-                    spacing: 12px;
-                    alignment: space-between;
+                    padding-right: 12px;
+                    padding-top: 10px;
+                    padding-bottom: 10px;
+                    spacing: 8px;
 
-                    VerticalLayout {
-                        alignment: center;
-                        spacing: 3px;
-                        horizontal-stretch: 1;
+                    HorizontalLayout {
+                        spacing: 10px;
+                        alignment: space-between;
 
-                        HorizontalLayout {
-                            spacing: 7px;
-                            alignment: start;
-                            Text {
-                                text: cat.name;
-                                color: Theme.text-primary;
-                                font-size: 13px;
-                                font-weight: 600;
+                        Rectangle {
+                            horizontal-stretch: 1;
+                            height: 44px;
+                            cat-ta := TouchArea {
+                                mouse-cursor: pointer;
+                                clicked => { root.toggle-preset-expanded(idx); }
                             }
-                            PillBadge {
-                                text: cat.domain-count + (I18n.zh ? " 个域名" : " domains");
-                                fg: Theme.accent;
-                                bg: Theme.accent-soft;
-                            }
-                            if cat.recommended-protect : PillBadge {
-                                text: I18n.zh ? "推荐保护" : "RECOMMENDED";
-                                fg: Theme.success;
-                                bg: Theme.success-soft;
-                            }
-                            if cat.applied-action != "" : PillBadge {
-                                text: cat.applied-action == "allow"
-                                    ? (I18n.zh ? "已开启保护" : "PROTECTED")
-                                    : (cat.applied-action == "audit"
-                                        ? (I18n.zh ? "观察中" : "AUDITING")
-                                        : (I18n.zh ? "已拦截" : "BLOCKED"));
-                                fg: cat.applied-action == "allow" ? Theme.success
-                                    : (cat.applied-action == "audit" ? Theme.warning : Theme.danger);
-                                bg: cat.applied-action == "allow" ? Theme.success-soft
-                                    : (cat.applied-action == "audit" ? Theme.warning-soft : Theme.danger-soft);
+
+                            HorizontalLayout {
+                                spacing: 8px;
+                                Rectangle {
+                                    width: 14px;
+                                    height: 14px;
+                                    y: (parent.height - self.height) / 2;
+                                    VectorIcon {
+                                        name: cat.expanded ? "chevron-down" : "chevron-right";
+                                        icon-size: 14px;
+                                        icon-color: Theme.text-muted;
+                                    }
+                                }
+                                VerticalLayout {
+                                    alignment: center;
+                                    spacing: 2px;
+                                    horizontal-stretch: 1;
+
+                                    HorizontalLayout {
+                                        spacing: 6px;
+                                        alignment: start;
+                                        Text {
+                                            text: cat.name;
+                                            color: Theme.text-primary;
+                                            font-size: 13px;
+                                            font-weight: 700;
+                                        }
+                                        PillBadge {
+                                            text: cat.domain-count + (I18n.zh ? " 域名" : " domains");
+                                            fg: Theme.accent;
+                                            bg: Theme.accent-soft;
+                                        }
+                                        if cat.recommended-protect : PillBadge {
+                                            text: I18n.zh ? "推荐保护" : "RECOMMENDED";
+                                            fg: Theme.success;
+                                            bg: Theme.success-soft;
+                                        }
+                                        if cat.applied-action != "" : PillBadge {
+                                            text: cat.applied-action == "allow"
+                                                ? (I18n.zh ? "已保护" : "PROTECTED")
+                                                : (cat.applied-action == "audit"
+                                                    ? (I18n.zh ? "观察中" : "AUDITING")
+                                                    : (I18n.zh ? "已拦截" : "BLOCKED"));
+                                            fg: cat.applied-action == "allow" ? Theme.success
+                                                : (cat.applied-action == "audit" ? Theme.warning : Theme.danger);
+                                            bg: cat.applied-action == "allow" ? Theme.success-soft
+                                                : (cat.applied-action == "audit" ? Theme.warning-soft : Theme.danger-soft);
+                                        }
+                                    }
+                                    Text {
+                                        text: cat.description;
+                                        color: Theme.text-muted;
+                                        font-size: 11px;
+                                        overflow: elide;
+                                    }
+                                }
                             }
                         }
-                        Text {
-                            text: cat.description;
-                            color: Theme.text-muted;
-                            font-size: 11px;
-                            overflow: elide;
+
+                        HorizontalLayout {
+                            spacing: 5px;
+                            alignment: end;
+                            Rectangle {
+                                height: 27px;
+                                y: (parent.height - self.height) / 2;
+                                SoftButton {
+                                    compact: true;
+                                    text: I18n.zh ? "一键保护" : "Protect";
+                                    success: true;
+                                    clicked => { root.apply-domain-preset(cat.id, false, false); }
+                                }
+                            }
+                            Rectangle {
+                                height: 27px;
+                                y: (parent.height - self.height) / 2;
+                                SoftButton {
+                                    compact: true;
+                                    text: I18n.zh ? "一键拦截" : "Block";
+                                    danger: true;
+                                    clicked => { root.apply-domain-preset(cat.id, true, false); }
+                                }
+                            }
+                            if cat.applied-action != "" : Rectangle {
+                                height: 27px;
+                                y: (parent.height - self.height) / 2;
+                                SoftButton {
+                                    compact: true;
+                                    text: I18n.zh ? "撤销" : "Unapply";
+                                    clicked => { root.remove-domain-preset(cat.id); }
+                                }
+                            }
                         }
                     }
 
-                    HorizontalLayout {
-                        spacing: 6px;
-                        alignment: end;
-                        Rectangle {
-                            height: 30px;
-                            y: (parent.height - self.height) / 2;
-                            SoftButton {
-                                text: I18n.zh ? "一键防误杀保护" : "Protect All";
-                                success: true;
-                                clicked => { root.apply-domain-preset(cat.id, false, false); }
+                    if cat.expanded && cat.domains-preview != "" : Rectangle {
+                        border-radius: 6px;
+                        background: Theme.bg-canvas;
+                        border-width: 1px;
+                        border-color: Theme.border;
+                        VerticalLayout {
+                            padding: 9px;
+                            spacing: 4px;
+                            Text {
+                                text: I18n.zh ? "包含域名与必备 CDN：" : "Included domains & CDNs:";
+                                color: Theme.text-muted;
+                                font-size: 10px;
+                                font-weight: 700;
                             }
-                        }
-                        Rectangle {
-                            height: 30px;
-                            y: (parent.height - self.height) / 2;
-                            SoftButton {
-                                text: I18n.zh ? "一键拦截" : "Block All";
-                                danger: true;
-                                clicked => { root.apply-domain-preset(cat.id, true, false); }
+                            Text {
+                                text: cat.domains-preview;
+                                color: Theme.text-secondary;
+                                font-size: 11px;
+                                wrap: word-wrap;
                             }
                         }
                     }
@@ -592,7 +742,7 @@ export component ZonesPage inherits VerticalLayout {
         vertical-stretch: 1;
 
         VerticalLayout {
-            spacing: 16px;
+            spacing: 14px;
             padding-right: 6px;
 
             Card {
@@ -610,8 +760,8 @@ export component ZonesPage inherits VerticalLayout {
                         }
                         Text {
                             text: I18n.zh
-                                ? "输入打不开的域名或 IP（如 bilibili.com / microsoft.com），自动检测 NRPT 残留、域名规则、威胁情报误杀、程序拦截与白名单状态"
-                                : "Enter a domain or IP (e.g. bilibili.com / microsoft.com) to inspect NRPT rules, domain rules, threat feeds & blocked apps";
+                                ? "输入打不开的域名或 IP，自动检测 NRPT 残留、域名规则、威胁情报误杀、程序拦截与白名单状态"
+                                : "Enter a domain or IP to inspect NRPT rules, domain rules, threat feeds & blocked apps";
                             color: Theme.text-secondary;
                             font-size: 11px;
                         }
@@ -634,8 +784,47 @@ export component ZonesPage inherits VerticalLayout {
                         }
                     }
 
+                    HorizontalLayout {
+                        spacing: 6px;
+                        alignment: start;
+                        Text {
+                            text: I18n.zh ? "快捷检测：" : "Quick test:";
+                            color: Theme.text-muted;
+                            font-size: 11px;
+                            vertical-alignment: center;
+                        }
+                        FilterChip {
+                            text: "bilibili.com";
+                            clicked => {
+                                root.diag-target = "bilibili.com";
+                                root.run-website-diag("bilibili.com");
+                            }
+                        }
+                        FilterChip {
+                            text: "microsoft.com";
+                            clicked => {
+                                root.diag-target = "microsoft.com";
+                                root.run-website-diag("microsoft.com");
+                            }
+                        }
+                        FilterChip {
+                            text: "github.com";
+                            clicked => {
+                                root.diag-target = "github.com";
+                                root.run-website-diag("github.com");
+                            }
+                        }
+                        FilterChip {
+                            text: "baidu.com";
+                            clicked => {
+                                root.diag-target = "baidu.com";
+                                root.run-website-diag("baidu.com");
+                            }
+                        }
+                    }
+
                     if root.diag-status != "" : Rectangle {
-                        border-radius: 6px;
+                        border-radius: 7px;
                         background: Theme.bg-canvas;
                         border-width: 1px;
                         border-color: root.diag-status == "blocked" ? Theme.danger
@@ -674,12 +863,14 @@ export component ZonesPage inherits VerticalLayout {
                                 HorizontalLayout {
                                     spacing: 6px;
                                     if root.diag-has-stale-nrpt : SoftButton {
+                                        compact: true;
                                         text: I18n.zh ? "清理残留 NRPT" : "Clean NRPT";
                                         danger: true;
                                         clicked => { root.clean-nrpt(); }
                                     }
                                     if root.diag-can-whitelist : SoftButton {
-                                        text: I18n.zh ? "一键放行该网站 IP" : "Whitelist Site IPs";
+                                        compact: true;
+                                        text: I18n.zh ? "一键放行 IP" : "Whitelist IPs";
                                         success: true;
                                         clicked => { root.whitelist-diag-ips(); }
                                     }
@@ -729,7 +920,7 @@ export component ZonesPage inherits VerticalLayout {
                     }
 
                     if root.allow-ips.length == 0 : Text {
-                        text: I18n.zh ? "暂无手动放行例外。遇到某网站被情报源误杀时，可在此加白或在连接历史中点击「放行此 IP」。"
+                        text: I18n.zh ? "暂无手动放行例外。遇到某网站被情报源误杀时，可在此加白或在连接历史中点击「放行 IP」。"
                             : "No IP exceptions yet. Whitelist falsely blocked IPs here or click 'Allow IP' in Connection History.";
                         color: Theme.text-muted;
                         font-size: 11px;
@@ -754,9 +945,10 @@ export component ZonesPage inherits VerticalLayout {
                                 vertical-alignment: center;
                             }
                             Rectangle {
-                                height: 26px;
+                                height: 27px;
                                 y: (parent.height - self.height) / 2;
                                 SoftButton {
+                                    compact: true;
                                     text: I18n.btn-remove;
                                     clicked => { root.remove-allow-ip(entry); }
                                 }
@@ -773,7 +965,7 @@ export component ZonesPage inherits VerticalLayout {
         vertical-stretch: 1;
 
         VerticalLayout {
-            spacing: 16px;
+            spacing: 14px;
             padding-right: 6px;
 
             VerticalLayout {
@@ -786,9 +978,9 @@ export component ZonesPage inherits VerticalLayout {
                 }
 
                 if root.configured.length == 0 : Card {
-                    height: 54px;
+                    height: 50px;
                     HorizontalLayout {
-                        padding: 14px;
+                        padding: 12px;
                         alignment: center;
                         Text {
                             text: I18n.zones-empty;
@@ -800,10 +992,10 @@ export component ZonesPage inherits VerticalLayout {
                 }
 
                 for z in root.configured : Card {
-                    height: 58px;
+                    height: 56px;
                     HorizontalLayout {
                         padding-left: 14px;
-                        padding-right: 14px;
+                        padding-right: 12px;
                         spacing: 12px;
                         alignment: space-between;
 
@@ -835,7 +1027,7 @@ export component ZonesPage inherits VerticalLayout {
                         }
 
                         HorizontalLayout {
-                            spacing: 10px;
+                            spacing: 8px;
                             alignment: end;
 
                             Rectangle {
@@ -849,9 +1041,10 @@ export component ZonesPage inherits VerticalLayout {
                             }
 
                             Rectangle {
-                                height: 30px;
+                                height: 27px;
                                 y: (parent.height - self.height) / 2;
                                 SoftButton {
+                                    compact: true;
                                     text: I18n.btn-remove;
                                     clicked => { root.delete-zone(z.zone-id); }
                                 }
@@ -871,10 +1064,10 @@ export component ZonesPage inherits VerticalLayout {
                 }
 
                 for item in root.catalog : Card {
-                    height: 66px;
+                    height: 64px;
                     HorizontalLayout {
                         padding-left: 14px;
-                        padding-right: 14px;
+                        padding-right: 12px;
                         spacing: 12px;
                         alignment: space-between;
 
@@ -896,7 +1089,7 @@ export component ZonesPage inherits VerticalLayout {
                                     text: item.risk-level == "safe"
                                         ? (I18n.zh ? "低误杀推荐" : "LOW RISK")
                                         : (item.risk-level == "aggressive"
-                                            ? (I18n.zh ? "高误杀警告" : "HIGH FALSE-POSITIVE")
+                                            ? (I18n.zh ? "高误杀警告" : "HIGH RISK")
                                             : (I18n.zh ? "中等误杀" : "MODERATE"));
                                     fg: item.risk-level == "safe" ? Theme.success
                                         : (item.risk-level == "aggressive" ? Theme.danger : Theme.warning);
@@ -920,9 +1113,10 @@ export component ZonesPage inherits VerticalLayout {
                         }
 
                         Rectangle {
-                            height: 30px;
+                            height: 27px;
                             y: (parent.height - self.height) / 2;
                             SoftButton {
+                                compact: true;
                                 text: item.subscribed ? I18n.zones-sub-done : I18n.zones-sub-btn;
                                 primary: !item.subscribed && item.risk-level == "safe";
                                 danger: !item.subscribed && item.risk-level == "aggressive";

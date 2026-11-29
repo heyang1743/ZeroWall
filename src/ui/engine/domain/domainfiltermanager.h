@@ -110,6 +110,7 @@ public:
 
     int applyPresetCategory(const QString &categoryId, bool blocked, bool auditOnly,
             bool triggerLookup = true);
+    int removePresetCategory(const QString &categoryId);
     bool setPresetUpdateIntervalDays(int days);
     void updatePresetsNow();
 

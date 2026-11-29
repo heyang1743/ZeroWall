@@ -10,6 +10,7 @@
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <deque>
 #include <memory>
 #include <optional>
@@ -167,6 +168,177 @@ void saveUiPrefs(bool portable, bool darkMode, bool zh)
     WritePrivateProfileStringW(L"UI", L"Chinese", zh ? L"1" : L"0", path.c_str());
 }
 
+struct WindowGeometry
+{
+    bool valid = false;
+    int x = 0;
+    int y = 0;
+    int w = 1120;
+    int h = 720;
+    bool maximized = false;
+    bool sidebarCollapsed = false;
+};
+
+WindowGeometry loadWindowGeometry(bool portable)
+{
+    WindowGeometry g;
+    const std::wstring path = uiPrefsPath(portable);
+    if (path.empty()) {
+        return g;
+    }
+    g.sidebarCollapsed = GetPrivateProfileIntW(L"Window", L"SidebarCollapsed", 0, path.c_str()) == 1;
+    const int w = GetPrivateProfileIntW(L"Window", L"Width", 0, path.c_str());
+    const int h = GetPrivateProfileIntW(L"Window", L"Height", 0, path.c_str());
+    if (w >= 860 && h >= 560) {
+        g.valid = true;
+        g.x = GetPrivateProfileIntW(L"Window", L"X", 120, path.c_str());
+        g.y = GetPrivateProfileIntW(L"Window", L"Y", 80, path.c_str());
+        g.w = w;
+        g.h = h;
+        g.maximized = GetPrivateProfileIntW(L"Window", L"Maximized", 0, path.c_str()) == 1;
+    }
+    return g;
+}
+
+void saveWindowGeometry(bool portable, const WindowGeometry &g)
+{
+    const std::wstring path = uiPrefsPath(portable);
+    if (path.empty()) {
+        return;
+    }
+    WritePrivateProfileStringW(L"Window", L"SidebarCollapsed",
+            g.sidebarCollapsed ? L"1" : L"0", path.c_str());
+    if (g.valid) {
+        WritePrivateProfileStringW(L"Window", L"X", std::to_wstring(g.x).c_str(), path.c_str());
+        WritePrivateProfileStringW(L"Window", L"Y", std::to_wstring(g.y).c_str(), path.c_str());
+        WritePrivateProfileStringW(L"Window", L"Width", std::to_wstring(g.w).c_str(), path.c_str());
+        WritePrivateProfileStringW(L"Window", L"Height", std::to_wstring(g.h).c_str(), path.c_str());
+        WritePrivateProfileStringW(
+                L"Window", L"Maximized", g.maximized ? L"1" : L"0", path.c_str());
+    }
+}
+
+std::string toLowerAscii(std::string s)
+{
+    for (char &c : s) {
+        if (c >= 'A' && c <= 'Z') {
+            c = static_cast<char>(c - 'A' + 'a');
+        }
+    }
+    return s;
+}
+
+bool containsIcase(const std::string &haystack, const std::string &needleLower)
+{
+    if (needleLower.empty()) {
+        return true;
+    }
+    return toLowerAscii(haystack).find(needleLower) != std::string::npos;
+}
+
+bool copyToClipboardUtf8(const std::string &text)
+{
+    if (text.empty()) {
+        return false;
+    }
+    const std::wstring wide = utf8ToWide(text);
+    const size_t bytes = (wide.size() + 1) * sizeof(wchar_t);
+    HGLOBAL mem = GlobalAlloc(GMEM_MOVEABLE, bytes);
+    if (!mem) {
+        return false;
+    }
+    void *dst = GlobalLock(mem);
+    if (!dst) {
+        GlobalFree(mem);
+        return false;
+    }
+    std::memcpy(dst, wide.c_str(), bytes);
+    GlobalUnlock(mem);
+
+    if (!OpenClipboard(nullptr)) {
+        GlobalFree(mem);
+        return false;
+    }
+    EmptyClipboard();
+    if (!SetClipboardData(CF_UNICODETEXT, mem)) {
+        CloseClipboard();
+        GlobalFree(mem);
+        return false;
+    }
+    CloseClipboard();
+    return true;
+}
+
+void openDataFolder(bool portable)
+{
+    std::wstring dir;
+    if (portable) {
+        wchar_t exePath[MAX_PATH] = {};
+        if (GetModuleFileNameW(nullptr, exePath, MAX_PATH) > 0) {
+            dir = exePath;
+            const size_t pos = dir.find_last_of(L"\\/");
+            if (pos != std::wstring::npos) {
+                dir.resize(pos);
+            }
+            dir += L"\\Data";
+            CreateDirectoryW(dir.c_str(), nullptr);
+        }
+    } else {
+        wchar_t progData[MAX_PATH] = {};
+        if (GetEnvironmentVariableW(L"PROGRAMDATA", progData, MAX_PATH) > 0) {
+            std::wstring candidate = std::wstring(progData) + L"\\ZeroWall";
+            if (GetFileAttributesW(candidate.c_str()) != INVALID_FILE_ATTRIBUTES) {
+                dir = candidate;
+            }
+        }
+        if (dir.empty()) {
+            wchar_t localApp[MAX_PATH] = {};
+            if (GetEnvironmentVariableW(L"LOCALAPPDATA", localApp, MAX_PATH) > 0) {
+                dir = std::wstring(localApp) + L"\\ZeroWall";
+                CreateDirectoryW(dir.c_str(), nullptr);
+            }
+        }
+    }
+    if (!dir.empty()) {
+        ShellExecuteW(nullptr, L"open", dir.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
+    }
+}
+
+std::wstring browseSaveCsv(bool zh)
+{
+    wchar_t fileBuf[MAX_PATH * 4] = L"ZeroWall-Connections.csv";
+    OPENFILENAMEW ofn = {};
+    ofn.lStructSize = sizeof(ofn);
+    ofn.hwndOwner = FindWindowW(nullptr, L"ZeroWall — Smart Firewall");
+    ofn.lpstrFilter = zh ? L"CSV 表格文件 (*.csv)\0*.csv\0所有文件 (*.*)\0*.*\0"
+                         : L"CSV Files (*.csv)\0*.csv\0All Files (*.*)\0*.*\0";
+    ofn.lpstrFile = fileBuf;
+    ofn.nMaxFile = static_cast<DWORD>(std::size(fileBuf));
+    ofn.lpstrDefExt = L"csv";
+    ofn.lpstrTitle = zh ? L"导出连接历史日志为 CSV" : L"Export Connection History to CSV";
+    ofn.Flags = OFN_OVERWRITEPROMPT | OFN_PATHMUSTEXIST | OFN_NOCHANGEDIR;
+    if (GetSaveFileNameW(&ofn)) {
+        return fileBuf;
+    }
+    return {};
+}
+
+std::string csvEscape(const std::string &field)
+{
+    std::string out = "\"";
+    for (char c : field) {
+        if (c == '"') {
+            out += "\"\"";
+        } else if (c == '\r' || c == '\n') {
+            out.push_back(' ');
+        } else {
+            out.push_back(c);
+        }
+    }
+    out.push_back('"');
+    return out;
+}
+
 std::string browseForExe(bool zh)
 {
     wchar_t fileBuf[MAX_PATH * 4] = {};
@@ -234,6 +406,15 @@ struct RawTrafficSample
     int64_t outSpeed = 0;
 };
 
+struct CachedActivityProc
+{
+    ActivityProcItem item;
+    int64_t inSpeed = 0;
+    int64_t outSpeed = 0;
+    int64_t totalBytes = 0;
+    int flowCount = 0;
+};
+
 class ZeroWallAppController
 {
 public:
@@ -252,6 +433,7 @@ public:
     {
         m_isPortable = ApiClient::isPortableMode();
         loadUiPrefs(m_isPortable, m_darkMode, m_zh);
+        m_winGeom = loadWindowGeometry(m_isPortable);
         m_tray.setChinese(m_zh);
 
         // Only auto-start ZeroWallSvc in installed mode (never register/start a service in portable mode)
@@ -316,15 +498,21 @@ public:
     void showMainWindow()
     {
         debugLog("showMainWindow: enter");
-        if (!m_window) {
+        const bool newlyCreated = !m_window.has_value();
+        if (newlyCreated) {
             createWindow();
         }
         if (auto *w = win()) {
             debugLog("showMainWindow: calling w->show()");
+            w->set_sidebar_collapsed(m_winGeom.sidebarCollapsed);
             w->show();
             debugLog("showMainWindow: after w->show()");
             syncWindowWithCachedState();
             TrayHost::styleTopLevelWindow(m_darkMode);
+            if (newlyCreated && m_winGeom.valid) {
+                TrayHost::applyTopLevelWindowRect(
+                        m_winGeom.x, m_winGeom.y, m_winGeom.w, m_winGeom.h, m_winGeom.maximized);
+            }
             refreshAllForActivePage();
             debugLog("showMainWindow: done");
         }
@@ -333,6 +521,19 @@ public:
     void releaseWindow()
     {
         if (auto *w = win()) {
+            m_winGeom.sidebarCollapsed = w->get_sidebar_collapsed();
+            int x = 0, y = 0, ww = 0, hh = 0;
+            bool maxd = false;
+            if (TrayHost::getTopLevelWindowRect(x, y, ww, hh, maxd)) {
+                m_winGeom.valid = true;
+                m_winGeom.x = x;
+                m_winGeom.y = y;
+                m_winGeom.w = ww;
+                m_winGeom.h = hh;
+                m_winGeom.maximized = maxd;
+            }
+            saveWindowGeometry(m_isPortable, m_winGeom);
+
             w->hide();
             m_window.reset();
             SetProcessWorkingSetSize(GetCurrentProcess(), static_cast<SIZE_T>(-1),
@@ -371,6 +572,19 @@ private:
             m_activePage = page;
             refreshAllForActivePage();
         });
+
+        w->on_refresh_current_page([this]() {
+            refreshAllForActivePage();
+            showToast(tr("已刷新当前页面数据", "Refreshed current view"), "info");
+        });
+
+        w->on_copy_text([this](slint::SharedString text) {
+            if (copyToClipboardUtf8(std::string(text))) {
+                showToast(tr("已复制到剪贴板", "Copied to clipboard"), "success");
+            }
+        });
+
+        w->on_open_data_folder([this]() { openDataFolder(m_isPortable); });
 
         w->on_set_filter_enabled([this](bool enabled) {
             minijson::Value p = minijson::Value::object();
@@ -448,9 +662,27 @@ private:
         });
 
         w->on_refresh_apps([this](slint::SharedString search, slint::SharedString filter) {
-            m_appSearch = std::string(search);
-            m_appFilter = std::string(filter);
-            refreshApps();
+            const std::string newSearch(search);
+            const std::string newFilter(filter);
+            const bool filterChanged = (newFilter != m_appFilter);
+            m_appSearch = newSearch;
+            m_appFilter = newFilter;
+            if (filterChanged) {
+                ++m_appSearchSeq;
+                refreshApps();
+            } else {
+                const int seq = ++m_appSearchSeq;
+                slint::Timer::single_shot(std::chrono::milliseconds(150), [this, seq] {
+                    if (m_appSearchSeq == seq) {
+                        refreshApps();
+                    }
+                });
+            }
+        });
+
+        w->on_set_apps_sort([this](slint::SharedString sortKey) {
+            m_appSort = std::string(sortKey);
+            pushAppsToWindow();
         });
 
         w->on_set_app_action([this](int appId, slint::SharedString action) {
@@ -715,16 +947,33 @@ private:
                     });
         });
 
+        w->on_filter_scanned([this](slint::SharedString q) {
+            m_scanSearch = std::string(q);
+            pushScannedToWindow();
+        });
+
         w->on_toggle_scanned([this](int idx, bool val) {
-            if (idx >= 0 && static_cast<size_t>(idx) < m_scannedCache.size()) {
-                m_scannedCache[static_cast<size_t>(idx)].selected = val;
-                pushScannedToWindow();
+            if (idx >= 0 && static_cast<size_t>(idx) < m_scannedVisibleIdx.size()) {
+                const size_t realIdx = m_scannedVisibleIdx[static_cast<size_t>(idx)];
+                if (realIdx < m_scannedCache.size()) {
+                    m_scannedCache[realIdx].selected = val;
+                    pushScannedToWindow();
+                }
             }
         });
 
         w->on_select_all_valid_signed([this]() {
             for (auto &item : m_scannedCache) {
                 item.selected = item.is_signature_valid;
+            }
+            pushScannedToWindow();
+        });
+
+        w->on_select_all_scanned([this](bool selected) {
+            for (size_t realIdx : m_scannedVisibleIdx) {
+                if (realIdx < m_scannedCache.size()) {
+                    m_scannedCache[realIdx].selected = selected;
+                }
             }
             pushScannedToWindow();
         });
@@ -753,17 +1002,31 @@ private:
                                 showToast(m_zh
                                         ? ("已导入 " + std::to_string(count) + " 个本机程序规则")
                                         : ("Imported " + std::to_string(count)
-                                                + " local programs"));
+                                                + " local programs"),
+                                        "success");
                                 refreshStatus();
                                 refreshApps();
                             } else {
-                                showToast(tr("导入失败: ", "Import failed: ") + err);
+                                showToast(tr("导入失败: ", "Import failed: ") + err, "danger");
                             }
                         });
                     });
         });
 
         w->on_refresh_activity([this]() { refreshActivity(); });
+
+        w->on_filter_activity([this](slint::SharedString search, slint::SharedString sortKey) {
+            m_activitySearch = std::string(search);
+            m_activitySort = std::string(sortKey);
+            pushActivityToWindow();
+        });
+
+        w->on_set_activity_paused([this](bool paused) {
+            m_activityPaused = paused;
+            if (!paused) {
+                refreshActivity();
+            }
+        });
 
         w->on_block_process_path([this](slint::SharedString path) {
             minijson::Value p = minijson::Value::object();
@@ -773,10 +1036,11 @@ private:
                     [this](bool ok, const minijson::Value &, const std::string &err) {
                         slint::invoke_from_event_loop([this, ok, err] {
                             if (ok) {
-                                showToast(tr("已通过 WFP 拦截该程序", "Process blocked in WFP"));
+                                showToast(tr("已通过 WFP 拦截该程序", "Process blocked in WFP"),
+                                        "success");
                                 refreshStatus();
                             } else {
-                                showToast(tr("拦截失败: ", "Block failed: ") + err);
+                                showToast(tr("拦截失败: ", "Block failed: ") + err, "danger");
                             }
                         });
                     });
@@ -790,19 +1054,32 @@ private:
                     [this](bool ok, const minijson::Value &, const std::string &err) {
                         slint::invoke_from_event_loop([this, ok, err] {
                             if (ok) {
-                                showToast(tr("已放行该程序", "Process allowed"));
+                                showToast(tr("已放行该程序", "Process allowed"), "success");
                                 refreshStatus();
                             } else {
-                                showToast(tr("放行失败: ", "Allow failed: ") + err);
+                                showToast(tr("放行失败: ", "Allow failed: ") + err, "danger");
                             }
                         });
                     });
         });
 
         w->on_refresh_connections([this](slint::SharedString search, slint::SharedString filter) {
-            m_historySearch = std::string(search);
-            m_historyFilter = std::string(filter);
-            refreshConnections();
+            const std::string newSearch(search);
+            const std::string newFilter(filter);
+            const bool filterChanged = (newFilter != m_historyFilter);
+            m_historySearch = newSearch;
+            m_historyFilter = newFilter;
+            if (filterChanged) {
+                ++m_histSearchSeq;
+                refreshConnections();
+            } else {
+                const int seq = ++m_histSearchSeq;
+                slint::Timer::single_shot(std::chrono::milliseconds(150), [this, seq] {
+                    if (m_histSearchSeq == seq) {
+                        refreshConnections();
+                    }
+                });
+            }
         });
 
         w->on_clear_connections([this]() {
@@ -811,11 +1088,13 @@ private:
                         if (ok) {
                             slint::invoke_from_event_loop([this] {
                                 refreshConnections();
-                                showToast(tr("已清空连接日志", "Connection log cleared"));
+                                showToast(tr("已清空连接日志", "Connection log cleared"), "success");
                             });
                         }
                     });
         });
+
+        w->on_export_connections_csv([this]() { exportConnectionsCsv(); });
 
         w->on_refresh_stats([this](slint::SharedString period) {
             m_statsPeriod = std::string(period);
@@ -857,6 +1136,19 @@ private:
         });
 
         w->on_refresh_domains([this]() { refreshDomains(); });
+
+        w->on_filter_domains([this](slint::SharedString ruleSearch, slint::SharedString ruleFilter,
+                                     slint::SharedString dnsSearch, bool dnsPaused) {
+            m_domainRuleSearch = std::string(ruleSearch);
+            m_domainRuleFilter = std::string(ruleFilter);
+            m_dnsStreamSearch = std::string(dnsSearch);
+            const bool resumed = (m_dnsStreamPaused && !dnsPaused);
+            m_dnsStreamPaused = dnsPaused;
+            pushDomainsToWindow();
+            if (resumed) {
+                refreshDomains();
+            }
+        });
 
         w->on_add_domain_rule(
                 [this](slint::SharedString domain, bool blocked, bool auditOnly) {
@@ -938,6 +1230,43 @@ private:
         });
 
         w->on_refresh_domain_presets([this]() { refreshDomainPresets(); });
+
+        w->on_toggle_domain_preset_expanded([this](int idx) {
+            if (idx >= 0 && static_cast<size_t>(idx) < m_domainPresetsCache.size()) {
+                auto &cat = m_domainPresetsCache[static_cast<size_t>(idx)];
+                cat.expanded = !cat.expanded;
+                const std::string id(cat.id);
+                if (cat.expanded) {
+                    m_expandedPresets.insert(id);
+                } else {
+                    m_expandedPresets.erase(id);
+                }
+                pushDomainPresetsToWindow();
+            }
+        });
+
+        w->on_remove_domain_preset([this](slint::SharedString categoryId) {
+            minijson::Value p = minijson::Value::object();
+            p.set("categoryId", std::string(categoryId));
+            m_api.callAsync("domains.removePreset", p,
+                    [this](bool ok, const minijson::Value &res, const std::string &err) {
+                        slint::invoke_from_event_loop([this, ok, res, err] {
+                            if (ok) {
+                                applyDomainPresets(res);
+                                refreshDomains();
+                                const int removed = res.get("removedCount").asInt(0);
+                                showToast(m_zh
+                                        ? ("已撤销该预设分类，移除 " + std::to_string(removed)
+                                                + " 条预设域名（自定义规则保留）")
+                                        : ("Removed preset category (-" + std::to_string(removed)
+                                                + " preset domains; custom rules preserved)"),
+                                        "success");
+                            } else {
+                                showToast(tr("撤销失败: ", "Failed to unapply: ") + err, "danger");
+                            }
+                        });
+                    });
+        });
 
         w->on_apply_domain_preset(
                 [this](slint::SharedString categoryId, bool blocked, bool auditOnly) {
@@ -1424,7 +1753,7 @@ private:
                 w->set_active_procs(procs);
                 pushTrafficHistoryToWindow();
 
-                if (m_activePage == 2 && (++m_activityTickCounter % 2 == 0)) {
+                if (m_activePage == 2 && !m_activityPaused && (++m_activityTickCounter % 2 == 0)) {
                     refreshActivity();
                 }
                 if (m_updateDownloading) {
@@ -1440,14 +1769,15 @@ private:
             refreshDomains();
             const std::string err = data.get("lastError").asString();
             if (!err.empty()) {
-                showToast(tr("预设更新失败: ", "Preset update failed: ") + err);
+                showToast(tr("预设更新失败: ", "Preset update failed: ") + err, "danger");
             } else {
                 const int added = data.get("lastAddedCount").asInt(0);
                 showToast(m_zh
                         ? ("预设增量更新完成，新增 " + std::to_string(added)
                                 + " 个域名（已保留您的自定义规则）")
                         : ("Preset incremental update finished: +" + std::to_string(added)
-                                + " domains (user rules preserved)"));
+                                + " domains (user rules preserved)"),
+                        "success");
             }
         } else if (event == "riskAlert") {
             const int appId = data.get("appId").asInt(0);
@@ -1488,6 +1818,8 @@ private:
         for (const auto &s : m_trafficRaw) {
             peak = std::max(peak, std::max(s.inSpeed, s.outSpeed));
         }
+
+        w->set_traffic_peak_text(slint::SharedString(formatBytesRate(peak)));
 
         std::vector<TrafficSample> samples;
         samples.reserve(m_trafficRaw.size());
@@ -1590,12 +1922,39 @@ private:
                 });
     }
 
+    void pushAppsToWindow()
+    {
+        auto *w = win();
+        if (!w)
+            return;
+        std::vector<AppItem> list = m_appsCache;
+        if (m_appSort == "name") {
+            std::stable_sort(list.begin(), list.end(), [](const AppItem &a, const AppItem &b) {
+                return toLowerAscii(std::string(a.name)) < toLowerAscii(std::string(b.name));
+            });
+        } else if (m_appSort == "blocked") {
+            std::stable_sort(list.begin(), list.end(), [](const AppItem &a, const AppItem &b) {
+                if (a.blocked != b.blocked)
+                    return a.blocked > b.blocked;
+                return toLowerAscii(std::string(a.name)) < toLowerAscii(std::string(b.name));
+            });
+        } else {
+            // "alerts": alerted first, then blocked, then name
+            std::stable_sort(list.begin(), list.end(), [](const AppItem &a, const AppItem &b) {
+                if (a.alerted != b.alerted)
+                    return a.alerted > b.alerted;
+                return toLowerAscii(std::string(a.name)) < toLowerAscii(std::string(b.name));
+            });
+        }
+        w->set_apps(std::make_shared<slint::VectorModel<AppItem>>(std::move(list)));
+    }
+
     void refreshApps()
     {
         minijson::Value p = minijson::Value::object();
         p.set("search", m_appSearch);
         p.set("filter", m_appFilter);
-        p.set("limit", 200);
+        p.set("limit", 250);
         p.set("withSignatures", true);
 
         m_api.callAsync("apps.list", p,
@@ -1603,10 +1962,7 @@ private:
                     if (!ok)
                         return;
                     slint::invoke_from_event_loop([this, res] {
-                        auto *w = win();
-                        if (!w)
-                            return;
-                        std::vector<AppItem> list;
+                        m_appsCache.clear();
                         for (const auto &v : res.get("items").asArray()) {
                             AppItem item;
                             item.app_id = v.get("appId").asInt(0);
@@ -1625,11 +1981,55 @@ private:
                             item.has_filters = v.get("hasFilters").asBool(false);
                             item.has_speed_limit = v.get("outLimitId").asInt(0) > 0;
                             item.has_timer = v.get("hasTimer").asBool(false);
-                            list.push_back(std::move(item));
+                            m_appsCache.push_back(std::move(item));
                         }
-                        w->set_apps(std::make_shared<slint::VectorModel<AppItem>>(std::move(list)));
+                        pushAppsToWindow();
                     });
                 });
+    }
+
+    void pushActivityToWindow()
+    {
+        auto *w = win();
+        if (!w)
+            return;
+
+        const std::string q = toLowerAscii(m_activitySearch);
+        std::vector<const CachedActivityProc *> filtered;
+        filtered.reserve(m_activityCache.size());
+        for (const auto &c : m_activityCache) {
+            if (!q.empty()) {
+                const bool hit = containsIcase(std::string(c.item.name), q)
+                        || containsIcase(std::string(c.item.path), q)
+                        || containsIcase(std::string(c.item.top_remote), q)
+                        || containsIcase(std::string(c.item.cmdline), q)
+                        || containsIcase(std::to_string(c.item.pid), q);
+                if (!hit)
+                    continue;
+            }
+            filtered.push_back(&c);
+        }
+
+        std::stable_sort(filtered.begin(), filtered.end(),
+                [this](const CachedActivityProc *a, const CachedActivityProc *b) {
+                    if (m_activitySort == "in")
+                        return a->inSpeed > b->inSpeed;
+                    if (m_activitySort == "out")
+                        return a->outSpeed > b->outSpeed;
+                    if (m_activitySort == "flows")
+                        return a->flowCount > b->flowCount;
+                    if (m_activitySort == "total")
+                        return a->totalBytes > b->totalBytes;
+                    return (a->inSpeed + a->outSpeed) > (b->inSpeed + b->outSpeed);
+                });
+
+        std::vector<ActivityProcItem> procs;
+        procs.reserve(filtered.size());
+        for (const auto *c : filtered) {
+            procs.push_back(c->item);
+        }
+        w->set_activity_procs(
+                std::make_shared<slint::VectorModel<ActivityProcItem>>(std::move(procs)));
     }
 
     void refreshActivity()
@@ -1639,25 +2039,25 @@ private:
                     if (!ok)
                         return;
                     slint::invoke_from_event_loop([this, res] {
-                        auto *w = win();
-                        if (!w)
-                            return;
-                        std::vector<ActivityProcItem> procs;
+                        m_activityCache.clear();
                         for (const auto &v : res.get("procs").asArray()) {
-                            ActivityProcItem p;
+                            CachedActivityProc cp;
+                            ActivityProcItem &p = cp.item;
                             p.pid = v.get("pid").asInt(0);
                             p.app_id = v.get("appId").asInt(0);
                             p.name = slint::SharedString(v.get("name").asString());
                             p.path = slint::SharedString(v.get("path").asString());
                             p.parent_name = slint::SharedString(v.get("parentName").asString());
                             p.cmdline = slint::SharedString(v.get("cmdline").asString());
-                            p.speed_in_text = slint::SharedString(
-                                    formatBytesRate(v.get("inSpeed").asInt64(0)));
-                            p.speed_out_text = slint::SharedString(
-                                    formatBytesRate(v.get("outSpeed").asInt64(0)));
-                            p.total_text = slint::SharedString(formatBytesTotal(
-                                    v.get("inBytes").asInt64(0) + v.get("outBytes").asInt64(0)));
-                            p.flow_count = v.get("flowCount").asInt(0);
+                            cp.inSpeed = v.get("inSpeed").asInt64(0);
+                            cp.outSpeed = v.get("outSpeed").asInt64(0);
+                            cp.totalBytes =
+                                    v.get("inBytes").asInt64(0) + v.get("outBytes").asInt64(0);
+                            cp.flowCount = v.get("flowCount").asInt(0);
+                            p.speed_in_text = slint::SharedString(formatBytesRate(cp.inSpeed));
+                            p.speed_out_text = slint::SharedString(formatBytesRate(cp.outSpeed));
+                            p.total_text = slint::SharedString(formatBytesTotal(cp.totalBytes));
+                            p.flow_count = cp.flowCount;
 
                             const auto &flows = v.get("flows").asArray();
                             if (!flows.empty()) {
@@ -1670,13 +2070,52 @@ private:
                                         + std::to_string(f.get("remotePort").asInt(0));
                                 p.top_remote = slint::SharedString(endpoint);
                             }
-                            procs.push_back(std::move(p));
+                            m_activityCache.push_back(std::move(cp));
                         }
-                        w->set_activity_procs(
-                                std::make_shared<slint::VectorModel<ActivityProcItem>>(
-                                        std::move(procs)));
+                        pushActivityToWindow();
                     });
                 });
+    }
+
+    void exportConnectionsCsv()
+    {
+        if (m_connectionsCache.empty()) {
+            showToast(tr("当前没有可导出的连接日志", "No connection logs to export"), "warning");
+            return;
+        }
+        const std::wstring path = browseSaveCsv(m_zh);
+        if (path.empty()) {
+            return;
+        }
+        FILE *fp = nullptr;
+        _wfopen_s(&fp, path.c_str(), L"wb");
+        if (!fp) {
+            showToast(tr("无法写入导出文件", "Failed to write CSV file"), "danger");
+            return;
+        }
+        // UTF-8 BOM for clean Excel rendering of Chinese text
+        static const unsigned char bom[3] = { 0xEF, 0xBB, 0xBF };
+        std::fwrite(bom, 1, 3, fp);
+        const char *header = "Time,Action,Direction,Protocol,App,RemoteEndpoint,RemoteIP,Reason,Path\r\n";
+        std::fwrite(header, 1, std::strlen(header), fp);
+
+        for (const auto &c : m_connectionsCache) {
+            std::string line = csvEscape(std::string(c.time_text)) + ","
+                    + csvEscape(c.blocked ? "Blocked" : "Allowed") + ","
+                    + csvEscape(c.inbound ? "Inbound" : "Outbound") + ","
+                    + csvEscape(std::string(c.proto)) + ","
+                    + csvEscape(std::string(c.app_name)) + ","
+                    + csvEscape(std::string(c.remote_endpoint)) + ","
+                    + csvEscape(std::string(c.remote_ip)) + ","
+                    + csvEscape(std::string(c.reason)) + ","
+                    + csvEscape(std::string(c.path)) + "\r\n";
+            std::fwrite(line.data(), 1, line.size(), fp);
+        }
+        std::fclose(fp);
+        showToast(m_zh ? ("已导出 " + std::to_string(m_connectionsCache.size()) + " 条连接日志到 CSV")
+                       : ("Exported " + std::to_string(m_connectionsCache.size())
+                               + " rows to CSV"),
+                "success");
     }
 
     void refreshConnections()
@@ -1684,7 +2123,7 @@ private:
         minijson::Value p = minijson::Value::object();
         p.set("search", m_historySearch);
         p.set("filter", m_historyFilter);
-        p.set("limit", 200);
+        p.set("limit", 250);
 
         m_api.callAsync("connections.list", p,
                 [this](bool ok, const minijson::Value &res, const std::string &) {
@@ -1694,7 +2133,7 @@ private:
                         auto *w = win();
                         if (!w)
                             return;
-                        std::vector<ConnectionLogItem> list;
+                        m_connectionsCache.clear();
                         for (const auto &v : res.get("items").asArray()) {
                             ConnectionLogItem c;
                             c.conn_id = v.get("connId").asInt(0);
@@ -1715,11 +2154,11 @@ private:
                                     host + ":" + std::to_string(rport));
                             c.remote_ip = slint::SharedString(ip);
                             c.reason = slint::SharedString(v.get("reason").asString());
-                            list.push_back(std::move(c));
+                            m_connectionsCache.push_back(std::move(c));
                         }
                         w->set_history_connections(
                                 std::make_shared<slint::VectorModel<ConnectionLogItem>>(
-                                        std::move(list)));
+                                        m_connectionsCache));
                     });
                 });
     }
@@ -1762,6 +2201,18 @@ private:
                             s.ratio = static_cast<float>(std::clamp(
                                     static_cast<double>(tot) / static_cast<double>(maxApp),
                                     0.02, 1.0));
+                            s.in_ratio = tot > 0
+                                    ? static_cast<float>(std::clamp(
+                                            static_cast<double>(inB) / static_cast<double>(tot),
+                                            0.0, 1.0))
+                                    : 0.5f;
+                            if (grand > 0) {
+                                char pctBuf[16];
+                                std::snprintf(pctBuf, sizeof(pctBuf), "%.1f%%",
+                                        (static_cast<double>(tot) * 100.0)
+                                                / static_cast<double>(grand));
+                                s.pct_text = slint::SharedString(pctBuf);
+                            }
                             list.push_back(std::move(s));
                         }
                         w->set_stats_top_apps(
@@ -1769,6 +2220,44 @@ private:
                                         std::move(list)));
                     });
                 });
+    }
+
+    void pushDomainsToWindow()
+    {
+        auto *w = win();
+        if (!w)
+            return;
+
+        const std::string rq = toLowerAscii(m_domainRuleSearch);
+        std::vector<DomainRuleItem> filteredRules;
+        for (const auto &r : m_domainRulesCache) {
+            if (m_domainRuleFilter == "allow" && r.blocked)
+                continue;
+            if (m_domainRuleFilter == "block" && (!r.blocked || r.audit_only))
+                continue;
+            if (m_domainRuleFilter == "audit" && (!r.blocked || !r.audit_only))
+                continue;
+            if (!containsIcase(std::string(r.domain), rq))
+                continue;
+            filteredRules.push_back(r);
+        }
+        w->set_domain_rules(
+                std::make_shared<slint::VectorModel<DomainRuleItem>>(std::move(filteredRules)));
+
+        const std::string dq = toLowerAscii(m_dnsStreamSearch);
+        std::vector<RecentDnsItem> filteredDns;
+        for (const auto &e : m_recentDnsCache) {
+            if (!dq.empty()) {
+                const bool hit = containsIcase(std::string(e.domain), dq)
+                        || containsIcase(std::string(e.process_name), dq)
+                        || containsIcase(std::string(e.ips_text), dq);
+                if (!hit)
+                    continue;
+            }
+            filteredDns.push_back(e);
+        }
+        w->set_recent_dns(
+                std::make_shared<slint::VectorModel<RecentDnsItem>>(std::move(filteredDns)));
     }
 
     void applyDomains(const minijson::Value &res)
@@ -1779,7 +2268,7 @@ private:
 
         w->set_dns_etw_active(res.get("etwActive").asBool(false));
 
-        std::vector<DomainRuleItem> rules;
+        m_domainRulesCache.clear();
         for (const auto &v : res.get("rules").asArray()) {
             DomainRuleItem r;
             r.domain = slint::SharedString(v.get("domain").asString());
@@ -1788,23 +2277,22 @@ private:
             r.audit_only = v.get("auditOnly").asBool(false);
             r.hit_count = v.get("hitCount").asInt(0);
             r.resolved_count = v.get("resolvedCount").asInt(0);
-            rules.push_back(std::move(r));
+            m_domainRulesCache.push_back(std::move(r));
         }
-        w->set_domain_rules(
-                std::make_shared<slint::VectorModel<DomainRuleItem>>(std::move(rules)));
 
-        std::vector<RecentDnsItem> recent;
-        for (const auto &v : res.get("recentDns").asArray()) {
-            RecentDnsItem e;
-            e.time_text = slint::SharedString(v.get("timeText").asString());
-            e.process_name = slint::SharedString(v.get("processName").asString());
-            e.domain = slint::SharedString(v.get("domain").asString());
-            e.ips_text = slint::SharedString(v.get("ipsText").asString());
-            e.matched_action = slint::SharedString(v.get("matchedAction").asString());
-            recent.push_back(std::move(e));
+        if (!m_dnsStreamPaused) {
+            m_recentDnsCache.clear();
+            for (const auto &v : res.get("recentDns").asArray()) {
+                RecentDnsItem e;
+                e.time_text = slint::SharedString(v.get("timeText").asString());
+                e.process_name = slint::SharedString(v.get("processName").asString());
+                e.domain = slint::SharedString(v.get("domain").asString());
+                e.ips_text = slint::SharedString(v.get("ipsText").asString());
+                e.matched_action = slint::SharedString(v.get("matchedAction").asString());
+                m_recentDnsCache.push_back(std::move(e));
+            }
         }
-        w->set_recent_dns(
-                std::make_shared<slint::VectorModel<RecentDnsItem>>(std::move(recent)));
+        pushDomainsToWindow();
     }
 
     void refreshDomains()
@@ -1815,6 +2303,14 @@ private:
                         slint::invoke_from_event_loop([this, res] { applyDomains(res); });
                     }
                 });
+    }
+
+    void pushDomainPresetsToWindow()
+    {
+        if (auto *w = win()) {
+            w->set_domain_presets(
+                    std::make_shared<slint::VectorModel<DomainPresetItem>>(m_domainPresetsCache));
+        }
     }
 
     void applyDomainPresets(const minijson::Value &res)
@@ -1829,10 +2325,11 @@ private:
         w->set_preset_updating(res.get("updating").asBool(false));
         w->set_preset_last_update_text(slint::SharedString(res.get("lastUpdateText").asString()));
 
-        std::vector<DomainPresetItem> items;
+        m_domainPresetsCache.clear();
         for (const auto &v : res.get("categories").asArray()) {
             DomainPresetItem p;
-            p.id = slint::SharedString(v.get("id").asString());
+            const std::string cid = v.get("id").asString();
+            p.id = slint::SharedString(cid);
             std::string name = m_zh ? v.get("nameZh").asString() : v.get("name").asString();
             if (name.empty()) {
                 name = v.get("name").asString();
@@ -1844,13 +2341,14 @@ private:
             }
             p.name = slint::SharedString(name);
             p.description = slint::SharedString(desc);
+            p.domains_preview = slint::SharedString(v.get("domainsPreview").asString());
             p.recommended_protect = v.get("recommendedProtect").asBool(false);
             p.domain_count = v.get("domainCount").asInt(0);
             p.applied_action = slint::SharedString(v.get("appliedAction").asString());
-            items.push_back(std::move(p));
+            p.expanded = m_expandedPresets.count(cid) > 0;
+            m_domainPresetsCache.push_back(std::move(p));
         }
-        w->set_domain_presets(
-                std::make_shared<slint::VectorModel<DomainPresetItem>>(std::move(items)));
+        pushDomainPresetsToWindow();
     }
 
     void refreshDomainPresets()
@@ -2048,18 +2546,41 @@ private:
 
     void pushScannedToWindow()
     {
-        if (auto *w = win()) {
-            w->set_whitelist_scanned(
-                    std::make_shared<slint::VectorModel<ScanEntryItem>>(m_scannedCache));
+        auto *w = win();
+        if (!w)
+            return;
+
+        const std::string q = toLowerAscii(m_scanSearch);
+        m_scannedVisibleIdx.clear();
+        std::vector<ScanEntryItem> visible;
+        int selectedCount = 0;
+        for (size_t i = 0; i < m_scannedCache.size(); ++i) {
+            const auto &item = m_scannedCache[i];
+            if (item.selected) {
+                ++selectedCount;
+            }
+            if (!q.empty()) {
+                const bool hit = containsIcase(std::string(item.name), q)
+                        || containsIcase(std::string(item.path), q)
+                        || containsIcase(std::string(item.publisher), q);
+                if (!hit)
+                    continue;
+            }
+            m_scannedVisibleIdx.push_back(i);
+            visible.push_back(item);
         }
+        w->set_whitelist_scanned_selected(selectedCount);
+        w->set_whitelist_scanned(
+                std::make_shared<slint::VectorModel<ScanEntryItem>>(std::move(visible)));
     }
 
-    void showToast(const std::string &msg)
+    void showToast(const std::string &msg, const std::string &kind = "info")
     {
         auto *w = win();
         if (!w)
             return;
         const int seq = ++m_toastSeq;
+        w->set_toast_kind(slint::SharedString(kind));
         w->set_toast_message(slint::SharedString(msg));
         slint::Timer::single_shot(std::chrono::milliseconds(3500), [this, seq] {
             if (auto *cur = win(); cur && m_toastSeq == seq) {
@@ -2077,21 +2598,42 @@ private:
     bool m_filterEnabled = true;
     bool m_quitting = false;
     bool m_updateDownloading = false;
+    bool m_activityPaused = false;
+    bool m_dnsStreamPaused = false;
     int m_filterMode = 3;
     int m_alertedApps = 0;
     int m_activePage = 0;
     int m_activityTickCounter = 0;
     int m_toastSeq = 0;
+    int m_appSearchSeq = 0;
+    int m_histSearchSeq = 0;
+
+    WindowGeometry m_winGeom;
 
     std::string m_appSearch;
     std::string m_appFilter = "all";
+    std::string m_appSort = "alerts";
+    std::string m_activitySearch;
+    std::string m_activitySort = "speed";
     std::string m_historySearch;
     std::string m_historyFilter = "all";
     std::string m_statsPeriod = "today";
+    std::string m_domainRuleSearch;
+    std::string m_domainRuleFilter = "all";
+    std::string m_dnsStreamSearch;
+    std::string m_scanSearch;
 
     std::deque<RawTrafficSample> m_trafficRaw;
+    std::vector<AppItem> m_appsCache;
+    std::vector<CachedActivityProc> m_activityCache;
+    std::vector<ConnectionLogItem> m_connectionsCache;
+    std::vector<DomainRuleItem> m_domainRulesCache;
+    std::vector<RecentDnsItem> m_recentDnsCache;
+    std::vector<DomainPresetItem> m_domainPresetsCache;
+    std::set<std::string> m_expandedPresets;
     std::vector<PresetCategoryCache> m_presetsCache;
     std::vector<ScanEntryItem> m_scannedCache;
+    std::vector<size_t> m_scannedVisibleIdx;
     std::vector<std::string> m_lastDiagIps;
 
     ApiClient m_api;

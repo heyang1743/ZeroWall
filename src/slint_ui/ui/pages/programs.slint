@@ -1,53 +1,72 @@
-import { LineEdit, ListView } from "std-widgets.slint";
-import { Theme, Card, PillBadge, SoftButton, FilterChip } from "../theme.slint";
+import { ListView } from "std-widgets.slint";
+import { Theme, Card, PillBadge, SoftButton, FilterChip, SearchBox } from "../theme.slint";
 import { I18n } from "../i18n.slint";
 import { AppItem } from "../types.slint";
 
 export component ProgramsPage inherits VerticalLayout {
     in property <[AppItem]> apps: [];
+    in property <int> total-apps-count: 0;
     in-out property <string> search-text: "";
     in-out property <string> active-filter: "all";
+    in-out property <string> active-sort: "alerts"; // "alerts" | "name" | "blocked"
     in property <int> alerted-count: 0;
 
     callback refresh-apps(string, string);
+    callback set-sort(string);
     callback set-app-action(int, string);
     callback edit-app(int);
     callback add-program-dialog();
-    callback delete-app(int);
+    callback request-delete-app(int, string);
+    callback copy-text(string);
     callback clear-alerts();
     callback open-whitelist-dialog();
 
-    spacing: 14px;
-    padding: 20px;
+    spacing: 12px;
+    padding: 18px;
 
     HorizontalLayout {
         alignment: space-between;
+        spacing: 10px;
         VerticalLayout {
             spacing: 2px;
-            Text {
-                text: I18n.prog-title;
-                color: Theme.text-primary;
-                font-size: 20px;
-                font-weight: 700;
+            horizontal-stretch: 1;
+            HorizontalLayout {
+                spacing: 8px;
+                alignment: start;
+                Text {
+                    text: I18n.prog-title;
+                    color: Theme.text-primary;
+                    font-size: 19px;
+                    font-weight: 700;
+                }
+                PillBadge {
+                    text: root.apps.length + " / " + max(root.total-apps-count, root.apps.length);
+                    fg: Theme.text-secondary;
+                    bg: Theme.bg-elevated;
+                }
             }
             Text {
-                text: I18n.prog-subtitle;
+                text: I18n.prog-subtitle + (I18n.zh ? "  ·  双击任意行快速编辑规则" : "  ·  Double-click any row to edit");
                 color: Theme.text-secondary;
-                font-size: 12px;
+                font-size: 11px;
+                overflow: elide;
             }
         }
 
         HorizontalLayout {
-            spacing: 8px;
+            spacing: 6px;
             if root.alerted-count > 0 : SoftButton {
+                compact: true;
                 text: I18n.btn-clear-alerts + " (" + root.alerted-count + ")";
                 clicked => { root.clear-alerts(); }
             }
             SoftButton {
+                compact: true;
                 text: I18n.btn-add-program;
                 clicked => { root.add-program-dialog(); }
             }
             SoftButton {
+                compact: true;
                 text: I18n.btn-import-whitelist;
                 primary: true;
                 clicked => { root.open-whitelist-dialog(); }
@@ -56,11 +75,11 @@ export component ProgramsPage inherits VerticalLayout {
     }
 
     HorizontalLayout {
-        spacing: 10px;
+        spacing: 8px;
 
-        LineEdit {
+        SearchBox {
             horizontal-stretch: 1;
-            placeholder-text: I18n.prog-search-ph;
+            placeholder: I18n.prog-search-ph;
             text <=> root.search-text;
             edited(val) => { root.refresh-apps(val, root.active-filter); }
             accepted(val) => { root.refresh-apps(val, root.active-filter); }
@@ -100,6 +119,45 @@ export component ProgramsPage inherits VerticalLayout {
         }
     }
 
+    // Secondary sort bar
+    HorizontalLayout {
+        spacing: 6px;
+        alignment: space-between;
+        HorizontalLayout {
+            spacing: 6px;
+            Text {
+                text: I18n.zh ? "排序：" : "Sort:";
+                color: Theme.text-muted;
+                font-size: 11px;
+                vertical-alignment: center;
+            }
+            FilterChip {
+                text: I18n.zh ? "告警优先" : "Alerts First";
+                active: root.active-sort == "alerts";
+                clicked => {
+                    root.active-sort = "alerts";
+                    root.set-sort("alerts");
+                }
+            }
+            FilterChip {
+                text: I18n.zh ? "名称 A-Z" : "Name A-Z";
+                active: root.active-sort == "name";
+                clicked => {
+                    root.active-sort = "name";
+                    root.set-sort("name");
+                }
+            }
+            FilterChip {
+                text: I18n.zh ? "已拦截优先" : "Blocked First";
+                active: root.active-sort == "blocked";
+                clicked => {
+                    root.active-sort = "blocked";
+                    root.set-sort("blocked");
+                }
+            }
+        }
+    }
+
     Card {
         vertical-stretch: 1;
 
@@ -123,10 +181,12 @@ export component ProgramsPage inherits VerticalLayout {
 
         if root.apps.length > 0 : ListView {
             for app in root.apps : Rectangle {
-                height: 68px;
+                height: app.notes != "" ? 70px : 58px;
                 background: row-ta.has-hover ? Theme.bg-elevated : transparent;
 
-                row-ta := TouchArea {}
+                row-ta := TouchArea {
+                    double-clicked => { root.edit-app(app.app-id); }
+                }
 
                 Rectangle {
                     y: parent.height - 1px;
@@ -137,19 +197,19 @@ export component ProgramsPage inherits VerticalLayout {
 
                 HorizontalLayout {
                     padding-left: 14px;
-                    padding-right: 14px;
-                    spacing: 12px;
+                    padding-right: 12px;
+                    spacing: 10px;
                     alignment: space-between;
 
                     HorizontalLayout {
-                        spacing: 12px;
+                        spacing: 10px;
                         horizontal-stretch: 1;
 
                         Rectangle {
-                            width: 10px;
-                            height: 10px;
+                            width: 8px;
+                            height: 8px;
                             y: (parent.height - self.height) / 2;
-                            border-radius: 5px;
+                            border-radius: 4px;
                             background: app.alerted ? Theme.warning
                                 : app.blocked ? Theme.danger : Theme.success;
                         }
@@ -170,39 +230,39 @@ export component ProgramsPage inherits VerticalLayout {
                                     overflow: elide;
                                 }
                                 if app.alerted : PillBadge {
-                                    text: I18n.zh ? "高危告警" : "RISK ALERT";
+                                    text: I18n.zh ? "高危告警" : "ALERT";
                                     fg: Theme.warning;
                                     bg: Theme.warning-soft;
-                                }
-                                if app.lan-only : PillBadge {
-                                    text: I18n.zh ? "仅局域网" : "LAN ONLY";
-                                    fg: Theme.accent;
-                                    bg: Theme.accent-soft;
-                                }
-                                if app.has-filters : PillBadge {
-                                    text: I18n.zh ? "自定义规则" : "FILTERS";
-                                    fg: Theme.accent;
-                                    bg: Theme.accent-soft;
-                                }
-                                if app.has-speed-limit : PillBadge {
-                                    text: I18n.zh ? "已限速" : "QoS LIMIT";
-                                    fg: Theme.upload-color;
-                                    bg: Theme.bg-elevated;
-                                }
-                                if app.has-timer : PillBadge {
-                                    text: I18n.zh ? "临时限时" : "TIMED";
-                                    fg: Theme.warning;
-                                    bg: Theme.warning-soft;
-                                }
-                                if app.is-wildcard : PillBadge {
-                                    text: I18n.zh ? "通配符" : "WILDCARD";
-                                    fg: Theme.accent;
-                                    bg: Theme.accent-soft;
                                 }
                                 if app.is-signature-valid && app.publisher != "" : PillBadge {
                                     text: app.publisher;
                                     fg: Theme.success;
                                     bg: Theme.success-soft;
+                                }
+                                if app.lan-only : PillBadge {
+                                    text: I18n.zh ? "仅局域网" : "LAN";
+                                    fg: Theme.accent;
+                                    bg: Theme.accent-soft;
+                                }
+                                if app.has-filters : PillBadge {
+                                    text: I18n.zh ? "高级过滤" : "FILTERS";
+                                    fg: Theme.accent;
+                                    bg: Theme.accent-soft;
+                                }
+                                if app.has-speed-limit : PillBadge {
+                                    text: I18n.zh ? "限速" : "QoS";
+                                    fg: Theme.upload-color;
+                                    bg: Theme.upload-soft;
+                                }
+                                if app.has-timer : PillBadge {
+                                    text: I18n.zh ? "限时" : "TIMED";
+                                    fg: Theme.warning;
+                                    bg: Theme.warning-soft;
+                                }
+                                if app.is-wildcard : PillBadge {
+                                    text: "*";
+                                    fg: Theme.accent;
+                                    bg: Theme.accent-soft;
                                 }
                             }
 
@@ -223,12 +283,12 @@ export component ProgramsPage inherits VerticalLayout {
                     }
 
                     HorizontalLayout {
-                        spacing: 6px;
+                        spacing: 5px;
                         alignment: end;
 
                         Rectangle {
-                            y: (parent.height - 22px) / 2;
-                            height: 22px;
+                            y: (parent.height - 21px) / 2;
+                            height: 21px;
                             PillBadge {
                                 text: app.blocked ? I18n.status-blocked : I18n.status-allowed;
                                 fg: app.blocked ? Theme.danger : Theme.success;
@@ -236,19 +296,33 @@ export component ProgramsPage inherits VerticalLayout {
                             }
                         }
 
-                        Rectangle {
-                            height: 30px;
+                        if app.path != "" : Rectangle {
+                            height: 27px;
                             y: (parent.height - self.height) / 2;
                             SoftButton {
+                                compact: true;
+                                ghost: true;
+                                icon-name: "copy";
+                                text: "";
+                                clicked => { root.copy-text(app.path); }
+                            }
+                        }
+
+                        Rectangle {
+                            height: 27px;
+                            y: (parent.height - self.height) / 2;
+                            SoftButton {
+                                compact: true;
                                 text: I18n.btn-edit;
                                 clicked => { root.edit-app(app.app-id); }
                             }
                         }
 
                         if app.blocked || app.alerted : Rectangle {
-                            height: 30px;
+                            height: 27px;
                             y: (parent.height - self.height) / 2;
                             SoftButton {
+                                compact: true;
                                 text: I18n.btn-allow;
                                 success: true;
                                 clicked => { root.set-app-action(app.app-id, "allow"); }
@@ -256,9 +330,10 @@ export component ProgramsPage inherits VerticalLayout {
                         }
 
                         if !app.blocked : Rectangle {
-                            height: 30px;
+                            height: 27px;
                             y: (parent.height - self.height) / 2;
                             SoftButton {
+                                compact: true;
                                 text: I18n.btn-block;
                                 danger: true;
                                 clicked => { root.set-app-action(app.app-id, "block"); }
@@ -266,11 +341,12 @@ export component ProgramsPage inherits VerticalLayout {
                         }
 
                         Rectangle {
-                            height: 30px;
+                            height: 27px;
                             y: (parent.height - self.height) / 2;
                             SoftButton {
+                                compact: true;
                                 text: I18n.btn-remove;
-                                clicked => { root.delete-app(app.app-id); }
+                                clicked => { root.request-delete-app(app.app-id, app.name); }
                             }
                         }
                     }

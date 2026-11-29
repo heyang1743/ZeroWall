@@ -1,32 +1,40 @@
 import { CheckBox, ListView, ScrollView } from "std-widgets.slint";
-import { Theme, Card, PillBadge, SoftButton, FilterChip } from "../theme.slint";
+import { Theme, Card, PillBadge, SoftButton, SegmentedBar, SegmentedTab, SearchBox } from "../theme.slint";
 import { I18n } from "../i18n.slint";
 import { PresetCategoryItem, ScanEntryItem } from "../types.slint";
 
 export component WhitelistDialog inherits Rectangle {
     in property <[PresetCategoryItem]> presets: [];
     in property <[ScanEntryItem]> scanned: [];
+    in property <int> scanned-selected-count: 0;
     in property <bool> scanning: false;
     in-out property <int> active-tab: 0;
+    in-out property <string> scan-search: "";
 
     callback close-dialog();
     callback toggle-preset(int, bool);
     callback import-selected-presets();
     callback scan-local-apps();
+    callback filter-scanned(string);
     callback toggle-scanned(int, bool);
     callback select-all-valid-signed();
+    callback select-all-scanned(bool);
     callback import-selected-scanned();
 
     background: #00000088;
 
-    TouchArea {}
+    TouchArea {
+        clicked => { root.close-dialog(); }
+    }
 
     Card {
-        width: min(740px, parent.width - 48px);
-        height: min(560px, parent.height - 48px);
+        width: min(760px, parent.width - 48px);
+        height: min(580px, parent.height - 48px);
         x: (parent.width - self.width) / 2;
         y: (parent.height - self.height) / 2;
         border-color: Theme.border-strong;
+
+        TouchArea {}
 
         VerticalLayout {
             padding: 18px;
@@ -45,29 +53,32 @@ export component WhitelistDialog inherits Rectangle {
                     Text {
                         text: I18n.zh ? "选择内置常用软件预设，或一键扫描本机带有效签名的程序" : "Choose curated software presets or scan signed apps on this PC";
                         color: Theme.text-secondary;
-                        font-size: 12px;
+                        font-size: 11px;
                     }
                 }
                 SoftButton {
+                    compact: true;
                     text: I18n.btn-close;
                     clicked => { root.close-dialog(); }
                 }
             }
 
             HorizontalLayout {
-                spacing: 8px;
-                FilterChip {
-                    text: I18n.zh ? "内置预设（6 大分类）" : "Built-in Presets (6 Categories)";
-                    active: root.active-tab == 0;
-                    clicked => { root.active-tab = 0; }
-                }
-                FilterChip {
-                    text: (I18n.zh ? "扫描本机程序 (" : "Scan This PC (") + root.scanned.length + ")";
-                    active: root.active-tab == 1;
-                    clicked => {
-                        root.active-tab = 1;
-                        if (root.scanned.length == 0 && !root.scanning) {
-                            root.scan-local-apps();
+                alignment: start;
+                SegmentedBar {
+                    SegmentedTab {
+                        text: I18n.zh ? "内置预设（6 大分类）" : "Built-in Presets (6)";
+                        active: root.active-tab == 0;
+                        clicked => { root.active-tab = 0; }
+                    }
+                    SegmentedTab {
+                        text: (I18n.zh ? "扫描本机程序 (" : "Scan This PC (") + root.scanned.length + ")";
+                        active: root.active-tab == 1;
+                        clicked => {
+                            root.active-tab = 1;
+                            if (root.scanned.length == 0 && !root.scanning) {
+                                root.scan-local-apps();
+                            }
                         }
                     }
                 }
@@ -120,7 +131,7 @@ export component WhitelistDialog inherits Rectangle {
                                 }
 
                                 Rectangle {
-                                    height: 22px;
+                                    height: 21px;
                                     y: (parent.height - self.height) / 2;
                                     PillBadge {
                                         text: cat.entry-count + (I18n.zh ? " 条规则" : " rules");
@@ -150,31 +161,39 @@ export component WhitelistDialog inherits Rectangle {
 
             if root.active-tab == 1 : VerticalLayout {
                 vertical-stretch: 1;
-                spacing: 10px;
+                spacing: 9px;
 
                 HorizontalLayout {
                     spacing: 8px;
-                    alignment: space-between;
-                    Text {
-                        text: root.scanning
-                            ? (I18n.zh ? "正在扫描系统防火墙放行项、活跃进程与已安装软件..." : "Scanning Windows Firewall, active processes & installed apps...")
-                            : ((I18n.zh ? "共发现 " : "Found ") + root.scanned.length + (I18n.zh ? " 个本机程序" : " local applications"));
-                        color: Theme.text-secondary;
-                        font-size: 12px;
-                        vertical-alignment: center;
+                    SearchBox {
+                        horizontal-stretch: 1;
+                        placeholder: I18n.zh ? "搜索本机程序名、路径或签发厂商..." : "Search local app name, path, or publisher...";
+                        text <=> root.scan-search;
+                        edited(v) => { root.filter-scanned(v); }
                     }
-                    HorizontalLayout {
-                        spacing: 8px;
-                        SoftButton {
-                            text: I18n.zh ? "全选有效签名" : "Select All Valid Signed";
-                            enabled: !root.scanning && root.scanned.length > 0;
-                            clicked => { root.select-all-valid-signed(); }
-                        }
-                        SoftButton {
-                            text: root.scanning ? (I18n.zh ? "扫描中..." : "Scanning...") : (I18n.zh ? "重新扫描" : "Rescan PC");
-                            enabled: !root.scanning;
-                            clicked => { root.scan-local-apps(); }
-                        }
+                    SoftButton {
+                        compact: true;
+                        text: I18n.zh ? "有效签名" : "Valid Signed";
+                        enabled: !root.scanning && root.scanned.length > 0;
+                        clicked => { root.select-all-valid-signed(); }
+                    }
+                    SoftButton {
+                        compact: true;
+                        text: I18n.zh ? "全选" : "All";
+                        enabled: !root.scanning && root.scanned.length > 0;
+                        clicked => { root.select-all-scanned(true); }
+                    }
+                    SoftButton {
+                        compact: true;
+                        text: I18n.zh ? "全不选" : "None";
+                        enabled: !root.scanning && root.scanned.length > 0;
+                        clicked => { root.select-all-scanned(false); }
+                    }
+                    SoftButton {
+                        compact: true;
+                        text: root.scanning ? (I18n.zh ? "扫描中..." : "Scanning...") : (I18n.zh ? "重扫" : "Rescan");
+                        enabled: !root.scanning;
+                        clicked => { root.scan-local-apps(); }
                     }
                 }
 
@@ -243,17 +262,28 @@ export component WhitelistDialog inherits Rectangle {
                 }
 
                 HorizontalLayout {
-                    alignment: end;
+                    alignment: space-between;
                     spacing: 8px;
-                    SoftButton {
-                        text: I18n.btn-cancel;
-                        clicked => { root.close-dialog(); }
+                    Text {
+                        text: root.scanning
+                            ? (I18n.zh ? "正在扫描系统防火墙放行项、活跃进程与已安装软件..." : "Scanning Windows Firewall, active processes & installed apps...")
+                            : ((I18n.zh ? "已选择 " : "Selected ") + root.scanned-selected-count + (I18n.zh ? " 项" : " items"));
+                        color: Theme.text-secondary;
+                        font-size: 12px;
+                        vertical-alignment: center;
                     }
-                    SoftButton {
-                        text: I18n.zh ? "导入所选程序" : "Import Selected Apps";
-                        primary: true;
-                        enabled: !root.scanning && root.scanned.length > 0;
-                        clicked => { root.import-selected-scanned(); }
+                    HorizontalLayout {
+                        spacing: 8px;
+                        SoftButton {
+                            text: I18n.btn-cancel;
+                            clicked => { root.close-dialog(); }
+                        }
+                        SoftButton {
+                            text: (I18n.zh ? "导入所选 (" : "Import (") + root.scanned-selected-count + ")";
+                            primary: true;
+                            enabled: !root.scanning && root.scanned-selected-count > 0;
+                            clicked => { root.import-selected-scanned(); }
+                        }
                     }
                 }
             }

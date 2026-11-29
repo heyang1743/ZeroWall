@@ -1,5 +1,5 @@
 import { ScrollView } from "std-widgets.slint";
-import { Theme, Card, PillBadge, SoftButton, ToggleSwitch, FilterChip } from "../theme.slint";
+import { Theme, Card, PillBadge, SoftButton, ToggleSwitch, FilterChip, SegmentedBar, SegmentedTab } from "../theme.slint";
 import { I18n } from "../i18n.slint";
 
 component SettingRow inherits Rectangle {
@@ -7,11 +7,12 @@ component SettingRow inherits Rectangle {
     in property <string> subtitle;
     in-out property <bool> checked: false;
     in property <bool> enabled: true;
+    in property <bool> last: false;
     callback toggled(bool);
 
     height: 60px;
 
-    Rectangle {
+    if !root.last : Rectangle {
         y: parent.height - 1px;
         height: 1px;
         width: parent.width;
@@ -56,6 +57,7 @@ component SettingRow inherits Rectangle {
 }
 
 export component SettingsPage inherits VerticalLayout {
+    in-out property <int> active-tab: 0; // 0 = General, 1 = Smart Protection, 2 = Engine & Service, 3 = Updates & About
     in property <bool> connected: false;
     in property <bool> is-portable: false;
     in property <bool> is-headless: false;
@@ -72,7 +74,7 @@ export component SettingsPage inherits VerticalLayout {
     in property <bool> service-running: false;
 
     // Software Auto-Update
-    in property <string> current-version: "1.1.3";
+    in property <string> current-version: "1.1.4";
     in property <string> update-latest-version: "";
     in property <bool> update-has-new: false;
     in property <string> update-state: "idle";
@@ -98,22 +100,51 @@ export component SettingsPage inherits VerticalLayout {
     callback install-app-update();
     callback set-update-interval(int);
     callback open-release-url(string);
+    callback open-data-folder();
 
-    spacing: 14px;
-    padding: 20px;
+    spacing: 12px;
+    padding: 18px;
 
     VerticalLayout {
         spacing: 2px;
         Text {
             text: I18n.set-title;
             color: Theme.text-primary;
-            font-size: 20px;
+            font-size: 19px;
             font-weight: 700;
         }
         Text {
             text: I18n.set-subtitle;
             color: Theme.text-secondary;
-            font-size: 12px;
+            font-size: 11px;
+        }
+    }
+
+    HorizontalLayout {
+        alignment: start;
+        SegmentedBar {
+            SegmentedTab {
+                text: I18n.zh ? "常规与外观" : "General";
+                active: root.active-tab == 0;
+                clicked => { root.active-tab = 0; }
+            }
+            SegmentedTab {
+                text: I18n.zh ? "智能防护与签名" : "Smart Guard";
+                active: root.active-tab == 1;
+                clicked => { root.active-tab = 1; }
+            }
+            SegmentedTab {
+                text: I18n.zh ? "引擎与服务" : "Engine & Service";
+                active: root.active-tab == 2;
+                clicked => { root.active-tab = 2; }
+            }
+            SegmentedTab {
+                text: root.update-has-new
+                    ? (I18n.zh ? "更新与关于 •" : "Updates & About •")
+                    : (I18n.zh ? "更新与关于" : "Updates & About");
+                active: root.active-tab == 3;
+                clicked => { root.active-tab = 3; }
+            }
         }
     }
 
@@ -124,130 +155,176 @@ export component SettingsPage inherits VerticalLayout {
             spacing: 14px;
             padding-right: 6px;
 
-            Text {
-                text: I18n.set-sec-smart;
-                color: Theme.text-muted;
-                font-size: 11px;
-                font-weight: 700;
-            }
-            Card {
-                VerticalLayout {
-                    SettingRow {
-                        title: I18n.zh ? "智能风险守卫（6 维行为风险评分）" : "Smart Risk Guard (Behavioral Engine)";
-                        subtitle: I18n.zh
-                            ? "识别签名篡改、系统进程伪装、Temp/Downloads 未签名程序、外联 LOLBins 与高危 C2 端口"
-                            : "Score suspicious unsigned binaries, Temp/Downloads launchers, LOLBins & C2 ports";
-                        checked <=> root.smart-risk-guard;
-                        enabled: root.connected;
-                        toggled(v) => { root.update-bool-setting("smartRiskGuard", v); }
+            // TAB 0: General & Appearance
+            if root.active-tab == 0 : VerticalLayout {
+                spacing: 12px;
+
+                Text {
+                    text: I18n.set-sec-app;
+                    color: Theme.text-muted;
+                    font-size: 11px;
+                    font-weight: 700;
+                }
+                Card {
+                    VerticalLayout {
+                        SettingRow {
+                            title: I18n.set-lang-title;
+                            subtitle: I18n.set-lang-sub;
+                            checked <=> I18n.zh;
+                            toggled(v) => { root.language-changed(v); }
+                        }
+                        SettingRow {
+                            title: I18n.set-dark-title;
+                            subtitle: I18n.set-dark-sub;
+                            checked <=> Theme.dark-mode;
+                            toggled(v) => { root.theme-changed(v); }
+                        }
+                        SettingRow {
+                            last: true;
+                            title: I18n.zh ? "开机自动启动 ZeroWall（静默驻留托盘）" : "Start ZeroWall automatically on Windows sign-in";
+                            subtitle: root.is-portable
+                                ? (I18n.zh ? "便携模式下已禁用自启，保持零注册表与系统残留" : "Disabled in Portable Mode to keep zero startup or registry residue")
+                                : (I18n.zh ? "登录 Windows 后自动在系统托盘启动 ZeroWallUI（~3 MB 内存）" : "Launches ZeroWallUI silently in the system tray on sign-in");
+                            checked <=> root.auto-run;
+                            enabled: root.connected && !root.is-portable;
+                            toggled(v) => { root.set-auto-run(v); }
+                        }
                     }
-                    SettingRow {
-                        title: I18n.zh ? "静默放行所有有效 CA 签名软件" : "Silently trust all valid CA-signed software";
-                        subtitle: I18n.zh
-                            ? "离线校验内嵌 PE 与 Windows 系统目录 Authenticode 签名，避免正规软件频繁弹窗"
-                            : "Verify embedded & Windows catalog Authenticode signatures offline without prompts";
-                        checked <=> root.trust-all-valid-signed;
-                        enabled: root.connected;
-                        toggled(v) => { root.update-bool-setting("trustAllValidSigned", v); }
-                    }
-                    SettingRow {
-                        title: I18n.zh ? "信任微软签名的系统组件" : "Trust Microsoft-signed system binaries";
-                        subtitle: I18n.zh
-                            ? "自动放行由 Microsoft Corporation 签名的系统程序"
-                            : "Automatically allow executables signed by Microsoft Corporation";
-                        checked <=> root.trust-microsoft-signed;
-                        enabled: root.connected;
-                        toggled(v) => { root.update-bool-setting("trustMicrosoftSigned", v); }
-                    }
-                    SettingRow {
-                        title: I18n.zh ? "信任内置知名发行商" : "Trust built-in known publishers";
-                        subtitle: I18n.zh
-                            ? "自动放行 39 家精选软件厂商（Google、Mozilla、Valve、JetBrains 等）"
-                            : "Auto-allow 39 curated software vendors (Google, Mozilla, Valve, JetBrains, etc.)";
-                        checked <=> root.trust-signed-publishers;
-                        enabled: root.connected;
-                        toggled(v) => { root.update-bool-setting("trustSignedPublishers", v); }
+                }
+
+                Card {
+                    HorizontalLayout {
+                        padding: 14px;
+                        spacing: 12px;
+                        alignment: space-between;
+                        VerticalLayout {
+                            spacing: 2px;
+                            horizontal-stretch: 1;
+                            Text {
+                                text: I18n.zh ? "快捷键参考" : "Keyboard Shortcuts";
+                                color: Theme.text-primary;
+                                font-size: 13px;
+                                font-weight: 600;
+                            }
+                            Text {
+                                text: I18n.zh
+                                    ? "Ctrl+1~6 切换页面  ·  F5 刷新当前视图  ·  Esc 关闭弹窗  ·  双击程序行快速编辑规则"
+                                    : "Ctrl+1~6 switch pages  ·  F5 refresh current view  ·  Esc close dialog  ·  Double-click program row to edit";
+                                color: Theme.text-secondary;
+                                font-size: 11px;
+                                wrap: word-wrap;
+                            }
+                        }
                     }
                 }
             }
 
-            Text {
-                text: I18n.set-sec-engine;
-                color: Theme.text-muted;
-                font-size: 11px;
-                font-weight: 700;
-            }
-            Card {
-                VerticalLayout {
-                    SettingRow {
-                        title: I18n.zh ? "同步规则到 Windows Defender 防火墙（引擎 B / wf.msc）" : "Sync rules to Windows Defender Firewall (Engine B / wf.msc)";
-                        subtitle: I18n.zh
-                            ? "可选：在独立 'ZeroWall' 分组下镜像同步规则，默认关闭"
-                            : "Optional: mirrors rules under isolated 'ZeroWall' group (disabled by default)";
-                        checked <=> root.winfw-enabled;
-                        enabled: root.connected;
-                        toggled(v) => { root.update-bool-setting("winFirewallEnabled", v); }
-                    }
-                    SettingRow {
-                        title: I18n.zh ? "开机启动期 WFP 保护（Boot-Time Filter）" : "Boot-Time WFP Protection";
-                        subtitle: I18n.zh
-                            ? "在系统启动阶段后台服务就绪前拦截未授权外联"
-                            : "Block unauthorized outbound traffic during Windows startup before service launch";
-                        checked <=> root.boot-filter;
-                        enabled: root.connected;
-                        toggled(v) => { root.update-bool-setting("bootFilter", v); }
-                    }
-                    SettingRow {
-                        title: I18n.zh ? "隐身模式（Stealth Mode）" : "Stealth Mode";
-                        subtitle: I18n.zh
-                            ? "静默丢弃未请求的入站探测，不回复 ICMP/RST"
-                            : "Drop unsolicited inbound probes silently without ICMP/RST responses";
-                        checked <=> root.stealth-mode;
-                        enabled: root.connected;
-                        toggled(v) => { root.update-bool-setting("stealthMode", v); }
-                    }
-                    SettingRow {
-                        title: I18n.zh ? "同时过滤局域网（LAN）流量" : "Filter Local Network (LAN) Traffic";
-                        subtitle: I18n.zh
-                            ? "除公网外，对 RFC1918 内网网段同样执行程序级过滤规则"
-                            : "Apply program rules to private RFC1918 LAN subnets in addition to Internet";
-                        checked <=> root.filter-local-net;
-                        enabled: root.connected;
-                        toggled(v) => { root.update-bool-setting("filterLocalNet", v); }
+            // TAB 1: Smart Risk Guard & Authenticode Trust
+            if root.active-tab == 1 : VerticalLayout {
+                spacing: 12px;
+
+                Text {
+                    text: I18n.set-sec-smart;
+                    color: Theme.text-muted;
+                    font-size: 11px;
+                    font-weight: 700;
+                }
+                Card {
+                    VerticalLayout {
+                        SettingRow {
+                            title: I18n.zh ? "智能风险守卫（6 维行为风险评分）" : "Smart Risk Guard (Behavioral Engine)";
+                            subtitle: I18n.zh
+                                ? "识别签名篡改、系统进程伪装、Temp/Downloads 未签名程序、外联 LOLBins 与高危 C2 端口"
+                                : "Score suspicious unsigned binaries, Temp/Downloads launchers, LOLBins & C2 ports";
+                            checked <=> root.smart-risk-guard;
+                            enabled: root.connected;
+                            toggled(v) => { root.update-bool-setting("smartRiskGuard", v); }
+                        }
+                        SettingRow {
+                            title: I18n.zh ? "静默放行所有有效 CA 签名软件" : "Silently trust all valid CA-signed software";
+                            subtitle: I18n.zh
+                                ? "离线校验内嵌 PE 与 Windows 系统目录 Authenticode 签名，避免正规软件频繁弹窗"
+                                : "Verify embedded & Windows catalog Authenticode signatures offline without prompts";
+                            checked <=> root.trust-all-valid-signed;
+                            enabled: root.connected;
+                            toggled(v) => { root.update-bool-setting("trustAllValidSigned", v); }
+                        }
+                        SettingRow {
+                            title: I18n.zh ? "信任微软签名的系统组件" : "Trust Microsoft-signed system binaries";
+                            subtitle: I18n.zh
+                                ? "自动放行由 Microsoft Corporation 签名的系统程序"
+                                : "Automatically allow executables signed by Microsoft Corporation";
+                            checked <=> root.trust-microsoft-signed;
+                            enabled: root.connected;
+                            toggled(v) => { root.update-bool-setting("trustMicrosoftSigned", v); }
+                        }
+                        SettingRow {
+                            last: true;
+                            title: I18n.zh ? "信任内置知名发行商" : "Trust built-in known publishers";
+                            subtitle: I18n.zh
+                                ? "自动放行 39 家精选软件厂商（Google、Mozilla、Valve、JetBrains 等）"
+                                : "Auto-allow 39 curated software vendors (Google, Mozilla, Valve, JetBrains, etc.)";
+                            checked <=> root.trust-signed-publishers;
+                            enabled: root.connected;
+                            toggled(v) => { root.update-bool-setting("trustSignedPublishers", v); }
+                        }
                     }
                 }
             }
 
-            Text {
-                text: I18n.set-sec-app;
-                color: Theme.text-muted;
-                font-size: 11px;
-                font-weight: 700;
-            }
-            Card {
-                VerticalLayout {
-                    SettingRow {
-                        title: I18n.set-lang-title;
-                        subtitle: I18n.set-lang-sub;
-                        checked <=> I18n.zh;
-                        toggled(v) => { root.language-changed(v); }
-                    }
-                    SettingRow {
-                        title: I18n.set-dark-title;
-                        subtitle: I18n.set-dark-sub;
-                        checked <=> Theme.dark-mode;
-                        toggled(v) => { root.theme-changed(v); }
-                    }
-                    SettingRow {
-                        title: I18n.zh ? "开机自动启动 ZeroWall（静默驻留托盘）" : "Start ZeroWall automatically on Windows sign-in";
-                        subtitle: root.is-portable
-                            ? (I18n.zh ? "便携模式下已禁用自启，保持零注册表与系统残留" : "Disabled in Portable Mode to keep zero startup or registry residue")
-                            : (I18n.zh ? "登录 Windows 后自动在系统托盘启动 ZeroWallUI（~3 MB 内存）" : "Launches ZeroWallUI silently in the system tray on sign-in");
-                        checked <=> root.auto-run;
-                        enabled: root.connected && !root.is-portable;
-                        toggled(v) => { root.set-auto-run(v); }
-                    }
+            // TAB 2: Firewall Engines & Windows Service
+            if root.active-tab == 2 : VerticalLayout {
+                spacing: 12px;
 
+                Text {
+                    text: I18n.set-sec-engine;
+                    color: Theme.text-muted;
+                    font-size: 11px;
+                    font-weight: 700;
+                }
+                Card {
+                    VerticalLayout {
+                        SettingRow {
+                            title: I18n.zh ? "同步规则到 Windows Defender 防火墙（引擎 B / wf.msc）" : "Sync rules to Windows Defender Firewall (Engine B / wf.msc)";
+                            subtitle: I18n.zh
+                                ? "可选：在独立 'ZeroWall' 分组下镜像同步规则，默认关闭"
+                                : "Optional: mirrors rules under isolated 'ZeroWall' group (disabled by default)";
+                            checked <=> root.winfw-enabled;
+                            enabled: root.connected;
+                            toggled(v) => { root.update-bool-setting("winFirewallEnabled", v); }
+                        }
+                        SettingRow {
+                            title: I18n.zh ? "开机启动期 WFP 保护（Boot-Time Filter）" : "Boot-Time WFP Protection";
+                            subtitle: I18n.zh
+                                ? "在系统启动阶段后台服务就绪前拦截未授权外联"
+                                : "Block unauthorized outbound traffic during Windows startup before service launch";
+                            checked <=> root.boot-filter;
+                            enabled: root.connected;
+                            toggled(v) => { root.update-bool-setting("bootFilter", v); }
+                        }
+                        SettingRow {
+                            title: I18n.zh ? "隐身模式（Stealth Mode）" : "Stealth Mode";
+                            subtitle: I18n.zh
+                                ? "静默丢弃未请求的入站探测，不回复 ICMP/RST"
+                                : "Drop unsolicited inbound probes silently without ICMP/RST responses";
+                            checked <=> root.stealth-mode;
+                            enabled: root.connected;
+                            toggled(v) => { root.update-bool-setting("stealthMode", v); }
+                        }
+                        SettingRow {
+                            last: true;
+                            title: I18n.zh ? "同时过滤局域网（LAN）流量" : "Filter Local Network (LAN) Traffic";
+                            subtitle: I18n.zh
+                                ? "除公网外，对 RFC1918 内网网段同样执行程序级过滤规则"
+                                : "Apply program rules to private RFC1918 LAN subnets in addition to Internet";
+                            checked <=> root.filter-local-net;
+                            enabled: root.connected;
+                            toggled(v) => { root.update-bool-setting("filterLocalNet", v); }
+                        }
+                    }
+                }
+
+                Card {
                     HorizontalLayout {
                         padding: 16px;
                         spacing: 12px;
@@ -279,7 +356,7 @@ export component SettingsPage inherits VerticalLayout {
                                         : (I18n.zh ? "未安装 — 安装后台服务后普通用户即可免提权管理规则" : "Not installed — install service for non-admin UI control"));
                                 color: Theme.text-secondary;
                                 font-size: 11px;
-                                overflow: elide;
+                                wrap: word-wrap;
                             }
                         }
 
@@ -319,160 +396,249 @@ export component SettingsPage inherits VerticalLayout {
                 }
             }
 
-            Text {
-                text: I18n.zh ? "软件自动更新（增量无损升级，保留全部规则与预设）" : "SOFTWARE AUTO-UPDATE (NON-DESTRUCTIVE UPGRADE)";
-                color: Theme.text-muted;
-                font-size: 11px;
-                font-weight: 700;
-            }
-            Card {
-                VerticalLayout {
-                    padding: 16px;
-                    spacing: 12px;
+            // TAB 3: Software Auto-Update & About
+            if root.active-tab == 3 : VerticalLayout {
+                spacing: 12px;
 
-                    HorizontalLayout {
-                        alignment: space-between;
-                        spacing: 10px;
+                Text {
+                    text: I18n.zh ? "软件自动更新（增量无损升级，保留全部规则与预设）" : "SOFTWARE AUTO-UPDATE (NON-DESTRUCTIVE UPGRADE)";
+                    color: Theme.text-muted;
+                    font-size: 11px;
+                    font-weight: 700;
+                }
+                Card {
+                    VerticalLayout {
+                        padding: 16px;
+                        spacing: 12px;
 
-                        VerticalLayout {
-                            spacing: 3px;
-                            horizontal-stretch: 1;
+                        HorizontalLayout {
+                            alignment: space-between;
+                            spacing: 10px;
 
-                            HorizontalLayout {
-                                spacing: 8px;
-                                alignment: start;
+                            VerticalLayout {
+                                spacing: 3px;
+                                horizontal-stretch: 1;
+
+                                HorizontalLayout {
+                                    spacing: 8px;
+                                    alignment: start;
+                                    Text {
+                                        text: "ZeroWall v" + root.current-version;
+                                        color: Theme.text-primary;
+                                        font-size: 14px;
+                                        font-weight: 700;
+                                    }
+                                    if root.update-state == "checking" : PillBadge {
+                                        text: I18n.zh ? "正在检查更新..." : "Checking...";
+                                        fg: Theme.accent;
+                                        bg: Theme.accent-soft;
+                                    }
+                                    if root.update-state == "up_to_date" : PillBadge {
+                                        text: I18n.zh ? "已是最新版本" : "Up to date";
+                                        fg: Theme.success;
+                                        bg: Theme.success-soft;
+                                    }
+                                    if root.update-has-new && root.update-state != "downloaded" : PillBadge {
+                                        text: (I18n.zh ? "发现新版本 v" : "New v") + root.update-latest-version;
+                                        fg: Theme.accent;
+                                        bg: Theme.accent-soft;
+                                    }
+                                    if root.update-state == "downloaded" : PillBadge {
+                                        text: root.update-sha256-verified
+                                            ? (I18n.zh ? "已下载 · SHA-256 校验通过" : "Ready · SHA-256 Verified")
+                                            : (I18n.zh ? "下载完成" : "Downloaded");
+                                        fg: Theme.success;
+                                        bg: Theme.success-soft;
+                                    }
+                                }
+
                                 Text {
-                                    text: "ZeroWall v" + root.current-version;
-                                    color: Theme.text-primary;
-                                    font-size: 14px;
-                                    font-weight: 700;
-                                }
-                                if root.update-state == "checking" : PillBadge {
-                                    text: I18n.zh ? "正在检查更新..." : "Checking...";
-                                    fg: Theme.accent;
-                                    bg: Theme.accent-soft;
-                                }
-                                if root.update-state == "up_to_date" : PillBadge {
-                                    text: I18n.zh ? "已是最新版本" : "Up to date";
-                                    fg: Theme.success;
-                                    bg: Theme.success-soft;
-                                }
-                                if root.update-has-new && root.update-state != "downloaded" : PillBadge {
-                                    text: (I18n.zh ? "发现新版本 v" : "New v") + root.update-latest-version;
-                                    fg: Theme.accent;
-                                    bg: Theme.accent-soft;
-                                }
-                                if root.update-state == "downloaded" : PillBadge {
-                                    text: root.update-sha256-verified
-                                        ? (I18n.zh ? "已下载 · SHA-256 校验通过" : "Ready · SHA-256 Verified")
-                                        : (I18n.zh ? "下载完成" : "Downloaded");
-                                    fg: Theme.success;
-                                    bg: Theme.success-soft;
+                                    text: root.update-error != ""
+                                        ? ((I18n.zh ? "更新错误: " : "Update error: ") + root.update-error)
+                                        : (root.update-last-check != ""
+                                            ? ((I18n.zh ? "上次检查: " : "Last checked: ") + root.update-last-check
+                                                + (I18n.zh ? "  ·  升级绝不删除用户规则与预设；卸载时会询问是否保留配置" : "  ·  Upgrades preserve all rules & presets"))
+                                            : (I18n.zh ? "自动对接 GitHub Releases 并校验 SHA256SUMS.txt，升级绝不删除用户规则与预设"
+                                                : "Checks GitHub Releases with SHA256SUMS.txt verification; preserves all user rules & presets"));
+                                    color: root.update-error != "" ? Theme.danger : Theme.text-secondary;
+                                    font-size: 11px;
+                                    wrap: word-wrap;
                                 }
                             }
 
+                            HorizontalLayout {
+                                spacing: 6px;
+                                alignment: end;
+                                SoftButton {
+                                    compact: true;
+                                    text: I18n.zh ? "检查更新" : "Check Now";
+                                    enabled: root.connected && root.update-state != "checking" && root.update-state != "downloading";
+                                    clicked => { root.check-app-update(); }
+                                }
+                                if root.update-has-new && root.update-state == "available" : SoftButton {
+                                    compact: true;
+                                    icon-name: "download";
+                                    text: I18n.zh ? "下载更新" : "Download";
+                                    primary: true;
+                                    clicked => { root.download-app-update(); }
+                                }
+                                if root.update-state == "downloaded" : SoftButton {
+                                    compact: true;
+                                    text: root.is-portable
+                                        ? (I18n.zh ? "打开目录" : "Reveal Zip")
+                                        : (I18n.zh ? "立即安装" : "Install");
+                                    success: true;
+                                    clicked => { root.install-app-update(); }
+                                }
+                                if root.update-release-url != "" : SoftButton {
+                                    compact: true;
+                                    text: "GitHub";
+                                    clicked => { root.open-release-url(root.update-release-url); }
+                                }
+                            }
+                        }
+
+                        if root.update-state == "downloading" : VerticalLayout {
+                            spacing: 4px;
                             Text {
-                                text: root.update-error != ""
-                                    ? ((I18n.zh ? "更新错误: " : "Update error: ") + root.update-error)
-                                    : (root.update-last-check != ""
-                                        ? ((I18n.zh ? "上次检查: " : "Last checked: ") + root.update-last-check
-                                            + (I18n.zh ? "  ·  升级绝不删除用户规则与预设；卸载时会询问是否保留配置" : "  ·  Upgrades preserve all rules & presets"))
-                                        : (I18n.zh ? "自动对接 GitHub Releases 并校验 SHA256SUMS.txt，升级绝不删除用户规则与预设"
-                                            : "Checks GitHub Releases with SHA256SUMS.txt verification; preserves all user rules & presets"));
-                                color: root.update-error != "" ? Theme.danger : Theme.text-secondary;
+                                text: (I18n.zh ? "正在下载并校验更新包: " : "Downloading & verifying: ") + root.update-progress + "%";
+                                color: Theme.accent;
                                 font-size: 11px;
-                                wrap: word-wrap;
+                                font-weight: 600;
+                            }
+                            Rectangle {
+                                height: 6px;
+                                border-radius: 3px;
+                                background: Theme.bg-elevated;
+                                Rectangle {
+                                    x: 0px;
+                                    width: parent.width * (root.update-progress / 100.0);
+                                    height: parent.height;
+                                    border-radius: 3px;
+                                    background: Theme.accent;
+                                }
                             }
                         }
 
                         HorizontalLayout {
                             spacing: 8px;
-                            alignment: end;
-                            SoftButton {
-                                text: I18n.zh ? "立即检查更新" : "Check Now";
-                                enabled: root.connected && root.update-state != "checking" && root.update-state != "downloading";
-                                clicked => { root.check-app-update(); }
-                            }
-                            if root.update-has-new && root.update-state == "available" : SoftButton {
-                                text: I18n.zh ? "下载更新" : "Download Update";
-                                primary: true;
-                                clicked => { root.download-app-update(); }
-                            }
-                            if root.update-state == "downloaded" : SoftButton {
-                                text: root.is-portable
-                                    ? (I18n.zh ? "打开更新包目录" : "Reveal Zip")
-                                    : (I18n.zh ? "立即安装升级" : "Install Upgrade");
-                                success: true;
-                                clicked => { root.install-app-update(); }
-                            }
-                            if root.update-release-url != "" : SoftButton {
-                                text: "GitHub";
-                                clicked => { root.open-release-url(root.update-release-url); }
-                            }
-                        }
-                    }
-
-                    if root.update-state == "downloading" : VerticalLayout {
-                        spacing: 4px;
-                        Text {
-                            text: (I18n.zh ? "正在下载并校验更新包: " : "Downloading & verifying: ") + root.update-progress + "%";
-                            color: Theme.accent;
-                            font-size: 11px;
-                            font-weight: 600;
-                        }
-                        Rectangle {
-                            height: 6px;
-                            border-radius: 3px;
-                            background: Theme.bg-elevated;
-                            Rectangle {
-                                x: 0px;
-                                width: parent.width * (root.update-progress / 100.0);
-                                height: parent.height;
-                                border-radius: 3px;
-                                background: Theme.accent;
-                            }
-                        }
-                    }
-
-                    HorizontalLayout {
-                        spacing: 8px;
-                        alignment: start;
-                        Text {
-                            text: I18n.zh ? "自动检查更新周期：" : "Auto-check schedule:";
-                            color: Theme.text-secondary;
-                            font-size: 12px;
-                            font-weight: 600;
-                            vertical-alignment: center;
-                        }
-                        FilterChip {
-                            text: I18n.zh ? "关闭" : "Off";
-                            active: root.update-interval-days == 0;
-                            clicked => { root.set-update-interval(0); }
-                        }
-                        FilterChip {
-                            text: I18n.zh ? "每日（推荐）" : "Daily";
-                            active: root.update-interval-days == 1;
-                            clicked => { root.set-update-interval(1); }
-                        }
-                        FilterChip {
-                            text: I18n.zh ? "每周" : "Weekly";
-                            active: root.update-interval-days == 7;
-                            clicked => { root.set-update-interval(7); }
-                        }
-                    }
-
-                    if root.update-has-new && root.update-release-notes != "" : Rectangle {
-                        border-radius: 6px;
-                        background: Theme.bg-canvas;
-                        border-width: 1px;
-                        border-color: Theme.border;
-                        VerticalLayout {
-                            padding: 10px;
+                            alignment: start;
                             Text {
-                                text: root.update-release-notes;
+                                text: I18n.zh ? "自动检查更新周期：" : "Auto-check schedule:";
                                 color: Theme.text-secondary;
-                                font-size: 11px;
-                                wrap: word-wrap;
+                                font-size: 12px;
+                                font-weight: 600;
+                                vertical-alignment: center;
+                            }
+                            FilterChip {
+                                text: I18n.zh ? "关闭" : "Off";
+                                active: root.update-interval-days == 0;
+                                clicked => { root.set-update-interval(0); }
+                            }
+                            FilterChip {
+                                text: I18n.zh ? "每日（推荐）" : "Daily";
+                                active: root.update-interval-days == 1;
+                                clicked => { root.set-update-interval(1); }
+                            }
+                            FilterChip {
+                                text: I18n.zh ? "每周" : "Weekly";
+                                active: root.update-interval-days == 7;
+                                clicked => { root.set-update-interval(7); }
+                            }
+                        }
+
+                        if root.update-has-new && root.update-release-notes != "" : Rectangle {
+                            border-radius: 6px;
+                            background: Theme.bg-canvas;
+                            border-width: 1px;
+                            border-color: Theme.border;
+                            VerticalLayout {
+                                padding: 10px;
+                                Text {
+                                    text: root.update-release-notes;
+                                    color: Theme.text-secondary;
+                                    font-size: 11px;
+                                    wrap: word-wrap;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // About ZeroWall Card
+                Text {
+                    text: I18n.zh ? "关于 ZeroWall" : "ABOUT ZEROWALL";
+                    color: Theme.text-muted;
+                    font-size: 11px;
+                    font-weight: 700;
+                }
+                Card {
+                    VerticalLayout {
+                        padding: 16px;
+                        spacing: 10px;
+
+                        HorizontalLayout {
+                            alignment: space-between;
+                            spacing: 12px;
+
+                            HorizontalLayout {
+                                spacing: 12px;
+                                horizontal-stretch: 1;
+                                Image {
+                                    source: @image-url("../../../ui/icons/zerowall-96.png");
+                                    width: 42px;
+                                    height: 42px;
+                                    image-fit: contain;
+                                }
+                                VerticalLayout {
+                                    spacing: 3px;
+                                    alignment: center;
+                                    horizontal-stretch: 1;
+                                    HorizontalLayout {
+                                        spacing: 8px;
+                                        alignment: start;
+                                        Text {
+                                            text: "ZeroWall Smart Firewall v" + root.current-version;
+                                            color: Theme.text-primary;
+                                            font-size: 14px;
+                                            font-weight: 700;
+                                        }
+                                        PillBadge {
+                                            text: "GPLv3";
+                                            fg: Theme.success;
+                                            bg: Theme.success-soft;
+                                        }
+                                        PillBadge {
+                                            text: I18n.zh ? "纯用户态 · 零驱动" : "Zero Driver";
+                                            fg: Theme.accent;
+                                            bg: Theme.accent-soft;
+                                        }
+                                    }
+                                    Text {
+                                        text: I18n.zh
+                                            ? "基于 Windows 原生 WFP + ETW 构建的纯用户态智能防火墙，无 .sys 内核驱动、原生 Slint 轻量界面。"
+                                            : "Pure user-mode Windows 10/11 smart firewall built on native WFP + ETW with zero .sys kernel drivers and native Slint UI.";
+                                        color: Theme.text-secondary;
+                                        font-size: 11px;
+                                        wrap: word-wrap;
+                                    }
+                                }
+                            }
+
+                            HorizontalLayout {
+                                spacing: 6px;
+                                alignment: end;
+                                SoftButton {
+                                    compact: true;
+                                    icon-name: "folder";
+                                    text: I18n.zh ? "打开配置目录" : "Data Folder";
+                                    clicked => { root.open-data-folder(); }
+                                }
+                                SoftButton {
+                                    compact: true;
+                                    text: "GitHub";
+                                    clicked => { root.open-release-url("https://github.com/heyang1743/ZeroWall"); }
+                                }
                             }
                         }
                     }

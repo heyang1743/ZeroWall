@@ -35,6 +35,10 @@ public:
     // Utility to apply Win11 Dark/Light titlebar & icon to any visible ZeroWall top-level HWND.
     static void styleTopLevelWindow(bool darkMode);
 
+    // Save/restore top-level ZeroWall window geometry safely across monitor changes.
+    static bool getTopLevelWindowRect(int &x, int &y, int &w, int &h, bool &maximized);
+    static void applyTopLevelWindowRect(int x, int y, int w, int h, bool maximized);
+
 private:
     void threadMain();
     void addTrayIcon();

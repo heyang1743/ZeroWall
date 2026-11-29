@@ -179,6 +179,21 @@ TEST_F(DomainFilterTest, offlinePresetsAndIncrementalMergePreservesUserRules)
     ASSERT_TRUE(foundCustom);
     ASSERT_TRUE(foundBingDisabled);
     ASSERT_TRUE(foundNewMsauth);
+
+    // Unapplying a preset removes ONLY preset-tagged rules and preserves custom user rules
+    const int removed = mgr.removePresetCategory(QStringLiteral("microsoft_windows"));
+    ASSERT_GT(removed, 10);
+    ASSERT_FALSE(mgr.appliedPresets().contains(QStringLiteral("microsoft_windows")));
+    bool customStillPresent = false;
+    bool presetStillPresent = false;
+    for (const DomainRule &r : mgr.rules()) {
+        if (r.domain == QLatin1String("my-custom-site.org"))
+            customStillPresent = true;
+        if (r.presetId == QLatin1String("microsoft_windows"))
+            presetStillPresent = true;
+    }
+    ASSERT_TRUE(customStillPresent);
+    ASSERT_FALSE(presetStillPresent);
 }
 
 TEST_F(DomainFilterTest, appUpdateReleaseParserAndSha256Sums)

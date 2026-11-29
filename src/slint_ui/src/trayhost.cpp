@@ -135,6 +135,75 @@ void TrayHost::styleTopLevelWindow(bool darkMode)
     EnumWindows(styleWindowEnumProc, reinterpret_cast<LPARAM>(&param));
 }
 
+namespace {
+
+HWND findOwnTopLevelWindow()
+{
+    struct FindParam
+    {
+        DWORD pid = 0;
+        HWND found = nullptr;
+    };
+    FindParam p { GetCurrentProcessId(), nullptr };
+    EnumWindows(
+            [](HWND hwnd, LPARAM lParam) -> BOOL {
+                auto *fp = reinterpret_cast<FindParam *>(lParam);
+                DWORD pid = 0;
+                GetWindowThreadProcessId(hwnd, &pid);
+                if (pid != fp->pid || !IsWindowVisible(hwnd)) {
+                    return TRUE;
+                }
+                wchar_t title[64] = {};
+                if (GetWindowTextW(hwnd, title, 64) > 0 && wcsstr(title, L"ZeroWall") != nullptr) {
+                    fp->found = hwnd;
+                    return FALSE;
+                }
+                return TRUE;
+            },
+            reinterpret_cast<LPARAM>(&p));
+    return p.found;
+}
+
+} // namespace
+
+bool TrayHost::getTopLevelWindowRect(int &x, int &y, int &w, int &h, bool &maximized)
+{
+    HWND hwnd = findOwnTopLevelWindow();
+    if (!hwnd) {
+        return false;
+    }
+    WINDOWPLACEMENT wp = {};
+    wp.length = sizeof(wp);
+    if (!GetWindowPlacement(hwnd, &wp)) {
+        return false;
+    }
+    maximized = (wp.showCmd == SW_SHOWMAXIMIZED);
+    const RECT &rc = wp.rcNormalPosition;
+    x = rc.left;
+    y = rc.top;
+    w = rc.right - rc.left;
+    h = rc.bottom - rc.top;
+    return (w >= 640 && h >= 420);
+}
+
+void TrayHost::applyTopLevelWindowRect(int x, int y, int w, int h, bool maximized)
+{
+    if (w < 860 || h < 560) {
+        return;
+    }
+    HWND hwnd = findOwnTopLevelWindow();
+    if (!hwnd) {
+        return;
+    }
+    RECT rc { x, y, x + w, y + h };
+    if (MonitorFromRect(&rc, MONITOR_DEFAULTTONULL) != nullptr) {
+        SetWindowPos(hwnd, nullptr, x, y, w, h, SWP_NOZORDER | SWP_NOACTIVATE);
+    }
+    if (maximized) {
+        ShowWindow(hwnd, SW_MAXIMIZE);
+    }
+}
+
 void TrayHost::addTrayIcon()
 {
     if (!m_hwnd) {

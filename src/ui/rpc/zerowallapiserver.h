@@ -94,6 +94,7 @@ private:
     QJsonObject handleDomainsDelete(const QJsonObject &params, QString &errorOut);
     QJsonObject handleDomainsPresets() const;
     QJsonObject handleDomainsApplyPreset(const QJsonObject &params, QString &errorOut);
+    QJsonObject handleDomainsRemovePreset(const QJsonObject &params, QString &errorOut);
     QJsonObject handleDomainsSetPresetInterval(const QJsonObject &params, QString &errorOut);
     QJsonObject handleDomainsUpdatePresets();
 

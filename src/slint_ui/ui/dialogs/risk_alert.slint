@@ -1,3 +1,4 @@
+import { ScrollView } from "std-widgets.slint";
 import { Theme, Card, PillBadge, SoftButton } from "../theme.slint";
 import { I18n } from "../i18n.slint";
 
@@ -15,14 +16,15 @@ export component RiskAlertDialog inherits Rectangle {
     callback allow-app(int);
     callback allow-temp-15m(int);
     callback open-virustotal(string);
+    callback copy-text(string);
     callback dismiss();
 
     background: #00000099;
     TouchArea {}
 
     Card {
-        width: min(580px, parent.width - 40px);
-        height: 390px;
+        width: min(600px, parent.width - 40px);
+        height: min(460px, parent.height - 48px);
         x: (parent.width - self.width) / 2;
         y: (parent.height - self.height) / 2;
         border-color: Theme.danger;
@@ -33,23 +35,33 @@ export component RiskAlertDialog inherits Rectangle {
             spacing: 12px;
 
             HorizontalLayout {
-                spacing: 10px;
+                spacing: 8px;
                 alignment: space-between;
                 PillBadge {
                     text: I18n.alert-badge;
                     fg: Theme.danger;
                     bg: Theme.danger-soft;
                 }
-                if root.sha256 != "" : SoftButton {
-                    text: I18n.alert-vt;
-                    clicked => { root.open-virustotal(root.sha256); }
+                HorizontalLayout {
+                    spacing: 6px;
+                    if root.app-path != "" : SoftButton {
+                        compact: true;
+                        icon-name: "copy";
+                        text: I18n.zh ? "复制路径" : "Copy Path";
+                        clicked => { root.copy-text(root.app-path); }
+                    }
+                    if root.sha256 != "" : SoftButton {
+                        compact: true;
+                        text: I18n.alert-vt;
+                        clicked => { root.open-virustotal(root.sha256); }
+                    }
                 }
             }
 
             Text {
                 text: I18n.alert-title;
                 color: Theme.text-primary;
-                font-size: 18px;
+                font-size: 17px;
                 font-weight: 700;
             }
 
@@ -60,51 +72,68 @@ export component RiskAlertDialog inherits Rectangle {
                 border-width: 1px;
                 border-color: Theme.border;
 
-                VerticalLayout {
-                    padding: 12px;
-                    spacing: 6px;
-                    HorizontalLayout {
-                        spacing: 8px;
+                ScrollView {
+                    VerticalLayout {
+                        padding: 12px;
+                        spacing: 7px;
+                        HorizontalLayout {
+                            spacing: 8px;
+                            alignment: start;
+                            Text {
+                                text: root.app-name;
+                                color: Theme.text-primary;
+                                font-size: 14px;
+                                font-weight: 700;
+                            }
+                            if root.parent-name != "" : PillBadge {
+                                text: (I18n.zh ? "父进程: " : "Parent: ") + root.parent-name;
+                                fg: Theme.accent;
+                                bg: Theme.accent-soft;
+                            }
+                        }
                         Text {
-                            text: root.app-name;
-                            color: Theme.text-primary;
-                            font-size: 14px;
-                            font-weight: 700;
+                            text: root.app-path;
+                            color: Theme.text-muted;
+                            font-size: 11px;
+                            wrap: word-wrap;
                         }
-                        if root.parent-name != "" : PillBadge {
-                            text: (I18n.zh ? "父进程: " : "Parent: ") + root.parent-name;
-                            fg: Theme.accent;
-                            bg: Theme.accent-soft;
+                        if root.cmdline != "" : Text {
+                            text: (I18n.zh ? "命令行: " : "Cmd: ") + root.cmdline;
+                            color: Theme.text-secondary;
+                            font-size: 11px;
+                            wrap: word-wrap;
                         }
-                    }
-                    Text {
-                        text: root.app-path;
-                        color: Theme.text-muted;
-                        font-size: 11px;
-                        wrap: word-wrap;
-                    }
-                    if root.cmdline != "" : Text {
-                        text: (I18n.zh ? "命令行: " : "Cmd: ") + root.cmdline;
-                        color: Theme.text-secondary;
-                        font-size: 11px;
-                        wrap: word-wrap;
-                    }
-                    if root.remote-info != "" : Text {
-                        text: (I18n.zh ? "目标端点: " : "Remote: ") + root.remote-info;
-                        color: Theme.accent;
-                        font-size: 11px;
-                    }
-                    Text {
-                        text: root.risk-notes;
-                        color: Theme.warning;
-                        font-size: 12px;
-                        wrap: word-wrap;
-                    }
-                    if root.sha256 != "" : Text {
-                        text: "SHA-256: " + root.sha256;
-                        color: Theme.text-muted;
-                        font-size: 10px;
-                        overflow: elide;
+                        if root.remote-info != "" : Text {
+                            text: (I18n.zh ? "目标端点: " : "Remote: ") + root.remote-info;
+                            color: Theme.accent;
+                            font-size: 11px;
+                            wrap: word-wrap;
+                        }
+                        Text {
+                            text: root.risk-notes;
+                            color: Theme.warning;
+                            font-size: 12px;
+                            font-weight: 600;
+                            wrap: word-wrap;
+                        }
+                        if root.sha256 != "" : HorizontalLayout {
+                            spacing: 6px;
+                            Text {
+                                text: "SHA-256: " + root.sha256;
+                                color: Theme.text-muted;
+                                font-size: 10px;
+                                overflow: elide;
+                                horizontal-stretch: 1;
+                                vertical-alignment: center;
+                            }
+                            SoftButton {
+                                compact: true;
+                                ghost: true;
+                                icon-name: "copy";
+                                text: "";
+                                clicked => { root.copy-text(root.sha256); }
+                            }
+                        }
                     }
                 }
             }

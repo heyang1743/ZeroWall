@@ -1,5 +1,5 @@
 import { ListView } from "std-widgets.slint";
-import { Theme, Card, PillBadge, SoftButton } from "../theme.slint";
+import { Theme, Card, PillBadge, SoftButton, FilterChip, SearchBox } from "../theme.slint";
 import { I18n } from "../i18n.slint";
 import { ActivityProcItem } from "../types.slint";
 
@@ -7,32 +7,56 @@ export component ActivityPage inherits VerticalLayout {
     in property <[ActivityProcItem]> procs: [];
     in property <string> total-in-text: "0 B/s";
     in property <string> total-out-text: "0 B/s";
+    in-out property <string> search-text: "";
+    in-out property <string> active-sort: "speed"; // "speed" | "in" | "out" | "flows" | "total"
+    in-out property <bool> paused: false;
 
     callback refresh-activity();
+    callback filter-changed(string, string);
+    callback set-paused(bool);
+    callback allow-process-path(string);
     callback block-process-path(string);
+    callback copy-text(string);
 
-    spacing: 14px;
-    padding: 20px;
+    spacing: 12px;
+    padding: 18px;
 
     HorizontalLayout {
         alignment: space-between;
+        spacing: 10px;
         VerticalLayout {
             spacing: 2px;
-            Text {
-                text: I18n.act-title;
-                color: Theme.text-primary;
-                font-size: 20px;
-                font-weight: 700;
+            horizontal-stretch: 1;
+            HorizontalLayout {
+                spacing: 8px;
+                alignment: start;
+                Text {
+                    text: I18n.act-title;
+                    color: Theme.text-primary;
+                    font-size: 19px;
+                    font-weight: 700;
+                }
+                PillBadge {
+                    text: root.procs.length + (I18n.zh ? " 个进程" : " procs");
+                    fg: Theme.text-secondary;
+                    bg: Theme.bg-elevated;
+                }
+                if root.paused : PillBadge {
+                    text: I18n.zh ? "已暂停刷新" : "PAUSED";
+                    fg: Theme.warning;
+                    bg: Theme.warning-soft;
+                }
             }
             Text {
                 text: I18n.act-subtitle;
                 color: Theme.text-secondary;
-                font-size: 12px;
+                font-size: 11px;
+                overflow: elide;
             }
         }
 
         HorizontalLayout {
-            spacing: 10px;
+            spacing: 8px;
             alignment: end;
             PillBadge {
                 text: "↓ " + root.total-in-text;
@@ -42,11 +66,73 @@ export component ActivityPage inherits VerticalLayout {
             PillBadge {
                 text: "↑ " + root.total-out-text;
                 fg: Theme.upload-color;
-                bg: Theme.bg-elevated;
+                bg: Theme.upload-soft;
             }
             SoftButton {
+                compact: true;
+                icon-name: root.paused ? "play" : "pause";
+                text: root.paused ? (I18n.zh ? "恢复刷新" : "Resume") : (I18n.zh ? "暂停画面" : "Pause");
+                primary: root.paused;
+                clicked => {
+                    root.paused = !root.paused;
+                    root.set-paused(root.paused);
+                }
+            }
+            SoftButton {
+                compact: true;
                 text: I18n.btn-refresh;
                 clicked => { root.refresh-activity(); }
+            }
+        }
+    }
+
+    HorizontalLayout {
+        spacing: 8px;
+        SearchBox {
+            horizontal-stretch: 1;
+            placeholder: I18n.zh ? "按进程名、PID、远端域名或命令行过滤..." : "Filter by process name, PID, remote host, or cmdline...";
+            text <=> root.search-text;
+            edited(v) => { root.filter-changed(v, root.active-sort); }
+            accepted(v) => { root.filter-changed(v, root.active-sort); }
+        }
+        FilterChip {
+            text: I18n.zh ? "总速率" : "Speed";
+            active: root.active-sort == "speed";
+            clicked => {
+                root.active-sort = "speed";
+                root.filter-changed(root.search-text, "speed");
+            }
+        }
+        FilterChip {
+            text: I18n.zh ? "下载" : "Down";
+            active: root.active-sort == "in";
+            clicked => {
+                root.active-sort = "in";
+                root.filter-changed(root.search-text, "in");
+            }
+        }
+        FilterChip {
+            text: I18n.zh ? "上传" : "Up";
+            active: root.active-sort == "out";
+            clicked => {
+                root.active-sort = "out";
+                root.filter-changed(root.search-text, "out");
+            }
+        }
+        FilterChip {
+            text: I18n.zh ? "连接数" : "Flows";
+            active: root.active-sort == "flows";
+            clicked => {
+                root.active-sort = "flows";
+                root.filter-changed(root.search-text, "flows");
+            }
+        }
+        FilterChip {
+            text: I18n.zh ? "累计流量" : "Total";
+            active: root.active-sort == "total";
+            clicked => {
+                root.active-sort = "total";
+                root.filter-changed(root.search-text, "total");
             }
         }
     }
@@ -87,8 +173,8 @@ export component ActivityPage inherits VerticalLayout {
 
                 HorizontalLayout {
                     padding-left: 14px;
-                    padding-right: 14px;
-                    spacing: 12px;
+                    padding-right: 12px;
+                    spacing: 10px;
                     alignment: space-between;
 
                     VerticalLayout {
@@ -104,6 +190,7 @@ export component ActivityPage inherits VerticalLayout {
                                 color: Theme.text-primary;
                                 font-size: 13px;
                                 font-weight: 600;
+                                overflow: elide;
                             }
                             PillBadge {
                                 text: "PID " + p.pid;
@@ -116,7 +203,7 @@ export component ActivityPage inherits VerticalLayout {
                                 bg: Theme.warning-soft;
                             }
                             PillBadge {
-                                text: p.flow-count + (I18n.zh ? " 条流" : " flows");
+                                text: p.flow-count + (I18n.zh ? " 流" : " flows");
                                 fg: Theme.accent;
                                 bg: Theme.accent-soft;
                             }
@@ -138,31 +225,56 @@ export component ActivityPage inherits VerticalLayout {
                     }
 
                     HorizontalLayout {
-                        spacing: 12px;
+                        spacing: 6px;
                         alignment: end;
 
                         VerticalLayout {
                             alignment: center;
                             spacing: 2px;
+                            min-width: 145px;
                             Text {
-                                text: "↓ " + p.speed-in-text + "   ↑ " + p.speed-out-text;
+                                text: "↓ " + p.speed-in-text + "  ↑ " + p.speed-out-text;
                                 color: Theme.text-primary;
-                                font-size: 12px;
+                                font-size: 11px;
                                 font-weight: 600;
                                 horizontal-alignment: right;
                             }
                             Text {
-                                text: (I18n.zh ? "累计: " : "Total: ") + p.total-text;
+                                text: (I18n.zh ? "累计 " : "Total ") + p.total-text;
                                 color: Theme.text-muted;
-                                font-size: 11px;
+                                font-size: 10px;
                                 horizontal-alignment: right;
                             }
                         }
 
-                        if p.path != "" : Rectangle {
-                            height: 30px;
+                        if p.cmdline != "" || p.path != "" : Rectangle {
+                            height: 27px;
                             y: (parent.height - self.height) / 2;
                             SoftButton {
+                                compact: true;
+                                ghost: true;
+                                icon-name: "copy";
+                                text: "";
+                                clicked => { root.copy-text(p.cmdline != "" ? p.cmdline : p.path); }
+                            }
+                        }
+
+                        if p.path != "" : Rectangle {
+                            height: 27px;
+                            y: (parent.height - self.height) / 2;
+                            SoftButton {
+                                compact: true;
+                                text: I18n.btn-allow;
+                                success: true;
+                                clicked => { root.allow-process-path(p.path); }
+                            }
+                        }
+
+                        if p.path != "" : Rectangle {
+                            height: 27px;
+                            y: (parent.height - self.height) / 2;
+                            SoftButton {
+                                compact: true;
                                 text: I18n.btn-block;
                                 danger: true;
                                 clicked => { root.block-process-path(p.path); }

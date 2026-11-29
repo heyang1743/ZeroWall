@@ -780,6 +780,8 @@ QJsonObject ZeroWallApiServer::dispatchMethod(
         return handleDomainsPresets();
     if (method == QLatin1String("domains.applyPreset"))
         return handleDomainsApplyPreset(params, errorOut);
+    if (method == QLatin1String("domains.removePreset"))
+        return handleDomainsRemovePreset(params, errorOut);
     if (method == QLatin1String("domains.setPresetInterval"))
         return handleDomainsSetPresetInterval(params, errorOut);
     if (method == QLatin1String("domains.updatePresets"))
@@ -2060,6 +2062,7 @@ QJsonObject ZeroWallApiServer::handleDomainsPresets() const
             o.insert("descriptionZh", c.descriptionZh);
             o.insert("recommendedProtect", c.recommendedProtect);
             o.insert("domainCount", c.domains.size());
+            o.insert("domainsPreview", c.domains.join(QStringLiteral(", ")));
             const auto ait = applied.constFind(c.id);
             if (ait != applied.constEnd()) {
                 o.insert("appliedAction",
@@ -2097,6 +2100,27 @@ QJsonObject ZeroWallApiServer::handleDomainsApplyPreset(
     const int added = dfm->applyPresetCategory(categoryId, blocked, auditOnly);
     QJsonObject r = handleDomainsPresets();
     r.insert("addedCount", added);
+    return r;
+}
+
+QJsonObject ZeroWallApiServer::handleDomainsRemovePreset(
+        const QJsonObject &params, QString &errorOut)
+{
+    auto *dfm = safeIoC<DomainFilterManager>();
+    if (!dfm) {
+        errorOut = QStringLiteral("DomainFilterManager unavailable");
+        return {};
+    }
+
+    const QString categoryId = params.value("categoryId").toString().trimmed();
+    if (categoryId.isEmpty()) {
+        errorOut = QStringLiteral("Missing categoryId");
+        return {};
+    }
+
+    const int removed = dfm->removePresetCategory(categoryId);
+    QJsonObject r = handleDomainsPresets();
+    r.insert("removedCount", removed);
     return r;
 }
 

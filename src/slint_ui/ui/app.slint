@@ -1,4 +1,4 @@
-import { Theme, NavItem, SoftButton, PillBadge } from "theme.slint";
+import { Theme, NavItem, SoftButton, PillBadge, VectorIcon } from "theme.slint";
 import { I18n } from "i18n.slint";
 import {
     AppItem,
@@ -23,27 +23,32 @@ import { SettingsPage } from "pages/settings.slint";
 import { WhitelistDialog } from "dialogs/whitelist_dialog.slint";
 import { RiskAlertDialog } from "dialogs/risk_alert.slint";
 import { AppEditDialog } from "dialogs/app_edit_dialog.slint";
+import { ConfirmDialog } from "dialogs/confirm_dialog.slint";
 
 export { Theme, I18n }
 
 export component AppWindow inherits Window {
     title: "ZeroWall — Smart Firewall";
     icon: @image-url("../../ui/icons/zerowall-96.png");
-    preferred-width: 1100px;
-    preferred-height: 700px;
+    default-font-family: Theme.font-sans;
+    preferred-width: 1120px;
+    preferred-height: 720px;
     min-width: 860px;
     min-height: 560px;
     background: Theme.bg-canvas;
 
     // Navigation & Connection
     in-out property <int> active-page: 0;
-    in property <string> app-version: "1.1.3";
+    in-out property <bool> sidebar-collapsed: false;
+    in-out property <int> settings-active-tab: 0;
+    in property <string> app-version: "1.1.4";
     in property <bool> connected: false;
     in property <bool> is-portable: false;
     in property <bool> is-headless: false;
     in property <bool> service-installed: false;
     in property <bool> service-running: false;
-    in property <string> toast-message: "";
+    in-out property <string> toast-message: "";
+    in property <string> toast-kind: "info"; // "info" | "success" | "warning" | "danger"
 
     // Dashboard status
     in property <bool> filter-enabled: true;
@@ -69,6 +74,7 @@ export component AppWindow inherits Window {
 
     in property <string> in-speed-text: "0 B/s";
     in property <string> out-speed-text: "0 B/s";
+    in property <string> traffic-peak-text: "1 KB/s";
     in property <int> active-flows: 0;
     in property <int> active-procs: 0;
     in property <[TrafficSample]> traffic-history: [];
@@ -77,8 +83,12 @@ export component AppWindow inherits Window {
     in property <[AppItem]> apps: [];
     in-out property <string> app-search-text: "";
     in-out property <string> app-filter: "all";
+    in-out property <string> app-sort: "alerts";
 
     in property <[ActivityProcItem]> activity-procs: [];
+    in-out property <string> activity-search-text: "";
+    in-out property <string> activity-sort: "speed";
+    in-out property <bool> activity-paused: false;
 
     in property <[ConnectionLogItem]> history-connections: [];
     in-out property <string> history-search-text: "";
@@ -92,6 +102,11 @@ export component AppWindow inherits Window {
     in property <[DomainRuleItem]> domain-rules: [];
     in property <[RecentDnsItem]> recent-dns: [];
     in-out property <string> new-domain-input: "";
+    in-out property <string> domain-rule-search: "";
+    in-out property <string> domain-rule-filter: "all";
+    in-out property <string> dns-stream-search: "";
+    in-out property <bool> dns-stream-paused: false;
+
     in property <[DomainPresetItem]> domain-presets: [];
     in property <int> preset-version: 1;
     in property <string> preset-updated-at: "";
@@ -126,7 +141,9 @@ export component AppWindow inherits Window {
     in-out property <bool> show-whitelist-dialog: false;
     in property <[PresetCategoryItem]> whitelist-presets: [];
     in property <[ScanEntryItem]> whitelist-scanned: [];
+    in property <int> whitelist-scanned-selected: 0;
     in property <bool> whitelist-scanning: false;
+    in-out property <string> whitelist-scan-search: "";
 
     // Modals: Risk Alert
     in-out property <bool> show-risk-alert: false;
@@ -156,13 +173,26 @@ export component AppWindow inherits Window {
     in property <bool> edit-app-sig-valid: false;
     in property <string> edit-app-sha256: "";
 
+    // Modal: Generic Confirm Dialog
+    in-out property <bool> show-confirm: false;
+    in-out property <string> confirm-action: "";
+    in-out property <int> confirm-target-id: 0;
+    in-out property <string> confirm-title: "";
+    in-out property <string> confirm-message: "";
+    in-out property <string> confirm-label: "";
+    in-out property <bool> confirm-danger: true;
+
     // Callbacks wired to C++ ApiClient
     callback page-selected(int);
+    callback refresh-current-page();
+    callback copy-text(string);
+    callback open-data-folder();
     callback set-filter-enabled(bool);
     callback set-filter-mode(int);
     callback pause-filter(int);
     callback toggle-lockdown(bool);
     callback refresh-apps(string, string);
+    callback set-apps-sort(string);
     callback set-app-action(int, string);
     callback allow-app-temp(int, int);
     callback open-app-edit(int);
@@ -174,24 +204,32 @@ export component AppWindow inherits Window {
     callback toggle-preset(int, bool);
     callback import-selected-presets();
     callback scan-local-apps();
+    callback filter-scanned(string);
     callback toggle-scanned(int, bool);
     callback select-all-valid-signed();
+    callback select-all-scanned(bool);
     callback import-selected-scanned();
     callback refresh-activity();
+    callback filter-activity(string, string);
+    callback set-activity-paused(bool);
     callback block-process-path(string);
     callback allow-process-path(string);
     callback refresh-connections(string, string);
     callback clear-connections();
+    callback export-connections-csv();
     callback refresh-stats(string);
     callback open-virustotal(string);
     callback open-ip-lookup(string);
     callback refresh-domains();
+    callback filter-domains(string, string, string, bool);
     callback add-domain-rule(string, bool, bool);
     callback toggle-domain-enabled(string, bool);
     callback toggle-domain-audit(string, bool);
     callback delete-domain-rule(string);
     callback refresh-domain-presets();
+    callback toggle-domain-preset-expanded(int);
     callback apply-domain-preset(string, bool, bool);
+    callback remove-domain-preset(string);
     callback set-preset-interval(int);
     callback update-domain-presets-now();
     callback check-app-update();
@@ -220,11 +258,48 @@ export component AppWindow inherits Window {
     callback language-changed(bool);
     callback theme-changed(bool);
 
+    // Global Keyboard Shortcuts
+    key-scope := FocusScope {
+        width: 100%;
+        height: 100%;
+
+        key-pressed(ev) => {
+            if (ev.text == Key.Escape) {
+                if (root.show-confirm) {
+                    root.show-confirm = false;
+                    return accept;
+                }
+                if (root.show-app-edit) {
+                    root.show-app-edit = false;
+                    return accept;
+                }
+                if (root.show-whitelist-dialog) {
+                    root.show-whitelist-dialog = false;
+                    return accept;
+                }
+            }
+            if (ev.text == Key.F5) {
+                root.refresh-current-page();
+                return accept;
+            }
+            if (ev.modifiers.control) {
+                if (ev.text == "1") { root.active-page = 0; root.page-selected(0); return accept; }
+                if (ev.text == "2") { root.active-page = 1; root.page-selected(1); return accept; }
+                if (ev.text == "3") { root.active-page = 2; root.page-selected(2); return accept; }
+                if (ev.text == "4") { root.active-page = 3; root.page-selected(3); return accept; }
+                if (ev.text == "5") { root.active-page = 4; root.page-selected(4); return accept; }
+                if (ev.text == "6") { root.active-page = 5; root.page-selected(5); return accept; }
+            }
+            return reject;
+        }
+    }
+
     HorizontalLayout {
-        // Sidebar
+        // Collapsible Sidebar
         Rectangle {
-            width: 224px;
+            width: root.sidebar-collapsed ? 64px : 220px;
             background: Theme.bg-sidebar;
+            animate width { duration: 150ms; easing: ease-out; }
 
             Rectangle {
                 x: parent.width - 1px;
@@ -234,43 +309,85 @@ export component AppWindow inherits Window {
             }
 
             VerticalLayout {
-                padding: 14px;
-                spacing: 6px;
+                padding: root.sidebar-collapsed ? 10px : 12px;
+                spacing: 5px;
 
                 HorizontalLayout {
-                    padding-left: 4px;
-                    padding-top: 4px;
-                    padding-bottom: 14px;
-                    spacing: 10px;
-                    alignment: start;
+                    padding-left: root.sidebar-collapsed ? 0px : 4px;
+                    padding-top: 2px;
+                    padding-bottom: 12px;
+                    spacing: 8px;
+                    alignment: root.sidebar-collapsed ? center : space-between;
 
-                    Image {
-                        source: @image-url("../../ui/icons/zerowall-96.png");
-                        width: 34px;
-                        height: 34px;
-                        image-fit: contain;
+                    HorizontalLayout {
+                        spacing: 9px;
+                        alignment: start;
+
+                        Image {
+                            source: @image-url("../../ui/icons/zerowall-96.png");
+                            width: 30px;
+                            height: 30px;
+                            image-fit: contain;
+                        }
+
+                        if !root.sidebar-collapsed : VerticalLayout {
+                            alignment: center;
+                            spacing: 1px;
+                            Text {
+                                text: "ZeroWall";
+                                color: Theme.text-primary;
+                                font-size: 15px;
+                                font-weight: 800;
+                            }
+                            Text {
+                                text: "v" + root.app-version + " · User-Mode";
+                                color: Theme.text-muted;
+                                font-size: 10px;
+                            }
+                        }
                     }
 
-                    VerticalLayout {
-                        alignment: center;
-                        spacing: 1px;
-                        Text {
-                            text: "ZeroWall";
-                            color: Theme.text-primary;
-                            font-size: 16px;
-                            font-weight: 800;
+                    if !root.sidebar-collapsed : Rectangle {
+                        width: 26px;
+                        height: 26px;
+                        y: (parent.height - self.height) / 2;
+                        border-radius: 6px;
+                        background: col-ta.has-hover ? Theme.bg-elevated : transparent;
+                        col-ta := TouchArea {
+                            mouse-cursor: pointer;
+                            clicked => { root.sidebar-collapsed = true; }
                         }
-                        Text {
-                            text: "v" + root.app-version + " · User-Mode WFP";
-                            color: Theme.text-muted;
-                            font-size: 10px;
+                        VectorIcon {
+                            x: 5px;
+                            y: 5px;
+                            name: "menu";
+                            icon-size: 16px;
+                            icon-color: Theme.text-secondary;
                         }
+                    }
+                }
+
+                if root.sidebar-collapsed : Rectangle {
+                    height: 30px;
+                    border-radius: 6px;
+                    background: exp-ta.has-hover ? Theme.bg-elevated : transparent;
+                    exp-ta := TouchArea {
+                        mouse-cursor: pointer;
+                        clicked => { root.sidebar-collapsed = false; }
+                    }
+                    VectorIcon {
+                        x: (parent.width - 16px) / 2;
+                        y: 7px;
+                        name: "menu";
+                        icon-size: 16px;
+                        icon-color: Theme.text-secondary;
                     }
                 }
 
                 NavItem {
                     label: I18n.nav-dashboard;
-                    icon-text: "◈";
+                    icon-name: "dashboard";
+                    collapsed: root.sidebar-collapsed;
                     active: root.active-page == 0;
                     clicked => {
                         root.active-page = 0;
@@ -279,7 +396,8 @@ export component AppWindow inherits Window {
                 }
                 NavItem {
                     label: I18n.nav-programs;
-                    icon-text: "▤";
+                    icon-name: "programs";
+                    collapsed: root.sidebar-collapsed;
                     active: root.active-page == 1;
                     badge-count: root.alerted-apps;
                     clicked => {
@@ -289,7 +407,8 @@ export component AppWindow inherits Window {
                 }
                 NavItem {
                     label: I18n.nav-activity;
-                    icon-text: "⚡";
+                    icon-name: "activity";
+                    collapsed: root.sidebar-collapsed;
                     active: root.active-page == 2;
                     clicked => {
                         root.active-page = 2;
@@ -298,7 +417,8 @@ export component AppWindow inherits Window {
                 }
                 NavItem {
                     label: I18n.nav-history;
-                    icon-text: "☰";
+                    icon-name: "history";
+                    collapsed: root.sidebar-collapsed;
                     active: root.active-page == 3;
                     clicked => {
                         root.active-page = 3;
@@ -307,7 +427,8 @@ export component AppWindow inherits Window {
                 }
                 NavItem {
                     label: I18n.nav-zones;
-                    icon-text: "◉";
+                    icon-name: "web";
+                    collapsed: root.sidebar-collapsed;
                     active: root.active-page == 4;
                     clicked => {
                         root.active-page = 4;
@@ -316,8 +437,10 @@ export component AppWindow inherits Window {
                 }
                 NavItem {
                     label: I18n.nav-settings;
-                    icon-text: "⚙";
+                    icon-name: "settings";
+                    collapsed: root.sidebar-collapsed;
                     active: root.active-page == 5;
+                    badge-count: root.update-has-new ? 1 : 0;
                     clicked => {
                         root.active-page = 5;
                         root.page-selected(5);
@@ -326,14 +449,33 @@ export component AppWindow inherits Window {
 
                 Rectangle { vertical-stretch: 1; }
 
+                // Clickable Engine Status Card (jumps to Settings -> Engine & Service)
                 Rectangle {
-                    height: 62px;
+                    height: root.sidebar-collapsed ? 42px : 60px;
                     border-radius: 8px;
-                    background: Theme.bg-elevated;
+                    background: st-ta.has-hover ? Theme.bg-hover : Theme.bg-elevated;
                     border-width: 1px;
                     border-color: Theme.border;
 
-                    VerticalLayout {
+                    st-ta := TouchArea {
+                        mouse-cursor: pointer;
+                        clicked => {
+                            root.settings-active-tab = 2;
+                            root.active-page = 5;
+                            root.page-selected(5);
+                        }
+                    }
+
+                    if root.sidebar-collapsed : Rectangle {
+                        width: 10px;
+                        height: 10px;
+                        x: (parent.width - self.width) / 2;
+                        y: (parent.height - self.height) / 2;
+                        border-radius: 5px;
+                        background: root.connected ? Theme.success : Theme.warning;
+                    }
+
+                    if !root.sidebar-collapsed : VerticalLayout {
                         padding: 10px;
                         spacing: 4px;
                         alignment: center;
@@ -355,6 +497,7 @@ export component AppWindow inherits Window {
                                 color: Theme.text-primary;
                                 font-size: 11px;
                                 font-weight: 600;
+                                overflow: elide;
                             }
                         }
 
@@ -375,11 +518,11 @@ export component AppWindow inherits Window {
             horizontal-stretch: 1;
 
             if !root.connected : Rectangle {
-                height: 48px;
+                height: 46px;
                 background: Theme.warning-soft;
                 HorizontalLayout {
-                    padding-left: 20px;
-                    padding-right: 20px;
+                    padding-left: 18px;
+                    padding-right: 18px;
                     spacing: 12px;
                     alignment: space-between;
 
@@ -397,27 +540,30 @@ export component AppWindow inherits Window {
                     HorizontalLayout {
                         spacing: 8px;
                         if root.is-portable : Rectangle {
-                            height: 32px;
+                            height: 27px;
                             y: (parent.height - self.height) / 2;
                             SoftButton {
+                                compact: true;
                                 text: I18n.btn-start-portable;
                                 primary: true;
                                 clicked => { root.start-portable-engine(); }
                             }
                         }
                         if !root.is-portable && root.service-installed : Rectangle {
-                            height: 32px;
+                            height: 27px;
                             y: (parent.height - self.height) / 2;
                             SoftButton {
+                                compact: true;
                                 text: I18n.btn-start-service;
                                 primary: true;
                                 clicked => { root.start-service(); }
                             }
                         }
                         if !root.is-portable && !root.service-installed : Rectangle {
-                            height: 32px;
+                            height: 27px;
                             y: (parent.height - self.height) / 2;
                             SoftButton {
+                                compact: true;
                                 text: I18n.btn-install-service;
                                 primary: true;
                                 clicked => { root.install-service(); }
@@ -428,10 +574,10 @@ export component AppWindow inherits Window {
             }
 
             if root.connected && root.update-has-new : Rectangle {
-                height: 40px;
+                height: 38px;
                 background: Theme.accent-soft;
                 HorizontalLayout {
-                    padding-left: 20px;
+                    padding-left: 18px;
                     padding-right: 16px;
                     spacing: 12px;
                     alignment: space-between;
@@ -447,12 +593,14 @@ export component AppWindow inherits Window {
                         overflow: elide;
                     }
                     Rectangle {
-                        height: 28px;
+                        height: 27px;
                         y: (parent.height - self.height) / 2;
                         SoftButton {
+                            compact: true;
                             text: I18n.zh ? "查看更新" : "View Update";
                             primary: true;
                             clicked => {
+                                root.settings-active-tab = 3;
                                 root.active-page = 5;
                                 root.page-selected(5);
                             }
@@ -479,6 +627,7 @@ export component AppWindow inherits Window {
                 alerted-apps: root.alerted-apps;
                 in-speed-text: root.in-speed-text;
                 out-speed-text: root.out-speed-text;
+                traffic-peak-text: root.traffic-peak-text;
                 active-flows: root.active-flows;
                 active-procs: root.active-procs;
                 traffic-history: root.traffic-history;
@@ -486,7 +635,20 @@ export component AppWindow inherits Window {
                 set-filter-enabled(v) => { root.set-filter-enabled(v); }
                 set-filter-mode(m) => { root.set-filter-mode(m); }
                 pause-filter(m) => { root.pause-filter(m); }
-                toggle-lockdown(l) => { root.toggle-lockdown(l); }
+                toggle-lockdown(lock) => {
+                    if (lock) {
+                        root.confirm-action = "lockdown";
+                        root.confirm-title = I18n.zh ? "确认开启紧急断网锁定？" : "Enable Emergency Network Lockdown?";
+                        root.confirm-message = I18n.zh
+                            ? "将立即切断本机所有入站与出站网络流量（可随时点击「解除断网」恢复）。"
+                            : "This immediately blocks all inbound and outbound network traffic until you unlock it.";
+                        root.confirm-label = I18n.zh ? "立即断网锁定" : "Lockdown Now";
+                        root.confirm-danger = true;
+                        root.show-confirm = true;
+                    } else {
+                        root.toggle-lockdown(false);
+                    }
+                }
                 open-website-diagnostics => {
                     root.zones-active-tab = 2;
                     root.active-page = 4;
@@ -494,10 +656,19 @@ export component AppWindow inherits Window {
                 }
                 clean-nrpt => { root.clean-nrpt(); }
                 open-whitelist-dialog => { root.open-whitelist-dialog(); }
+                open-programs => {
+                    root.app-filter = "all";
+                    root.active-page = 1;
+                    root.page-selected(1);
+                }
                 open-programs-alerts => {
                     root.app-filter = "alerted";
                     root.active-page = 1;
                     root.refresh-apps(root.app-search-text, "alerted");
+                }
+                open-activity => {
+                    root.active-page = 2;
+                    root.page-selected(2);
                 }
                 update-threat-zones => { root.update-all-zones(); }
             }
@@ -505,15 +676,28 @@ export component AppWindow inherits Window {
             if root.active-page == 1 : ProgramsPage {
                 vertical-stretch: 1;
                 apps: root.apps;
+                total-apps-count: root.total-apps;
                 search-text <=> root.app-search-text;
                 active-filter <=> root.app-filter;
+                active-sort <=> root.app-sort;
                 alerted-count: root.alerted-apps;
 
                 refresh-apps(s, f) => { root.refresh-apps(s, f); }
+                set-sort(s) => { root.set-apps-sort(s); }
                 set-app-action(id, act) => { root.set-app-action(id, act); }
                 edit-app(id) => { root.open-app-edit(id); }
                 add-program-dialog => { root.add-program-dialog(); }
-                delete-app(id) => { root.delete-app(id); }
+                request-delete-app(id, name) => {
+                    root.confirm-action = "delete-app";
+                    root.confirm-target-id = id;
+                    root.confirm-title = I18n.zh ? "删除程序规则" : "Remove Program Rule";
+                    root.confirm-message = (I18n.zh ? "确认移除「" : "Remove firewall rule for '")
+                        + name + (I18n.zh ? "」的防火墙规则？移除后该程序将按默认过滤模式处理。" : "'? It will fall back to the default filter mode.");
+                    root.confirm-label = I18n.btn-remove;
+                    root.confirm-danger = true;
+                    root.show-confirm = true;
+                }
+                copy-text(t) => { root.copy-text(t); }
                 clear-alerts => { root.clear-alerts(); }
                 open-whitelist-dialog => { root.open-whitelist-dialog(); }
             }
@@ -523,9 +707,16 @@ export component AppWindow inherits Window {
                 procs: root.activity-procs;
                 total-in-text: root.in-speed-text;
                 total-out-text: root.out-speed-text;
+                search-text <=> root.activity-search-text;
+                active-sort <=> root.activity-sort;
+                paused <=> root.activity-paused;
 
                 refresh-activity => { root.refresh-activity(); }
+                filter-changed(s, srt) => { root.filter-activity(s, srt); }
+                set-paused(p) => { root.set-activity-paused(p); }
+                allow-process-path(p) => { root.allow-process-path(p); }
                 block-process-path(p) => { root.block-process-path(p); }
+                copy-text(t) => { root.copy-text(t); }
             }
 
             if root.active-page == 3 : HistoryPage {
@@ -538,11 +729,22 @@ export component AppWindow inherits Window {
                 grand-total-text: root.stats-grand-total;
 
                 refresh-connections(s, f) => { root.refresh-connections(s, f); }
-                clear-connections => { root.clear-connections(); }
+                request-clear-connections => {
+                    root.confirm-action = "clear-connections";
+                    root.confirm-title = I18n.zh ? "清空连接历史日志" : "Clear Connection History";
+                    root.confirm-message = I18n.zh
+                        ? "确认清空全部历史连接与拦截日志？此操作不会影响已配置的程序规则。"
+                        : "Clear all recorded connection logs? Your firewall rules will not be affected.";
+                    root.confirm-label = I18n.hist-clear;
+                    root.confirm-danger = true;
+                    root.show-confirm = true;
+                }
+                export-connections-csv => { root.export-connections-csv(); }
                 block-app-path(p) => { root.block-process-path(p); }
                 allow-app-path(p) => { root.allow-process-path(p); }
                 allow-ip(ip) => { root.add-allow-ip(ip); }
                 lookup-ip(ip) => { root.open-ip-lookup(ip); }
+                copy-text(t) => { root.copy-text(t); }
                 refresh-stats(per) => { root.refresh-stats(per); }
             }
 
@@ -553,6 +755,10 @@ export component AppWindow inherits Window {
                 domain-rules: root.domain-rules;
                 recent-dns: root.recent-dns;
                 new-domain-input <=> root.new-domain-input;
+                domain-rule-search <=> root.domain-rule-search;
+                domain-rule-filter <=> root.domain-rule-filter;
+                dns-stream-search <=> root.dns-stream-search;
+                dns-stream-paused <=> root.dns-stream-paused;
                 domain-presets: root.domain-presets;
                 preset-version: root.preset-version;
                 preset-updated-at: root.preset-updated-at;
@@ -571,12 +777,15 @@ export component AppWindow inherits Window {
                 new-allow-ip <=> root.new-allow-ip;
 
                 refresh-domains => { root.refresh-domains(); }
+                domain-filter-changed(rs, rf, ds, dp) => { root.filter-domains(rs, rf, ds, dp); }
                 add-domain-rule(d, blk, aud) => { root.add-domain-rule(d, blk, aud); }
                 toggle-domain-enabled(d, en) => { root.toggle-domain-enabled(d, en); }
                 toggle-domain-audit(d, aud) => { root.toggle-domain-audit(d, aud); }
                 delete-domain-rule(d) => { root.delete-domain-rule(d); }
                 refresh-domain-presets => { root.refresh-domain-presets(); }
+                toggle-preset-expanded(idx) => { root.toggle-domain-preset-expanded(idx); }
                 apply-domain-preset(id, blk, aud) => { root.apply-domain-preset(id, blk, aud); }
+                remove-domain-preset(id) => { root.remove-domain-preset(id); }
                 set-preset-interval(days) => { root.set-preset-interval(days); }
                 update-domain-presets-now => { root.update-domain-presets-now(); }
                 refresh-zones => { root.refresh-zones(); }
@@ -584,7 +793,16 @@ export component AppWindow inherits Window {
                 toggle-zone(id, en) => { root.toggle-zone(id, en); }
                 delete-zone(id) => { root.delete-zone(id); }
                 update-all-zones => { root.update-all-zones(); }
-                disable-all-zones => { root.disable-all-zones(); }
+                disable-all-zones => {
+                    root.confirm-action = "disable-all-zones";
+                    root.confirm-title = I18n.zh ? "停用全部威胁情报源" : "Disable All Threat Feeds";
+                    root.confirm-message = I18n.zh
+                        ? "确认停用全部已订阅的威胁情报源并解除其全局拦截？"
+                        : "Disable all subscribed threat intelligence feeds and clear their global IP/domain blocks?";
+                    root.confirm-label = I18n.zh ? "全部停用" : "Disable All";
+                    root.confirm-danger = true;
+                    root.show-confirm = true;
+                }
                 run-website-diag(t) => { root.run-website-diag(t); }
                 whitelist-diag-ips => { root.whitelist-diag-ips(); }
                 clean-nrpt => { root.clean-nrpt(); }
@@ -594,6 +812,7 @@ export component AppWindow inherits Window {
 
             if root.active-page == 5 : SettingsPage {
                 vertical-stretch: 1;
+                active-tab <=> root.settings-active-tab;
                 connected: root.connected;
                 is-portable: root.is-portable;
                 is-headless: root.is-headless;
@@ -634,21 +853,69 @@ export component AppWindow inherits Window {
                 install-app-update => { root.install-app-update(); }
                 set-update-interval(days) => { root.set-update-interval(days); }
                 open-release-url(u) => { root.open-release-url(u); }
+                open-data-folder => { root.open-data-folder(); }
+            }
+        }
+    }
+
+    // Floating Toast Overlay (Zero Layout Shift!)
+    if root.toast-message != "" : Rectangle {
+        x: parent.width - self.width - 20px;
+        y: parent.height - self.height - 20px;
+        width: min(460px, parent.width - 40px);
+        height: 40px;
+        border-radius: 9px;
+        background: Theme.bg-surface;
+        border-width: 1px;
+        border-color: root.toast-kind == "success" ? Theme.success
+            : root.toast-kind == "danger" ? Theme.danger
+            : root.toast-kind == "warning" ? Theme.warning : Theme.accent;
+
+        HorizontalLayout {
+            padding-left: 12px;
+            padding-right: 8px;
+            spacing: 8px;
+
+            Rectangle {
+                width: 16px;
+                height: 16px;
+                y: (parent.height - self.height) / 2;
+                VectorIcon {
+                    name: root.toast-kind == "success" ? "check"
+                        : root.toast-kind == "danger" || root.toast-kind == "warning" ? "alert" : "info";
+                    icon-size: 15px;
+                    icon-color: root.toast-kind == "success" ? Theme.success
+                        : root.toast-kind == "danger" ? Theme.danger
+                        : root.toast-kind == "warning" ? Theme.warning : Theme.accent;
+                }
             }
 
-            if root.toast-message != "" : Rectangle {
-                height: 34px;
-                background: Theme.accent-soft;
-                HorizontalLayout {
-                    padding-left: 20px;
-                    padding-right: 20px;
-                    Text {
-                        text: root.toast-message;
-                        color: Theme.accent;
-                        font-size: 12px;
-                        font-weight: 600;
-                        vertical-alignment: center;
-                    }
+            Text {
+                text: root.toast-message;
+                color: Theme.text-primary;
+                font-size: 12px;
+                font-weight: 600;
+                vertical-alignment: center;
+                horizontal-stretch: 1;
+                overflow: elide;
+            }
+
+            Rectangle {
+                width: 24px;
+                height: 24px;
+                y: (parent.height - self.height) / 2;
+                border-radius: 6px;
+                background: tclr-ta.has-hover ? Theme.bg-hover : transparent;
+                tclr-ta := TouchArea {
+                    mouse-cursor: pointer;
+                    clicked => { root.toast-message = ""; }
+                }
+                VectorIcon {
+                    x: 6px;
+                    y: 6px;
+                    name: "close";
+                    icon-size: 12px;
+                    icon-color: Theme.text-secondary;
                 }
             }
         }
@@ -659,14 +926,18 @@ export component AppWindow inherits Window {
         height: 100%;
         presets: root.whitelist-presets;
         scanned: root.whitelist-scanned;
+        scanned-selected-count: root.whitelist-scanned-selected;
         scanning: root.whitelist-scanning;
+        scan-search <=> root.whitelist-scan-search;
 
         close-dialog => { root.show-whitelist-dialog = false; }
         toggle-preset(idx, val) => { root.toggle-preset(idx, val); }
         import-selected-presets => { root.import-selected-presets(); }
         scan-local-apps => { root.scan-local-apps(); }
+        filter-scanned(q) => { root.filter-scanned(q); }
         toggle-scanned(idx, val) => { root.toggle-scanned(idx, val); }
         select-all-valid-signed => { root.select-all-valid-signed(); }
+        select-all-scanned(v) => { root.select-all-scanned(v); }
         import-selected-scanned => { root.import-selected-scanned(); }
     }
 
@@ -691,6 +962,7 @@ export component AppWindow inherits Window {
         close-dialog => { root.show-app-edit = false; }
         save-app => { root.save-app-edit(); }
         open-virustotal(h) => { root.open-virustotal(h); }
+        copy-text(t) => { root.copy-text(t); }
     }
 
     if root.show-risk-alert : RiskAlertDialog {
@@ -718,6 +990,30 @@ export component AppWindow inherits Window {
             root.show-risk-alert = false;
         }
         open-virustotal(h) => { root.open-virustotal(h); }
+        copy-text(t) => { root.copy-text(t); }
         dismiss => { root.show-risk-alert = false; }
+    }
+
+    if root.show-confirm : ConfirmDialog {
+        width: 100%;
+        height: 100%;
+        title: root.confirm-title;
+        message: root.confirm-message;
+        confirm-label: root.confirm-label;
+        danger: root.confirm-danger;
+
+        cancelled => { root.show-confirm = false; }
+        confirmed => {
+            root.show-confirm = false;
+            if (root.confirm-action == "delete-app") {
+                root.delete-app(root.confirm-target-id);
+            } else if (root.confirm-action == "clear-connections") {
+                root.clear-connections();
+            } else if (root.confirm-action == "lockdown") {
+                root.toggle-lockdown(true);
+            } else if (root.confirm-action == "disable-all-zones") {
+                root.disable-all-zones();
+            }
+        }
     }
 }

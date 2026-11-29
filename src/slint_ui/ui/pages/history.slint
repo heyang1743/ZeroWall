@@ -1,5 +1,5 @@
-import { LineEdit, ListView } from "std-widgets.slint";
-import { Theme, Card, PillBadge, SoftButton, FilterChip } from "../theme.slint";
+import { ListView } from "std-widgets.slint";
+import { Theme, Card, PillBadge, SoftButton, FilterChip, SegmentedBar, SegmentedTab, SearchBox } from "../theme.slint";
 import { I18n } from "../i18n.slint";
 import { ConnectionLogItem, StatTopAppItem } from "../types.slint";
 
@@ -14,41 +14,54 @@ export component HistoryPage inherits VerticalLayout {
     in property <string> grand-total-text: "0 B";
 
     callback refresh-connections(string, string);
-    callback clear-connections();
+    callback request-clear-connections();
+    callback export-connections-csv();
     callback block-app-path(string);
     callback allow-app-path(string);
     callback allow-ip(string);
     callback lookup-ip(string);
+    callback copy-text(string);
     callback refresh-stats(string);
 
-    spacing: 14px;
-    padding: 20px;
+    spacing: 12px;
+    padding: 18px;
 
     // Header
     HorizontalLayout {
         alignment: space-between;
+        spacing: 10px;
         VerticalLayout {
             spacing: 2px;
+            horizontal-stretch: 1;
             Text {
                 text: I18n.hist-title;
                 color: Theme.text-primary;
-                font-size: 20px;
+                font-size: 19px;
                 font-weight: 700;
             }
             Text {
                 text: I18n.hist-subtitle;
                 color: Theme.text-secondary;
-                font-size: 12px;
+                font-size: 11px;
+                overflow: elide;
             }
         }
 
         HorizontalLayout {
-            spacing: 8px;
+            spacing: 6px;
+            if root.active-tab == 0 && root.connections.length > 0 : SoftButton {
+                compact: true;
+                icon-name: "download";
+                text: I18n.zh ? "导出 CSV" : "Export CSV";
+                clicked => { root.export-connections-csv(); }
+            }
             if root.active-tab == 0 : SoftButton {
+                compact: true;
                 text: I18n.hist-clear;
-                clicked => { root.clear-connections(); }
+                clicked => { root.request-clear-connections(); }
             }
             SoftButton {
+                compact: true;
                 text: I18n.btn-refresh;
                 primary: true;
                 clicked => {
@@ -62,23 +75,25 @@ export component HistoryPage inherits VerticalLayout {
         }
     }
 
-    // Sub-tabs
+    // Segmented Sub-tabs
     HorizontalLayout {
-        spacing: 8px;
-        FilterChip {
-            text: I18n.hist-tab-log;
-            active: root.active-tab == 0;
-            clicked => {
-                root.active-tab = 0;
-                root.refresh-connections(root.search-text, root.active-filter);
+        alignment: space-between;
+        SegmentedBar {
+            SegmentedTab {
+                text: I18n.hist-tab-log + " (" + root.connections.length + ")";
+                active: root.active-tab == 0;
+                clicked => {
+                    root.active-tab = 0;
+                    root.refresh-connections(root.search-text, root.active-filter);
+                }
             }
-        }
-        FilterChip {
-            text: I18n.hist-tab-stats;
-            active: root.active-tab == 1;
-            clicked => {
-                root.active-tab = 1;
-                root.refresh-stats(root.stats-period);
+            SegmentedTab {
+                text: I18n.hist-tab-stats;
+                active: root.active-tab == 1;
+                clicked => {
+                    root.active-tab = 1;
+                    root.refresh-stats(root.stats-period);
+                }
             }
         }
     }
@@ -90,9 +105,9 @@ export component HistoryPage inherits VerticalLayout {
 
         HorizontalLayout {
             spacing: 8px;
-            LineEdit {
+            SearchBox {
                 horizontal-stretch: 1;
-                placeholder-text: I18n.hist-search-ph;
+                placeholder: I18n.hist-search-ph;
                 text <=> root.search-text;
                 edited(v) => { root.refresh-connections(v, root.active-filter); }
                 accepted(v) => { root.refresh-connections(v, root.active-filter); }
@@ -160,7 +175,7 @@ export component HistoryPage inherits VerticalLayout {
 
                     HorizontalLayout {
                         padding-left: 14px;
-                        padding-right: 14px;
+                        padding-right: 12px;
                         spacing: 10px;
                         alignment: space-between;
 
@@ -184,16 +199,26 @@ export component HistoryPage inherits VerticalLayout {
                                     bg: c.blocked ? Theme.danger-soft : Theme.success-soft;
                                 }
                                 PillBadge {
-                                    text: (c.inbound ? "IN · " : "OUT · ") + c.proto;
-                                    fg: Theme.accent;
-                                    bg: Theme.accent-soft;
+                                    text: (c.inbound ? "← IN · " : "→ OUT · ") + c.proto;
+                                    fg: c.inbound ? Theme.warning : Theme.accent;
+                                    bg: c.inbound ? Theme.warning-soft : Theme.accent-soft;
                                 }
-                                Text {
-                                    text: c.app-name;
-                                    color: Theme.text-primary;
-                                    font-size: 13px;
-                                    font-weight: 600;
-                                    overflow: elide;
+                                Rectangle {
+                                    height: 20px;
+                                    app-ta := TouchArea {
+                                        mouse-cursor: pointer;
+                                        clicked => {
+                                            root.search-text = c.app-name;
+                                            root.refresh-connections(c.app-name, root.active-filter);
+                                        }
+                                    }
+                                    Text {
+                                        text: c.app-name;
+                                        color: app-ta.has-hover ? Theme.accent : Theme.text-primary;
+                                        font-size: 13px;
+                                        font-weight: 600;
+                                        vertical-alignment: center;
+                                    }
                                 }
                             }
 
@@ -206,38 +231,53 @@ export component HistoryPage inherits VerticalLayout {
                         }
 
                         HorizontalLayout {
-                            spacing: 6px;
+                            spacing: 5px;
                             alignment: end;
-                            if c.remote-ip != "" && c.blocked : Rectangle {
-                                height: 30px;
+                            if c.remote-ip != "" : Rectangle {
+                                height: 27px;
                                 y: (parent.height - self.height) / 2;
                                 SoftButton {
-                                    text: I18n.zh ? "放行此 IP" : "Allow IP";
+                                    compact: true;
+                                    ghost: true;
+                                    icon-name: "copy";
+                                    text: "";
+                                    clicked => { root.copy-text(c.remote-ip); }
+                                }
+                            }
+                            if c.remote-ip != "" && c.blocked : Rectangle {
+                                height: 27px;
+                                y: (parent.height - self.height) / 2;
+                                SoftButton {
+                                    compact: true;
+                                    text: I18n.zh ? "放行 IP" : "Allow IP";
                                     success: true;
                                     clicked => { root.allow-ip(c.remote-ip); }
                                 }
                             }
                             if c.remote-ip != "" : Rectangle {
-                                height: 30px;
+                                height: 27px;
                                 y: (parent.height - self.height) / 2;
                                 SoftButton {
+                                    compact: true;
                                     text: I18n.hist-lookup-ip;
                                     clicked => { root.lookup-ip(c.remote-ip); }
                                 }
                             }
                             if c.path != "" && c.blocked : Rectangle {
-                                height: 30px;
+                                height: 27px;
                                 y: (parent.height - self.height) / 2;
                                 SoftButton {
+                                    compact: true;
                                     text: I18n.btn-allow;
                                     success: true;
                                     clicked => { root.allow-app-path(c.path); }
                                 }
                             }
                             if c.path != "" && !c.blocked : Rectangle {
-                                height: 30px;
+                                height: 27px;
                                 y: (parent.height - self.height) / 2;
                                 SoftButton {
+                                    compact: true;
                                     text: I18n.btn-block;
                                     danger: true;
                                     clicked => { root.block-app-path(c.path); }
@@ -285,10 +325,23 @@ export component HistoryPage inherits VerticalLayout {
                 }
             }
 
-            PillBadge {
-                text: (I18n.zh ? "总流量: " : "Total: ") + root.grand-total-text;
-                fg: Theme.accent;
-                bg: Theme.accent-soft;
+            HorizontalLayout {
+                spacing: 10px;
+                HorizontalLayout {
+                    spacing: 4px;
+                    Rectangle { width: 9px; height: 9px; y: 6px; border-radius: 3px; background: Theme.accent; }
+                    Text { text: I18n.label-download; color: Theme.text-secondary; font-size: 11px; vertical-alignment: center; }
+                }
+                HorizontalLayout {
+                    spacing: 4px;
+                    Rectangle { width: 9px; height: 9px; y: 6px; border-radius: 3px; background: Theme.upload-color; }
+                    Text { text: I18n.label-upload; color: Theme.text-secondary; font-size: 11px; vertical-alignment: center; }
+                }
+                PillBadge {
+                    text: (I18n.zh ? "总流量: " : "Total: ") + root.grand-total-text;
+                    fg: Theme.accent;
+                    bg: Theme.accent-soft;
+                }
             }
         }
 
@@ -308,7 +361,7 @@ export component HistoryPage inherits VerticalLayout {
 
             if root.top-apps.length > 0 : ListView {
                 for item in root.top-apps : Rectangle {
-                    height: 62px;
+                    height: 66px;
 
                     Rectangle {
                         y: parent.height - 1px;
@@ -320,12 +373,13 @@ export component HistoryPage inherits VerticalLayout {
                     VerticalLayout {
                         padding-left: 14px;
                         padding-right: 14px;
-                        padding-top: 8px;
-                        padding-bottom: 8px;
+                        padding-top: 9px;
+                        padding-bottom: 9px;
                         spacing: 6px;
 
                         HorizontalLayout {
                             alignment: space-between;
+                            spacing: 10px;
                             HorizontalLayout {
                                 spacing: 8px;
                                 horizontal-stretch: 1;
@@ -334,6 +388,11 @@ export component HistoryPage inherits VerticalLayout {
                                     color: Theme.text-primary;
                                     font-size: 13px;
                                     font-weight: 600;
+                                }
+                                if item.pct-text != "" : PillBadge {
+                                    text: item.pct-text;
+                                    fg: Theme.accent;
+                                    bg: Theme.accent-soft;
                                 }
                                 Text {
                                     text: item.path;
@@ -351,16 +410,27 @@ export component HistoryPage inherits VerticalLayout {
                             }
                         }
 
+                        // Dual-color stacked bar (Download accent + Upload purple)
                         Rectangle {
-                            height: 6px;
-                            border-radius: 3px;
+                            height: 7px;
+                            border-radius: 4px;
                             background: Theme.bg-elevated;
+                            clip: true;
+
                             Rectangle {
                                 x: 0px;
                                 width: max(6px, parent.width * item.ratio);
                                 height: parent.height;
-                                border-radius: 3px;
-                                background: Theme.accent;
+                                border-radius: 4px;
+                                background: Theme.upload-color;
+                                clip: true;
+
+                                Rectangle {
+                                    x: 0px;
+                                    width: parent.width * item.in-ratio;
+                                    height: parent.height;
+                                    background: Theme.accent;
+                                }
                             }
                         }
                     }

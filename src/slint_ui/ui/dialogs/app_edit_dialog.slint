@@ -21,16 +21,21 @@ export component AppEditDialog inherits Rectangle {
     callback close-dialog();
     callback save-app();
     callback open-virustotal(string);
+    callback copy-text(string);
 
     background: #00000088;
-    TouchArea {}
+    TouchArea {
+        clicked => { root.close-dialog(); }
+    }
 
     Card {
-        width: min(680px, parent.width - 48px);
-        height: min(610px, parent.height - 40px);
+        width: min(690px, parent.width - 48px);
+        height: min(620px, parent.height - 40px);
         x: (parent.width - self.width) / 2;
         y: (parent.height - self.height) / 2;
         border-color: Theme.border-strong;
+
+        TouchArea {}
 
         VerticalLayout {
             padding: 18px;
@@ -39,6 +44,7 @@ export component AppEditDialog inherits Rectangle {
             // Header
             HorizontalLayout {
                 alignment: space-between;
+                spacing: 8px;
                 VerticalLayout {
                     spacing: 2px;
                     horizontal-stretch: 1;
@@ -55,9 +61,19 @@ export component AppEditDialog inherits Rectangle {
                         overflow: elide;
                     }
                 }
-                SoftButton {
-                    text: I18n.btn-close;
-                    clicked => { root.close-dialog(); }
+                HorizontalLayout {
+                    spacing: 6px;
+                    if root.app-path != "" : SoftButton {
+                        compact: true;
+                        icon-name: "copy";
+                        text: I18n.zh ? "复制路径" : "Copy Path";
+                        clicked => { root.copy-text(root.app-path); }
+                    }
+                    SoftButton {
+                        compact: true;
+                        text: I18n.btn-close;
+                        clicked => { root.close-dialog(); }
+                    }
                 }
             }
 
@@ -71,7 +87,7 @@ export component AppEditDialog inherits Rectangle {
 
                 HorizontalLayout {
                     padding-left: 10px;
-                    padding-right: 10px;
+                    padding-right: 8px;
                     spacing: 8px;
                     alignment: space-between;
 
@@ -98,9 +114,20 @@ export component AppEditDialog inherits Rectangle {
                         }
                     }
 
-                    if root.sha256 != "" : SoftButton {
-                        text: I18n.edit-vt;
-                        clicked => { root.open-virustotal(root.sha256); }
+                    HorizontalLayout {
+                        spacing: 5px;
+                        if root.sha256 != "" : SoftButton {
+                            compact: true;
+                            ghost: true;
+                            icon-name: "copy";
+                            text: "";
+                            clicked => { root.copy-text(root.sha256); }
+                        }
+                        if root.sha256 != "" : SoftButton {
+                            compact: true;
+                            text: I18n.edit-vt;
+                            clicked => { root.open-virustotal(root.sha256); }
+                        }
                     }
                 }
             }
@@ -230,9 +257,9 @@ export component AppEditDialog inherits Rectangle {
                             font-weight: 600;
                         }
                         HorizontalLayout {
-                            spacing: 8px;
+                            spacing: 6px;
                             LineEdit {
-                                width: 140px;
+                                width: 130px;
                                 text <=> root.speed-limit-text;
                                 placeholder-text: "0";
                             }
@@ -259,17 +286,39 @@ export component AppEditDialog inherits Rectangle {
                         }
                     }
 
-                    // Custom Network Filter Rules
+                    // Custom Network Filter Rules + Quick Templates
                     VerticalLayout {
-                        spacing: 4px;
+                        spacing: 5px;
                         Text {
                             text: I18n.edit-filters;
                             color: Theme.text-secondary;
                             font-size: 11px;
                             font-weight: 600;
                         }
+                        HorizontalLayout {
+                            spacing: 6px;
+                            alignment: start;
+                            Text {
+                                text: I18n.zh ? "常用模板：" : "Templates:";
+                                color: Theme.text-muted;
+                                font-size: 11px;
+                                vertical-alignment: center;
+                            }
+                            FilterChip {
+                                text: I18n.zh ? "+ 仅网页 80/443" : "+ Web 80/443";
+                                clicked => { root.filters-text = "tcp:80\ntcp:443"; }
+                            }
+                            FilterChip {
+                                text: I18n.zh ? "+ 仅 DNS/HTTPS" : "+ DNS/HTTPS";
+                                clicked => { root.filters-text = "udp:53\ntcp:443"; }
+                            }
+                            FilterChip {
+                                text: I18n.zh ? "清空" : "Clear";
+                                clicked => { root.filters-text = ""; }
+                            }
+                        }
                         TextEdit {
-                            height: 82px;
+                            height: 80px;
                             text <=> root.filters-text;
                         }
                     }

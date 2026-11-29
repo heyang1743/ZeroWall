@@ -470,6 +470,26 @@ int DomainFilterManager::applyPresetCategory(
     return domainsToAdd.size();
 }
 
+int DomainFilterManager::removePresetCategory(const QString &categoryId)
+{
+    int removed = 0;
+    {
+        QMutexLocker locker(&m_mutex);
+        m_appliedPresets.remove(categoryId);
+        for (int i = m_rules.size() - 1; i >= 0; --i) {
+            if (m_rules.at(i).presetId == categoryId) {
+                m_rules.removeAt(i);
+                ++removed;
+            }
+        }
+    }
+
+    save();
+    syncToWfp();
+    emit rulesChanged();
+    return removed;
+}
+
 bool DomainFilterManager::setPresetUpdateIntervalDays(int days)
 {
     {
