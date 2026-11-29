@@ -86,6 +86,7 @@ SOURCES += \
     engine/telemetry/iphelpersnapshot.cpp \
     engine/telemetry/telemetrymanager.cpp \
     engine/telemetry/wfpeventlistener.cpp \
+    engine/update/appupdatemanager.cpp \
     engine/wfp/hostiptable.cpp \
     engine/wfp/wfpbackend.cpp \
     engine/wfp/wfpbootfilter.cpp \
@@ -489,6 +490,7 @@ HEADERS += \
     engine/telemetry/iphelpersnapshot.h \
     engine/telemetry/telemetrymanager.h \
     engine/telemetry/wfpeventlistener.h \
+    engine/update/appupdatemanager.h \
     engine/wfp/hostiptable.h \
     engine/wfp/wfpbackend.h \
     engine/wfp/wfpbootfilter.h \

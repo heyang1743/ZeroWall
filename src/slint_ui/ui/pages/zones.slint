@@ -1,16 +1,24 @@
 import { LineEdit, ScrollView } from "std-widgets.slint";
 import { Theme, Card, PillBadge, SoftButton, ToggleSwitch, FilterChip } from "../theme.slint";
 import { I18n } from "../i18n.slint";
-import { ZoneConfiguredItem, ZoneCatalogItem, DomainRuleItem, RecentDnsItem } from "../types.slint";
+import { ZoneConfiguredItem, ZoneCatalogItem, DomainRuleItem, RecentDnsItem, DomainPresetItem } from "../types.slint";
 
 export component ZonesPage inherits VerticalLayout {
-    in-out property <int> active-tab: 0; // 0 = Passive ETW Domains, 1 = Diagnostics & IP Exceptions, 2 = Threat Feeds
+    in-out property <int> active-tab: 0; // 0 = Domain Rules, 1 = Domain Presets, 2 = Diagnostics & IP Exceptions, 3 = Threat Feeds
 
     // Passive ETW Domain Rules (Zero-NRPT)
     in property <bool> dns-etw-active: false;
     in property <[DomainRuleItem]> domain-rules: [];
     in property <[RecentDnsItem]> recent-dns: [];
     in-out property <string> new-domain-input: "";
+
+    // Built-in Offline Domain Presets & Incremental Auto-Update
+    in property <[DomainPresetItem]> domain-presets: [];
+    in property <int> preset-version: 1;
+    in property <string> preset-updated-at: "";
+    in property <int> preset-interval-days: 7;
+    in property <bool> preset-updating: false;
+    in property <string> preset-last-update-text: "";
 
     // Threat Feeds
     in property <[ZoneConfiguredItem]> configured: [];
@@ -33,6 +41,11 @@ export component ZonesPage inherits VerticalLayout {
     callback toggle-domain-enabled(string, bool);
     callback toggle-domain-audit(string, bool);
     callback delete-domain-rule(string);
+
+    callback refresh-domain-presets();
+    callback apply-domain-preset(string, bool, bool); // categoryId, blocked, auditOnly
+    callback set-preset-interval(int);
+    callback update-domain-presets-now();
 
     callback refresh-zones();
     callback subscribe-zone(string);
@@ -75,12 +88,20 @@ export component ZonesPage inherits VerticalLayout {
                 primary: true;
                 clicked => { root.refresh-domains(); }
             }
-            if root.active-tab == 2 && root.configured.length > 0 : SoftButton {
+            if root.active-tab == 1 : SoftButton {
+                text: root.preset-updating
+                    ? (I18n.zh ? "正在增量更新..." : "Updating...")
+                    : (I18n.zh ? "立即增量更新预设" : "Update Presets Now");
+                primary: true;
+                enabled: !root.preset-updating;
+                clicked => { root.update-domain-presets-now(); }
+            }
+            if root.active-tab == 3 && root.configured.length > 0 : SoftButton {
                 text: I18n.zh ? "一键停用全部源" : "Disable All Feeds";
                 danger: true;
                 clicked => { root.disable-all-zones(); }
             }
-            if root.active-tab == 2 : SoftButton {
+            if root.active-tab == 3 : SoftButton {
                 text: I18n.btn-update-feeds;
                 primary: true;
                 clicked => { root.update-all-zones(); }
@@ -92,7 +113,7 @@ export component ZonesPage inherits VerticalLayout {
     HorizontalLayout {
         spacing: 8px;
         FilterChip {
-            text: (I18n.zh ? "域名规则 · ETW 无侵入 (" : "Domain Rules · ETW (") + root.domain-rules.length + ")";
+            text: (I18n.zh ? "域名规则 · ETW (" : "Domain Rules · ETW (") + root.domain-rules.length + ")";
             active: root.active-tab == 0;
             clicked => {
                 root.active-tab = 0;
@@ -100,17 +121,25 @@ export component ZonesPage inherits VerticalLayout {
             }
         }
         FilterChip {
-            text: I18n.zh ? "网站诊断与 IP 例外" : "Diagnostics & IP Exceptions";
+            text: (I18n.zh ? "常用网站预设 (" : "Website Presets (") + root.domain-presets.length + ")";
             active: root.active-tab == 1;
             clicked => {
                 root.active-tab = 1;
+                root.refresh-domain-presets();
+            }
+        }
+        FilterChip {
+            text: I18n.zh ? "网站诊断与 IP 例外" : "Diagnostics & IP Exceptions";
+            active: root.active-tab == 2;
+            clicked => {
+                root.active-tab = 2;
             }
         }
         FilterChip {
             text: (I18n.zh ? "威胁情报源 (" : "Threat Feeds (") + root.configured.length + ")";
-            active: root.active-tab == 2;
+            active: root.active-tab == 3;
             clicked => {
-                root.active-tab = 2;
+                root.active-tab = 3;
                 root.refresh-zones();
             }
         }
@@ -393,8 +422,173 @@ export component ZonesPage inherits VerticalLayout {
         }
     }
 
-    // TAB 1: Website Diagnostics & Global IP Allowlist Exceptions
+    // TAB 1: Built-in Offline Website Presets + Incremental Auto-Update Schedule
     if root.active-tab == 1 : ScrollView {
+        vertical-stretch: 1;
+
+        VerticalLayout {
+            spacing: 14px;
+            padding-right: 6px;
+
+            Card {
+                VerticalLayout {
+                    padding: 14px;
+                    spacing: 10px;
+
+                    HorizontalLayout {
+                        alignment: space-between;
+                        HorizontalLayout {
+                            spacing: 8px;
+                            Text {
+                                text: I18n.zh ? "离线常用网站预设 & 增量自动更新" : "Offline Website Presets & Incremental Auto-Update";
+                                color: Theme.text-primary;
+                                font-size: 14px;
+                                font-weight: 700;
+                                vertical-alignment: center;
+                            }
+                            PillBadge {
+                                text: "v" + root.preset-version + (root.preset-updated-at != "" ? (" · " + root.preset-updated-at) : "");
+                                fg: Theme.accent;
+                                bg: Theme.accent-soft;
+                            }
+                        }
+                        if root.preset-last-update-text != "" : Text {
+                            text: (I18n.zh ? "上次检查: " : "Last sync: ") + root.preset-last-update-text;
+                            color: Theme.text-muted;
+                            font-size: 11px;
+                            vertical-alignment: center;
+                        }
+                    }
+
+                    Text {
+                        text: I18n.zh
+                            ? "内置 10 大类国内与全球常用网站（含主站与关键 CDN 域名），离线即用。自动更新采用「增量合并」机制：仅向已启用分类补充新增域名，绝不删除或覆盖您的自定义规则和修改。"
+                            : "Includes 10 curated categories (main domains + essential CDNs) offline. Auto-updates merge incrementally: only newly added domains are appended, never deleting or overwriting your custom rules.";
+                        color: Theme.text-secondary;
+                        font-size: 11px;
+                        wrap: word-wrap;
+                    }
+
+                    HorizontalLayout {
+                        spacing: 8px;
+                        alignment: start;
+                        Text {
+                            text: I18n.zh ? "预设自动更新周期：" : "Preset update interval:";
+                            color: Theme.text-secondary;
+                            font-size: 12px;
+                            font-weight: 600;
+                            vertical-alignment: center;
+                        }
+                        FilterChip {
+                            text: I18n.zh ? "手动" : "Manual";
+                            active: root.preset-interval-days == 0;
+                            clicked => { root.set-preset-interval(0); }
+                        }
+                        FilterChip {
+                            text: I18n.zh ? "每日" : "Daily";
+                            active: root.preset-interval-days == 1;
+                            clicked => { root.set-preset-interval(1); }
+                        }
+                        FilterChip {
+                            text: I18n.zh ? "每 3 天" : "Every 3d";
+                            active: root.preset-interval-days == 3;
+                            clicked => { root.set-preset-interval(3); }
+                        }
+                        FilterChip {
+                            text: I18n.zh ? "每周（推荐）" : "Weekly";
+                            active: root.preset-interval-days == 7;
+                            clicked => { root.set-preset-interval(7); }
+                        }
+                        FilterChip {
+                            text: I18n.zh ? "每月" : "Monthly";
+                            active: root.preset-interval-days == 30;
+                            clicked => { root.set-preset-interval(30); }
+                        }
+                    }
+                }
+            }
+
+            for cat in root.domain-presets : Card {
+                height: 68px;
+                HorizontalLayout {
+                    padding-left: 14px;
+                    padding-right: 14px;
+                    spacing: 12px;
+                    alignment: space-between;
+
+                    VerticalLayout {
+                        alignment: center;
+                        spacing: 3px;
+                        horizontal-stretch: 1;
+
+                        HorizontalLayout {
+                            spacing: 7px;
+                            alignment: start;
+                            Text {
+                                text: cat.name;
+                                color: Theme.text-primary;
+                                font-size: 13px;
+                                font-weight: 600;
+                            }
+                            PillBadge {
+                                text: cat.domain-count + (I18n.zh ? " 个域名" : " domains");
+                                fg: Theme.accent;
+                                bg: Theme.accent-soft;
+                            }
+                            if cat.recommended-protect : PillBadge {
+                                text: I18n.zh ? "推荐保护" : "RECOMMENDED";
+                                fg: Theme.success;
+                                bg: Theme.success-soft;
+                            }
+                            if cat.applied-action != "" : PillBadge {
+                                text: cat.applied-action == "allow"
+                                    ? (I18n.zh ? "已开启保护" : "PROTECTED")
+                                    : (cat.applied-action == "audit"
+                                        ? (I18n.zh ? "观察中" : "AUDITING")
+                                        : (I18n.zh ? "已拦截" : "BLOCKED"));
+                                fg: cat.applied-action == "allow" ? Theme.success
+                                    : (cat.applied-action == "audit" ? Theme.warning : Theme.danger);
+                                bg: cat.applied-action == "allow" ? Theme.success-soft
+                                    : (cat.applied-action == "audit" ? Theme.warning-soft : Theme.danger-soft);
+                            }
+                        }
+                        Text {
+                            text: cat.description;
+                            color: Theme.text-muted;
+                            font-size: 11px;
+                            overflow: elide;
+                        }
+                    }
+
+                    HorizontalLayout {
+                        spacing: 6px;
+                        alignment: end;
+                        Rectangle {
+                            height: 30px;
+                            y: (parent.height - self.height) / 2;
+                            SoftButton {
+                                text: I18n.zh ? "一键防误杀保护" : "Protect All";
+                                success: true;
+                                clicked => { root.apply-domain-preset(cat.id, false, false); }
+                            }
+                        }
+                        Rectangle {
+                            height: 30px;
+                            y: (parent.height - self.height) / 2;
+                            SoftButton {
+                                text: I18n.zh ? "一键拦截" : "Block All";
+                                danger: true;
+                                clicked => { root.apply-domain-preset(cat.id, true, false); }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // TAB 2: Website Diagnostics & Global IP Allowlist Exceptions
+    if root.active-tab == 2 : ScrollView {
         vertical-stretch: 1;
 
         VerticalLayout {
@@ -574,8 +768,8 @@ export component ZonesPage inherits VerticalLayout {
         }
     }
 
-    // TAB 2: Risk-Graded Threat Intelligence Feeds
-    if root.active-tab == 2 : ScrollView {
+    // TAB 3: Risk-Graded Threat Intelligence Feeds
+    if root.active-tab == 3 : ScrollView {
         vertical-stretch: 1;
 
         VerticalLayout {

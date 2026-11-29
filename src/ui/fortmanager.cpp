@@ -13,6 +13,7 @@
 #include <control/controlmanager.h>
 #include <dns/dnsclientmanager.h>
 #include <engine/domain/domainfiltermanager.h>
+#include <engine/update/appupdatemanager.h>
 #include <dns/dnsmanager.h>
 #include <driver/drivercommon.h>
 #include <engine/qos/qospolicymanager.h>
@@ -100,6 +101,7 @@ inline void setupMasterServices(IocContainer *ioc, const FortSettings *settings)
     ioc->setService(new DnsClientManager(settings->dnsHostsFilePath()));
     ioc->setService(
             new DomainFilterManager(settings->profilePath() + QStringLiteral("domain_rules.json")));
+    ioc->setService(new AppUpdateManager(settings->profilePath(), settings->updatePath()));
     ioc->setService(new ActivityManager(settings->activityFilePath()));
     ioc->setService(new LogManager());
     ioc->setService(new ServiceInfoManager());

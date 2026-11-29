@@ -107,6 +107,15 @@ export struct RecentDnsItem {
     matched-action: string,
 }
 
+export struct DomainPresetItem {
+    id: string,
+    name: string,
+    description: string,
+    recommended-protect: bool,
+    domain-count: int,
+    applied-action: string,
+}
+
 export struct TrafficSample {
     in-ratio: float,
     out-ratio: float,

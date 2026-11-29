@@ -843,6 +843,10 @@ private:
             if (auto *cur = win()) {
                 cur->global<I18n>().set_zh(m_zh);
             }
+            if (m_connected && m_activePage == 4) {
+                refreshDomainPresets();
+                refreshZones();
+            }
             showToast(tr("界面语言已切换为简体中文", "Language switched to English"));
         });
 
@@ -931,6 +935,169 @@ private:
                             });
                         }
                     });
+        });
+
+        w->on_refresh_domain_presets([this]() { refreshDomainPresets(); });
+
+        w->on_apply_domain_preset(
+                [this](slint::SharedString categoryId, bool blocked, bool auditOnly) {
+                    minijson::Value p = minijson::Value::object();
+                    p.set("categoryId", std::string(categoryId));
+                    p.set("blocked", blocked);
+                    p.set("auditOnly", auditOnly);
+                    m_api.callAsync("domains.applyPreset", p,
+                            [this, blocked, auditOnly](
+                                    bool ok, const minijson::Value &res, const std::string &err) {
+                                slint::invoke_from_event_loop(
+                                        [this, ok, blocked, auditOnly, res, err] {
+                                            if (ok) {
+                                                applyDomainPresets(res);
+                                                refreshDomains();
+                                                const int added = res.get("addedCount").asInt(0);
+                                                if (!blocked) {
+                                                    showToast(m_zh
+                                                            ? ("已增量应用保护预设，新增 "
+                                                                    + std::to_string(added)
+                                                                    + " 个域名（保留已有自定义规则）")
+                                                            : ("Applied protect preset: +"
+                                                                    + std::to_string(added)
+                                                                    + " domains (user rules preserved)"));
+                                                } else if (auditOnly) {
+                                                    showToast(m_zh
+                                                            ? ("已增量应用观察预设，新增 "
+                                                                    + std::to_string(added)
+                                                                    + " 个域名（仅记录不拦截）")
+                                                            : ("Applied observe preset: +"
+                                                                    + std::to_string(added)
+                                                                    + " domains (audit only)"));
+                                                } else {
+                                                    showToast(m_zh
+                                                            ? ("已增量应用拦截预设，新增 "
+                                                                    + std::to_string(added)
+                                                                    + " 个域名（保留已有自定义规则）")
+                                                            : ("Applied block preset: +"
+                                                                    + std::to_string(added)
+                                                                    + " domains (user rules preserved)"));
+                                                }
+                                            } else {
+                                                showToast(tr("应用预设失败: ",
+                                                                  "Failed to apply preset: ")
+                                                        + err);
+                                            }
+                                        });
+                            });
+                });
+
+        w->on_set_preset_interval([this](int days) {
+            minijson::Value p = minijson::Value::object();
+            p.set("intervalDays", days);
+            m_api.callAsync("domains.setPresetInterval", p,
+                    [this](bool ok, const minijson::Value &res, const std::string &err) {
+                        slint::invoke_from_event_loop([this, ok, res, err] {
+                            if (ok) {
+                                applyDomainPresets(res);
+                                showToast(tr("预设规则自动更新周期已保存",
+                                        "Preset auto-update schedule saved"));
+                            } else {
+                                showToast(tr("保存失败: ", "Failed: ") + err);
+                            }
+                        });
+                    });
+        });
+
+        w->on_update_domain_presets_now([this]() {
+            if (auto *cur = win()) {
+                cur->set_preset_updating(true);
+            }
+            m_api.callAsync("domains.updatePresets", minijson::Value::object(),
+                    [this](bool ok, const minijson::Value &res, const std::string &err) {
+                        slint::invoke_from_event_loop([this, ok, res, err] {
+                            if (ok) {
+                                applyDomainPresets(res);
+                                showToast(tr("正在后台增量检查并合并预设规则...",
+                                        "Checking & incrementally merging preset updates..."));
+                            } else {
+                                if (auto *cur = win()) {
+                                    cur->set_preset_updating(false);
+                                }
+                                showToast(tr("更新失败: ", "Update failed: ") + err);
+                            }
+                        });
+                    });
+        });
+
+        w->on_check_app_update([this]() {
+            m_api.callAsync("update.check", minijson::Value::object(),
+                    [this](bool ok, const minijson::Value &res, const std::string &err) {
+                        slint::invoke_from_event_loop([this, ok, res, err] {
+                            if (ok) {
+                                applyUpdateStatus(res);
+                                showToast(tr("正在检查 GitHub 最新版本...",
+                                        "Checking GitHub for the latest release..."));
+                            } else {
+                                showToast(tr("检查更新失败: ", "Update check failed: ") + err);
+                            }
+                        });
+                    });
+        });
+
+        w->on_download_app_update([this]() {
+            m_api.callAsync("update.download", minijson::Value::object(),
+                    [this](bool ok, const minijson::Value &res, const std::string &err) {
+                        slint::invoke_from_event_loop([this, ok, res, err] {
+                            if (ok) {
+                                applyUpdateStatus(res);
+                                showToast(tr("正在下载更新包并准备 SHA-256 校验...",
+                                        "Downloading update package (SHA-256 verified)..."));
+                            } else {
+                                showToast(tr("下载失败: ", "Download failed: ") + err);
+                            }
+                        });
+                    });
+        });
+
+        w->on_install_app_update([this]() {
+            m_api.callAsync("update.install", minijson::Value::object(),
+                    [this](bool ok, const minijson::Value &res, const std::string &err) {
+                        slint::invoke_from_event_loop([this, ok, res, err] {
+                            if (ok) {
+                                applyUpdateStatus(res);
+                                showToast(m_isPortable
+                                        ? tr("已打开更新压缩包所在文件夹（便携版直接覆盖程序文件，不会删除 Data 配置）",
+                                                  "Opened downloaded ZIP folder (replace binaries only; Data/ config is preserved)")
+                                        : tr("已启动更新安装程序（覆盖升级会自动保留您的规则与预设）",
+                                                  "Installer launched (upgrade preserves all your rules & presets)"));
+                            } else {
+                                showToast(tr("安装启动失败: ", "Failed to launch installer: ")
+                                        + err);
+                            }
+                        });
+                    });
+        });
+
+        w->on_set_update_interval([this](int days) {
+            minijson::Value p = minijson::Value::object();
+            p.set("intervalDays", days);
+            m_api.callAsync("update.setInterval", p,
+                    [this](bool ok, const minijson::Value &res, const std::string &err) {
+                        slint::invoke_from_event_loop([this, ok, res, err] {
+                            if (ok) {
+                                applyUpdateStatus(res);
+                                showToast(tr("软件自动更新周期已保存",
+                                        "Software auto-update schedule saved"));
+                            } else {
+                                showToast(tr("保存失败: ", "Failed: ") + err);
+                            }
+                        });
+                    });
+        });
+
+        w->on_open_release_url([this](slint::SharedString url) {
+            std::string u(url);
+            if (u.empty()) {
+                u = "https://github.com/heyang1743/ZeroWall/releases";
+            }
+            openExternalHttpsUrl(u);
         });
 
         w->on_refresh_zones([this]() { refreshZones(); });
@@ -1234,6 +1401,7 @@ private:
         if (connected) {
             refreshStatus();
             refreshSettings();
+            refreshUpdateStatus();
             refreshAllForActivePage();
         }
     }
@@ -1259,9 +1427,28 @@ private:
                 if (m_activePage == 2 && (++m_activityTickCounter % 2 == 0)) {
                     refreshActivity();
                 }
+                if (m_updateDownloading) {
+                    refreshUpdateStatus();
+                }
             }
         } else if (event == "statusChanged") {
             applyStatus(data);
+        } else if (event == "updateStatus") {
+            applyUpdateStatus(data);
+        } else if (event == "domainPresetsUpdated") {
+            applyDomainPresets(data);
+            refreshDomains();
+            const std::string err = data.get("lastError").asString();
+            if (!err.empty()) {
+                showToast(tr("预设更新失败: ", "Preset update failed: ") + err);
+            } else {
+                const int added = data.get("lastAddedCount").asInt(0);
+                showToast(m_zh
+                        ? ("预设增量更新完成，新增 " + std::to_string(added)
+                                + " 个域名（已保留您的自定义规则）")
+                        : ("Preset incremental update finished: +" + std::to_string(added)
+                                + " domains (user rules preserved)"));
+            }
         } else if (event == "riskAlert") {
             const int appId = data.get("appId").asInt(0);
             const std::string name = data.get("name").asString();
@@ -1384,10 +1571,12 @@ private:
             refreshStats();
         } else if (m_activePage == 4) {
             refreshDomains();
+            refreshDomainPresets();
             refreshZones();
             refreshAllowIps();
         } else if (m_activePage == 5) {
             refreshSettings();
+            refreshUpdateStatus();
         }
     }
 
@@ -1628,6 +1817,83 @@ private:
                 });
     }
 
+    void applyDomainPresets(const minijson::Value &res)
+    {
+        auto *w = win();
+        if (!w)
+            return;
+
+        w->set_preset_version(res.get("presetVersion").asInt(1));
+        w->set_preset_updated_at(slint::SharedString(res.get("updatedAt").asString()));
+        w->set_preset_interval_days(res.get("intervalDays").asInt(7));
+        w->set_preset_updating(res.get("updating").asBool(false));
+        w->set_preset_last_update_text(slint::SharedString(res.get("lastUpdateText").asString()));
+
+        std::vector<DomainPresetItem> items;
+        for (const auto &v : res.get("categories").asArray()) {
+            DomainPresetItem p;
+            p.id = slint::SharedString(v.get("id").asString());
+            std::string name = m_zh ? v.get("nameZh").asString() : v.get("name").asString();
+            if (name.empty()) {
+                name = v.get("name").asString();
+            }
+            std::string desc =
+                    m_zh ? v.get("descriptionZh").asString() : v.get("description").asString();
+            if (desc.empty()) {
+                desc = v.get("description").asString();
+            }
+            p.name = slint::SharedString(name);
+            p.description = slint::SharedString(desc);
+            p.recommended_protect = v.get("recommendedProtect").asBool(false);
+            p.domain_count = v.get("domainCount").asInt(0);
+            p.applied_action = slint::SharedString(v.get("appliedAction").asString());
+            items.push_back(std::move(p));
+        }
+        w->set_domain_presets(
+                std::make_shared<slint::VectorModel<DomainPresetItem>>(std::move(items)));
+    }
+
+    void refreshDomainPresets()
+    {
+        m_api.callAsync("domains.presets", minijson::Value::object(),
+                [this](bool ok, const minijson::Value &res, const std::string &) {
+                    if (ok) {
+                        slint::invoke_from_event_loop([this, res] { applyDomainPresets(res); });
+                    }
+                });
+    }
+
+    void applyUpdateStatus(const minijson::Value &res)
+    {
+        const std::string state = res.get("state").asString("idle");
+        m_updateDownloading = (state == "downloading");
+
+        auto *w = win();
+        if (!w)
+            return;
+
+        w->set_update_latest_version(slint::SharedString(res.get("latestVersion").asString()));
+        w->set_update_has_new(res.get("hasUpdate").asBool(false));
+        w->set_update_state(slint::SharedString(state));
+        w->set_update_progress(res.get("progressPercent").asInt(0));
+        w->set_update_release_notes(slint::SharedString(res.get("releaseNotes").asString()));
+        w->set_update_release_url(slint::SharedString(res.get("releaseUrl").asString()));
+        w->set_update_sha256_verified(res.get("sha256Verified").asBool(false));
+        w->set_update_error(slint::SharedString(res.get("error").asString()));
+        w->set_update_interval_days(res.get("intervalDays").asInt(1));
+        w->set_update_last_check(slint::SharedString(res.get("lastCheckText").asString()));
+    }
+
+    void refreshUpdateStatus()
+    {
+        m_api.callAsync("update.status", minijson::Value::object(),
+                [this](bool ok, const minijson::Value &res, const std::string &) {
+                    if (ok) {
+                        slint::invoke_from_event_loop([this, res] { applyUpdateStatus(res); });
+                    }
+                });
+    }
+
     void refreshZones()
     {
         m_api.callAsync("zones.list", minijson::Value::object(),
@@ -1810,6 +2076,7 @@ private:
     bool m_isHeadless = false;
     bool m_filterEnabled = true;
     bool m_quitting = false;
+    bool m_updateDownloading = false;
     int m_filterMode = 3;
     int m_alertedApps = 0;
     int m_activePage = 0;

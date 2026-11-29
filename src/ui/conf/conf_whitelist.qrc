@@ -1,5 +1,6 @@
 <!DOCTYPE RCC><RCC version="1.0">
 <qresource>
     <file>whitelist/app_presets.json</file>
+    <file>domain/domain_presets.json</file>
 </qresource>
 </RCC>

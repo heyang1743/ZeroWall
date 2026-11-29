@@ -492,6 +492,7 @@ begin
           begin
             DelTree(ExpandConstant('{%ProgramData}\{#APP_NAME}'), True, True, True);
             DelTree(ExpandConstant('{localappdata}\{#APP_NAME}'), True, True, True);
+            DelTree(ExpandConstant('{app}\Data'), True, True, True);
           end;
       end;
   end;

@@ -9,10 +9,16 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QLoggingCategory>
+#include <QNetworkAccessManager>
+#include <QNetworkProxyFactory>
+#include <QNetworkReply>
+#include <QNetworkRequest>
 #include <QSet>
 #include <QUrl>
 
 #include <cstring>
+
+#include <fort_version.h>
 
 #include <dns/dnsclientmanager.h>
 #include <driver/drivermanager.h>
@@ -22,9 +28,16 @@
 #include <util/net/netformatutil.h>
 #include <util/processinfo.h>
 
+static void initDomainPresetsResource()
+{
+    Q_INIT_RESOURCE(conf_whitelist);
+}
+
 namespace {
 
 const QLoggingCategory LC("engine.domain");
+
+inline constexpr const char *EmbeddedPresetsPath = ":/domain/domain_presets.json";
 
 template<class T>
 T *safeIoC()
@@ -42,15 +55,28 @@ QString formatIp6Key(const std::array<quint8, 16> &a)
 } // namespace
 
 DomainFilterManager::DomainFilterManager(const QString &filePath, QObject *parent) :
-    QObject(parent), m_filePath(filePath)
+    QObject(parent), m_filePath(filePath), m_presetUpdateUrl(defaultPresetsUpdateUrl())
 {
     m_purgeTimer.setInterval(5 * 60 * 1000);
     connect(&m_purgeTimer, &QTimer::timeout, this, &DomainFilterManager::onPurgeTimer);
+
+    m_presetScheduleTimer.setInterval(6 * 60 * 60 * 1000);
+    connect(&m_presetScheduleTimer, &QTimer::timeout, this,
+            &DomainFilterManager::onPresetScheduleTimer);
+
+    loadPresetsCatalog();
+}
+
+QString DomainFilterManager::defaultPresetsUpdateUrl()
+{
+    return QStringLiteral(
+            "https://raw.githubusercontent.com/heyang1743/ZeroWall/main/src/ui/conf/domain/domain_presets.json");
 }
 
 void DomainFilterManager::setUp()
 {
     load();
+    loadPresetsCatalog();
 
     if (auto *dcm = Fort::dependency<DnsClientManager>()) {
         connect(dcm, &DnsClientManager::dnsAnswerObserved, this,
@@ -58,8 +84,8 @@ void DomainFilterManager::setUp()
     }
 
     m_purgeTimer.start();
+    m_presetScheduleTimer.start();
 
-    // Pre-resolve enabled rules asynchronously so protection takes effect even for cached sites
     const QVector<DomainRule> snapshot = rules();
     for (const DomainRule &r : snapshot) {
         if (r.enabled) {
@@ -67,11 +93,15 @@ void DomainFilterManager::setUp()
         }
     }
     syncToWfp();
+
+    // Check scheduled preset update shortly after startup without blocking startup
+    QTimer::singleShot(15 * 1000, this, &DomainFilterManager::onPresetScheduleTimer);
 }
 
 void DomainFilterManager::tearDown()
 {
     m_purgeTimer.stop();
+    m_presetScheduleTimer.stop();
     save();
 }
 
@@ -126,6 +156,107 @@ bool DomainFilterManager::domainMatchesRule(const QString &queryDomain, const QS
             && queryDomain.at(queryDomain.size() - ruleDomain.size() - 1) == QLatin1Char('.');
 }
 
+QString DomainFilterManager::presetsCacheFilePath() const
+{
+    if (m_filePath.isEmpty())
+        return {};
+    const QFileInfo fi(m_filePath);
+    return fi.absolutePath() + QLatin1Char('/') + QStringLiteral("domain_presets_cache.json");
+}
+
+bool DomainFilterManager::parsePresetsCatalogJson(const QByteArray &jsonData, int &outVersion,
+        QString &outUpdatedAt, QVector<DomainPresetCategory> &outCategories, QString &outError)
+{
+    QJsonParseError err;
+    const QJsonDocument doc = QJsonDocument::fromJson(jsonData, &err);
+    if (err.error != QJsonParseError::NoError || !doc.isObject()) {
+        outError = QStringLiteral("Invalid presets JSON: ") + err.errorString();
+        return false;
+    }
+
+    const QJsonObject root = doc.object();
+    const QJsonArray arr = root.value(QStringLiteral("categories")).toArray();
+    if (arr.isEmpty()) {
+        outError = QStringLiteral("Presets JSON contains no categories");
+        return false;
+    }
+
+    QVector<DomainPresetCategory> cats;
+    cats.reserve(arr.size());
+    for (const QJsonValue &v : arr) {
+        const QJsonObject o = v.toObject();
+        DomainPresetCategory c;
+        c.id = o.value(QStringLiteral("id")).toString().trimmed();
+        c.name = o.value(QStringLiteral("name")).toString();
+        c.nameZh = o.value(QStringLiteral("nameZh")).toString();
+        c.description = o.value(QStringLiteral("description")).toString();
+        c.descriptionZh = o.value(QStringLiteral("descriptionZh")).toString();
+        c.recommendedProtect = o.value(QStringLiteral("recommendedProtect")).toBool(false);
+
+        QSet<QString> seen;
+        for (const QJsonValue &dv : o.value(QStringLiteral("domains")).toArray()) {
+            const QString norm = normalizeDomain(dv.toString());
+            if (!norm.isEmpty() && !seen.contains(norm)) {
+                seen.insert(norm);
+                c.domains.append(norm);
+            }
+        }
+        if (!c.id.isEmpty() && !c.domains.isEmpty()) {
+            cats.append(std::move(c));
+        }
+    }
+
+    if (cats.isEmpty()) {
+        outError = QStringLiteral("No valid preset categories parsed");
+        return false;
+    }
+
+    outVersion = root.value(QStringLiteral("version")).toInt(1);
+    outUpdatedAt = root.value(QStringLiteral("updatedAt")).toString();
+    outCategories = std::move(cats);
+    return true;
+}
+
+void DomainFilterManager::loadPresetsCatalog()
+{
+    static const bool resInit = [] {
+        initDomainPresetsResource();
+        return true;
+    }();
+    Q_UNUSED(resInit);
+
+    int bestVer = 0;
+    QString bestDate;
+    QVector<DomainPresetCategory> bestCats;
+    QString err;
+
+    QFile embedded(QString::fromLatin1(EmbeddedPresetsPath));
+    if (embedded.open(QIODevice::ReadOnly)) {
+        parsePresetsCatalogJson(embedded.readAll(), bestVer, bestDate, bestCats, err);
+    }
+
+    const QString cachePath = presetsCacheFilePath();
+    if (!cachePath.isEmpty()) {
+        QFile cached(cachePath);
+        if (cached.exists() && cached.open(QIODevice::ReadOnly)) {
+            int cacheVer = 0;
+            QString cacheDate;
+            QVector<DomainPresetCategory> cacheCats;
+            if (parsePresetsCatalogJson(cached.readAll(), cacheVer, cacheDate, cacheCats, err)
+                    && cacheVer >= bestVer) {
+                bestVer = cacheVer;
+                bestDate = cacheDate;
+                bestCats = std::move(cacheCats);
+            }
+        }
+    }
+
+    QMutexLocker locker(&m_mutex);
+    m_presetCatalog = std::move(bestCats);
+    m_presetStatus.presetVersion = bestVer;
+    m_presetStatus.updatedAt = bestDate;
+}
+
 bool DomainFilterManager::load()
 {
     if (m_filePath.isEmpty())
@@ -147,8 +278,10 @@ bool DomainFilterManager::load()
         return false;
     }
 
+    const QJsonObject root = doc.object();
+
     QVector<DomainRule> loaded;
-    const QJsonArray arr = doc.object().value(QStringLiteral("rules")).toArray();
+    const QJsonArray arr = root.value(QStringLiteral("rules")).toArray();
     for (const QJsonValue &v : arr) {
         const QJsonObject o = v.toObject();
         const QString d = normalizeDomain(o.value(QStringLiteral("domain")).toString());
@@ -161,12 +294,36 @@ bool DomainFilterManager::load()
         r.enabled = o.value(QStringLiteral("enabled")).toBool(true);
         r.auditOnly = o.value(QStringLiteral("auditOnly")).toBool(false);
         r.notes = o.value(QStringLiteral("notes")).toString();
+        r.presetId = o.value(QStringLiteral("presetId")).toString();
         loaded.append(std::move(r));
+    }
+
+    QHash<QString, AppliedPresetInfo> applied;
+    const QJsonObject appliedObj = root.value(QStringLiteral("appliedPresets")).toObject();
+    for (auto it = appliedObj.constBegin(); it != appliedObj.constEnd(); ++it) {
+        const QJsonObject po = it.value().toObject();
+        AppliedPresetInfo info;
+        info.blocked = po.value(QStringLiteral("blocked")).toBool(false);
+        info.auditOnly = po.value(QStringLiteral("auditOnly")).toBool(false);
+        applied.insert(it.key(), info);
     }
 
     {
         QMutexLocker locker(&m_mutex);
         m_rules = std::move(loaded);
+        m_appliedPresets = std::move(applied);
+        if (root.contains(QStringLiteral("presetUpdateIntervalDays"))) {
+            m_presetStatus.intervalDays =
+                    qBound(0, root.value(QStringLiteral("presetUpdateIntervalDays")).toInt(7), 90);
+        }
+        if (root.contains(QStringLiteral("lastPresetUpdate"))) {
+            m_presetStatus.lastUpdateTime =
+                    qint64(root.value(QStringLiteral("lastPresetUpdate")).toDouble(0));
+        }
+        const QString customUrl = root.value(QStringLiteral("presetUpdateUrl")).toString().trimmed();
+        if (!customUrl.isEmpty()) {
+            m_presetUpdateUrl = customUrl;
+        }
     }
     return true;
 }
@@ -177,6 +334,10 @@ bool DomainFilterManager::save() const
         return false;
 
     QJsonArray arr;
+    QJsonObject appliedObj;
+    int intervalDays = 7;
+    qint64 lastPresetUpdate = 0;
+    QString presetUrl;
     {
         QMutexLocker locker(&m_mutex);
         for (const DomainRule &r : m_rules) {
@@ -186,12 +347,28 @@ bool DomainFilterManager::save() const
             o.insert(QStringLiteral("enabled"), r.enabled);
             o.insert(QStringLiteral("auditOnly"), r.auditOnly);
             o.insert(QStringLiteral("notes"), r.notes);
+            if (!r.presetId.isEmpty()) {
+                o.insert(QStringLiteral("presetId"), r.presetId);
+            }
             arr.append(o);
         }
+        for (auto it = m_appliedPresets.constBegin(); it != m_appliedPresets.constEnd(); ++it) {
+            QJsonObject po;
+            po.insert(QStringLiteral("blocked"), it.value().blocked);
+            po.insert(QStringLiteral("auditOnly"), it.value().auditOnly);
+            appliedObj.insert(it.key(), po);
+        }
+        intervalDays = m_presetStatus.intervalDays;
+        lastPresetUpdate = m_presetStatus.lastUpdateTime;
+        presetUrl = m_presetUpdateUrl;
     }
 
     QJsonObject root;
-    root.insert(QStringLiteral("version"), 1);
+    root.insert(QStringLiteral("version"), 2);
+    root.insert(QStringLiteral("presetUpdateIntervalDays"), intervalDays);
+    root.insert(QStringLiteral("lastPresetUpdate"), lastPresetUpdate);
+    root.insert(QStringLiteral("presetUpdateUrl"), presetUrl);
+    root.insert(QStringLiteral("appliedPresets"), appliedObj);
     root.insert(QStringLiteral("rules"), arr);
 
     const QFileInfo fi(m_filePath);
@@ -219,6 +396,232 @@ QVector<DomainRule> DomainFilterManager::rules() const
 {
     QMutexLocker locker(&m_mutex);
     return m_rules;
+}
+
+QVector<DomainPresetCategory> DomainFilterManager::presetCategories() const
+{
+    QMutexLocker locker(&m_mutex);
+    return m_presetCatalog;
+}
+
+QHash<QString, AppliedPresetInfo> DomainFilterManager::appliedPresets() const
+{
+    QMutexLocker locker(&m_mutex);
+    return m_appliedPresets;
+}
+
+PresetUpdateStatus DomainFilterManager::presetUpdateStatus() const
+{
+    QMutexLocker locker(&m_mutex);
+    return m_presetStatus;
+}
+
+int DomainFilterManager::applyPresetCategory(
+        const QString &categoryId, bool blocked, bool auditOnly, bool triggerLookup)
+{
+    QStringList domainsToAdd;
+    QString catLabel;
+    {
+        QMutexLocker locker(&m_mutex);
+        const DomainPresetCategory *cat = nullptr;
+        for (const DomainPresetCategory &c : m_presetCatalog) {
+            if (c.id == categoryId) {
+                cat = &c;
+                break;
+            }
+        }
+        if (!cat)
+            return 0;
+
+        catLabel = cat->nameZh.isEmpty() ? cat->name : cat->nameZh;
+        m_appliedPresets.insert(categoryId, { blocked, auditOnly });
+
+        for (const QString &d : cat->domains) {
+            const int idx = findRuleIndexLocked(d);
+            if (idx >= 0) {
+                // Only update if it came from this same preset; never overwrite custom user rules!
+                if (m_rules.at(idx).presetId == categoryId) {
+                    m_rules[idx].blocked = blocked;
+                    m_rules[idx].auditOnly = auditOnly;
+                    m_rules[idx].enabled = true;
+                }
+                continue;
+            }
+            DomainRule r;
+            r.domain = d;
+            r.blocked = blocked;
+            r.enabled = true;
+            r.auditOnly = auditOnly;
+            r.notes = QStringLiteral("Preset: ") + catLabel;
+            r.presetId = categoryId;
+            m_rules.append(std::move(r));
+            domainsToAdd.append(d);
+        }
+    }
+
+    save();
+    if (triggerLookup) {
+        for (const QString &d : domainsToAdd) {
+            scheduleLookupForDomain(d);
+        }
+    }
+    syncToWfp();
+    emit rulesChanged();
+    return domainsToAdd.size();
+}
+
+bool DomainFilterManager::setPresetUpdateIntervalDays(int days)
+{
+    {
+        QMutexLocker locker(&m_mutex);
+        m_presetStatus.intervalDays = qBound(0, days, 90);
+    }
+    save();
+    return true;
+}
+
+bool DomainFilterManager::mergePresetsJson(
+        const QByteArray &jsonData, bool saveCache, int &outAddedRules, QString &outError)
+{
+    outAddedRules = 0;
+    int newVer = 0;
+    QString newDate;
+    QVector<DomainPresetCategory> newCats;
+    if (!parsePresetsCatalogJson(jsonData, newVer, newDate, newCats, outError)) {
+        return false;
+    }
+
+    if (saveCache) {
+        const QString cachePath = presetsCacheFilePath();
+        if (!cachePath.isEmpty()) {
+            QDir().mkpath(QFileInfo(cachePath).absolutePath());
+            QFile cf(cachePath);
+            if (cf.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
+                cf.write(jsonData);
+            }
+        }
+    }
+
+    QStringList newlyAddedDomains;
+    {
+        QMutexLocker locker(&m_mutex);
+        m_presetCatalog = std::move(newCats);
+        m_presetStatus.presetVersion = newVer;
+        m_presetStatus.updatedAt = newDate;
+        m_presetStatus.lastUpdateTime = DateUtil::getUnixTime();
+        m_presetStatus.lastError.clear();
+
+        // Incremental-only merge: add any brand-new domains to already-applied preset categories
+        // without touching, resetting, or deleting any existing user/preset rules!
+        for (const DomainPresetCategory &cat : m_presetCatalog) {
+            const auto ait = m_appliedPresets.constFind(cat.id);
+            if (ait == m_appliedPresets.constEnd())
+                continue;
+
+            const AppliedPresetInfo &info = ait.value();
+            const QString catLabel = cat.nameZh.isEmpty() ? cat.name : cat.nameZh;
+            for (const QString &d : cat.domains) {
+                if (findRuleIndexLocked(d) >= 0)
+                    continue; // Preserve existing rule untouched!
+
+                DomainRule r;
+                r.domain = d;
+                r.blocked = info.blocked;
+                r.enabled = true;
+                r.auditOnly = info.auditOnly;
+                r.notes = QStringLiteral("Preset: ") + catLabel;
+                r.presetId = cat.id;
+                m_rules.append(std::move(r));
+                newlyAddedDomains.append(d);
+            }
+        }
+
+        outAddedRules = newlyAddedDomains.size();
+        m_presetStatus.lastAddedCount = outAddedRules;
+    }
+
+    save();
+    for (const QString &d : newlyAddedDomains) {
+        scheduleLookupForDomain(d);
+    }
+    if (!newlyAddedDomains.isEmpty()) {
+        syncToWfp();
+        emit rulesChanged();
+    }
+    emit presetsUpdated();
+    return true;
+}
+
+void DomainFilterManager::updatePresetsNow()
+{
+    QString url;
+    {
+        QMutexLocker locker(&m_mutex);
+        if (m_presetStatus.updating)
+            return;
+        m_presetStatus.updating = true;
+        m_presetStatus.lastError.clear();
+        url = m_presetUpdateUrl;
+    }
+
+    if (!m_nam) {
+        QNetworkProxyFactory::setUseSystemConfiguration(true);
+        m_nam = new QNetworkAccessManager(this);
+    }
+
+    QNetworkRequest req{ QUrl(url) };
+    req.setHeader(QNetworkRequest::UserAgentHeader,
+            QStringLiteral("ZeroWall/%1").arg(QLatin1String(APP_VERSION_STR)));
+    req.setAttribute(QNetworkRequest::RedirectPolicyAttribute,
+            QNetworkRequest::NoLessSafeRedirectPolicy);
+
+    QNetworkReply *reply = m_nam->get(req);
+    connect(reply, &QNetworkReply::finished, this, [this, reply] {
+        reply->deleteLater();
+        const QByteArray body = reply->readAll();
+        const bool netOk = (reply->error() == QNetworkReply::NoError && !body.isEmpty());
+        QString errMsg = reply->errorString();
+
+        if (netOk) {
+            int added = 0;
+            QString parseErr;
+            if (!mergePresetsJson(body, /*saveCache=*/true, added, parseErr)) {
+                QMutexLocker locker(&m_mutex);
+                m_presetStatus.lastError = parseErr;
+            } else {
+                qCInfo(LC) << "Domain presets updated incrementally, added domains:" << added;
+            }
+        } else {
+            QMutexLocker locker(&m_mutex);
+            m_presetStatus.lastError = errMsg;
+            qCWarning(LC) << "Domain presets update failed:" << errMsg;
+        }
+
+        {
+            QMutexLocker locker(&m_mutex);
+            m_presetStatus.updating = false;
+        }
+        emit presetsUpdated();
+    });
+}
+
+void DomainFilterManager::onPresetScheduleTimer()
+{
+    int intervalDays = 0;
+    qint64 lastUpd = 0;
+    {
+        QMutexLocker locker(&m_mutex);
+        intervalDays = m_presetStatus.intervalDays;
+        lastUpd = m_presetStatus.lastUpdateTime;
+    }
+
+    if (intervalDays <= 0)
+        return;
+
+    const qint64 now = DateUtil::getUnixTime();
+    if (lastUpd == 0 || (now - lastUpd) >= qint64(intervalDays) * 86400LL) {
+        updatePresetsNow();
+    }
 }
 
 QStringList DomainFilterManager::resolvedIpsForRule(const QString &domain, qint64 nowUnixTime) const
@@ -371,8 +774,6 @@ QVector<DnsRecentEvent> DomainFilterManager::recentDnsEvents(int limit) const
 
 const DomainRule *DomainFilterManager::matchBestRuleLocked(const QString &normDomain) const
 {
-    // Allow rules strictly take precedence over Block rules to guarantee zero false positives
-    // on protected domains. Within the same action, longest suffix wins.
     const DomainRule *bestAllow = nullptr;
     const DomainRule *bestBlock = nullptr;
 
@@ -401,7 +802,6 @@ void DomainFilterManager::recordIpsLocked(const QString &ruleDomain, const QVect
 {
     RuleIpCache &cache = m_ipCache[ruleDomain];
 
-    // Prune expired
     cache.ip4s.removeIf([nowUnixTime](const TimedIp4 &e) { return e.expireAt <= nowUnixTime; });
     cache.ip6s.removeIf([nowUnixTime](const TimedIp6 &e) { return e.expireAt <= nowUnixTime; });
 
@@ -531,7 +931,6 @@ void DomainFilterManager::computeEffectiveWfpIps(QVector<WfpIp4Range> &allow4,
 
     QMutexLocker locker(&m_mutex);
 
-    // 1. Collect all protected (allow) domain IPs first
     for (const DomainRule &r : m_rules) {
         if (!r.enabled || r.blocked)
             continue;
@@ -549,13 +948,11 @@ void DomainFilterManager::computeEffectiveWfpIps(QVector<WfpIp4Range> &allow4,
             const QString k = formatIp6Key(e.ip);
             if (e.expireAt > now && !allowSet6.contains(k)) {
                 allowSet6.insert(k);
-                blockSet6.remove(k);
                 allow6.append({ e.ip, e.ip });
             }
         }
     }
 
-    // 2. Collect active non-audit block domain IPs, strictly skipping any IP shared with allow rules
     for (const DomainRule &r : m_rules) {
         if (!r.enabled || !r.blocked || r.auditOnly)
             continue;

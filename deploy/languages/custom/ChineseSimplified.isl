@@ -6,13 +6,13 @@ LanguageCodePage=936
 [CustomMessages]
 
 ; *** ZeroWall messages
-WindowsExplorerIntegration=¼¯³Éµ½ Windows ×ÊÔ´¹ÜÀíÆ÷
-WindowsService=Ìí¼ÓWindows·şÎñ
-Portable=±ãĞ¯
-UninstallPassword=ÇëÊäÈëĞ¶ÔØÃÜÂë
-UninstallPasswordOK=È·¶¨
-UninstallPasswordCancel=È¡Ïû
-WrongPassword=ÃÜÂë´íÎó
-NotCompatibleWithWindows=´Ë³ÌĞòÓë Windows °æ±¾²»¼æÈİ (Windows 10 1809 »òĞèÒª¸üĞÂ)¡£
-NotCompatibleWithWindows7=´Ë³ÌĞòÓë Windows °æ±¾²»¼æÈİ (Windows 7 »òĞèÒª KB4474419 ¸üĞÂ)¡£
-IsDeleteData=ÄúÏ£ÍûÉ¾³ıÅäÖÃÎÄ¼şºÍÊı¾İÎÄ¼şÂğ£¿
+WindowsExplorerIntegration=é›†æˆåˆ° Windows èµ„æºç®¡ç†å™¨
+WindowsService=æ·»åŠ WindowsæœåŠ¡
+Portable=ä¾¿æº
+UninstallPassword=è¯·è¾“å…¥å¸è½½å¯†ç 
+UninstallPasswordOK=ç¡®å®š
+UninstallPasswordCancel=å–æ¶ˆ
+WrongPassword=å¯†ç é”™è¯¯
+NotCompatibleWithWindows=æ­¤ç¨‹åºä¸ Windows ç‰ˆæœ¬ä¸å…¼å®¹ (Windows 10 1809 æˆ–éœ€è¦æ›´æ–°)ã€‚
+NotCompatibleWithWindows7=æ­¤ç¨‹åºä¸ Windows ç‰ˆæœ¬ä¸å…¼å®¹ (Windows 7 æˆ–éœ€è¦ KB4474419 æ›´æ–°)ã€‚
+IsDeleteData=æ˜¯å¦åŒæ—¶åˆ é™¤æ‚¨çš„é˜²ç«å¢™è§„åˆ™ã€åŸŸåé¢„è®¾å’Œä¸ªäººé…ç½®ï¼Ÿ%n%né€‰æ‹©ã€Œå¦ã€å°†ä¿ç•™å…¨éƒ¨è§„åˆ™ã€é¢„è®¾å’Œé…ç½®ï¼Œä»¥ä¾¿æ—¥åé‡æ–°å®‰è£…æ—¶ç»§ç»­ä½¿ç”¨ï¼›%né€‰æ‹©ã€Œæ˜¯ã€å°†å½»åº•æ¸…é™¤æ‰€æœ‰ç”¨æˆ·æ•°æ®ã€‚

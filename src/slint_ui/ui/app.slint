@@ -11,6 +11,7 @@ import {
     ZoneCatalogItem,
     DomainRuleItem,
     RecentDnsItem,
+    DomainPresetItem,
     TrafficSample,
 } from "types.slint";
 import { DashboardPage } from "pages/dashboard.slint";
@@ -36,7 +37,7 @@ export component AppWindow inherits Window {
 
     // Navigation & Connection
     in-out property <int> active-page: 0;
-    in property <string> app-version: "1.1.2";
+    in property <string> app-version: "1.1.3";
     in property <bool> connected: false;
     in property <bool> is-portable: false;
     in property <bool> is-headless: false;
@@ -91,6 +92,25 @@ export component AppWindow inherits Window {
     in property <[DomainRuleItem]> domain-rules: [];
     in property <[RecentDnsItem]> recent-dns: [];
     in-out property <string> new-domain-input: "";
+    in property <[DomainPresetItem]> domain-presets: [];
+    in property <int> preset-version: 1;
+    in property <string> preset-updated-at: "";
+    in property <int> preset-interval-days: 7;
+    in property <bool> preset-updating: false;
+    in property <string> preset-last-update-text: "";
+
+    // Software Auto-Update
+    in property <string> update-latest-version: "";
+    in property <bool> update-has-new: false;
+    in property <string> update-state: "idle";
+    in property <int> update-progress: 0;
+    in property <string> update-release-notes: "";
+    in property <string> update-release-url: "";
+    in property <bool> update-sha256-verified: false;
+    in property <string> update-error: "";
+    in property <int> update-interval-days: 1;
+    in property <string> update-last-check: "";
+
     in property <[ZoneConfiguredItem]> zones-configured: [];
     in property <[ZoneCatalogItem]> zones-catalog: [];
     in-out property <string> diag-target: "";
@@ -170,6 +190,15 @@ export component AppWindow inherits Window {
     callback toggle-domain-enabled(string, bool);
     callback toggle-domain-audit(string, bool);
     callback delete-domain-rule(string);
+    callback refresh-domain-presets();
+    callback apply-domain-preset(string, bool, bool);
+    callback set-preset-interval(int);
+    callback update-domain-presets-now();
+    callback check-app-update();
+    callback download-app-update();
+    callback install-app-update();
+    callback set-update-interval(int);
+    callback open-release-url(string);
     callback refresh-zones();
     callback subscribe-zone(string);
     callback toggle-zone(int, bool);
@@ -398,6 +427,40 @@ export component AppWindow inherits Window {
                 }
             }
 
+            if root.connected && root.update-has-new : Rectangle {
+                height: 40px;
+                background: Theme.accent-soft;
+                HorizontalLayout {
+                    padding-left: 20px;
+                    padding-right: 16px;
+                    spacing: 12px;
+                    alignment: space-between;
+                    Text {
+                        text: I18n.zh
+                            ? ("发现新版本 ZeroWall v" + root.update-latest-version + " — 增量升级保留全部规则与预设")
+                            : ("ZeroWall v" + root.update-latest-version + " is available — non-destructive upgrade preserves all rules");
+                        color: Theme.accent;
+                        font-size: 12px;
+                        font-weight: 600;
+                        vertical-alignment: center;
+                        horizontal-stretch: 1;
+                        overflow: elide;
+                    }
+                    Rectangle {
+                        height: 28px;
+                        y: (parent.height - self.height) / 2;
+                        SoftButton {
+                            text: I18n.zh ? "查看更新" : "View Update";
+                            primary: true;
+                            clicked => {
+                                root.active-page = 5;
+                                root.page-selected(5);
+                            }
+                        }
+                    }
+                }
+            }
+
             if root.active-page == 0 : DashboardPage {
                 vertical-stretch: 1;
                 connected: root.connected;
@@ -425,7 +488,7 @@ export component AppWindow inherits Window {
                 pause-filter(m) => { root.pause-filter(m); }
                 toggle-lockdown(l) => { root.toggle-lockdown(l); }
                 open-website-diagnostics => {
-                    root.zones-active-tab = 1;
+                    root.zones-active-tab = 2;
                     root.active-page = 4;
                     root.page-selected(4);
                 }
@@ -490,6 +553,12 @@ export component AppWindow inherits Window {
                 domain-rules: root.domain-rules;
                 recent-dns: root.recent-dns;
                 new-domain-input <=> root.new-domain-input;
+                domain-presets: root.domain-presets;
+                preset-version: root.preset-version;
+                preset-updated-at: root.preset-updated-at;
+                preset-interval-days: root.preset-interval-days;
+                preset-updating: root.preset-updating;
+                preset-last-update-text: root.preset-last-update-text;
                 configured: root.zones-configured;
                 catalog: root.zones-catalog;
                 diag-target <=> root.diag-target;
@@ -506,6 +575,10 @@ export component AppWindow inherits Window {
                 toggle-domain-enabled(d, en) => { root.toggle-domain-enabled(d, en); }
                 toggle-domain-audit(d, aud) => { root.toggle-domain-audit(d, aud); }
                 delete-domain-rule(d) => { root.delete-domain-rule(d); }
+                refresh-domain-presets => { root.refresh-domain-presets(); }
+                apply-domain-preset(id, blk, aud) => { root.apply-domain-preset(id, blk, aud); }
+                set-preset-interval(days) => { root.set-preset-interval(days); }
+                update-domain-presets-now => { root.update-domain-presets-now(); }
                 refresh-zones => { root.refresh-zones(); }
                 subscribe-zone(c) => { root.subscribe-zone(c); }
                 toggle-zone(id, en) => { root.toggle-zone(id, en); }
@@ -535,6 +608,17 @@ export component AppWindow inherits Window {
                 auto-run: root.auto-run;
                 service-installed: root.service-installed;
                 service-running: root.service-running;
+                current-version: root.app-version;
+                update-latest-version: root.update-latest-version;
+                update-has-new: root.update-has-new;
+                update-state: root.update-state;
+                update-progress: root.update-progress;
+                update-release-notes: root.update-release-notes;
+                update-release-url: root.update-release-url;
+                update-sha256-verified: root.update-sha256-verified;
+                update-error: root.update-error;
+                update-interval-days: root.update-interval-days;
+                update-last-check: root.update-last-check;
 
                 update-bool-setting(k, v) => { root.update-bool-setting(k, v); }
                 set-auto-run(v) => { root.set-auto-run(v); }
@@ -545,6 +629,11 @@ export component AppWindow inherits Window {
                 uninstall-service => { root.uninstall-service(); }
                 language-changed(zh) => { root.language-changed(zh); }
                 theme-changed(dark) => { root.theme-changed(dark); }
+                check-app-update => { root.check-app-update(); }
+                download-app-update => { root.download-app-update(); }
+                install-app-update => { root.install-app-update(); }
+                set-update-interval(days) => { root.set-update-interval(days); }
+                open-release-url(u) => { root.open-release-url(u); }
             }
 
             if root.toast-message != "" : Rectangle {

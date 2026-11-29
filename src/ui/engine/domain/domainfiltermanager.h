@@ -16,6 +16,8 @@
 #include <util/classhelpers.h>
 #include <util/ioc/iocservice.h>
 
+class QNetworkAccessManager;
+
 struct DomainRule
 {
     QString domain;
@@ -23,9 +25,38 @@ struct DomainRule
     bool enabled = true;
     bool auditOnly = false; // Observe hits & resolved IPs without blocking in WFP
     QString notes;
+    QString presetId; // Empty for custom rules; preset category id if imported from preset
 
     int hitCount = 0;
     qint64 lastHitTime = 0;
+};
+
+struct DomainPresetCategory
+{
+    QString id;
+    QString name;
+    QString nameZh;
+    QString description;
+    QString descriptionZh;
+    bool recommendedProtect = false;
+    QStringList domains;
+};
+
+struct AppliedPresetInfo
+{
+    bool blocked = false;
+    bool auditOnly = false;
+};
+
+struct PresetUpdateStatus
+{
+    int presetVersion = 0;
+    QString updatedAt;
+    int intervalDays = 7; // 0 = manual, 1/3/7/30
+    qint64 lastUpdateTime = 0;
+    bool updating = false;
+    int lastAddedCount = 0;
+    QString lastError;
 };
 
 struct DnsRecentEvent
@@ -39,8 +70,8 @@ struct DnsRecentEvent
 };
 
 // Pure user-mode, zero-NRPT passive domain filtering engine powered by Windows
-// Microsoft-Windows-DNS-Client ETW events. Never modifies system NRPT registry or binds port 53,
-// staying 100% compatible with proxies/VPNs while dynamically syncing matched domain IPs into WFP.
+// Microsoft-Windows-DNS-Client ETW events. Includes built-in offline website presets with
+// scheduled incremental online updates that never overwrite or delete user rules.
 class DomainFilterManager : public QObject, public IocService
 {
     Q_OBJECT
@@ -57,6 +88,7 @@ public:
 
     static QString normalizeDomain(const QString &input);
     static bool domainMatchesRule(const QString &queryDomain, const QString &ruleDomain);
+    static QString defaultPresetsUpdateUrl();
 
     bool load();
     bool save() const;
@@ -71,15 +103,25 @@ public:
     bool setRuleAuditOnly(const QString &domain, bool auditOnly);
     bool removeRule(const QString &domain);
 
+    // Offline built-in presets & incremental updates
+    QVector<DomainPresetCategory> presetCategories() const;
+    QHash<QString, AppliedPresetInfo> appliedPresets() const;
+    PresetUpdateStatus presetUpdateStatus() const;
+
+    int applyPresetCategory(const QString &categoryId, bool blocked, bool auditOnly,
+            bool triggerLookup = true);
+    bool setPresetUpdateIntervalDays(int days);
+    void updatePresetsNow();
+
+    // Pure incremental merge used by online updater & unit tests: never removes or resets user rules!
+    bool mergePresetsJson(const QByteArray &jsonData, bool saveCache, int &outAddedRules,
+            QString &outError);
+
     QVector<DnsRecentEvent> recentDnsEvents(int limit = 100) const;
 
-    // Evaluates a DNS resolution from ETW (or unit test) and updates hit stats & WFP IPs.
-    // Returns matched action: "", "allow", "block", or "audit".
     QString handleDnsAnswer(quint32 pid, const QString &rawDomain, const QVector<quint32> &ip4s,
             const QVector<ip6_addr_t> &ip6s, qint64 nowUnixTime = 0);
 
-    // Computes effective WFP allow/block IP ranges. Allow rules always override block rules,
-    // including shared CDN IPs (prevents collateral website breakage).
     void computeEffectiveWfpIps(QVector<WfpIp4Range> &allow4, QVector<WfpIp6Range> &allow6,
             QVector<WfpIp4Range> &block4, QVector<WfpIp6Range> &block6,
             qint64 nowUnixTime = 0) const;
@@ -88,11 +130,13 @@ public:
 
 signals:
     void rulesChanged();
+    void presetsUpdated();
 
 private slots:
     void onDnsAnswerObserved(quint32 pid, const QString &name, const QVector<quint32> &ip4s,
             const QVector<ip6_addr_t> &ip6s);
     void onPurgeTimer();
+    void onPresetScheduleTimer();
 
 private:
     struct TimedIp4
@@ -113,6 +157,11 @@ private:
         QVector<TimedIp6> ip6s;
     };
 
+    QString presetsCacheFilePath() const;
+    void loadPresetsCatalog();
+    static bool parsePresetsCatalogJson(const QByteArray &jsonData, int &outVersion,
+            QString &outUpdatedAt, QVector<DomainPresetCategory> &outCategories, QString &outError);
+
     void scheduleLookupForDomain(const QString &domain);
     void recordIpsLocked(const QString &ruleDomain, const QVector<quint32> &ip4s,
             const QVector<ip6_addr_t> &ip6s, qint64 expireAt, qint64 nowUnixTime, bool &changed);
@@ -123,9 +172,16 @@ private:
     QString m_filePath;
     mutable QMutex m_mutex;
     QVector<DomainRule> m_rules;
+    QHash<QString, AppliedPresetInfo> m_appliedPresets;
+    QVector<DomainPresetCategory> m_presetCatalog;
+    PresetUpdateStatus m_presetStatus;
+    QString m_presetUpdateUrl;
+
     QHash<QString, RuleIpCache> m_ipCache; // rule.domain -> timed IPs
     QVector<DnsRecentEvent> m_recentEvents;
     QTimer m_purgeTimer;
+    QTimer m_presetScheduleTimer;
+    QNetworkAccessManager *m_nam = nullptr;
 };
 
 #endif // DOMAINFILTERMANAGER_H

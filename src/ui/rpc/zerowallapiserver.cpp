@@ -38,6 +38,7 @@
 #include <dns/dnsmanager.h>
 #include <driver/drivermanager.h>
 #include <engine/domain/domainfiltermanager.h>
+#include <engine/update/appupdatemanager.h>
 #include <engine/wfp/wfprulecompiler.h>
 #include <engine/whitelist/whitelistmanager.h>
 #include <fortglobal.h>
@@ -467,6 +468,20 @@ void ZeroWallApiServer::setupBackendSignals()
         connect(cam, &ConfAppManager::appAlerted, this, &ZeroWallApiServer::onAppAlerted);
         connect(cam, &ConfAppManager::appsChanged, this, &ZeroWallApiServer::onStatusChanged);
     }
+    if (auto *um = safeIoC<AppUpdateManager>()) {
+        connect(um, &AppUpdateManager::statusChanged, this, [this] {
+            if (!m_clients.isEmpty()) {
+                broadcastEvent(QStringLiteral("updateStatus"), handleUpdateStatus());
+            }
+        });
+    }
+    if (auto *dfm = safeIoC<DomainFilterManager>()) {
+        connect(dfm, &DomainFilterManager::presetsUpdated, this, [this] {
+            if (!m_clients.isEmpty()) {
+                broadcastEvent(QStringLiteral("domainPresetsUpdated"), handleDomainsPresets());
+            }
+        });
+    }
 }
 
 bool ZeroWallApiServer::listen(const QString &serverName)
@@ -761,6 +776,24 @@ QJsonObject ZeroWallApiServer::dispatchMethod(
         return handleDomainsToggle(params, errorOut);
     if (method == QLatin1String("domains.delete"))
         return handleDomainsDelete(params, errorOut);
+    if (method == QLatin1String("domains.presets"))
+        return handleDomainsPresets();
+    if (method == QLatin1String("domains.applyPreset"))
+        return handleDomainsApplyPreset(params, errorOut);
+    if (method == QLatin1String("domains.setPresetInterval"))
+        return handleDomainsSetPresetInterval(params, errorOut);
+    if (method == QLatin1String("domains.updatePresets"))
+        return handleDomainsUpdatePresets();
+    if (method == QLatin1String("update.status"))
+        return handleUpdateStatus();
+    if (method == QLatin1String("update.check"))
+        return handleUpdateCheck();
+    if (method == QLatin1String("update.download"))
+        return handleUpdateDownload(errorOut);
+    if (method == QLatin1String("update.install"))
+        return handleUpdateInstall(errorOut);
+    if (method == QLatin1String("update.setInterval"))
+        return handleUpdateSetInterval(params, errorOut);
     if (method == QLatin1String("diagnostics.checkWebsite"))
         return handleDiagnosticsCheckWebsite(params, errorOut);
     if (method == QLatin1String("diagnostics.cleanNrpt"))
@@ -1995,6 +2028,179 @@ QJsonObject ZeroWallApiServer::handleDomainsDelete(const QJsonObject &params, QS
         return {};
     }
     return handleDomainsList();
+}
+
+QJsonObject ZeroWallApiServer::handleDomainsPresets() const
+{
+    QJsonObject r;
+    QJsonArray cats;
+
+    if (auto *dfm = safeIoC<DomainFilterManager>()) {
+        const PresetUpdateStatus st = dfm->presetUpdateStatus();
+        const auto applied = dfm->appliedPresets();
+
+        r.insert("presetVersion", st.presetVersion);
+        r.insert("updatedAt", st.updatedAt);
+        r.insert("intervalDays", st.intervalDays);
+        r.insert("updating", st.updating);
+        r.insert("lastAddedCount", st.lastAddedCount);
+        r.insert("lastError", st.lastError);
+        r.insert("lastUpdateText",
+                st.lastUpdateTime > 0
+                        ? QDateTime::fromSecsSinceEpoch(st.lastUpdateTime)
+                                  .toString(QStringLiteral("yyyy-MM-dd HH:mm"))
+                        : QString());
+
+        for (const DomainPresetCategory &c : dfm->presetCategories()) {
+            QJsonObject o;
+            o.insert("id", c.id);
+            o.insert("name", c.name);
+            o.insert("nameZh", c.nameZh);
+            o.insert("description", c.description);
+            o.insert("descriptionZh", c.descriptionZh);
+            o.insert("recommendedProtect", c.recommendedProtect);
+            o.insert("domainCount", c.domains.size());
+            const auto ait = applied.constFind(c.id);
+            if (ait != applied.constEnd()) {
+                o.insert("appliedAction",
+                        !ait->blocked ? QStringLiteral("allow")
+                                      : (ait->auditOnly ? QStringLiteral("audit")
+                                                        : QStringLiteral("block")));
+            } else {
+                o.insert("appliedAction", QString());
+            }
+            cats.append(o);
+        }
+    }
+
+    r.insert("categories", cats);
+    return r;
+}
+
+QJsonObject ZeroWallApiServer::handleDomainsApplyPreset(
+        const QJsonObject &params, QString &errorOut)
+{
+    auto *dfm = safeIoC<DomainFilterManager>();
+    if (!dfm) {
+        errorOut = QStringLiteral("DomainFilterManager unavailable");
+        return {};
+    }
+
+    const QString categoryId = params.value("categoryId").toString().trimmed();
+    const bool blocked = params.value("blocked").toBool(false);
+    const bool auditOnly = params.value("auditOnly").toBool(false);
+    if (categoryId.isEmpty()) {
+        errorOut = QStringLiteral("Missing categoryId");
+        return {};
+    }
+
+    const int added = dfm->applyPresetCategory(categoryId, blocked, auditOnly);
+    QJsonObject r = handleDomainsPresets();
+    r.insert("addedCount", added);
+    return r;
+}
+
+QJsonObject ZeroWallApiServer::handleDomainsSetPresetInterval(
+        const QJsonObject &params, QString &errorOut)
+{
+    auto *dfm = safeIoC<DomainFilterManager>();
+    if (!dfm) {
+        errorOut = QStringLiteral("DomainFilterManager unavailable");
+        return {};
+    }
+
+    dfm->setPresetUpdateIntervalDays(params.value("intervalDays").toInt(7));
+    return handleDomainsPresets();
+}
+
+QJsonObject ZeroWallApiServer::handleDomainsUpdatePresets()
+{
+    if (auto *dfm = safeIoC<DomainFilterManager>()) {
+        dfm->updatePresetsNow();
+    }
+    return handleDomainsPresets();
+}
+
+QJsonObject ZeroWallApiServer::handleUpdateStatus() const
+{
+    QJsonObject r;
+    r.insert("currentVersion", QStringLiteral(APP_VERSION_STR));
+    r.insert("isPortable", FortSettings::isPortable());
+
+    if (auto *um = safeIoC<AppUpdateManager>()) {
+        const AppUpdateStatus st = um->status();
+        r.insert("latestVersion", st.latestVersion);
+        r.insert("hasUpdate", st.hasUpdate);
+        r.insert("state", st.state);
+        r.insert("progressPercent", st.progressPercent);
+        r.insert("bytesReceived", st.bytesReceived);
+        r.insert("bytesTotal", st.bytesTotal);
+        r.insert("releaseNotes", st.releaseNotes);
+        r.insert("releaseUrl", st.releaseUrl);
+        r.insert("fileName", st.fileName);
+        r.insert("sha256Verified", st.sha256Verified);
+        r.insert("error", st.error);
+        r.insert("intervalDays", st.intervalDays);
+        r.insert("lastCheckText",
+                st.lastCheckTime > 0
+                        ? QDateTime::fromSecsSinceEpoch(st.lastCheckTime)
+                                  .toString(QStringLiteral("yyyy-MM-dd HH:mm"))
+                        : QString());
+    } else {
+        r.insert("latestVersion", QString());
+        r.insert("hasUpdate", false);
+        r.insert("state", QStringLiteral("idle"));
+        r.insert("progressPercent", 0);
+        r.insert("intervalDays", 1);
+    }
+    return r;
+}
+
+QJsonObject ZeroWallApiServer::handleUpdateCheck()
+{
+    if (auto *um = safeIoC<AppUpdateManager>()) {
+        um->checkNow();
+    }
+    return handleUpdateStatus();
+}
+
+QJsonObject ZeroWallApiServer::handleUpdateDownload(QString &errorOut)
+{
+    auto *um = safeIoC<AppUpdateManager>();
+    if (!um) {
+        errorOut = QStringLiteral("AppUpdateManager unavailable");
+        return {};
+    }
+    if (!um->startDownload(errorOut)) {
+        return {};
+    }
+    return handleUpdateStatus();
+}
+
+QJsonObject ZeroWallApiServer::handleUpdateInstall(QString &errorOut)
+{
+    auto *um = safeIoC<AppUpdateManager>();
+    if (!um) {
+        errorOut = QStringLiteral("AppUpdateManager unavailable");
+        return {};
+    }
+    if (!um->installDownloaded(errorOut)) {
+        return {};
+    }
+    QJsonObject r = handleUpdateStatus();
+    r.insert("launched", true);
+    return r;
+}
+
+QJsonObject ZeroWallApiServer::handleUpdateSetInterval(const QJsonObject &params, QString &errorOut)
+{
+    auto *um = safeIoC<AppUpdateManager>();
+    if (!um) {
+        errorOut = QStringLiteral("AppUpdateManager unavailable");
+        return {};
+    }
+    um->setIntervalDays(params.value("intervalDays").toInt(1));
+    return handleUpdateStatus();
 }
 
 namespace {
