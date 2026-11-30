@@ -133,12 +133,17 @@ jobs:
               "QMAKE_CC=sccache cl" "QMAKE_CXX=sccache cl"
             if ($LASTEXITCODE -ne 0) { throw "qmake failed" }
 
-            # Convert NMAKE batch inference rules (.obj::) to single-file rules (.obj:)
-            # so jom parallelizes every TU across all cores and maximizes sccache hit rate.
+            # 1) Convert NMAKE batch inference rules (.obj::) to single-file rules (.obj:)
+            #    so jom parallelizes every TU across all cores and maximizes sccache hit rate.
+            # 2) Convert -Zi /Fd*.vc.pdb (Breakpad force_debug_info in ui_bin) to -Z7 because
+            #    sccache cannot safely share .vc.pdb across parallel MSVC compilations (C1041).
             Get-ChildItem -Recurse -Filter 'Makefile*' | ForEach-Object {
               $raw = Get-Content $_.FullName -Raw
-              if ($raw -match '\.obj::') {
-                ($raw -replace '\.obj::', '.obj:') | Set-Content -Path $_.FullName -NoNewline
+              $patched = $raw -replace '\.obj::', '.obj:'
+              $patched = $patched -replace '(?<=\s)[/-]Zi(?=\s|$)', '-Z7'
+              $patched = $patched -replace '\s+[/-]Fd\S+', ''
+              if ($patched -ne $raw) {
+                Set-Content -Path $_.FullName -Value $patched -NoNewline
               }
             }
 
