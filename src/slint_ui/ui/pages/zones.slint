@@ -66,19 +66,22 @@ export component ZonesPage inherits VerticalLayout {
     callback add-allow-ip(string);
     callback remove-allow-ip(string);
 
-    spacing: 12px;
-    padding: 18px;
+    spacing: Theme.space-md;
+    padding-left: Theme.page-pad-x;
+    padding-right: Theme.page-pad-x;
+    padding-top: Theme.page-pad-y;
+    padding-bottom: Theme.page-pad-y;
 
     HorizontalLayout {
         alignment: space-between;
-        spacing: 10px;
+        spacing: Theme.space-md;
         VerticalLayout {
-            spacing: 2px;
+            spacing: 3px;
             horizontal-stretch: 1;
             Text {
                 text: I18n.zh ? "网站控制与威胁防护" : "Websites & Threat Guard";
                 color: Theme.text-primary;
-                font-size: 19px;
+                font-size: Theme.text-h1;
                 font-weight: 700;
             }
             Text {
@@ -86,39 +89,56 @@ export component ZonesPage inherits VerticalLayout {
                     ? "无侵入 ETW 域名感知（零 NRPT / 兼容代理）、内置常用网站预设、打不开诊断与威胁情报源"
                     : "Zero-NRPT passive ETW domain filter, offline website presets, diagnostics & threat feeds";
                 color: Theme.text-secondary;
-                font-size: 11px;
+                font-size: Theme.text-caption;
                 overflow: elide;
             }
         }
 
         HorizontalLayout {
-            spacing: 6px;
-            if root.active-tab == 0 : SoftButton {
-                compact: true;
-                text: I18n.btn-refresh;
-                primary: true;
-                clicked => { root.refresh-domains(); }
+            spacing: Theme.space-sm;
+            alignment: end;
+            if root.active-tab == 0 : Rectangle {
+                height: 28px;
+                y: (parent.height - self.height) / 2;
+                SoftButton {
+                    compact: true;
+                    text: I18n.btn-refresh;
+                    primary: true;
+                    clicked => { root.refresh-domains(); }
+                }
             }
-            if root.active-tab == 1 : SoftButton {
-                compact: true;
-                text: root.preset-updating
-                    ? (I18n.zh ? "增量更新中..." : "Updating...")
-                    : (I18n.zh ? "立即增量更新预设" : "Update Presets Now");
-                primary: true;
-                enabled: !root.preset-updating;
-                clicked => { root.update-domain-presets-now(); }
+            if root.active-tab == 1 : Rectangle {
+                height: 28px;
+                y: (parent.height - self.height) / 2;
+                SoftButton {
+                    compact: true;
+                    text: root.preset-updating
+                        ? (I18n.zh ? "增量更新中..." : "Updating...")
+                        : (I18n.zh ? "立即增量更新预设" : "Update Presets Now");
+                    primary: true;
+                    enabled: !root.preset-updating;
+                    clicked => { root.update-domain-presets-now(); }
+                }
             }
-            if root.active-tab == 3 && root.configured.length > 0 : SoftButton {
-                compact: true;
-                text: I18n.zh ? "停用全部源" : "Disable All";
-                danger: true;
-                clicked => { root.disable-all-zones(); }
+            if root.active-tab == 3 && root.configured.length > 0 : Rectangle {
+                height: 28px;
+                y: (parent.height - self.height) / 2;
+                SoftButton {
+                    compact: true;
+                    text: I18n.zh ? "停用全部源" : "Disable All";
+                    danger: true;
+                    clicked => { root.disable-all-zones(); }
+                }
             }
-            if root.active-tab == 3 : SoftButton {
-                compact: true;
-                text: I18n.btn-update-feeds;
-                primary: true;
-                clicked => { root.update-all-zones(); }
+            if root.active-tab == 3 : Rectangle {
+                height: 28px;
+                y: (parent.height - self.height) / 2;
+                SoftButton {
+                    compact: true;
+                    text: I18n.btn-update-feeds;
+                    primary: true;
+                    clicked => { root.update-all-zones(); }
+                }
             }
         }
     }
@@ -603,15 +623,25 @@ export component ZonesPage inherits VerticalLayout {
             }
 
             for cat[idx] in root.domain-presets : Card {
+                vertical-stretch: 0;
                 border-color: cat.applied-action == "allow" ? Theme.success
                     : cat.applied-action == "block" ? Theme.danger : Theme.border;
 
+                if cat.applied-action != "" : Rectangle {
+                    x: 0px;
+                    y: 0px;
+                    width: 3px;
+                    height: parent.height;
+                    background: cat.applied-action == "allow" ? Theme.success
+                        : (cat.applied-action == "audit" ? Theme.warning : Theme.danger);
+                }
+
                 VerticalLayout {
-                    padding-left: 14px;
-                    padding-right: 12px;
-                    padding-top: 10px;
-                    padding-bottom: 10px;
-                    spacing: 8px;
+                    padding-left: 18px;
+                    padding-right: 16px;
+                    padding-top: 12px;
+                    padding-bottom: 12px;
+                    spacing: 10px;
 
                     HorizontalLayout {
                         spacing: 10px;
@@ -719,23 +749,24 @@ export component ZonesPage inherits VerticalLayout {
                     }
 
                     if cat.expanded && cat.domains-preview != "" : Rectangle {
-                        border-radius: 6px;
+                        border-radius: 8px;
                         background: Theme.bg-canvas;
                         border-width: 1px;
-                        border-color: Theme.border;
+                        border-color: Theme.border-subtle;
                         VerticalLayout {
-                            padding: 9px;
-                            spacing: 4px;
+                            padding: 12px;
+                            spacing: 5px;
                             Text {
                                 text: I18n.zh ? "包含域名与必备 CDN：" : "Included domains & CDNs:";
                                 color: Theme.text-muted;
-                                font-size: 10px;
+                                font-size: Theme.text-micro;
                                 font-weight: 700;
                             }
                             Text {
                                 text: cat.domains-preview;
                                 color: Theme.text-secondary;
-                                font-size: 11px;
+                                font-family: Theme.font-mono;
+                                font-size: Theme.text-caption;
                                 wrap: word-wrap;
                             }
                         }

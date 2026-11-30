@@ -1,5 +1,5 @@
 import { ListView } from "std-widgets.slint";
-import { Theme, Card, PillBadge, SoftButton, FilterChip, SegmentedBar, SegmentedTab, SearchBox } from "../theme.slint";
+import { Theme, Card, PillBadge, SoftButton, FilterChip, SegmentedBar, SegmentedTab, SearchBox, TableHeaderBar } from "../theme.slint";
 import { I18n } from "../i18n.slint";
 import { ConnectionLogItem, StatTopAppItem } from "../types.slint";
 
@@ -23,61 +23,78 @@ export component HistoryPage inherits VerticalLayout {
     callback copy-text(string);
     callback refresh-stats(string);
 
-    spacing: 12px;
-    padding: 18px;
+    spacing: Theme.space-md;
+    padding-left: Theme.page-pad-x;
+    padding-right: Theme.page-pad-x;
+    padding-top: Theme.page-pad-y;
+    padding-bottom: Theme.page-pad-y;
 
-    // Header
+    // 1. Page Header
     HorizontalLayout {
         alignment: space-between;
-        spacing: 10px;
+        spacing: Theme.space-md;
+
         VerticalLayout {
-            spacing: 2px;
+            spacing: 3px;
             horizontal-stretch: 1;
             Text {
                 text: I18n.hist-title;
                 color: Theme.text-primary;
-                font-size: 19px;
+                font-size: Theme.text-h1;
                 font-weight: 700;
             }
             Text {
                 text: I18n.hist-subtitle;
                 color: Theme.text-secondary;
-                font-size: 11px;
+                font-size: Theme.text-caption;
                 overflow: elide;
             }
         }
 
         HorizontalLayout {
-            spacing: 6px;
-            if root.active-tab == 0 && root.connections.length > 0 : SoftButton {
-                compact: true;
-                icon-name: "download";
-                text: I18n.zh ? "导出 CSV" : "Export CSV";
-                clicked => { root.export-connections-csv(); }
+            spacing: Theme.space-sm;
+            alignment: end;
+            if root.active-tab == 0 && root.connections.length > 0 : Rectangle {
+                height: 28px;
+                y: (parent.height - self.height) / 2;
+                SoftButton {
+                    compact: true;
+                    icon-name: "download";
+                    text: I18n.zh ? "导出 CSV" : "Export CSV";
+                    clicked => { root.export-connections-csv(); }
+                }
             }
-            if root.active-tab == 0 : SoftButton {
-                compact: true;
-                text: I18n.hist-clear;
-                clicked => { root.request-clear-connections(); }
+            if root.active-tab == 0 : Rectangle {
+                height: 28px;
+                y: (parent.height - self.height) / 2;
+                SoftButton {
+                    compact: true;
+                    text: I18n.hist-clear;
+                    clicked => { root.request-clear-connections(); }
+                }
             }
-            SoftButton {
-                compact: true;
-                text: I18n.btn-refresh;
-                primary: true;
-                clicked => {
-                    if (root.active-tab == 0) {
-                        root.refresh-connections(root.search-text, root.active-filter);
-                    } else {
-                        root.refresh-stats(root.stats-period);
+            Rectangle {
+                height: 28px;
+                y: (parent.height - self.height) / 2;
+                SoftButton {
+                    compact: true;
+                    text: I18n.btn-refresh;
+                    primary: true;
+                    clicked => {
+                        if (root.active-tab == 0) {
+                            root.refresh-connections(root.search-text, root.active-filter);
+                        } else {
+                            root.refresh-stats(root.stats-period);
+                        }
                     }
                 }
             }
         }
     }
 
-    // Segmented Sub-tabs
+    // 2. Segmented Sub-tabs
     HorizontalLayout {
-        alignment: space-between;
+        alignment: start;
         SegmentedBar {
             SegmentedTab {
                 text: I18n.hist-tab-log + " (" + root.connections.length + ")";
@@ -101,10 +118,10 @@ export component HistoryPage inherits VerticalLayout {
     // Tab 0: Connection History Log
     if root.active-tab == 0 : VerticalLayout {
         vertical-stretch: 1;
-        spacing: 10px;
+        spacing: Theme.space-md;
 
         HorizontalLayout {
-            spacing: 8px;
+            spacing: Theme.space-sm;
             SearchBox {
                 horizontal-stretch: 1;
                 placeholder: I18n.hist-search-ph;
@@ -112,36 +129,52 @@ export component HistoryPage inherits VerticalLayout {
                 edited(v) => { root.refresh-connections(v, root.active-filter); }
                 accepted(v) => { root.refresh-connections(v, root.active-filter); }
             }
-            FilterChip {
-                text: I18n.chip-all;
-                active: root.active-filter == "all";
-                clicked => {
-                    root.active-filter = "all";
-                    root.refresh-connections(root.search-text, "all");
+            Rectangle {
+                height: 28px;
+                y: (parent.height - self.height) / 2;
+                FilterChip {
+                    text: I18n.chip-all;
+                    active: root.active-filter == "all";
+                    clicked => {
+                        root.active-filter = "all";
+                        root.refresh-connections(root.search-text, "all");
+                    }
                 }
             }
-            FilterChip {
-                text: I18n.chip-blocked;
-                active: root.active-filter == "blocked";
-                clicked => {
-                    root.active-filter = "blocked";
-                    root.refresh-connections(root.search-text, "blocked");
+            Rectangle {
+                height: 28px;
+                y: (parent.height - self.height) / 2;
+                FilterChip {
+                    text: I18n.chip-blocked;
+                    active: root.active-filter == "blocked";
+                    clicked => {
+                        root.active-filter = "blocked";
+                        root.refresh-connections(root.search-text, "blocked");
+                    }
                 }
             }
-            FilterChip {
-                text: I18n.chip-allowed;
-                active: root.active-filter == "allowed";
-                clicked => {
-                    root.active-filter = "allowed";
-                    root.refresh-connections(root.search-text, "allowed");
+            Rectangle {
+                height: 28px;
+                y: (parent.height - self.height) / 2;
+                FilterChip {
+                    text: I18n.chip-allowed;
+                    active: root.active-filter == "allowed";
+                    clicked => {
+                        root.active-filter = "allowed";
+                        root.refresh-connections(root.search-text, "allowed");
+                    }
                 }
             }
-            FilterChip {
-                text: I18n.chip-alerts;
-                active: root.active-filter == "alerted";
-                clicked => {
-                    root.active-filter = "alerted";
-                    root.refresh-connections(root.search-text, "alerted");
+            Rectangle {
+                height: 28px;
+                y: (parent.height - self.height) / 2;
+                FilterChip {
+                    text: I18n.chip-alerts;
+                    active: root.active-filter == "alerted";
+                    clicked => {
+                        root.active-filter = "alerted";
+                        root.refresh-connections(root.search-text, "alerted");
+                    }
                 }
             }
         }
@@ -149,138 +182,175 @@ export component HistoryPage inherits VerticalLayout {
         Card {
             vertical-stretch: 1;
 
-            if root.connections.length == 0 : VerticalLayout {
-                alignment: center;
-                Text {
-                    text: I18n.hist-empty;
-                    color: Theme.text-secondary;
-                    font-size: 14px;
-                    font-weight: 600;
-                    horizontal-alignment: center;
-                }
-            }
-
-            if root.connections.length > 0 : ListView {
-                for c in root.connections : Rectangle {
-                    height: 60px;
-                    background: ta.has-hover ? Theme.bg-elevated : transparent;
-                    ta := TouchArea {}
-
-                    Rectangle {
-                        y: parent.height - 1px;
-                        height: 1px;
-                        width: parent.width;
-                        background: Theme.border;
+            VerticalLayout {
+                TableHeaderBar {
+                    Text {
+                        width: 68px;
+                        text: I18n.zh ? "时间" : "TIME";
+                        color: Theme.text-muted;
+                        font-size: Theme.text-caption;
+                        font-weight: 700;
+                        vertical-alignment: center;
                     }
+                    Text {
+                        text: I18n.zh ? "状态 / 协议 / 程序与远端端点" : "STATUS / PROTOCOL / PROGRAM & ENDPOINT";
+                        color: Theme.text-muted;
+                        font-size: Theme.text-caption;
+                        font-weight: 700;
+                        vertical-alignment: center;
+                        horizontal-stretch: 1;
+                    }
+                    Text {
+                        width: 210px;
+                        text: I18n.zh ? "快捷处置" : "ACTIONS";
+                        color: Theme.text-muted;
+                        font-size: Theme.text-caption;
+                        font-weight: 700;
+                        horizontal-alignment: right;
+                        vertical-alignment: center;
+                    }
+                }
 
-                    HorizontalLayout {
-                        padding-left: 14px;
-                        padding-right: 12px;
-                        spacing: 10px;
-                        alignment: space-between;
+                if root.connections.length == 0 : VerticalLayout {
+                    vertical-stretch: 1;
+                    alignment: center;
+                    Text {
+                        text: I18n.hist-empty;
+                        color: Theme.text-secondary;
+                        font-size: 14px;
+                        font-weight: 600;
+                        horizontal-alignment: center;
+                    }
+                }
 
-                        VerticalLayout {
-                            alignment: center;
-                            spacing: 2px;
-                            horizontal-stretch: 1;
+                if root.connections.length > 0 : ListView {
+                    vertical-stretch: 1;
+                    for c in root.connections : Rectangle {
+                        height: 62px;
+                        background: ta.has-hover ? Theme.bg-elevated : transparent;
+                        ta := TouchArea {}
 
-                            HorizontalLayout {
-                                spacing: 7px;
-                                alignment: start;
-                                Text {
-                                    text: c.time-text;
-                                    color: Theme.text-muted;
-                                    font-size: 11px;
-                                    vertical-alignment: center;
-                                }
-                                PillBadge {
-                                    text: c.blocked ? I18n.status-blocked : I18n.status-allowed;
-                                    fg: c.blocked ? Theme.danger : Theme.success;
-                                    bg: c.blocked ? Theme.danger-soft : Theme.success-soft;
-                                }
-                                PillBadge {
-                                    text: (c.inbound ? "← IN · " : "→ OUT · ") + c.proto;
-                                    fg: c.inbound ? Theme.warning : Theme.accent;
-                                    bg: c.inbound ? Theme.warning-soft : Theme.accent-soft;
-                                }
-                                Rectangle {
-                                    height: 20px;
-                                    app-ta := TouchArea {
-                                        mouse-cursor: pointer;
-                                        clicked => {
-                                            root.search-text = c.app-name;
-                                            root.refresh-connections(c.app-name, root.active-filter);
-                                        }
-                                    }
-                                    Text {
-                                        text: c.app-name;
-                                        color: app-ta.has-hover ? Theme.accent : Theme.text-primary;
-                                        font-size: 13px;
-                                        font-weight: 600;
-                                        vertical-alignment: center;
-                                    }
-                                }
-                            }
-
-                            Text {
-                                text: c.remote-endpoint + "   ·   " + c.reason + "   ·   " + c.path;
-                                color: Theme.text-muted;
-                                font-size: 11px;
-                                overflow: elide;
-                            }
+                        Rectangle {
+                            x: 16px;
+                            y: parent.height - 1px;
+                            height: 1px;
+                            width: parent.width - 32px;
+                            background: Theme.border-subtle;
                         }
 
                         HorizontalLayout {
-                            spacing: 5px;
-                            alignment: end;
-                            if c.remote-ip != "" : Rectangle {
-                                height: 27px;
-                                y: (parent.height - self.height) / 2;
-                                SoftButton {
-                                    compact: true;
-                                    ghost: true;
-                                    icon-name: "copy";
-                                    text: "";
-                                    clicked => { root.copy-text(c.remote-ip); }
+                            padding-left: 16px;
+                            padding-right: 16px;
+                            spacing: 12px;
+                            alignment: space-between;
+
+                            // Fixed Monospace Time Column
+                            Text {
+                                width: 68px;
+                                text: c.time-text;
+                                color: Theme.text-muted;
+                                font-family: Theme.font-mono;
+                                font-size: Theme.text-caption;
+                                vertical-alignment: center;
+                            }
+
+                            VerticalLayout {
+                                alignment: center;
+                                spacing: 3px;
+                                horizontal-stretch: 1;
+
+                                HorizontalLayout {
+                                    spacing: 7px;
+                                    alignment: start;
+                                    PillBadge {
+                                        text: c.blocked ? I18n.status-blocked : I18n.status-allowed;
+                                        fg: c.blocked ? Theme.danger : Theme.success;
+                                        bg: c.blocked ? Theme.danger-soft : Theme.success-soft;
+                                    }
+                                    PillBadge {
+                                        text: (c.inbound ? "← IN · " : "→ OUT · ") + c.proto;
+                                        fg: c.inbound ? Theme.warning : Theme.accent;
+                                        bg: c.inbound ? Theme.warning-soft : Theme.accent-soft;
+                                    }
+                                    Rectangle {
+                                        height: 22px;
+                                        app-ta := TouchArea {
+                                            mouse-cursor: pointer;
+                                            clicked => {
+                                                root.search-text = c.app-name;
+                                                root.refresh-connections(c.app-name, root.active-filter);
+                                            }
+                                        }
+                                        Text {
+                                            text: c.app-name;
+                                            color: app-ta.has-hover ? Theme.accent : Theme.text-primary;
+                                            font-size: Theme.text-h3;
+                                            font-weight: 600;
+                                            vertical-alignment: center;
+                                        }
+                                    }
+                                }
+
+                                Text {
+                                    text: c.remote-endpoint + "   ·   " + c.reason + "   ·   " + c.path;
+                                    color: Theme.text-muted;
+                                    font-size: Theme.text-caption;
+                                    overflow: elide;
                                 }
                             }
-                            if c.remote-ip != "" && c.blocked : Rectangle {
-                                height: 27px;
-                                y: (parent.height - self.height) / 2;
-                                SoftButton {
-                                    compact: true;
-                                    text: I18n.zh ? "放行 IP" : "Allow IP";
-                                    success: true;
-                                    clicked => { root.allow-ip(c.remote-ip); }
+
+                            HorizontalLayout {
+                                width: 210px;
+                                spacing: 6px;
+                                alignment: end;
+                                if c.remote-ip != "" : Rectangle {
+                                    height: 28px;
+                                    y: (parent.height - self.height) / 2;
+                                    SoftButton {
+                                        compact: true;
+                                        ghost: true;
+                                        icon-name: "copy";
+                                        clicked => { root.copy-text(c.remote-ip); }
+                                    }
                                 }
-                            }
-                            if c.remote-ip != "" : Rectangle {
-                                height: 27px;
-                                y: (parent.height - self.height) / 2;
-                                SoftButton {
-                                    compact: true;
-                                    text: I18n.hist-lookup-ip;
-                                    clicked => { root.lookup-ip(c.remote-ip); }
+                                if c.remote-ip != "" && c.blocked : Rectangle {
+                                    height: 28px;
+                                    y: (parent.height - self.height) / 2;
+                                    SoftButton {
+                                        compact: true;
+                                        text: I18n.zh ? "放行 IP" : "Allow IP";
+                                        success: true;
+                                        clicked => { root.allow-ip(c.remote-ip); }
+                                    }
                                 }
-                            }
-                            if c.path != "" && c.blocked : Rectangle {
-                                height: 27px;
-                                y: (parent.height - self.height) / 2;
-                                SoftButton {
-                                    compact: true;
-                                    text: I18n.btn-allow;
-                                    success: true;
-                                    clicked => { root.allow-app-path(c.path); }
+                                if c.remote-ip != "" : Rectangle {
+                                    height: 28px;
+                                    y: (parent.height - self.height) / 2;
+                                    SoftButton {
+                                        compact: true;
+                                        text: I18n.hist-lookup-ip;
+                                        clicked => { root.lookup-ip(c.remote-ip); }
+                                    }
                                 }
-                            }
-                            if c.path != "" && !c.blocked : Rectangle {
-                                height: 27px;
-                                y: (parent.height - self.height) / 2;
-                                SoftButton {
-                                    compact: true;
-                                    text: I18n.btn-block;
-                                    danger: true;
-                                    clicked => { root.block-app-path(c.path); }
+                                if c.path != "" && c.blocked : Rectangle {
+                                    height: 28px;
+                                    y: (parent.height - self.height) / 2;
+                                    SoftButton {
+                                        compact: true;
+                                        text: I18n.btn-allow;
+                                        success: true;
+                                        clicked => { root.allow-app-path(c.path); }
+                                    }
+                                }
+                                if c.path != "" && !c.blocked : Rectangle {
+                                    height: 28px;
+                                    y: (parent.height - self.height) / 2;
+                                    SoftButton {
+                                        compact: true;
+                                        text: I18n.btn-block;
+                                        danger: true;
+                                        clicked => { root.block-app-path(c.path); }
+                                    }
                                 }
                             }
                         }
@@ -293,12 +363,12 @@ export component HistoryPage inherits VerticalLayout {
     // Tab 1: Traffic Stats Top Apps
     if root.active-tab == 1 : VerticalLayout {
         vertical-stretch: 1;
-        spacing: 10px;
+        spacing: Theme.space-md;
 
         HorizontalLayout {
             alignment: space-between;
             HorizontalLayout {
-                spacing: 8px;
+                spacing: Theme.space-sm;
                 FilterChip {
                     text: I18n.stats-today;
                     active: root.stats-period == "today";
@@ -326,21 +396,25 @@ export component HistoryPage inherits VerticalLayout {
             }
 
             HorizontalLayout {
-                spacing: 10px;
+                spacing: 12px;
                 HorizontalLayout {
-                    spacing: 4px;
-                    Rectangle { width: 9px; height: 9px; y: 6px; border-radius: 3px; background: Theme.accent; }
-                    Text { text: I18n.label-download; color: Theme.text-secondary; font-size: 11px; vertical-alignment: center; }
+                    spacing: 5px;
+                    Rectangle { width: 9px; height: 9px; y: 9px; border-radius: 3px; background: Theme.accent; }
+                    Text { text: I18n.label-download; color: Theme.text-secondary; font-size: Theme.text-caption; vertical-alignment: center; }
                 }
                 HorizontalLayout {
-                    spacing: 4px;
-                    Rectangle { width: 9px; height: 9px; y: 6px; border-radius: 3px; background: Theme.upload-color; }
-                    Text { text: I18n.label-upload; color: Theme.text-secondary; font-size: 11px; vertical-alignment: center; }
+                    spacing: 5px;
+                    Rectangle { width: 9px; height: 9px; y: 9px; border-radius: 3px; background: Theme.upload-color; }
+                    Text { text: I18n.label-upload; color: Theme.text-secondary; font-size: Theme.text-caption; vertical-alignment: center; }
                 }
-                PillBadge {
-                    text: (I18n.zh ? "总流量: " : "Total: ") + root.grand-total-text;
-                    fg: Theme.accent;
-                    bg: Theme.accent-soft;
+                Rectangle {
+                    height: 22px;
+                    y: (parent.height - self.height) / 2;
+                    PillBadge {
+                        text: (I18n.zh ? "总流量: " : "Total: ") + root.grand-total-text;
+                        fg: Theme.accent;
+                        bg: Theme.accent-soft;
+                    }
                 }
             }
         }
@@ -348,88 +422,116 @@ export component HistoryPage inherits VerticalLayout {
         Card {
             vertical-stretch: 1;
 
-            if root.top-apps.length == 0 : VerticalLayout {
-                alignment: center;
-                Text {
-                    text: I18n.stats-empty;
-                    color: Theme.text-secondary;
-                    font-size: 14px;
-                    font-weight: 600;
-                    horizontal-alignment: center;
-                }
-            }
-
-            if root.top-apps.length > 0 : ListView {
-                for item in root.top-apps : Rectangle {
-                    height: 66px;
-
-                    Rectangle {
-                        y: parent.height - 1px;
-                        height: 1px;
-                        width: parent.width;
-                        background: Theme.border;
+            VerticalLayout {
+                TableHeaderBar {
+                    Text {
+                        text: I18n.zh ? "应用程序流量占比排行" : "TOP APPLICATIONS BY TRAFFIC";
+                        color: Theme.text-muted;
+                        font-size: Theme.text-caption;
+                        font-weight: 700;
+                        vertical-alignment: center;
+                        horizontal-stretch: 1;
                     }
+                    Text {
+                        text: I18n.zh ? "下载 / 上传 / 总计" : "DOWN / UP / TOTAL";
+                        color: Theme.text-muted;
+                        font-size: Theme.text-caption;
+                        font-weight: 700;
+                        horizontal-alignment: right;
+                        vertical-alignment: center;
+                    }
+                }
 
-                    VerticalLayout {
-                        padding-left: 14px;
-                        padding-right: 14px;
-                        padding-top: 9px;
-                        padding-bottom: 9px;
-                        spacing: 6px;
+                if root.top-apps.length == 0 : VerticalLayout {
+                    vertical-stretch: 1;
+                    alignment: center;
+                    Text {
+                        text: I18n.stats-empty;
+                        color: Theme.text-secondary;
+                        font-size: 14px;
+                        font-weight: 600;
+                        horizontal-alignment: center;
+                    }
+                }
 
-                        HorizontalLayout {
-                            alignment: space-between;
-                            spacing: 10px;
-                            HorizontalLayout {
-                                spacing: 8px;
-                                horizontal-stretch: 1;
-                                Text {
-                                    text: item.app-name;
-                                    color: Theme.text-primary;
-                                    font-size: 13px;
-                                    font-weight: 600;
-                                }
-                                if item.pct-text != "" : PillBadge {
-                                    text: item.pct-text;
-                                    fg: Theme.accent;
-                                    bg: Theme.accent-soft;
-                                }
-                                Text {
-                                    text: item.path;
-                                    color: Theme.text-muted;
-                                    font-size: 11px;
-                                    overflow: elide;
-                                    horizontal-stretch: 1;
-                                }
-                            }
-                            Text {
-                                text: "↓ " + item.in-text + "   ↑ " + item.out-text + "   (" + item.total-text + ")";
-                                color: Theme.text-primary;
-                                font-size: 12px;
-                                font-weight: 600;
-                            }
+                if root.top-apps.length > 0 : ListView {
+                    vertical-stretch: 1;
+                    for item in root.top-apps : Rectangle {
+                        height: 68px;
+
+                        Rectangle {
+                            x: 16px;
+                            y: parent.height - 1px;
+                            height: 1px;
+                            width: parent.width - 32px;
+                            background: Theme.border-subtle;
                         }
 
-                        // Dual-color stacked bar (Download accent + Upload purple)
-                        Rectangle {
-                            height: 7px;
-                            border-radius: 4px;
-                            background: Theme.bg-elevated;
-                            clip: true;
+                        VerticalLayout {
+                            padding-left: 16px;
+                            padding-right: 16px;
+                            padding-top: 10px;
+                            padding-bottom: 10px;
+                            spacing: 7px;
 
+                            HorizontalLayout {
+                                alignment: space-between;
+                                spacing: 12px;
+                                HorizontalLayout {
+                                    spacing: 8px;
+                                    horizontal-stretch: 1;
+                                    Text {
+                                        text: item.app-name;
+                                        color: Theme.text-primary;
+                                        font-size: Theme.text-h3;
+                                        font-weight: 600;
+                                        vertical-alignment: center;
+                                    }
+                                    if item.pct-text != "" : PillBadge {
+                                        text: item.pct-text;
+                                        fg: Theme.accent;
+                                        bg: Theme.accent-soft;
+                                    }
+                                    Text {
+                                        text: item.path;
+                                        color: Theme.text-muted;
+                                        font-size: Theme.text-caption;
+                                        overflow: elide;
+                                        horizontal-stretch: 1;
+                                        vertical-alignment: center;
+                                    }
+                                }
+                                Text {
+                                    text: "↓ " + item.in-text + "   ↑ " + item.out-text + "   (" + item.total-text + ")";
+                                    color: Theme.text-primary;
+                                    font-family: Theme.font-mono;
+                                    font-size: Theme.text-caption;
+                                    font-weight: 700;
+                                    vertical-alignment: center;
+                                }
+                            }
+
+                            // Dual-color stacked bar (Download accent + Upload purple)
                             Rectangle {
-                                x: 0px;
-                                width: max(6px, parent.width * item.ratio);
-                                height: parent.height;
+                                height: 8px;
                                 border-radius: 4px;
-                                background: Theme.upload-color;
+                                background: Theme.bg-elevated;
                                 clip: true;
 
                                 Rectangle {
                                     x: 0px;
-                                    width: parent.width * item.in-ratio;
+                                    width: max(6px, parent.width * item.ratio);
                                     height: parent.height;
-                                    background: Theme.accent;
+                                    border-radius: 4px;
+                                    background: Theme.upload-color;
+                                    clip: true;
+
+                                    Rectangle {
+                                        x: 0px;
+                                        width: parent.width * item.in-ratio;
+                                        height: parent.height;
+                                        background: Theme.accent;
+                                    }
                                 }
                             }
                         }

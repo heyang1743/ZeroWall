@@ -21,29 +21,27 @@ export component ConfirmDialog inherits Rectangle {
         x: (parent.width - self.width) / 2;
         y: (parent.height - self.height) / 2;
         border-color: root.danger ? Theme.danger : Theme.border-strong;
-        border-width: 1px;
 
         // Swallow clicks inside the card so backdrop click doesn't close it
         TouchArea {}
 
         VerticalLayout {
-            padding: 20px;
-            spacing: 14px;
+            padding: 24px;
+            spacing: 16px;
 
             HorizontalLayout {
-                spacing: 10px;
+                spacing: 12px;
                 alignment: start;
 
                 Rectangle {
-                    width: 34px;
-                    height: 34px;
-                    border-radius: 17px;
+                    width: 36px;
+                    height: 36px;
+                    border-radius: 18px;
                     background: root.danger ? Theme.danger-soft : Theme.accent-soft;
                     VectorIcon {
-                        x: 9px;
-                        y: 9px;
+                        x: 10px;
+                        y: 10px;
                         name: root.danger ? "alert" : "info";
-                        icon-size: 16px;
                         icon-color: root.danger ? Theme.danger : Theme.accent;
                     }
                 }

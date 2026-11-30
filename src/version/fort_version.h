@@ -3,10 +3,10 @@
 
 #define APP_VERSION_MAJOR	1
 #define APP_VERSION_MINOR	1
-#define APP_VERSION_PATCH	5
-#define APP_VERSION_STR		"1.1.5"
+#define APP_VERSION_PATCH	6
+#define APP_VERSION_STR		"1.1.6"
 #define APP_VERSION_BUILD_STR	""
-#define APP_VERSION		0x010105
+#define APP_VERSION		0x010106
 
 #define APP_NAME		"ZeroWall"
 #define APP_BASE		"ZeroWall"

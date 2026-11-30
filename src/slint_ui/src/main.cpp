@@ -183,7 +183,7 @@ struct WindowGeometry
     bool valid = false;
     int x = 0;
     int y = 0;
-    int w = 1120;
+    int w = 1166;
     int h = 720;
     bool maximized = false;
     bool sidebarCollapsed = false;
@@ -199,7 +199,7 @@ WindowGeometry loadWindowGeometry(bool portable)
     g.sidebarCollapsed = GetPrivateProfileIntW(L"Window", L"SidebarCollapsed", 0, path.c_str()) == 1;
     const int w = GetPrivateProfileIntW(L"Window", L"Width", 0, path.c_str());
     const int h = GetPrivateProfileIntW(L"Window", L"Height", 0, path.c_str());
-    if (w >= 860 && h >= 560) {
+    if (w >= 906 && h >= 560) {
         g.valid = true;
         g.x = GetPrivateProfileIntW(L"Window", L"X", 120, path.c_str());
         g.y = GetPrivateProfileIntW(L"Window", L"Y", 80, path.c_str());

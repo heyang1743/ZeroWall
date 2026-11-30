@@ -2,23 +2,54 @@ export global Theme {
     in-out property <bool> dark-mode: true;
     in-out property <bool> reduced-motion: false;
 
+    // Motion tokens
     out property <duration> anim-fast: reduced-motion ? 0ms : 130ms;
     out property <duration> anim-normal: reduced-motion ? 0ms : 185ms;
     out property <duration> anim-slow: reduced-motion ? 0ms : 260ms;
 
+    // Typography families
     out property <string> font-sans: "Microsoft YaHei UI";
     out property <string> font-mono: "Consolas";
 
-    out property <color> bg-canvas: dark-mode ? #0a101d : #f1f5f9;
-    out property <color> bg-sidebar: dark-mode ? #0e1628 : #ffffff;
-    out property <color> bg-surface: dark-mode ? #141e30 : #ffffff;
-    out property <color> bg-elevated: dark-mode ? #1b2942 : #f8fafc;
-    out property <color> bg-hover: dark-mode ? #233554 : #e2e8f0;
-    out property <color> bg-pressed: dark-mode ? #162238 : #cbd5e1;
-    out property <color> bg-input: dark-mode ? #0c1424 : #f8fafc;
+    // Harmonious 4pt / Golden-Ratio Spacing Scale
+    out property <length> space-xs: 4px;
+    out property <length> space-sm: 8px;
+    out property <length> space-md: 12px;
+    out property <length> space-lg: 16px;
+    out property <length> space-xl: 20px;
+    out property <length> space-2xl: 24px;
 
-    out property <color> border: dark-mode ? #22324c : #dce4ef;
-    out property <color> border-strong: dark-mode ? #344a6b : #c2cfe0;
+    // Layout & Geometry Tokens
+    out property <length> page-pad-x: 24px;
+    out property <length> page-pad-y: 20px;
+    out property <length> section-gap: 16px;
+    out property <length> card-pad: 16px;
+    out property <length> card-radius: 12px;
+    out property <length> control-radius: 8px;
+    out property <length> titlebar-h: 40px;
+    out property <length> reading-max-w: 840px;
+
+    // Type Scale
+    out property <length> text-h1: 20px;
+    out property <length> text-h2: 15px;
+    out property <length> text-h3: 13px;
+    out property <length> text-body: 12px;
+    out property <length> text-caption: 11px;
+    out property <length> text-micro: 10px;
+
+    // Refined Surface Elevation Hierarchy (Linear / macOS inspired)
+    out property <color> bg-canvas: dark-mode ? #090f1c : #f1f5f9;
+    out property <color> bg-sidebar: dark-mode ? #0d1526 : #ffffff;
+    out property <color> bg-surface: dark-mode ? #121c2e : #ffffff;
+    out property <color> bg-elevated: dark-mode ? #18253d : #f8fafc;
+    out property <color> bg-hover: dark-mode ? #20314f : #e6edf5;
+    out property <color> bg-pressed: dark-mode ? #152136 : #cbd5e1;
+    out property <color> bg-input: dark-mode ? #0b1322 : #f8fafc;
+    out property <color> bg-table-header: dark-mode ? #0f182a : #f8fafc;
+
+    out property <color> border: dark-mode ? #1e2d45 : #dfe7f1;
+    out property <color> border-subtle: dark-mode ? #172338 : #e8eef6;
+    out property <color> border-strong: dark-mode ? #2f4566 : #c2cfe0;
 
     out property <color> text-primary: dark-mode ? #f8fafc : #0f172a;
     out property <color> text-secondary: dark-mode ? #9fb0c8 : #475569;
@@ -53,18 +84,12 @@ export component VectorIcon inherits Rectangle {
 
     width: icon-size;
     height: icon-size;
-    background: transparent;
 
     Path {
-        width: parent.width;
-        height: parent.height;
-        viewbox-x: 0;
-        viewbox-y: 0;
         viewbox-width: 24;
         viewbox-height: 24;
         stroke: root.icon-color;
         stroke-width: 1.9px;
-        fill: transparent;
         commands: root.name == "dashboard" ? "M 3 3 L 10 3 L 10 11 L 3 11 Z M 14 3 L 21 3 L 21 8 L 14 8 Z M 14 12 L 21 12 L 21 21 L 14 21 Z M 3 15 L 10 15 L 10 21 L 3 21 Z"
             : root.name == "programs" ? "M 4 5 L 20 5 L 20 19 L 4 19 Z M 4 9 L 20 9 M 8 13 L 12 13 M 8 16 L 16 16"
             : root.name == "activity" ? "M 3 12 L 7 12 L 10 5 L 14 19 L 17 12 L 21 12"
@@ -96,9 +121,10 @@ export component VectorIcon inherits Rectangle {
 
 export component Card inherits Rectangle {
     background: Theme.bg-surface;
-    border-radius: 10px;
+    border-radius: Theme.card-radius;
     border-width: 1px;
     border-color: Theme.border;
+    clip: true;
     animate background, border-color { duration: Theme.anim-fast; easing: ease-out; }
 }
 
@@ -107,9 +133,9 @@ export component PillBadge inherits Rectangle {
     in property <color> fg: Theme.accent;
     in property <color> bg: Theme.accent-soft;
 
-    height: 21px;
+    height: 22px;
     horizontal-stretch: 0;
-    border-radius: 10px;
+    border-radius: 11px;
     background: bg;
 
     HorizontalLayout {
@@ -119,7 +145,7 @@ export component PillBadge inherits Rectangle {
         Text {
             text: root.text;
             color: root.fg;
-            font-size: 11px;
+            font-size: Theme.text-caption;
             font-weight: 600;
             vertical-alignment: center;
         }
@@ -127,7 +153,7 @@ export component PillBadge inherits Rectangle {
 }
 
 export component SoftButton inherits Rectangle {
-    in property <string> text;
+    in property <string> text: "";
     in property <string> icon-name: "";
     in property <bool> primary: false;
     in property <bool> danger: false;
@@ -137,9 +163,9 @@ export component SoftButton inherits Rectangle {
     in property <bool> enabled: true;
     callback clicked;
 
-    height: compact ? 27px : 32px;
+    height: compact ? 28px : 34px;
     horizontal-stretch: 0;
-    border-radius: compact ? 6px : 7px;
+    border-radius: compact ? 7px : Theme.control-radius;
     border-width: (primary || danger || success || ghost) ? 0px : 1px;
     border-color: ta.has-hover ? Theme.accent : Theme.border-strong;
     background: !enabled ? Theme.bg-elevated
@@ -157,9 +183,9 @@ export component SoftButton inherits Rectangle {
     }
 
     HorizontalLayout {
-        padding-left: compact ? 9px : 12px;
-        padding-right: compact ? 9px : 12px;
-        spacing: (icon-name != "" && text != "") ? 5px : 0px;
+        padding-left: (icon-name != "" && text == "") ? 7px : (compact ? 10px : 14px);
+        padding-right: (icon-name != "" && text == "") ? 7px : (compact ? 10px : 14px);
+        spacing: (icon-name != "" && text != "") ? 6px : 0px;
         alignment: center;
 
         if root.icon-name != "" : Rectangle {
@@ -178,7 +204,7 @@ export component SoftButton inherits Rectangle {
             text: root.text;
             color: !root.enabled ? Theme.text-muted
                 : (primary || danger || success) ? #ffffff : Theme.text-primary;
-            font-size: compact ? 11px : 12px;
+            font-size: compact ? Theme.text-caption : Theme.text-body;
             font-weight: 600;
             vertical-alignment: center;
         }
@@ -237,13 +263,13 @@ export component FilterChip inherits Rectangle {
     }
 
     HorizontalLayout {
-        padding-left: 11px;
-        padding-right: 11px;
+        padding-left: 12px;
+        padding-right: 12px;
         alignment: center;
         Text {
             text: root.text;
             color: active ? Theme.accent : Theme.text-secondary;
-            font-size: 12px;
+            font-size: Theme.text-body;
             font-weight: active ? 600 : 500;
             vertical-alignment: center;
         }
@@ -269,13 +295,13 @@ export component SegmentedTab inherits Rectangle {
     }
 
     HorizontalLayout {
-        padding-left: 13px;
-        padding-right: 13px;
+        padding-left: 14px;
+        padding-right: 14px;
         alignment: center;
         Text {
             text: root.text;
             color: active ? Theme.text-primary : Theme.text-secondary;
-            font-size: 12px;
+            font-size: Theme.text-body;
             font-weight: active ? 700 : 500;
             horizontal-alignment: center;
             vertical-alignment: center;
@@ -306,15 +332,16 @@ export component SearchBox inherits Rectangle {
     callback accepted(string);
 
     height: 34px;
-    border-radius: 8px;
+    border-radius: Theme.control-radius;
     border-width: 1px;
     border-color: inp.has-focus ? Theme.accent : Theme.border-strong;
     background: Theme.bg-input;
+    animate border-color { duration: Theme.anim-fast; }
 
     HorizontalLayout {
-        padding-left: 10px;
+        padding-left: 11px;
         padding-right: 8px;
-        spacing: 7px;
+        spacing: 8px;
 
         Rectangle {
             width: 14px;
@@ -337,7 +364,7 @@ export component SearchBox inherits Rectangle {
                 height: parent.height;
                 text: root.placeholder;
                 color: Theme.text-muted;
-                font-size: 12px;
+                font-size: Theme.text-body;
                 vertical-alignment: center;
                 overflow: elide;
             }
@@ -350,9 +377,8 @@ export component SearchBox inherits Rectangle {
                 color: Theme.text-primary;
                 selection-background-color: Theme.accent-soft;
                 selection-foreground-color: Theme.text-primary;
-                font-size: 12px;
+                font-size: Theme.text-body;
                 vertical-alignment: center;
-                single-line: true;
                 edited => { root.edited(self.text); }
                 accepted => { root.accepted(self.text); }
             }
@@ -394,7 +420,7 @@ export component NavItem inherits Rectangle {
     callback clicked;
 
     height: 40px;
-    border-radius: 8px;
+    border-radius: Theme.control-radius;
     background: active ? Theme.accent-soft : (ta.pressed ? Theme.bg-pressed : ta.has-hover ? Theme.bg-elevated : transparent);
     animate background { duration: Theme.anim-fast; easing: ease-out; }
 
@@ -425,7 +451,6 @@ export component NavItem inherits Rectangle {
                 x: 2px;
                 y: 2px;
                 name: root.icon-name;
-                icon-size: 16px;
                 icon-color: root.active ? Theme.accent : Theme.text-secondary;
             }
             if root.collapsed && root.badge-count > 0 : Rectangle {
@@ -441,7 +466,7 @@ export component NavItem inherits Rectangle {
         if !root.collapsed : Text {
             text: root.label;
             color: root.active ? Theme.text-primary : Theme.text-secondary;
-            font-size: 13px;
+            font-size: Theme.text-h3;
             font-weight: root.active ? 700 : 500;
             vertical-alignment: center;
             horizontal-stretch: 1;
@@ -460,11 +485,30 @@ export component NavItem inherits Rectangle {
                 Text {
                     text: root.badge-count;
                     color: #ffffff;
-                    font-size: 11px;
+                    font-size: Theme.text-caption;
                     font-weight: 700;
                     vertical-alignment: center;
                 }
             }
         }
+    }
+}
+
+export component TableHeaderBar inherits Rectangle {
+    height: 32px;
+    background: Theme.bg-table-header;
+
+    Rectangle {
+        y: parent.height - 1px;
+        width: parent.width;
+        height: 1px;
+        background: Theme.border;
+    }
+
+    HorizontalLayout {
+        padding-left: 16px;
+        padding-right: 16px;
+        spacing: 12px;
+        @children
     }
 }

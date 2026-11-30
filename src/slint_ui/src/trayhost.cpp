@@ -158,7 +158,7 @@ struct FramelessState
     int resizeEdge = 0;
     POINT resizeStartCursor {};
     RECT resizeStartRect {};
-    int minW = 860;
+    int minW = 906;
     int minH = 560;
 };
 
@@ -215,7 +215,7 @@ bool TrayHost::getTopLevelWindowRect(int &x, int &y, int &w, int &h, bool &maxim
 
 void TrayHost::applyTopLevelWindowRect(int x, int y, int w, int h, bool maximized)
 {
-    if (w < 860 || h < 560) {
+    if (w < 906 || h < 560) {
         return;
     }
     HWND hwnd = findOwnTopLevelWindow();
@@ -338,7 +338,7 @@ void TrayHost::beginWindowResize(int edgeMask)
     GetCursorPos(&g_frame.resizeStartCursor);
     GetWindowRect(hwnd, &g_frame.resizeStartRect);
     const UINT dpi = GetDpiForWindow(hwnd);
-    g_frame.minW = MulDiv(860, static_cast<int>(dpi ? dpi : 96), 96);
+    g_frame.minW = MulDiv(906, static_cast<int>(dpi ? dpi : 96), 96);
     g_frame.minH = MulDiv(560, static_cast<int>(dpi ? dpi : 96), 96);
     g_frame.resizeEdge = edgeMask;
     g_frame.resizing = true;

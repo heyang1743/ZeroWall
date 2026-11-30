@@ -10,38 +10,39 @@ component SettingRow inherits Rectangle {
     in property <bool> last: false;
     callback toggled(bool);
 
-    min-height: 62px;
+    min-height: 66px;
 
     if !root.last : Rectangle {
+        x: 20px;
         y: parent.height - 1px;
         height: 1px;
-        width: parent.width;
-        background: Theme.border;
+        width: parent.width - 40px;
+        background: Theme.border-subtle;
     }
 
     HorizontalLayout {
-        padding-left: 16px;
-        padding-right: 16px;
-        padding-top: 11px;
-        padding-bottom: 11px;
-        spacing: 16px;
+        padding-left: 20px;
+        padding-right: 20px;
+        padding-top: 12px;
+        padding-bottom: 12px;
+        spacing: 20px;
         alignment: space-between;
 
         VerticalLayout {
             alignment: center;
-            spacing: 3px;
+            spacing: 4px;
             horizontal-stretch: 1;
             Text {
                 text: root.title;
                 color: Theme.text-primary;
-                font-size: 13px;
+                font-size: Theme.text-h3;
                 font-weight: 600;
                 wrap: word-wrap;
             }
             Text {
                 text: root.subtitle;
                 color: Theme.text-secondary;
-                font-size: 11px;
+                font-size: Theme.text-caption;
                 wrap: word-wrap;
             }
         }
@@ -75,7 +76,7 @@ export component SettingsPage inherits VerticalLayout {
     in property <bool> service-running: false;
 
     // Software Auto-Update
-    in property <string> current-version: "1.1.5";
+    in property <string> current-version: "1.1.6";
     in property <string> update-latest-version: "";
     in property <bool> update-has-new: false;
     in property <string> update-state: "idle";
@@ -104,21 +105,24 @@ export component SettingsPage inherits VerticalLayout {
     callback open-release-url(string);
     callback open-data-folder();
 
-    spacing: 12px;
-    padding: 18px;
+    spacing: Theme.space-md;
+    padding-left: Theme.page-pad-x;
+    padding-right: Theme.page-pad-x;
+    padding-top: Theme.page-pad-y;
+    padding-bottom: Theme.page-pad-y;
 
     VerticalLayout {
-        spacing: 2px;
+        spacing: 3px;
         Text {
             text: I18n.set-title;
             color: Theme.text-primary;
-            font-size: 19px;
+            font-size: Theme.text-h1;
             font-weight: 700;
         }
         Text {
             text: I18n.set-subtitle;
             color: Theme.text-secondary;
-            font-size: 11px;
+            font-size: Theme.text-caption;
             overflow: elide;
         }
     }
@@ -156,11 +160,11 @@ export component SettingsPage inherits VerticalLayout {
         content-width: self.visible-width;
 
         VerticalLayout {
-            width: sv.visible-width;
+            width: min(sv.visible-width, Theme.reading-max-w);
             alignment: start;
-            spacing: 12px;
-            padding-right: 6px;
-            padding-bottom: 12px;
+            spacing: Theme.section-gap;
+            padding-right: 8px;
+            padding-bottom: 16px;
 
             // TAB 0: General & Appearance
             if root.active-tab == 0 : Text {

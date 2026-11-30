@@ -23,7 +23,7 @@ export component RiskAlertDialog inherits Rectangle {
     TouchArea {}
 
     Card {
-        width: min(600px, parent.width - 40px);
+        width: min(620px, parent.width - 48px);
         height: min(460px, parent.height - 48px);
         x: (parent.width - self.width) / 2;
         y: (parent.height - self.height) / 2;
@@ -31,8 +31,8 @@ export component RiskAlertDialog inherits Rectangle {
         border-width: 2px;
 
         VerticalLayout {
-            padding: 20px;
-            spacing: 12px;
+            padding: 24px;
+            spacing: 14px;
 
             HorizontalLayout {
                 spacing: 8px;
@@ -124,7 +124,8 @@ export component RiskAlertDialog inherits Rectangle {
                             Text {
                                 text: "SHA-256: " + root.sha256;
                                 color: Theme.text-muted;
-                                font-size: 10px;
+                                font-family: Theme.font-mono;
+                                font-size: Theme.text-micro;
                                 overflow: elide;
                                 horizontal-stretch: 1;
                                 vertical-alignment: center;
@@ -133,7 +134,6 @@ export component RiskAlertDialog inherits Rectangle {
                                 compact: true;
                                 ghost: true;
                                 icon-name: "copy";
-                                text: "";
                                 clicked => { root.copy-text(root.sha256); }
                             }
                         }
