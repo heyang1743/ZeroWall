@@ -75,7 +75,7 @@ export component SettingsPage inherits VerticalLayout {
     in property <bool> service-running: false;
 
     // Software Auto-Update
-    in property <string> current-version: "1.1.4";
+    in property <string> current-version: "1.1.5";
     in property <string> update-latest-version: "";
     in property <bool> update-has-new: false;
     in property <string> update-state: "idle";
@@ -96,6 +96,7 @@ export component SettingsPage inherits VerticalLayout {
     callback uninstall-service();
     callback language-changed(bool);
     callback theme-changed(bool);
+    callback reduced-motion-changed(bool);
     callback check-app-update();
     callback download-app-update();
     callback install-app-update();
@@ -183,6 +184,14 @@ export component SettingsPage inherits VerticalLayout {
                         subtitle: I18n.set-dark-sub;
                         checked <=> Theme.dark-mode;
                         toggled(v) => { root.theme-changed(v); }
+                    }
+                    SettingRow {
+                        title: I18n.zh ? "减弱动态效果（Reduced Motion）" : "Reduce UI Animations (Reduced Motion)";
+                        subtitle: I18n.zh
+                            ? "关闭侧栏滑块、切页淡入与控件过渡动效，适合偏好零动效或低配设备"
+                            : "Disable sidebar glide, page transitions, and control animations";
+                        checked <=> Theme.reduced-motion;
+                        toggled(v) => { root.reduced-motion-changed(v); }
                     }
                     SettingRow {
                         last: true;

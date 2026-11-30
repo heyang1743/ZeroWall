@@ -1,4 +1,4 @@
-import { Theme, Card, PillBadge, SoftButton, ToggleSwitch, VectorIcon } from "../theme.slint";
+import { Theme, Card, PillBadge, SoftButton, ToggleSwitch, VectorIcon, SegmentedBar, SegmentedTab } from "../theme.slint";
 import { I18n } from "../i18n.slint";
 import { TrafficSample } from "../types.slint";
 
@@ -14,6 +14,7 @@ component ModeOption inherits Rectangle {
     border-width: active ? 2px : 1px;
     border-color: active ? Theme.accent : (ta.has-hover ? Theme.border-strong : Theme.border);
     background: active ? Theme.accent-soft : (ta.pressed ? Theme.bg-pressed : ta.has-hover ? Theme.bg-elevated : Theme.bg-surface);
+    animate background, border-color { duration: Theme.anim-fast; easing: ease-out; }
 
     ta := TouchArea {
         mouse-cursor: pointer;
@@ -37,6 +38,7 @@ component ModeOption inherits Rectangle {
                 y: (parent.height - self.height) / 2;
                 border-radius: 4px;
                 background: root.active ? Theme.accent : Theme.border-strong;
+                animate background { duration: Theme.anim-fast; }
             }
             Text {
                 text: root.title;
@@ -65,7 +67,7 @@ component StatCard inherits Card {
     in property <bool> clickable: false;
     callback clicked();
 
-    height: 90px;
+    height: 88px;
     border-color: (clickable && ta.has-hover) ? stripe-color : Theme.border;
     background: (clickable && ta.has-hover) ? Theme.bg-elevated : Theme.bg-surface;
 
@@ -87,8 +89,8 @@ component StatCard inherits Card {
     VerticalLayout {
         padding-left: 15px;
         padding-right: 12px;
-        padding-top: 12px;
-        padding-bottom: 12px;
+        padding-top: 11px;
+        padding-bottom: 11px;
         spacing: 3px;
         alignment: center;
 
@@ -135,14 +137,20 @@ export component DashboardPage inherits VerticalLayout {
     in property <string> in-speed-text: "0 B/s";
     in property <string> out-speed-text: "0 B/s";
     in property <string> traffic-peak-text: "1 KB/s";
+    in property <string> traffic-mid-text: "512 B/s";
+    in property <string> traffic-avg-text: "↓ 0 B/s · ↑ 0 B/s";
+    in property <string> session-total-text: "↓ 0 B · ↑ 0 B";
     in property <int> active-flows: 0;
     in property <int> active-procs: 0;
     in property <[TrafficSample]> traffic-history: [];
+    in property <image> traffic-curve-image;
+    in-out property <int> chart-mode: 0; // 0 = Smooth Area Curve, 1 = Classic Bars
 
     callback set-filter-enabled(bool);
     callback set-filter-mode(int);
     callback pause-filter(int);
     callback toggle-lockdown(bool);
+    callback chart-mode-changed(int);
     callback open-website-diagnostics();
     callback clean-nrpt();
     callback open-whitelist-dialog();
@@ -233,7 +241,7 @@ export component DashboardPage inherits VerticalLayout {
                     width: 16px;
                     height: 16px;
                     y: (parent.height - self.height) / 2;
-                    VectorIcon { name: "alert"; icon-size: 16px; icon-color: Theme.warning; }
+                    VectorIcon { name: "alert"; icon-color: Theme.warning; }
                 }
                 Text {
                     text: I18n.zh
@@ -261,7 +269,7 @@ export component DashboardPage inherits VerticalLayout {
     }
 
     Card {
-        height: 80px;
+        height: 78px;
         border-color: !root.connected ? Theme.warning
             : root.block-traffic == 4 ? Theme.danger
             : root.filter-enabled ? Theme.border : Theme.danger;
@@ -285,6 +293,7 @@ export component DashboardPage inherits VerticalLayout {
                     background: !root.connected ? Theme.warning-soft
                         : root.block-traffic == 4 ? Theme.danger-soft
                         : root.filter-enabled ? Theme.success-soft : Theme.danger-soft;
+                    animate background { duration: Theme.anim-normal; }
 
                     VectorIcon {
                         x: 11px;
@@ -363,7 +372,7 @@ export component DashboardPage inherits VerticalLayout {
     }
 
     VerticalLayout {
-        spacing: 7px;
+        spacing: 6px;
         Text {
             text: I18n.dash-filter-mode;
             color: Theme.text-secondary;
@@ -410,7 +419,7 @@ export component DashboardPage inherits VerticalLayout {
             horizontal-stretch: 1;
             label: I18n.kpi-download;
             value: root.in-speed-text;
-            sub: root.active-procs + (I18n.zh ? " 个活跃进程 · 点击查看" : " active procs · View");
+            sub: root.active-procs + (I18n.zh ? " 个活跃进程 · 查看" : " active procs · View");
             value-color: Theme.accent;
             stripe-color: Theme.accent;
             clickable: true;
@@ -420,7 +429,7 @@ export component DashboardPage inherits VerticalLayout {
             horizontal-stretch: 1;
             label: I18n.kpi-upload;
             value: root.out-speed-text;
-            sub: root.active-flows + (I18n.zh ? " 条活跃连接 · 点击查看" : " live flows · View");
+            sub: root.active-flows + (I18n.zh ? " 条活跃连接 · 查看" : " live flows · View");
             value-color: Theme.upload-color;
             stripe-color: Theme.upload-color;
             clickable: true;
@@ -448,9 +457,10 @@ export component DashboardPage inherits VerticalLayout {
         }
     }
 
+    // Live Throughput Smooth Area Curve + Bars Switchable Chart Card
     Card {
         vertical-stretch: 1;
-        min-height: 150px;
+        min-height: 176px;
 
         VerticalLayout {
             padding: 14px;
@@ -458,37 +468,72 @@ export component DashboardPage inherits VerticalLayout {
 
             HorizontalLayout {
                 alignment: space-between;
+                spacing: 8px;
+
                 HorizontalLayout {
                     spacing: 8px;
+                    alignment: start;
                     Text {
-                        text: I18n.dash-graph-title;
+                        text: I18n.zh ? "实时网络吞吐统计（最近 60 秒）" : "Live Network Throughput (Last 60s)";
                         color: Theme.text-primary;
                         font-size: 13px;
                         font-weight: 700;
                         vertical-alignment: center;
                     }
                     PillBadge {
-                        text: (I18n.zh ? "峰值: " : "Peak: ") + root.traffic-peak-text;
+                        text: (I18n.zh ? "峰值 " : "Peak ") + root.traffic-peak-text;
                         fg: Theme.text-secondary;
                         bg: Theme.bg-elevated;
                     }
+                    PillBadge {
+                        text: (I18n.zh ? "均值 " : "Avg ") + root.traffic-avg-text;
+                        fg: Theme.accent;
+                        bg: Theme.accent-soft;
+                    }
+                    PillBadge {
+                        text: (I18n.zh ? "会话累计 " : "Session ") + root.session-total-text;
+                        fg: Theme.upload-color;
+                        bg: Theme.upload-soft;
+                    }
                 }
+
                 HorizontalLayout {
-                    spacing: 14px;
+                    spacing: 10px;
+                    alignment: end;
+
                     HorizontalLayout {
-                        spacing: 5px;
-                        Rectangle { width: 9px; height: 9px; y: 4px; border-radius: 3px; background: Theme.accent; }
-                        Text { text: I18n.label-download + " " + root.in-speed-text; color: Theme.text-secondary; font-size: 11px; font-weight: 600; }
+                        spacing: 4px;
+                        Rectangle { width: 8px; height: 8px; y: 11px; border-radius: 4px; background: Theme.accent; }
+                        Text { text: I18n.label-download; color: Theme.text-secondary; font-size: 11px; vertical-alignment: center; }
                     }
                     HorizontalLayout {
-                        spacing: 5px;
-                        Rectangle { width: 9px; height: 9px; y: 4px; border-radius: 3px; background: Theme.upload-color; }
-                        Text { text: I18n.label-upload + " " + root.out-speed-text; color: Theme.text-secondary; font-size: 11px; font-weight: 600; }
+                        spacing: 4px;
+                        Rectangle { width: 8px; height: 8px; y: 11px; border-radius: 4px; background: Theme.upload-color; }
+                        Text { text: I18n.label-upload; color: Theme.text-secondary; font-size: 11px; vertical-alignment: center; }
+                    }
+
+                    SegmentedBar {
+                        SegmentedTab {
+                            text: I18n.zh ? "曲线" : "Curve";
+                            active: root.chart-mode == 0;
+                            clicked => {
+                                root.chart-mode = 0;
+                                root.chart-mode-changed(0);
+                            }
+                        }
+                        SegmentedTab {
+                            text: I18n.zh ? "柱状" : "Bars";
+                            active: root.chart-mode == 1;
+                            clicked => {
+                                root.chart-mode = 1;
+                                root.chart-mode-changed(1);
+                            }
+                        }
                     }
                 }
             }
 
-            Rectangle {
+            chart-box := Rectangle {
                 vertical-stretch: 1;
                 border-radius: 8px;
                 background: Theme.bg-canvas;
@@ -496,18 +541,22 @@ export component DashboardPage inherits VerticalLayout {
                 border-color: Theme.border;
                 clip: true;
 
+                property <int> sample-count: max(1, root.traffic-history.length);
+                property <float> hover-ratio: chart-ta.has-hover ? clamp((chart-ta.mouse-x - 8px) / max(1px, self.width - 16px), 0.0, 1.0) : -1.0;
+                property <int> hover-idx: chart-ta.has-hover ? clamp(round(hover-ratio * (sample-count - 1)), 0, sample-count - 1) : -1;
+
                 // Subtle 25% / 50% / 75% reference gridlines
                 Rectangle {
                     x: 8px;
-                    y: parent.height * 0.25;
+                    y: (parent.height - 20px) * 0.25 + 6px;
                     width: parent.width - 16px;
                     height: 1px;
                     background: Theme.border;
-                    opacity: 0.45;
+                    opacity: 0.4;
                 }
                 Rectangle {
                     x: 8px;
-                    y: parent.height * 0.50;
+                    y: (parent.height - 20px) * 0.50 + 6px;
                     width: parent.width - 16px;
                     height: 1px;
                     background: Theme.border;
@@ -515,28 +564,30 @@ export component DashboardPage inherits VerticalLayout {
                 }
                 Rectangle {
                     x: 8px;
-                    y: parent.height * 0.75;
+                    y: (parent.height - 20px) * 0.75 + 6px;
                     width: parent.width - 16px;
                     height: 1px;
                     background: Theme.border;
-                    opacity: 0.45;
+                    opacity: 0.4;
                 }
 
-                // Top-left scale indicator
-                Text {
-                    x: 10px;
-                    y: 4px;
-                    text: root.traffic-peak-text;
-                    color: Theme.text-muted;
-                    font-size: 10px;
+                // Mode 0: Anti-aliased Smooth Bezier Area Curve Image
+                if root.chart-mode == 0 : Image {
+                    x: 8px;
+                    y: 6px;
+                    width: parent.width - 16px;
+                    height: parent.height - 24px;
+                    source: root.traffic-curve-image;
+                    image-fit: fill;
                 }
 
-                HorizontalLayout {
+                // Mode 1: Classic Dual-Bar Graph
+                if root.chart-mode == 1 : HorizontalLayout {
                     padding-left: 8px;
                     padding-right: 8px;
-                    padding-top: 18px;
-                    padding-bottom: 6px;
-                    spacing: 3px;
+                    padding-top: 12px;
+                    padding-bottom: 20px;
+                    spacing: 2px;
                     alignment: end;
 
                     for sample in root.traffic-history : Rectangle {
@@ -559,6 +610,97 @@ export component DashboardPage inherits VerticalLayout {
                             background: Theme.upload-color;
                         }
                     }
+                }
+
+                // Y-axis Labels
+                Text {
+                    x: 10px;
+                    y: 4px;
+                    text: root.traffic-peak-text;
+                    color: Theme.text-muted;
+                    font-size: 10px;
+                }
+                Text {
+                    x: 10px;
+                    y: (parent.height - 20px) * 0.50 - 6px;
+                    text: root.traffic-mid-text;
+                    color: Theme.text-muted;
+                    font-size: 10px;
+                }
+
+                // X-axis Time Labels
+                Text {
+                    x: 10px;
+                    y: parent.height - 16px;
+                    text: "-60s";
+                    color: Theme.text-muted;
+                    font-size: 10px;
+                }
+                Text {
+                    x: (parent.width - self.width) / 2;
+                    y: parent.height - 16px;
+                    text: "-30s";
+                    color: Theme.text-muted;
+                    font-size: 10px;
+                }
+                Text {
+                    x: parent.width - self.width - 10px;
+                    y: parent.height - 16px;
+                    text: I18n.zh ? "现在" : "Now";
+                    color: Theme.text-muted;
+                    font-size: 10px;
+                }
+
+                // Hover Crosshair Vertical Line + Tooltip
+                if chart-ta.has-hover && chart-box.hover-idx >= 0 && chart-box.hover-idx < root.traffic-history.length : Rectangle {
+                    x: 8px + (parent.width - 16px) * chart-box.hover-ratio;
+                    y: 6px;
+                    width: 1px;
+                    height: parent.height - 24px;
+                    background: Theme.accent;
+                    opacity: 0.75;
+                }
+
+                if chart-ta.has-hover && chart-box.hover-idx >= 0 && chart-box.hover-idx < root.traffic-history.length : Rectangle {
+                    property <length> raw-x: 8px + (parent.width - 16px) * chart-box.hover-ratio + 10px;
+                    x: raw-x + self.width > parent.width - 8px ? max(8px, raw-x - self.width - 20px) : raw-x;
+                    y: 8px;
+                    height: 26px;
+                    border-radius: 6px;
+                    background: Theme.bg-surface;
+                    border-width: 1px;
+                    border-color: Theme.border-strong;
+
+                    HorizontalLayout {
+                        padding-left: 9px;
+                        padding-right: 9px;
+                        spacing: 8px;
+                        Text {
+                            text: root.traffic-history[chart-box.hover-idx].age-text;
+                            color: Theme.text-muted;
+                            font-size: 10px;
+                            font-weight: 600;
+                            vertical-alignment: center;
+                        }
+                        Text {
+                            text: "↓ " + root.traffic-history[chart-box.hover-idx].in-text;
+                            color: Theme.accent;
+                            font-size: 11px;
+                            font-weight: 700;
+                            vertical-alignment: center;
+                        }
+                        Text {
+                            text: "↑ " + root.traffic-history[chart-box.hover-idx].out-text;
+                            color: Theme.upload-color;
+                            font-size: 11px;
+                            font-weight: 700;
+                            vertical-alignment: center;
+                        }
+                    }
+                }
+
+                chart-ta := TouchArea {
+                    mouse-cursor: crosshair;
                 }
             }
         }

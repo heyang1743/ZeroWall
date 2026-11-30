@@ -27,9 +27,35 @@ import { ConfirmDialog } from "dialogs/confirm_dialog.slint";
 
 export { Theme, I18n }
 
+component CaptionButton inherits Rectangle {
+    in property <string> icon-name: "win-min";
+    in property <bool> danger: false;
+    callback clicked();
+
+    width: 42px;
+    height: 36px;
+    background: ta.pressed ? (danger ? Theme.danger-pressed : Theme.bg-pressed)
+        : ta.has-hover ? (danger ? Theme.danger : Theme.bg-hover) : transparent;
+    animate background { duration: Theme.anim-fast; easing: ease-out; }
+
+    ta := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.clicked(); }
+    }
+
+    VectorIcon {
+        x: (parent.width - 13px) / 2;
+        y: (parent.height - 13px) / 2;
+        name: root.icon-name;
+        icon-size: 13px;
+        icon-color: (danger && ta.has-hover) ? #ffffff : Theme.text-secondary;
+    }
+}
+
 export component AppWindow inherits Window {
     title: "ZeroWall — Smart Firewall";
     icon: @image-url("../../ui/icons/zerowall-96.png");
+    no-frame: true;
     default-font-family: Theme.font-sans;
     preferred-width: 1120px;
     preferred-height: 720px;
@@ -37,11 +63,15 @@ export component AppWindow inherits Window {
     min-height: 560px;
     background: Theme.bg-canvas;
 
+    // Frameless Window State
+    in-out property <bool> is-maximized: false;
+    in-out property <float> page-opacity: 1.0;
+
     // Navigation & Connection
     in-out property <int> active-page: 0;
     in-out property <bool> sidebar-collapsed: false;
     in-out property <int> settings-active-tab: 0;
-    in property <string> app-version: "1.1.4";
+    in property <string> app-version: "1.1.5";
     in property <bool> connected: false;
     in property <bool> is-portable: false;
     in property <bool> is-headless: false;
@@ -75,9 +105,14 @@ export component AppWindow inherits Window {
     in property <string> in-speed-text: "0 B/s";
     in property <string> out-speed-text: "0 B/s";
     in property <string> traffic-peak-text: "1 KB/s";
+    in property <string> traffic-mid-text: "512 B/s";
+    in property <string> traffic-avg-text: "↓ 0 B/s · ↑ 0 B/s";
+    in property <string> session-total-text: "↓ 0 B · ↑ 0 B";
     in property <int> active-flows: 0;
     in property <int> active-procs: 0;
     in property <[TrafficSample]> traffic-history: [];
+    in property <image> traffic-curve-image;
+    in-out property <int> chart-mode: 0;
 
     // Models
     in property <[AppItem]> apps: [];
@@ -182,11 +217,22 @@ export component AppWindow inherits Window {
     in-out property <string> confirm-label: "";
     in-out property <bool> confirm-danger: true;
 
+    // Frameless Window Callbacks
+    callback window-drag();
+    callback window-minimize();
+    callback window-toggle-maximize();
+    callback window-close-to-tray();
+    callback window-resize-begin(int);
+    callback window-resize-update();
+    callback window-resize-end();
+
     // Callbacks wired to C++ ApiClient
     callback page-selected(int);
     callback refresh-current-page();
     callback copy-text(string);
     callback open-data-folder();
+    callback chart-mode-changed(int);
+    callback reduced-motion-changed(bool);
     callback set-filter-enabled(bool);
     callback set-filter-mode(int);
     callback pause-filter(int);
@@ -260,9 +306,6 @@ export component AppWindow inherits Window {
 
     // Global Keyboard Shortcuts
     key-scope := FocusScope {
-        width: 100%;
-        height: 100%;
-
         key-pressed(ev) => {
             if (ev.text == Key.Escape) {
                 if (root.show-confirm) {
@@ -294,582 +337,727 @@ export component AppWindow inherits Window {
         }
     }
 
-    HorizontalLayout {
-        // Collapsible Sidebar
-        Rectangle {
-            width: root.sidebar-collapsed ? 64px : 220px;
-            background: Theme.bg-sidebar;
-            animate width { duration: 150ms; easing: ease-out; }
+    // Outer frameless shell with subtle 1px border when not maximized
+    Rectangle {
+        border-width: root.is-maximized ? 0px : 1px;
+        border-color: Theme.border-strong;
+        background: Theme.bg-canvas;
+        clip: true;
 
+        HorizontalLayout {
+            // Collapsible Sidebar
             Rectangle {
-                x: parent.width - 1px;
-                width: 1px;
-                height: parent.height;
-                background: Theme.border;
-            }
+                width: root.sidebar-collapsed ? 64px : 220px;
+                background: Theme.bg-sidebar;
+                animate width { duration: Theme.anim-normal; easing: ease-out; }
 
-            VerticalLayout {
-                padding: root.sidebar-collapsed ? 10px : 12px;
-                spacing: 5px;
-
-                HorizontalLayout {
-                    padding-left: root.sidebar-collapsed ? 0px : 4px;
-                    padding-top: 2px;
-                    padding-bottom: 12px;
-                    spacing: 8px;
-                    alignment: root.sidebar-collapsed ? center : space-between;
-
-                    HorizontalLayout {
-                        spacing: 9px;
-                        alignment: start;
-
-                        Image {
-                            source: @image-url("../../ui/icons/zerowall-96.png");
-                            width: 30px;
-                            height: 30px;
-                            image-fit: contain;
-                        }
-
-                        if !root.sidebar-collapsed : VerticalLayout {
-                            alignment: center;
-                            spacing: 1px;
-                            Text {
-                                text: "ZeroWall";
-                                color: Theme.text-primary;
-                                font-size: 15px;
-                                font-weight: 800;
-                            }
-                            Text {
-                                text: "v" + root.app-version + " · User-Mode";
-                                color: Theme.text-muted;
-                                font-size: 10px;
-                            }
-                        }
-                    }
-
-                    if !root.sidebar-collapsed : Rectangle {
-                        width: 26px;
-                        height: 26px;
-                        y: (parent.height - self.height) / 2;
-                        border-radius: 6px;
-                        background: col-ta.has-hover ? Theme.bg-elevated : transparent;
-                        col-ta := TouchArea {
-                            mouse-cursor: pointer;
-                            clicked => { root.sidebar-collapsed = true; }
-                        }
-                        VectorIcon {
-                            x: 5px;
-                            y: 5px;
-                            name: "menu";
-                            icon-size: 16px;
-                            icon-color: Theme.text-secondary;
-                        }
-                    }
-                }
-
-                if root.sidebar-collapsed : Rectangle {
-                    height: 30px;
-                    border-radius: 6px;
-                    background: exp-ta.has-hover ? Theme.bg-elevated : transparent;
-                    exp-ta := TouchArea {
-                        mouse-cursor: pointer;
-                        clicked => { root.sidebar-collapsed = false; }
-                    }
-                    VectorIcon {
-                        x: (parent.width - 16px) / 2;
-                        y: 7px;
-                        name: "menu";
-                        icon-size: 16px;
-                        icon-color: Theme.text-secondary;
-                    }
-                }
-
-                NavItem {
-                    label: I18n.nav-dashboard;
-                    icon-name: "dashboard";
-                    collapsed: root.sidebar-collapsed;
-                    active: root.active-page == 0;
-                    clicked => {
-                        root.active-page = 0;
-                        root.page-selected(0);
-                    }
-                }
-                NavItem {
-                    label: I18n.nav-programs;
-                    icon-name: "programs";
-                    collapsed: root.sidebar-collapsed;
-                    active: root.active-page == 1;
-                    badge-count: root.alerted-apps;
-                    clicked => {
-                        root.active-page = 1;
-                        root.page-selected(1);
-                    }
-                }
-                NavItem {
-                    label: I18n.nav-activity;
-                    icon-name: "activity";
-                    collapsed: root.sidebar-collapsed;
-                    active: root.active-page == 2;
-                    clicked => {
-                        root.active-page = 2;
-                        root.page-selected(2);
-                    }
-                }
-                NavItem {
-                    label: I18n.nav-history;
-                    icon-name: "history";
-                    collapsed: root.sidebar-collapsed;
-                    active: root.active-page == 3;
-                    clicked => {
-                        root.active-page = 3;
-                        root.page-selected(3);
-                    }
-                }
-                NavItem {
-                    label: I18n.nav-zones;
-                    icon-name: "web";
-                    collapsed: root.sidebar-collapsed;
-                    active: root.active-page == 4;
-                    clicked => {
-                        root.active-page = 4;
-                        root.page-selected(4);
-                    }
-                }
-                NavItem {
-                    label: I18n.nav-settings;
-                    icon-name: "settings";
-                    collapsed: root.sidebar-collapsed;
-                    active: root.active-page == 5;
-                    badge-count: root.update-has-new ? 1 : 0;
-                    clicked => {
-                        root.active-page = 5;
-                        root.page-selected(5);
-                    }
-                }
-
-                Rectangle { vertical-stretch: 1; }
-
-                // Clickable Engine Status Card (jumps to Settings -> Engine & Service)
                 Rectangle {
-                    height: root.sidebar-collapsed ? 42px : 60px;
-                    border-radius: 8px;
-                    background: st-ta.has-hover ? Theme.bg-hover : Theme.bg-elevated;
-                    border-width: 1px;
-                    border-color: Theme.border;
+                    x: parent.width - 1px;
+                    width: 1px;
+                    height: parent.height;
+                    background: Theme.border;
+                }
 
-                    st-ta := TouchArea {
-                        mouse-cursor: pointer;
-                        clicked => {
-                            root.settings-active-tab = 2;
-                            root.active-page = 5;
-                            root.page-selected(5);
+                VerticalLayout {
+                    padding: root.sidebar-collapsed ? 10px : 12px;
+                    spacing: 5px;
+
+                    // Sidebar brand header (also draggable!)
+                    Rectangle {
+                        height: 46px;
+                        TouchArea {
+                            pointer-event(ev) => {
+                                if (ev.kind == PointerEventKind.down && ev.button == PointerEventButton.left) {
+                                    root.window-drag();
+                                }
+                            }
+                            double-clicked => { root.window-toggle-maximize(); }
+                        }
+
+                        HorizontalLayout {
+                            padding-left: root.sidebar-collapsed ? 0px : 4px;
+                            spacing: 8px;
+                            alignment: root.sidebar-collapsed ? center : space-between;
+
+                            HorizontalLayout {
+                                spacing: 9px;
+                                alignment: start;
+
+                                Image {
+                                    source: @image-url("../../ui/icons/zerowall-96.png");
+                                    width: 28px;
+                                    height: 28px;
+                                    y: (parent.height - self.height) / 2;
+                                    image-fit: contain;
+                                }
+
+                                if !root.sidebar-collapsed : VerticalLayout {
+                                    alignment: center;
+                                    spacing: 1px;
+                                    Text {
+                                        text: "ZeroWall";
+                                        color: Theme.text-primary;
+                                        font-size: 15px;
+                                        font-weight: 800;
+                                    }
+                                    Text {
+                                        text: "v" + root.app-version + " · User-Mode";
+                                        color: Theme.text-muted;
+                                        font-size: 10px;
+                                    }
+                                }
+                            }
+
+                            if !root.sidebar-collapsed : Rectangle {
+                                width: 26px;
+                                height: 26px;
+                                y: (parent.height - self.height) / 2;
+                                border-radius: 6px;
+                                background: col-ta.has-hover ? Theme.bg-elevated : transparent;
+                                animate background { duration: Theme.anim-fast; }
+                                col-ta := TouchArea {
+                                    mouse-cursor: pointer;
+                                    clicked => { root.sidebar-collapsed = true; }
+                                }
+                                VectorIcon {
+                                    x: 5px;
+                                    y: 5px;
+                                    name: "menu";
+                                    icon-color: Theme.text-secondary;
+                                }
+                            }
                         }
                     }
 
                     if root.sidebar-collapsed : Rectangle {
-                        width: 10px;
-                        height: 10px;
-                        x: (parent.width - self.width) / 2;
-                        y: (parent.height - self.height) / 2;
-                        border-radius: 5px;
-                        background: root.connected ? Theme.success : Theme.warning;
-                    }
-
-                    if !root.sidebar-collapsed : VerticalLayout {
-                        padding: 10px;
-                        spacing: 4px;
-                        alignment: center;
-
-                        HorizontalLayout {
-                            spacing: 6px;
-                            alignment: start;
-                            Rectangle {
-                                width: 8px;
-                                height: 8px;
-                                y: 4px;
-                                border-radius: 4px;
-                                background: root.connected ? Theme.success : Theme.warning;
-                            }
-                            Text {
-                                text: root.connected
-                                    ? (root.is-portable ? I18n.status-portable-active : I18n.status-connected-svc)
-                                    : (root.is-portable ? I18n.status-portable-idle : I18n.status-disconnected-svc);
-                                color: Theme.text-primary;
-                                font-size: 11px;
-                                font-weight: 600;
-                                overflow: elide;
-                            }
+                        height: 30px;
+                        border-radius: 6px;
+                        background: exp-ta.has-hover ? Theme.bg-elevated : transparent;
+                        animate background { duration: Theme.anim-fast; }
+                        exp-ta := TouchArea {
+                            mouse-cursor: pointer;
+                            clicked => { root.sidebar-collapsed = false; }
                         }
-
-                        Text {
-                            text: root.connected ? ("↓ " + root.in-speed-text + "  ↑ " + root.out-speed-text)
-                                : (root.is-portable ? I18n.status-portable-sub : I18n.status-svc-sub);
-                            color: Theme.text-muted;
-                            font-size: 10px;
-                            overflow: elide;
+                        VectorIcon {
+                            x: (parent.width - 16px) / 2;
+                            y: 7px;
+                            name: "menu";
+                            icon-color: Theme.text-secondary;
                         }
                     }
-                }
-            }
-        }
 
-        // Main Content Column
-        VerticalLayout {
-            horizontal-stretch: 1;
-
-            if !root.connected : Rectangle {
-                height: 46px;
-                background: Theme.warning-soft;
-                HorizontalLayout {
-                    padding-left: 18px;
-                    padding-right: 18px;
-                    spacing: 12px;
-                    alignment: space-between;
-
-                    Text {
-                        text: root.is-portable ? I18n.banner-portable
-                            : (root.service-installed ? I18n.banner-svc-stopped : I18n.banner-svc-missing);
-                        color: Theme.text-primary;
-                        font-size: 12px;
-                        font-weight: 600;
-                        vertical-alignment: center;
-                        horizontal-stretch: 1;
-                        overflow: elide;
-                    }
-
-                    HorizontalLayout {
-                        spacing: 8px;
-                        if root.is-portable : Rectangle {
-                            height: 27px;
-                            y: (parent.height - self.height) / 2;
-                            SoftButton {
-                                compact: true;
-                                text: I18n.btn-start-portable;
-                                primary: true;
-                                clicked => { root.start-portable-engine(); }
-                            }
-                        }
-                        if !root.is-portable && root.service-installed : Rectangle {
-                            height: 27px;
-                            y: (parent.height - self.height) / 2;
-                            SoftButton {
-                                compact: true;
-                                text: I18n.btn-start-service;
-                                primary: true;
-                                clicked => { root.start-service(); }
-                            }
-                        }
-                        if !root.is-portable && !root.service-installed : Rectangle {
-                            height: 27px;
-                            y: (parent.height - self.height) / 2;
-                            SoftButton {
-                                compact: true;
-                                text: I18n.btn-install-service;
-                                primary: true;
-                                clicked => { root.install-service(); }
-                            }
-                        }
-                    }
-                }
-            }
-
-            if root.connected && root.update-has-new : Rectangle {
-                height: 38px;
-                background: Theme.accent-soft;
-                HorizontalLayout {
-                    padding-left: 18px;
-                    padding-right: 16px;
-                    spacing: 12px;
-                    alignment: space-between;
-                    Text {
-                        text: I18n.zh
-                            ? ("发现新版本 ZeroWall v" + root.update-latest-version + " — 增量升级保留全部规则与预设")
-                            : ("ZeroWall v" + root.update-latest-version + " is available — non-destructive upgrade preserves all rules");
-                        color: Theme.accent;
-                        font-size: 12px;
-                        font-weight: 600;
-                        vertical-alignment: center;
-                        horizontal-stretch: 1;
-                        overflow: elide;
-                    }
+                    // Navigation container with smoothly gliding active accent pill!
                     Rectangle {
-                        height: 27px;
-                        y: (parent.height - self.height) / 2;
-                        SoftButton {
-                            compact: true;
-                            text: I18n.zh ? "查看更新" : "View Update";
-                            primary: true;
+                        height: 6 * 40px + 5 * 5px;
+
+                        // Gliding 3px active indicator pill
+                        Rectangle {
+                            x: root.sidebar-collapsed ? 2px : 4px;
+                            y: root.active-page * 45px + 10px;
+                            width: 3px;
+                            height: 20px;
+                            border-radius: 2px;
+                            background: Theme.accent;
+                            animate y { duration: Theme.anim-normal; easing: ease-out; }
+                        }
+
+                        VerticalLayout {
+                            spacing: 5px;
+                            NavItem {
+                                label: I18n.nav-dashboard;
+                                collapsed: root.sidebar-collapsed;
+                                active: root.active-page == 0;
+                                clicked => {
+                                    root.active-page = 0;
+                                    root.page-selected(0);
+                                }
+                            }
+                            NavItem {
+                                label: I18n.nav-programs;
+                                icon-name: "programs";
+                                collapsed: root.sidebar-collapsed;
+                                active: root.active-page == 1;
+                                badge-count: root.alerted-apps;
+                                clicked => {
+                                    root.active-page = 1;
+                                    root.page-selected(1);
+                                }
+                            }
+                            NavItem {
+                                label: I18n.nav-activity;
+                                icon-name: "activity";
+                                collapsed: root.sidebar-collapsed;
+                                active: root.active-page == 2;
+                                clicked => {
+                                    root.active-page = 2;
+                                    root.page-selected(2);
+                                }
+                            }
+                            NavItem {
+                                label: I18n.nav-history;
+                                icon-name: "history";
+                                collapsed: root.sidebar-collapsed;
+                                active: root.active-page == 3;
+                                clicked => {
+                                    root.active-page = 3;
+                                    root.page-selected(3);
+                                }
+                            }
+                            NavItem {
+                                label: I18n.nav-zones;
+                                icon-name: "web";
+                                collapsed: root.sidebar-collapsed;
+                                active: root.active-page == 4;
+                                clicked => {
+                                    root.active-page = 4;
+                                    root.page-selected(4);
+                                }
+                            }
+                            NavItem {
+                                label: I18n.nav-settings;
+                                icon-name: "settings";
+                                collapsed: root.sidebar-collapsed;
+                                active: root.active-page == 5;
+                                badge-count: root.update-has-new ? 1 : 0;
+                                clicked => {
+                                    root.active-page = 5;
+                                    root.page-selected(5);
+                                }
+                            }
+                        }
+                    }
+
+                    Rectangle { vertical-stretch: 1; }
+
+                    // Clickable Engine Status Card (jumps to Settings -> Engine & Service)
+                    Rectangle {
+                        height: root.sidebar-collapsed ? 42px : 60px;
+                        border-radius: 8px;
+                        background: st-ta.has-hover ? Theme.bg-hover : Theme.bg-elevated;
+                        border-width: 1px;
+                        border-color: Theme.border;
+                        animate background { duration: Theme.anim-fast; }
+
+                        st-ta := TouchArea {
+                            mouse-cursor: pointer;
                             clicked => {
-                                root.settings-active-tab = 3;
+                                root.settings-active-tab = 2;
                                 root.active-page = 5;
                                 root.page-selected(5);
                             }
                         }
+
+                        if root.sidebar-collapsed : Rectangle {
+                            width: 10px;
+                            height: 10px;
+                            x: (parent.width - self.width) / 2;
+                            y: (parent.height - self.height) / 2;
+                            border-radius: 5px;
+                            background: root.connected ? Theme.success : Theme.warning;
+                        }
+
+                        if !root.sidebar-collapsed : VerticalLayout {
+                            padding: 10px;
+                            spacing: 4px;
+                            alignment: center;
+
+                            HorizontalLayout {
+                                spacing: 6px;
+                                alignment: start;
+                                Rectangle {
+                                    width: 8px;
+                                    height: 8px;
+                                    y: 4px;
+                                    border-radius: 4px;
+                                    background: root.connected ? Theme.success : Theme.warning;
+                                }
+                                Text {
+                                    text: root.connected
+                                        ? (root.is-portable ? I18n.status-portable-active : I18n.status-connected-svc)
+                                        : (root.is-portable ? I18n.status-portable-idle : I18n.status-disconnected-svc);
+                                    color: Theme.text-primary;
+                                    font-size: 11px;
+                                    font-weight: 600;
+                                    overflow: elide;
+                                }
+                            }
+
+                            Text {
+                                text: root.connected ? ("↓ " + root.in-speed-text + "  ↑ " + root.out-speed-text)
+                                    : (root.is-portable ? I18n.status-portable-sub : I18n.status-svc-sub);
+                                color: Theme.text-muted;
+                                font-size: 10px;
+                                overflow: elide;
+                            }
+                        }
                     }
                 }
             }
 
-            if root.active-page == 0 : DashboardPage {
-                vertical-stretch: 1;
-                connected: root.connected;
-                filter-enabled: root.filter-enabled;
-                filter-mode: root.filter-mode;
-                block-traffic: root.block-traffic;
-                paused-minutes-left: root.paused-minutes-left;
-                has-nrpt-rule: root.has-nrpt-rule;
-                wfp-active: root.wfp-active;
-                smart-risk-guard: root.smart-risk-guard;
-                trust-all-signed: root.trust-all-valid-signed;
-                winfw-enabled: root.winfw-enabled;
-                total-apps: root.total-apps;
-                allowed-apps: root.allowed-apps;
-                blocked-apps: root.blocked-apps;
-                alerted-apps: root.alerted-apps;
-                in-speed-text: root.in-speed-text;
-                out-speed-text: root.out-speed-text;
-                traffic-peak-text: root.traffic-peak-text;
-                active-flows: root.active-flows;
-                active-procs: root.active-procs;
-                traffic-history: root.traffic-history;
+            // Main Content Column (Custom Frameless Titlebar + Page Viewport)
+            VerticalLayout {
+                horizontal-stretch: 1;
 
-                set-filter-enabled(v) => { root.set-filter-enabled(v); }
-                set-filter-mode(m) => { root.set-filter-mode(m); }
-                pause-filter(m) => { root.pause-filter(m); }
-                toggle-lockdown(lock) => {
-                    if (lock) {
-                        root.confirm-action = "lockdown";
-                        root.confirm-title = I18n.zh ? "确认开启紧急断网锁定？" : "Enable Emergency Network Lockdown?";
-                        root.confirm-message = I18n.zh
-                            ? "将立即切断本机所有入站与出站网络流量（可随时点击「解除断网」恢复）。"
-                            : "This immediately blocks all inbound and outbound network traffic until you unlock it.";
-                        root.confirm-label = I18n.zh ? "立即断网锁定" : "Lockdown Now";
-                        root.confirm-danger = true;
-                        root.show-confirm = true;
-                    } else {
-                        root.toggle-lockdown(false);
+                // Integrated 36px Custom Titlebar
+                Rectangle {
+                    height: 36px;
+                    background: Theme.bg-sidebar;
+
+                    Rectangle {
+                        y: parent.height - 1px;
+                        width: parent.width;
+                        height: 1px;
+                        background: Theme.border;
+                    }
+
+                    HorizontalLayout {
+                        alignment: space-between;
+
+                        // Draggable Title Area
+                        Rectangle {
+                            horizontal-stretch: 1;
+
+                            TouchArea {
+                                pointer-event(ev) => {
+                                    if (ev.kind == PointerEventKind.down && ev.button == PointerEventButton.left) {
+                                        root.window-drag();
+                                    }
+                                }
+                                double-clicked => { root.window-toggle-maximize(); }
+                            }
+
+                            HorizontalLayout {
+                                padding-left: 16px;
+                                padding-right: 12px;
+                                spacing: 10px;
+                                alignment: start;
+
+                                Text {
+                                    text: root.active-page == 0 ? I18n.nav-dashboard
+                                        : root.active-page == 1 ? I18n.nav-programs
+                                        : root.active-page == 2 ? I18n.nav-activity
+                                        : root.active-page == 3 ? I18n.nav-history
+                                        : root.active-page == 4 ? I18n.nav-zones
+                                        : I18n.nav-settings;
+                                    color: Theme.text-secondary;
+                                    font-size: 12px;
+                                    font-weight: 600;
+                                    vertical-alignment: center;
+                                }
+
+                                if root.connected : Rectangle {
+                                    y: (parent.height - 21px) / 2;
+                                    height: 21px;
+                                    PillBadge {
+                                        text: root.block-traffic == 4
+                                            ? (I18n.zh ? "紧急锁定" : "LOCKDOWN")
+                                            : root.filter-enabled ? I18n.status-protected : I18n.status-paused;
+                                        fg: root.block-traffic == 4 ? Theme.danger
+                                            : root.filter-enabled ? Theme.success : Theme.warning;
+                                        bg: root.block-traffic == 4 ? Theme.danger-soft
+                                            : root.filter-enabled ? Theme.success-soft : Theme.warning-soft;
+                                    }
+                                }
+                            }
+                        }
+
+                        // Native-style Window Caption Buttons (Minimize / Maximize-Restore / Close to Tray)
+                        HorizontalLayout {
+                            spacing: 0px;
+                            CaptionButton {
+                                icon-name: "win-min";
+                                clicked => { root.window-minimize(); }
+                            }
+                            CaptionButton {
+                                icon-name: root.is-maximized ? "win-restore" : "win-max";
+                                clicked => { root.window-toggle-maximize(); }
+                            }
+                            CaptionButton {
+                                icon-name: "close";
+                                danger: true;
+                                clicked => { root.window-close-to-tray(); }
+                            }
+                        }
                     }
                 }
-                open-website-diagnostics => {
-                    root.zones-active-tab = 2;
-                    root.active-page = 4;
-                    root.page-selected(4);
+
+                if !root.connected : Rectangle {
+                    height: 44px;
+                    background: Theme.warning-soft;
+                    HorizontalLayout {
+                        padding-left: 18px;
+                        padding-right: 18px;
+                        spacing: 12px;
+                        alignment: space-between;
+
+                        Text {
+                            text: root.is-portable ? I18n.banner-portable
+                                : (root.service-installed ? I18n.banner-svc-stopped : I18n.banner-svc-missing);
+                            color: Theme.text-primary;
+                            font-size: 12px;
+                            font-weight: 600;
+                            vertical-alignment: center;
+                            horizontal-stretch: 1;
+                            overflow: elide;
+                        }
+
+                        HorizontalLayout {
+                            spacing: 8px;
+                            if root.is-portable : Rectangle {
+                                height: 27px;
+                                y: (parent.height - self.height) / 2;
+                                SoftButton {
+                                    compact: true;
+                                    text: I18n.btn-start-portable;
+                                    primary: true;
+                                    clicked => { root.start-portable-engine(); }
+                                }
+                            }
+                            if !root.is-portable && root.service-installed : Rectangle {
+                                height: 27px;
+                                y: (parent.height - self.height) / 2;
+                                SoftButton {
+                                    compact: true;
+                                    text: I18n.btn-start-service;
+                                    primary: true;
+                                    clicked => { root.start-service(); }
+                                }
+                            }
+                            if !root.is-portable && !root.service-installed : Rectangle {
+                                height: 27px;
+                                y: (parent.height - self.height) / 2;
+                                SoftButton {
+                                    compact: true;
+                                    text: I18n.btn-install-service;
+                                    primary: true;
+                                    clicked => { root.install-service(); }
+                                }
+                            }
+                        }
+                    }
                 }
-                clean-nrpt => { root.clean-nrpt(); }
-                open-whitelist-dialog => { root.open-whitelist-dialog(); }
-                open-programs => {
-                    root.app-filter = "all";
-                    root.active-page = 1;
-                    root.page-selected(1);
+
+                if root.connected && root.update-has-new : Rectangle {
+                    height: 36px;
+                    background: Theme.accent-soft;
+                    HorizontalLayout {
+                        padding-left: 18px;
+                        padding-right: 16px;
+                        spacing: 12px;
+                        alignment: space-between;
+                        Text {
+                            text: I18n.zh
+                                ? ("发现新版本 ZeroWall v" + root.update-latest-version + " — 增量升级保留全部规则与预设")
+                                : ("ZeroWall v" + root.update-latest-version + " is available — non-destructive upgrade preserves all rules");
+                            color: Theme.accent;
+                            font-size: 12px;
+                            font-weight: 600;
+                            vertical-alignment: center;
+                            horizontal-stretch: 1;
+                            overflow: elide;
+                        }
+                        Rectangle {
+                            height: 27px;
+                            y: (parent.height - self.height) / 2;
+                            SoftButton {
+                                compact: true;
+                                text: I18n.zh ? "查看更新" : "View Update";
+                                primary: true;
+                                clicked => {
+                                    root.settings-active-tab = 3;
+                                    root.active-page = 5;
+                                    root.page-selected(5);
+                                }
+                            }
+                        }
+                    }
                 }
-                open-programs-alerts => {
-                    root.app-filter = "alerted";
-                    root.active-page = 1;
-                    root.refresh-apps(root.app-search-text, "alerted");
+
+                // Animated Page Host
+                Rectangle {
+                    vertical-stretch: 1;
+                    opacity: root.page-opacity;
+                    animate opacity { duration: Theme.anim-normal; easing: ease-out; }
+
+                    if root.active-page == 0 : DashboardPage {
+                        width: parent.width;
+                        height: parent.height;
+                        connected: root.connected;
+                        filter-enabled: root.filter-enabled;
+                        filter-mode: root.filter-mode;
+                        block-traffic: root.block-traffic;
+                        paused-minutes-left: root.paused-minutes-left;
+                        has-nrpt-rule: root.has-nrpt-rule;
+                        wfp-active: root.wfp-active;
+                        smart-risk-guard: root.smart-risk-guard;
+                        trust-all-signed: root.trust-all-valid-signed;
+                        winfw-enabled: root.winfw-enabled;
+                        total-apps: root.total-apps;
+                        allowed-apps: root.allowed-apps;
+                        blocked-apps: root.blocked-apps;
+                        alerted-apps: root.alerted-apps;
+                        in-speed-text: root.in-speed-text;
+                        out-speed-text: root.out-speed-text;
+                        traffic-peak-text: root.traffic-peak-text;
+                        traffic-mid-text: root.traffic-mid-text;
+                        traffic-avg-text: root.traffic-avg-text;
+                        session-total-text: root.session-total-text;
+                        active-flows: root.active-flows;
+                        active-procs: root.active-procs;
+                        traffic-history: root.traffic-history;
+                        traffic-curve-image: root.traffic-curve-image;
+                        chart-mode <=> root.chart-mode;
+
+                        set-filter-enabled(v) => { root.set-filter-enabled(v); }
+                        set-filter-mode(m) => { root.set-filter-mode(m); }
+                        pause-filter(m) => { root.pause-filter(m); }
+                        chart-mode-changed(m) => { root.chart-mode-changed(m); }
+                        toggle-lockdown(lock) => {
+                            if (lock) {
+                                root.confirm-action = "lockdown";
+                                root.confirm-title = I18n.zh ? "确认开启紧急断网锁定？" : "Enable Emergency Network Lockdown?";
+                                root.confirm-message = I18n.zh
+                                    ? "将立即切断本机所有入站与出站网络流量（可随时点击「解除断网」恢复）。"
+                                    : "This immediately blocks all inbound and outbound network traffic until you unlock it.";
+                                root.confirm-label = I18n.zh ? "立即断网锁定" : "Lockdown Now";
+                                root.confirm-danger = true;
+                                root.show-confirm = true;
+                            } else {
+                                root.toggle-lockdown(false);
+                            }
+                        }
+                        open-website-diagnostics => {
+                            root.zones-active-tab = 2;
+                            root.active-page = 4;
+                            root.page-selected(4);
+                        }
+                        clean-nrpt => { root.clean-nrpt(); }
+                        open-whitelist-dialog => { root.open-whitelist-dialog(); }
+                        open-programs => {
+                            root.app-filter = "all";
+                            root.active-page = 1;
+                            root.page-selected(1);
+                        }
+                        open-programs-alerts => {
+                            root.app-filter = "alerted";
+                            root.active-page = 1;
+                            root.refresh-apps(root.app-search-text, "alerted");
+                        }
+                        open-activity => {
+                            root.active-page = 2;
+                            root.page-selected(2);
+                        }
+                        update-threat-zones => { root.update-all-zones(); }
+                    }
+
+                    if root.active-page == 1 : ProgramsPage {
+                        width: parent.width;
+                        height: parent.height;
+                        apps: root.apps;
+                        total-apps-count: root.total-apps;
+                        search-text <=> root.app-search-text;
+                        active-filter <=> root.app-filter;
+                        active-sort <=> root.app-sort;
+                        alerted-count: root.alerted-apps;
+
+                        refresh-apps(s, f) => { root.refresh-apps(s, f); }
+                        set-sort(s) => { root.set-apps-sort(s); }
+                        set-app-action(id, act) => { root.set-app-action(id, act); }
+                        edit-app(id) => { root.open-app-edit(id); }
+                        add-program-dialog => { root.add-program-dialog(); }
+                        request-delete-app(id, name) => {
+                            root.confirm-action = "delete-app";
+                            root.confirm-target-id = id;
+                            root.confirm-title = I18n.zh ? "删除程序规则" : "Remove Program Rule";
+                            root.confirm-message = (I18n.zh ? "确认移除「" : "Remove firewall rule for '")
+                                + name + (I18n.zh ? "」的防火墙规则？移除后该程序将按默认过滤模式处理。" : "'? It will fall back to the default filter mode.");
+                            root.confirm-label = I18n.btn-remove;
+                            root.confirm-danger = true;
+                            root.show-confirm = true;
+                        }
+                        copy-text(t) => { root.copy-text(t); }
+                        clear-alerts => { root.clear-alerts(); }
+                        open-whitelist-dialog => { root.open-whitelist-dialog(); }
+                    }
+
+                    if root.active-page == 2 : ActivityPage {
+                        width: parent.width;
+                        height: parent.height;
+                        procs: root.activity-procs;
+                        total-in-text: root.in-speed-text;
+                        total-out-text: root.out-speed-text;
+                        search-text <=> root.activity-search-text;
+                        active-sort <=> root.activity-sort;
+                        paused <=> root.activity-paused;
+
+                        refresh-activity => { root.refresh-activity(); }
+                        filter-changed(s, srt) => { root.filter-activity(s, srt); }
+                        set-paused(p) => { root.set-activity-paused(p); }
+                        allow-process-path(p) => { root.allow-process-path(p); }
+                        block-process-path(p) => { root.block-process-path(p); }
+                        copy-text(t) => { root.copy-text(t); }
+                    }
+
+                    if root.active-page == 3 : HistoryPage {
+                        width: parent.width;
+                        height: parent.height;
+                        connections: root.history-connections;
+                        search-text <=> root.history-search-text;
+                        active-filter <=> root.history-filter;
+                        top-apps: root.stats-top-apps;
+                        stats-period <=> root.stats-period;
+                        grand-total-text: root.stats-grand-total;
+
+                        refresh-connections(s, f) => { root.refresh-connections(s, f); }
+                        request-clear-connections => {
+                            root.confirm-action = "clear-connections";
+                            root.confirm-title = I18n.zh ? "清空连接历史日志" : "Clear Connection History";
+                            root.confirm-message = I18n.zh
+                                ? "确认清空全部历史连接与拦截日志？此操作不会影响已配置的程序规则。"
+                                : "Clear all recorded connection logs? Your firewall rules will not be affected.";
+                            root.confirm-label = I18n.hist-clear;
+                            root.confirm-danger = true;
+                            root.show-confirm = true;
+                        }
+                        export-connections-csv => { root.export-connections-csv(); }
+                        block-app-path(p) => { root.block-process-path(p); }
+                        allow-app-path(p) => { root.allow-process-path(p); }
+                        allow-ip(ip) => { root.add-allow-ip(ip); }
+                        lookup-ip(ip) => { root.open-ip-lookup(ip); }
+                        copy-text(t) => { root.copy-text(t); }
+                        refresh-stats(per) => { root.refresh-stats(per); }
+                    }
+
+                    if root.active-page == 4 : ZonesPage {
+                        width: parent.width;
+                        height: parent.height;
+                        active-tab <=> root.zones-active-tab;
+                        dns-etw-active: root.dns-etw-active;
+                        domain-rules: root.domain-rules;
+                        recent-dns: root.recent-dns;
+                        new-domain-input <=> root.new-domain-input;
+                        domain-rule-search <=> root.domain-rule-search;
+                        domain-rule-filter <=> root.domain-rule-filter;
+                        dns-stream-search <=> root.dns-stream-search;
+                        dns-stream-paused <=> root.dns-stream-paused;
+                        domain-presets: root.domain-presets;
+                        preset-version: root.preset-version;
+                        preset-updated-at: root.preset-updated-at;
+                        preset-interval-days: root.preset-interval-days;
+                        preset-updating: root.preset-updating;
+                        preset-last-update-text: root.preset-last-update-text;
+                        configured: root.zones-configured;
+                        catalog: root.zones-catalog;
+                        diag-target <=> root.diag-target;
+                        diag-status: root.diag-status;
+                        diag-ips-text: root.diag-ips-text;
+                        diag-findings: root.diag-findings;
+                        diag-has-stale-nrpt: root.diag-has-stale-nrpt;
+                        diag-can-whitelist: root.diag-can-whitelist;
+                        allow-ips: root.allow-ips;
+                        new-allow-ip <=> root.new-allow-ip;
+
+                        refresh-domains => { root.refresh-domains(); }
+                        domain-filter-changed(rs, rf, ds, dp) => { root.filter-domains(rs, rf, ds, dp); }
+                        add-domain-rule(d, blk, aud) => { root.add-domain-rule(d, blk, aud); }
+                        toggle-domain-enabled(d, en) => { root.toggle-domain-enabled(d, en); }
+                        toggle-domain-audit(d, aud) => { root.toggle-domain-audit(d, aud); }
+                        delete-domain-rule(d) => { root.delete-domain-rule(d); }
+                        refresh-domain-presets => { root.refresh-domain-presets(); }
+                        toggle-preset-expanded(idx) => { root.toggle-domain-preset-expanded(idx); }
+                        apply-domain-preset(id, blk, aud) => { root.apply-domain-preset(id, blk, aud); }
+                        remove-domain-preset(id) => { root.remove-domain-preset(id); }
+                        set-preset-interval(days) => { root.set-preset-interval(days); }
+                        update-domain-presets-now => { root.update-domain-presets-now(); }
+                        refresh-zones => { root.refresh-zones(); }
+                        subscribe-zone(c) => { root.subscribe-zone(c); }
+                        toggle-zone(id, en) => { root.toggle-zone(id, en); }
+                        delete-zone(id) => { root.delete-zone(id); }
+                        update-all-zones => { root.update-all-zones(); }
+                        disable-all-zones => {
+                            root.confirm-action = "disable-all-zones";
+                            root.confirm-title = I18n.zh ? "停用全部威胁情报源" : "Disable All Threat Feeds";
+                            root.confirm-message = I18n.zh
+                                ? "确认停用全部已订阅的威胁情报源并解除其全局拦截？"
+                                : "Disable all subscribed threat intelligence feeds and clear their global IP/domain blocks?";
+                            root.confirm-label = I18n.zh ? "全部停用" : "Disable All";
+                            root.confirm-danger = true;
+                            root.show-confirm = true;
+                        }
+                        run-website-diag(t) => { root.run-website-diag(t); }
+                        whitelist-diag-ips => { root.whitelist-diag-ips(); }
+                        clean-nrpt => { root.clean-nrpt(); }
+                        add-allow-ip(ip) => { root.add-allow-ip(ip); }
+                        remove-allow-ip(ip) => { root.remove-allow-ip(ip); }
+                    }
+
+                    if root.active-page == 5 : SettingsPage {
+                        width: parent.width;
+                        height: parent.height;
+                        active-tab <=> root.settings-active-tab;
+                        connected: root.connected;
+                        is-portable: root.is-portable;
+                        is-headless: root.is-headless;
+                        smart-risk-guard: root.smart-risk-guard;
+                        trust-all-valid-signed: root.trust-all-valid-signed;
+                        trust-microsoft-signed: root.trust-microsoft-signed;
+                        trust-signed-publishers: root.trust-signed-publishers;
+                        winfw-enabled: root.winfw-enabled;
+                        boot-filter: root.boot-filter;
+                        stealth-mode: root.stealth-mode;
+                        filter-local-net: root.filter-local-net;
+                        auto-run: root.auto-run;
+                        service-installed: root.service-installed;
+                        service-running: root.service-running;
+                        current-version: root.app-version;
+                        update-latest-version: root.update-latest-version;
+                        update-has-new: root.update-has-new;
+                        update-state: root.update-state;
+                        update-progress: root.update-progress;
+                        update-release-notes: root.update-release-notes;
+                        update-release-url: root.update-release-url;
+                        update-sha256-verified: root.update-sha256-verified;
+                        update-error: root.update-error;
+                        update-interval-days: root.update-interval-days;
+                        update-last-check: root.update-last-check;
+
+                        update-bool-setting(k, v) => { root.update-bool-setting(k, v); }
+                        set-auto-run(v) => { root.set-auto-run(v); }
+                        start-portable-engine => { root.start-portable-engine(); }
+                        start-service => { root.start-service(); }
+                        stop-service => { root.stop-service(); }
+                        install-service => { root.install-service(); }
+                        uninstall-service => { root.uninstall-service(); }
+                        language-changed(zh) => { root.language-changed(zh); }
+                        theme-changed(dark) => { root.theme-changed(dark); }
+                        reduced-motion-changed(rm) => { root.reduced-motion-changed(rm); }
+                        check-app-update => { root.check-app-update(); }
+                        download-app-update => { root.download-app-update(); }
+                        install-app-update => { root.install-app-update(); }
+                        set-update-interval(days) => { root.set-update-interval(days); }
+                        open-release-url(u) => { root.open-release-url(u); }
+                        open-data-folder => { root.open-data-folder(); }
+                    }
                 }
-                open-activity => {
-                    root.active-page = 2;
-                    root.page-selected(2);
-                }
-                update-threat-zones => { root.update-all-zones(); }
-            }
-
-            if root.active-page == 1 : ProgramsPage {
-                vertical-stretch: 1;
-                apps: root.apps;
-                total-apps-count: root.total-apps;
-                search-text <=> root.app-search-text;
-                active-filter <=> root.app-filter;
-                active-sort <=> root.app-sort;
-                alerted-count: root.alerted-apps;
-
-                refresh-apps(s, f) => { root.refresh-apps(s, f); }
-                set-sort(s) => { root.set-apps-sort(s); }
-                set-app-action(id, act) => { root.set-app-action(id, act); }
-                edit-app(id) => { root.open-app-edit(id); }
-                add-program-dialog => { root.add-program-dialog(); }
-                request-delete-app(id, name) => {
-                    root.confirm-action = "delete-app";
-                    root.confirm-target-id = id;
-                    root.confirm-title = I18n.zh ? "删除程序规则" : "Remove Program Rule";
-                    root.confirm-message = (I18n.zh ? "确认移除「" : "Remove firewall rule for '")
-                        + name + (I18n.zh ? "」的防火墙规则？移除后该程序将按默认过滤模式处理。" : "'? It will fall back to the default filter mode.");
-                    root.confirm-label = I18n.btn-remove;
-                    root.confirm-danger = true;
-                    root.show-confirm = true;
-                }
-                copy-text(t) => { root.copy-text(t); }
-                clear-alerts => { root.clear-alerts(); }
-                open-whitelist-dialog => { root.open-whitelist-dialog(); }
-            }
-
-            if root.active-page == 2 : ActivityPage {
-                vertical-stretch: 1;
-                procs: root.activity-procs;
-                total-in-text: root.in-speed-text;
-                total-out-text: root.out-speed-text;
-                search-text <=> root.activity-search-text;
-                active-sort <=> root.activity-sort;
-                paused <=> root.activity-paused;
-
-                refresh-activity => { root.refresh-activity(); }
-                filter-changed(s, srt) => { root.filter-activity(s, srt); }
-                set-paused(p) => { root.set-activity-paused(p); }
-                allow-process-path(p) => { root.allow-process-path(p); }
-                block-process-path(p) => { root.block-process-path(p); }
-                copy-text(t) => { root.copy-text(t); }
-            }
-
-            if root.active-page == 3 : HistoryPage {
-                vertical-stretch: 1;
-                connections: root.history-connections;
-                search-text <=> root.history-search-text;
-                active-filter <=> root.history-filter;
-                top-apps: root.stats-top-apps;
-                stats-period <=> root.stats-period;
-                grand-total-text: root.stats-grand-total;
-
-                refresh-connections(s, f) => { root.refresh-connections(s, f); }
-                request-clear-connections => {
-                    root.confirm-action = "clear-connections";
-                    root.confirm-title = I18n.zh ? "清空连接历史日志" : "Clear Connection History";
-                    root.confirm-message = I18n.zh
-                        ? "确认清空全部历史连接与拦截日志？此操作不会影响已配置的程序规则。"
-                        : "Clear all recorded connection logs? Your firewall rules will not be affected.";
-                    root.confirm-label = I18n.hist-clear;
-                    root.confirm-danger = true;
-                    root.show-confirm = true;
-                }
-                export-connections-csv => { root.export-connections-csv(); }
-                block-app-path(p) => { root.block-process-path(p); }
-                allow-app-path(p) => { root.allow-process-path(p); }
-                allow-ip(ip) => { root.add-allow-ip(ip); }
-                lookup-ip(ip) => { root.open-ip-lookup(ip); }
-                copy-text(t) => { root.copy-text(t); }
-                refresh-stats(per) => { root.refresh-stats(per); }
-            }
-
-            if root.active-page == 4 : ZonesPage {
-                vertical-stretch: 1;
-                active-tab <=> root.zones-active-tab;
-                dns-etw-active: root.dns-etw-active;
-                domain-rules: root.domain-rules;
-                recent-dns: root.recent-dns;
-                new-domain-input <=> root.new-domain-input;
-                domain-rule-search <=> root.domain-rule-search;
-                domain-rule-filter <=> root.domain-rule-filter;
-                dns-stream-search <=> root.dns-stream-search;
-                dns-stream-paused <=> root.dns-stream-paused;
-                domain-presets: root.domain-presets;
-                preset-version: root.preset-version;
-                preset-updated-at: root.preset-updated-at;
-                preset-interval-days: root.preset-interval-days;
-                preset-updating: root.preset-updating;
-                preset-last-update-text: root.preset-last-update-text;
-                configured: root.zones-configured;
-                catalog: root.zones-catalog;
-                diag-target <=> root.diag-target;
-                diag-status: root.diag-status;
-                diag-ips-text: root.diag-ips-text;
-                diag-findings: root.diag-findings;
-                diag-has-stale-nrpt: root.diag-has-stale-nrpt;
-                diag-can-whitelist: root.diag-can-whitelist;
-                allow-ips: root.allow-ips;
-                new-allow-ip <=> root.new-allow-ip;
-
-                refresh-domains => { root.refresh-domains(); }
-                domain-filter-changed(rs, rf, ds, dp) => { root.filter-domains(rs, rf, ds, dp); }
-                add-domain-rule(d, blk, aud) => { root.add-domain-rule(d, blk, aud); }
-                toggle-domain-enabled(d, en) => { root.toggle-domain-enabled(d, en); }
-                toggle-domain-audit(d, aud) => { root.toggle-domain-audit(d, aud); }
-                delete-domain-rule(d) => { root.delete-domain-rule(d); }
-                refresh-domain-presets => { root.refresh-domain-presets(); }
-                toggle-preset-expanded(idx) => { root.toggle-domain-preset-expanded(idx); }
-                apply-domain-preset(id, blk, aud) => { root.apply-domain-preset(id, blk, aud); }
-                remove-domain-preset(id) => { root.remove-domain-preset(id); }
-                set-preset-interval(days) => { root.set-preset-interval(days); }
-                update-domain-presets-now => { root.update-domain-presets-now(); }
-                refresh-zones => { root.refresh-zones(); }
-                subscribe-zone(c) => { root.subscribe-zone(c); }
-                toggle-zone(id, en) => { root.toggle-zone(id, en); }
-                delete-zone(id) => { root.delete-zone(id); }
-                update-all-zones => { root.update-all-zones(); }
-                disable-all-zones => {
-                    root.confirm-action = "disable-all-zones";
-                    root.confirm-title = I18n.zh ? "停用全部威胁情报源" : "Disable All Threat Feeds";
-                    root.confirm-message = I18n.zh
-                        ? "确认停用全部已订阅的威胁情报源并解除其全局拦截？"
-                        : "Disable all subscribed threat intelligence feeds and clear their global IP/domain blocks?";
-                    root.confirm-label = I18n.zh ? "全部停用" : "Disable All";
-                    root.confirm-danger = true;
-                    root.show-confirm = true;
-                }
-                run-website-diag(t) => { root.run-website-diag(t); }
-                whitelist-diag-ips => { root.whitelist-diag-ips(); }
-                clean-nrpt => { root.clean-nrpt(); }
-                add-allow-ip(ip) => { root.add-allow-ip(ip); }
-                remove-allow-ip(ip) => { root.remove-allow-ip(ip); }
-            }
-
-            if root.active-page == 5 : SettingsPage {
-                vertical-stretch: 1;
-                active-tab <=> root.settings-active-tab;
-                connected: root.connected;
-                is-portable: root.is-portable;
-                is-headless: root.is-headless;
-                smart-risk-guard: root.smart-risk-guard;
-                trust-all-valid-signed: root.trust-all-valid-signed;
-                trust-microsoft-signed: root.trust-microsoft-signed;
-                trust-signed-publishers: root.trust-signed-publishers;
-                winfw-enabled: root.winfw-enabled;
-                boot-filter: root.boot-filter;
-                stealth-mode: root.stealth-mode;
-                filter-local-net: root.filter-local-net;
-                auto-run: root.auto-run;
-                service-installed: root.service-installed;
-                service-running: root.service-running;
-                current-version: root.app-version;
-                update-latest-version: root.update-latest-version;
-                update-has-new: root.update-has-new;
-                update-state: root.update-state;
-                update-progress: root.update-progress;
-                update-release-notes: root.update-release-notes;
-                update-release-url: root.update-release-url;
-                update-sha256-verified: root.update-sha256-verified;
-                update-error: root.update-error;
-                update-interval-days: root.update-interval-days;
-                update-last-check: root.update-last-check;
-
-                update-bool-setting(k, v) => { root.update-bool-setting(k, v); }
-                set-auto-run(v) => { root.set-auto-run(v); }
-                start-portable-engine => { root.start-portable-engine(); }
-                start-service => { root.start-service(); }
-                stop-service => { root.stop-service(); }
-                install-service => { root.install-service(); }
-                uninstall-service => { root.uninstall-service(); }
-                language-changed(zh) => { root.language-changed(zh); }
-                theme-changed(dark) => { root.theme-changed(dark); }
-                check-app-update => { root.check-app-update(); }
-                download-app-update => { root.download-app-update(); }
-                install-app-update => { root.install-app-update(); }
-                set-update-interval(days) => { root.set-update-interval(days); }
-                open-release-url(u) => { root.open-release-url(u); }
-                open-data-folder => { root.open-data-folder(); }
             }
         }
     }
 
-    // Floating Toast Overlay (Zero Layout Shift!)
-    if root.toast-message != "" : Rectangle {
-        x: parent.width - self.width - 20px;
+    // Animated Floating Toast Overlay (Slides & fades smoothly, zero layout shift)
+    Rectangle {
+        x: root.toast-message != "" ? (parent.width - self.width - 20px) : (parent.width + 20px);
         y: parent.height - self.height - 20px;
         width: min(460px, parent.width - 40px);
         height: 40px;
+        opacity: root.toast-message != "" ? 1.0 : 0.0;
+        visible: self.opacity > 0.01;
         border-radius: 9px;
         background: Theme.bg-surface;
         border-width: 1px;
         border-color: root.toast-kind == "success" ? Theme.success
             : root.toast-kind == "danger" ? Theme.danger
             : root.toast-kind == "warning" ? Theme.warning : Theme.accent;
+        animate x, opacity { duration: Theme.anim-normal; easing: ease-out; }
 
         HorizontalLayout {
             padding-left: 12px;
@@ -922,8 +1110,6 @@ export component AppWindow inherits Window {
     }
 
     if root.show-whitelist-dialog : WhitelistDialog {
-        width: 100%;
-        height: 100%;
         presets: root.whitelist-presets;
         scanned: root.whitelist-scanned;
         scanned-selected-count: root.whitelist-scanned-selected;
@@ -942,8 +1128,6 @@ export component AppWindow inherits Window {
     }
 
     if root.show-app-edit : AppEditDialog {
-        width: 100%;
-        height: 100%;
         app-id: root.edit-app-id;
         app-name <=> root.edit-app-name;
         app-path: root.edit-app-path;
@@ -966,8 +1150,6 @@ export component AppWindow inherits Window {
     }
 
     if root.show-risk-alert : RiskAlertDialog {
-        width: 100%;
-        height: 100%;
         app-id: root.alert-app-id;
         app-name: root.alert-app-name;
         app-path: root.alert-app-path;
@@ -995,8 +1177,6 @@ export component AppWindow inherits Window {
     }
 
     if root.show-confirm : ConfirmDialog {
-        width: 100%;
-        height: 100%;
         title: root.confirm-title;
         message: root.confirm-message;
         confirm-label: root.confirm-label;
@@ -1015,5 +1195,79 @@ export component AppWindow inherits Window {
                 root.disable-all-zones();
             }
         }
+    }
+
+    // 8-Direction Invisible Edge & Corner Resize Hotzones (Active only when not maximized)
+    if !root.is-maximized : TouchArea { // Left (1)
+        x: 0px; y: 6px; width: 5px; height: parent.height - 12px;
+        mouse-cursor: ew-resize;
+        pointer-event(ev) => {
+            if (ev.kind == PointerEventKind.down && ev.button == PointerEventButton.left) { root.window-resize-begin(1); }
+            else if (ev.kind == PointerEventKind.up || ev.kind == PointerEventKind.cancel) { root.window-resize-end(); }
+        }
+        moved => { if (self.pressed) { root.window-resize-update(); } }
+    }
+    if !root.is-maximized : TouchArea { // Right (2)
+        x: parent.width - 5px; y: 6px; width: 5px; height: parent.height - 12px;
+        mouse-cursor: ew-resize;
+        pointer-event(ev) => {
+            if (ev.kind == PointerEventKind.down && ev.button == PointerEventButton.left) { root.window-resize-begin(2); }
+            else if (ev.kind == PointerEventKind.up || ev.kind == PointerEventKind.cancel) { root.window-resize-end(); }
+        }
+        moved => { if (self.pressed) { root.window-resize-update(); } }
+    }
+    if !root.is-maximized : TouchArea { // Top (4)
+        x: 6px; y: 0px; width: parent.width - 12px; height: 5px;
+        mouse-cursor: ns-resize;
+        pointer-event(ev) => {
+            if (ev.kind == PointerEventKind.down && ev.button == PointerEventButton.left) { root.window-resize-begin(4); }
+            else if (ev.kind == PointerEventKind.up || ev.kind == PointerEventKind.cancel) { root.window-resize-end(); }
+        }
+        moved => { if (self.pressed) { root.window-resize-update(); } }
+    }
+    if !root.is-maximized : TouchArea { // Bottom (8)
+        x: 6px; y: parent.height - 5px; width: parent.width - 12px; height: 5px;
+        mouse-cursor: ns-resize;
+        pointer-event(ev) => {
+            if (ev.kind == PointerEventKind.down && ev.button == PointerEventButton.left) { root.window-resize-begin(8); }
+            else if (ev.kind == PointerEventKind.up || ev.kind == PointerEventKind.cancel) { root.window-resize-end(); }
+        }
+        moved => { if (self.pressed) { root.window-resize-update(); } }
+    }
+    if !root.is-maximized : TouchArea { // Top-Left (5)
+        x: 0px; y: 0px; width: 8px; height: 8px;
+        mouse-cursor: nwse-resize;
+        pointer-event(ev) => {
+            if (ev.kind == PointerEventKind.down && ev.button == PointerEventButton.left) { root.window-resize-begin(5); }
+            else if (ev.kind == PointerEventKind.up || ev.kind == PointerEventKind.cancel) { root.window-resize-end(); }
+        }
+        moved => { if (self.pressed) { root.window-resize-update(); } }
+    }
+    if !root.is-maximized : TouchArea { // Top-Right (6)
+        x: parent.width - 8px; y: 0px; width: 8px; height: 8px;
+        mouse-cursor: nesw-resize;
+        pointer-event(ev) => {
+            if (ev.kind == PointerEventKind.down && ev.button == PointerEventButton.left) { root.window-resize-begin(6); }
+            else if (ev.kind == PointerEventKind.up || ev.kind == PointerEventKind.cancel) { root.window-resize-end(); }
+        }
+        moved => { if (self.pressed) { root.window-resize-update(); } }
+    }
+    if !root.is-maximized : TouchArea { // Bottom-Left (9)
+        x: 0px; y: parent.height - 8px; width: 8px; height: 8px;
+        mouse-cursor: nesw-resize;
+        pointer-event(ev) => {
+            if (ev.kind == PointerEventKind.down && ev.button == PointerEventButton.left) { root.window-resize-begin(9); }
+            else if (ev.kind == PointerEventKind.up || ev.kind == PointerEventKind.cancel) { root.window-resize-end(); }
+        }
+        moved => { if (self.pressed) { root.window-resize-update(); } }
+    }
+    if !root.is-maximized : TouchArea { // Bottom-Right (10)
+        x: parent.width - 8px; y: parent.height - 8px; width: 8px; height: 8px;
+        mouse-cursor: nwse-resize;
+        pointer-event(ev) => {
+            if (ev.kind == PointerEventKind.down && ev.button == PointerEventButton.left) { root.window-resize-begin(10); }
+            else if (ev.kind == PointerEventKind.up || ev.kind == PointerEventKind.cancel) { root.window-resize-end(); }
+        }
+        moved => { if (self.pressed) { root.window-resize-update(); } }
     }
 }

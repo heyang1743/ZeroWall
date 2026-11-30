@@ -32,12 +32,22 @@ public:
     void setChinese(bool zh);
     void showBalloon(const std::wstring &title, const std::wstring &text);
 
-    // Utility to apply Win11 Dark/Light titlebar & icon to any visible ZeroWall top-level HWND.
-    static void styleTopLevelWindow(bool darkMode);
+    // Utility to apply Win11 Dark/Light titlebar, rounded corners & icon to any visible ZeroWall top-level HWND.
+    static void styleTopLevelWindow(bool darkMode, bool maximized = false);
 
     // Save/restore top-level ZeroWall window geometry safely across monitor changes.
     static bool getTopLevelWindowRect(int &x, int &y, int &w, int &h, bool &maximized);
     static void applyTopLevelWindowRect(int x, int y, int w, int h, bool maximized);
+
+    // Frameless window native Win32 operations (drag, minimize, taskbar-safe maximize, 8-way resize).
+    static void startWindowDrag();
+    static void minimizeTopLevelWindow();
+    static bool toggleMaximizeTopLevelWindow(bool currentlyMaximized);
+    static bool isTopLevelWindowMaximized();
+    // edge bitmask: 1=Left, 2=Right, 4=Top, 8=Bottom (corners combine bits, e.g. 10=BottomRight)
+    static void beginWindowResize(int edgeMask);
+    static void updateWindowResize();
+    static void endWindowResize();
 
 private:
     void threadMain();

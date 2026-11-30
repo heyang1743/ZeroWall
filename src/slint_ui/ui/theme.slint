@@ -1,5 +1,10 @@
 export global Theme {
     in-out property <bool> dark-mode: true;
+    in-out property <bool> reduced-motion: false;
+
+    out property <duration> anim-fast: reduced-motion ? 0ms : 130ms;
+    out property <duration> anim-normal: reduced-motion ? 0ms : 185ms;
+    out property <duration> anim-slow: reduced-motion ? 0ms : 260ms;
 
     out property <string> font-sans: "Microsoft YaHei UI";
     out property <string> font-mono: "Consolas";
@@ -80,6 +85,11 @@ export component VectorIcon inherits Rectangle {
             : root.name == "info" ? "M 12 3 C 17 3 21 7 21 12 C 21 17 17 21 12 21 C 7 21 3 17 3 12 C 3 7 7 3 12 3 Z M 12 11 L 12 16 M 12 8 L 12 8.5"
             : root.name == "chevron-down" ? "M 6 9 L 12 15 L 18 9"
             : root.name == "chevron-right" ? "M 9 6 L 15 12 L 9 18"
+            : root.name == "win-min" ? "M 6 12 L 18 12"
+            : root.name == "win-max" ? "M 6 6 L 18 6 L 18 18 L 6 18 Z"
+            : root.name == "win-restore" ? "M 8 8 L 19 8 L 19 19 L 8 19 Z M 5 15 L 5 5 L 15 5"
+            : root.name == "chart-curve" ? "M 3 18 C 7 18 8 8 12 11 C 16 14 17 5 21 6"
+            : root.name == "chart-bar" ? "M 5 19 L 5 12 M 10 19 L 10 7 M 15 19 L 15 10 M 20 19 L 20 5"
             : "M 12 3 L 20 6.5 L 20 12 C 20 16.8 16.5 20 12 21.5 C 7.5 20 4 16.8 4 12 L 4 6.5 Z";
     }
 }
@@ -89,6 +99,7 @@ export component Card inherits Rectangle {
     border-radius: 10px;
     border-width: 1px;
     border-color: Theme.border;
+    animate background, border-color { duration: Theme.anim-fast; easing: ease-out; }
 }
 
 export component PillBadge inherits Rectangle {
@@ -137,6 +148,7 @@ export component SoftButton inherits Rectangle {
         : success ? (ta.pressed ? Theme.success-pressed : ta.has-hover ? Theme.success-hover : Theme.success)
         : ghost ? (ta.pressed ? Theme.bg-pressed : ta.has-hover ? Theme.bg-hover : transparent)
         : (ta.pressed ? Theme.bg-pressed : ta.has-hover ? Theme.bg-hover : Theme.bg-elevated);
+    animate background, border-color { duration: Theme.anim-fast; easing: ease-out; }
 
     ta := TouchArea {
         enabled: root.enabled;
@@ -184,7 +196,7 @@ export component ToggleSwitch inherits Rectangle {
     border-radius: 12px;
     background: !enabled ? Theme.border
         : checked ? Theme.accent : Theme.border-strong;
-    animate background { duration: 140ms; }
+    animate background { duration: Theme.anim-fast; }
 
     Rectangle {
         x: root.checked ? parent.width - self.width - 3px : 3px;
@@ -193,7 +205,7 @@ export component ToggleSwitch inherits Rectangle {
         height: 18px;
         border-radius: 9px;
         background: #ffffff;
-        animate x { duration: 140ms; easing: ease-out; }
+        animate x { duration: Theme.anim-fast; easing: ease-out; }
     }
 
     TouchArea {
@@ -217,6 +229,7 @@ export component FilterChip inherits Rectangle {
     border-width: 1px;
     border-color: active ? Theme.accent : Theme.border;
     background: active ? Theme.accent-soft : (ta.pressed ? Theme.bg-pressed : ta.has-hover ? Theme.bg-hover : Theme.bg-surface);
+    animate background, border-color { duration: Theme.anim-fast; easing: ease-out; }
 
     ta := TouchArea {
         mouse-cursor: pointer;
@@ -248,6 +261,7 @@ export component SegmentedTab inherits Rectangle {
     border-width: active ? 1px : 0px;
     border-color: active ? Theme.border-strong : transparent;
     background: active ? Theme.bg-surface : (ta.has-hover ? Theme.bg-hover : transparent);
+    animate background, border-color { duration: Theme.anim-fast; easing: ease-out; }
 
     ta := TouchArea {
         mouse-cursor: pointer;
@@ -375,12 +389,14 @@ export component NavItem inherits Rectangle {
     in property <string> icon-name: "dashboard";
     in property <bool> active: false;
     in property <bool> collapsed: false;
+    in property <bool> show-indicator: false;
     in property <int> badge-count: 0;
     callback clicked;
 
     height: 40px;
     border-radius: 8px;
     background: active ? Theme.accent-soft : (ta.pressed ? Theme.bg-pressed : ta.has-hover ? Theme.bg-elevated : transparent);
+    animate background { duration: Theme.anim-fast; easing: ease-out; }
 
     ta := TouchArea {
         mouse-cursor: pointer;
@@ -388,12 +404,12 @@ export component NavItem inherits Rectangle {
     }
 
     HorizontalLayout {
-        padding-left: collapsed ? 0px : 10px;
+        padding-left: collapsed ? 0px : 14px;
         padding-right: collapsed ? 0px : 10px;
         spacing: collapsed ? 0px : 10px;
         alignment: collapsed ? center : start;
 
-        if !root.collapsed : Rectangle {
+        if !root.collapsed && root.show-indicator : Rectangle {
             width: 3px;
             height: 18px;
             y: (parent.height - self.height) / 2;
