@@ -177,6 +177,10 @@ struct ConditionArena
     void addIp4Ranges(const GUID &fieldKey, const QVector<WfpIp4Range> &ips, bool negate)
     {
         for (const WfpIp4Range &r : ips) {
+            if (r.from > r.to) {
+                qCWarning(LC) << "Skipping inverted IPv4 range:" << Qt::hex << r.from << ">" << r.to;
+                continue;
+            }
             FWPM_FILTER_CONDITION0 cond = {};
             cond.fieldKey = fieldKey;
             if (r.from == r.to) {
@@ -202,6 +206,10 @@ struct ConditionArena
     void addIp6Ranges(const GUID &fieldKey, const QVector<WfpIp6Range> &ips, bool negate)
     {
         for (const WfpIp6Range &r : ips) {
+            if (std::memcmp(r.from.data(), r.to.data(), 16) > 0) {
+                qCWarning(LC) << "Skipping inverted IPv6 range";
+                continue;
+            }
             FWPM_FILTER_CONDITION0 cond = {};
             cond.fieldKey = fieldKey;
             if (r.from == r.to) {
@@ -240,6 +248,10 @@ struct ConditionArena
     void addPortRanges(const GUID &fieldKey, const QVector<WfpPortRange> &ports, bool negate)
     {
         for (const WfpPortRange &r : ports) {
+            if (r.from > r.to) {
+                qCWarning(LC) << "Skipping inverted port range:" << r.from << ">" << r.to;
+                continue;
+            }
             FWPM_FILTER_CONDITION0 cond = {};
             cond.fieldKey = fieldKey;
             if (r.from == r.to) {

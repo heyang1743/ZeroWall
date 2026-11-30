@@ -330,9 +330,11 @@ void extractPortList(PCFORT_CONF_PORT_LIST portList, QVector<WfpPortRange> &outP
         outPorts.append({ ports[i], ports[i] });
     }
 
-    const quint16 *pairs = ports + portList->port_n;
+    // FORT_CONF_PORT_LIST stores ranges in SoA layout: all 'from' values followed by all 'to' values.
+    const quint16 *pairFrom = ports + portList->port_n;
+    const quint16 *pairTo = pairFrom + portList->pair_n;
     for (int i = 0; i < portList->pair_n; ++i) {
-        outPorts.append({ pairs[i * 2], pairs[i * 2 + 1] });
+        outPorts.append({ pairFrom[i], pairTo[i] });
     }
 }
 
@@ -905,9 +907,11 @@ void WfpRuleCompiler::extractAddrList(
         ip4s.append({ v4[i], v4[i] });
     }
 
-    const quint32 *v4Pairs = v4 + addrList->ip_n;
+    // FORT_CONF_ADDR_LIST stores ranges in SoA layout: all 'from' values followed by all 'to' values.
+    const quint32 *v4From = v4 + addrList->ip_n;
+    const quint32 *v4To = v4From + addrList->pair_n;
     for (quint32 i = 0; i < addrList->pair_n; ++i) {
-        ip4s.append({ v4Pairs[i * 2], v4Pairs[i * 2 + 1] });
+        ip4s.append({ v4From[i], v4To[i] });
     }
 
     const char *v6Ptr = reinterpret_cast<const char *>(addrList)
@@ -919,9 +923,10 @@ void WfpRuleCompiler::extractAddrList(
         ip6s.append(toIp6Range(v6[i], v6[i]));
     }
 
-    const auto *v6Pairs = v6 + addrList6->ip_n;
+    const auto *v6From = v6 + addrList6->ip_n;
+    const auto *v6To = v6From + addrList6->pair_n;
     for (quint32 i = 0; i < addrList6->pair_n; ++i) {
-        ip6s.append(toIp6Range(v6Pairs[i * 2], v6Pairs[i * 2 + 1]));
+        ip6s.append(toIp6Range(v6From[i], v6To[i]));
     }
 }
 

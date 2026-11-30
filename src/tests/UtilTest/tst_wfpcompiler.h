@@ -12,7 +12,9 @@
 #include <engine/wfp/wfpweights.h>
 #include <manager/envmanager.h>
 #include <util/conf/confbuffer.h>
+#include <util/net/iprange.h>
 #include <util/net/netformatutil.h>
+#include <util/net/portrange.h>
 
 #include "testconfwalkers.h"
 
@@ -348,4 +350,145 @@ TEST_F(WfpCompilerTest, allowAllModeEmitsPermitCatchAll)
         }
     }
     ASSERT_TRUE(foundCatchAllPermit);
+}
+
+TEST_F(WfpCompilerTest, extractAddrListSoALayoutMatchesExactCidrsWithoutGapBleeding)
+{
+    // Reproduces the Spamhaus DROP multi-CIDR SoA vs AoS regression where reading
+    // FORT_CONF_ADDR_LIST pairs as interleaved [from, to] corrupted CIDR blocks into
+    // giant gap-spanning ranges blocking Microsoft, Bilibili, DNS, and proxy IPs.
+    IpRange range;
+    ASSERT_TRUE(range.fromText(QStringLiteral(
+            "1.10.16.0/20\n"
+            "1.19.0.0/16\n"
+            "14.128.32.0/20\n"
+            "223.254.0.0/16\n"
+            "1.2.3.4\n"
+            "2001:db8:1::/48\n"
+            "2001:db8:9::/48\n")));
+
+    ConfBuffer zoneBuf;
+    zoneBuf.writeZone(range);
+
+    QVector<WfpIp4Range> ip4s;
+    QVector<WfpIp6Range> ip6s;
+    WfpRuleCompiler::extractAddrList(
+            reinterpret_cast<PCFORT_CONF_ADDR_LIST>(zoneBuf.data()), ip4s, ip6s);
+
+    ASSERT_EQ(ip4s.size(), 5); // 1 single IP + 4 CIDR ranges
+    for (const WfpIp4Range &r : ip4s) {
+        ASSERT_LE(r.from, r.to);
+    }
+
+    auto matchesIp4 = [&](const char *ipText) {
+        const quint32 ip = NetFormatUtil::textToIp4(ipText);
+        for (const WfpIp4Range &r : ip4s) {
+            if (ip >= r.from && ip <= r.to)
+                return true;
+        }
+        return false;
+    };
+
+    // Exact listed targets MUST match
+    EXPECT_TRUE(matchesIp4("1.2.3.4"));
+    EXPECT_TRUE(matchesIp4("1.10.16.1"));
+    EXPECT_TRUE(matchesIp4("1.10.31.254"));
+    EXPECT_TRUE(matchesIp4("1.19.255.255"));
+    EXPECT_TRUE(matchesIp4("14.128.47.1"));
+    EXPECT_TRUE(matchesIp4("223.254.12.34"));
+
+    // Gap IPs between listed CIDRs MUST NOT match
+    EXPECT_FALSE(matchesIp4("1.15.0.1"));
+    EXPECT_FALSE(matchesIp4("13.107.21.200"));
+    EXPECT_FALSE(matchesIp4("20.112.250.133"));
+    EXPECT_FALSE(matchesIp4("114.114.114.114"));
+    EXPECT_FALSE(matchesIp4("198.18.0.237"));
+    EXPECT_FALSE(matchesIp4("223.5.5.5"));
+
+    // IPv6 CIDR ranges must also preserve SoA from/to boundaries without bleeding into gaps
+    ASSERT_EQ(ip6s.size(), 2);
+    for (const WfpIp6Range &r : ip6s) {
+        ASSERT_LE(std::memcmp(r.from.data(), r.to.data(), 16), 0);
+    }
+
+    auto matchesIp6 = [&](const char *ipText) {
+        bool ok = false;
+        const ip6_addr_t ip = NetFormatUtil::textToIp6(QString::fromLatin1(ipText), &ok);
+        if (!ok)
+            return false;
+        for (const WfpIp6Range &r : ip6s) {
+            if (std::memcmp(ip.data, r.from.data(), 16) >= 0
+                    && std::memcmp(ip.data, r.to.data(), 16) <= 0)
+                return true;
+        }
+        return false;
+    };
+
+    EXPECT_TRUE(matchesIp6("2001:db8:1::1"));
+    EXPECT_TRUE(matchesIp6("2001:db8:9::ffff"));
+    EXPECT_FALSE(matchesIp6("2001:db8:5::1"));
+}
+
+TEST_F(WfpCompilerTest, compiledLanAndMultiCidrAllowBlockRangesStayValid)
+{
+    FirewallConf conf;
+    conf.setFilterEnabled(true);
+    conf.setupDefaultAddressGroups();
+    conf.setAddressListText(FirewallConf::AddressListAllowInet,
+            QStringLiteral("13.107.0.0/16\n20.112.0.0/16\n198.18.0.0/15\n"));
+    conf.setAddressListText(FirewallConf::AddressListBlockInet,
+            QStringLiteral("1.10.16.0/20\n1.19.0.0/16\n14.128.32.0/20\n"));
+
+    EnvManager envManager;
+    ConfBuffer confBuf;
+    ASSERT_TRUE(confBuf.writeConf(conf, nullptr, &envManager));
+
+    WfpCompileInput input;
+    input.drvConfIo = confBuf.data();
+    input.nowUnixTime = 1000;
+
+    const auto specs = WfpRuleCompiler::compile(input);
+    bool foundLan = false;
+    bool foundAllow = false;
+    bool foundBlock = false;
+
+    for (const WfpFilterSpec &s : specs) {
+        for (const WfpIp4Range &r : s.remoteIps4) {
+            ASSERT_LE(r.from, r.to) << "Inverted IPv4 range in filter " << s.tag.toStdString();
+        }
+        for (const WfpIp6Range &r : s.remoteIps6) {
+            ASSERT_LE(std::memcmp(r.from.data(), r.to.data(), 16), 0)
+                    << "Inverted IPv6 range in filter " << s.tag.toStdString();
+        }
+        if (s.tag.startsWith("sys:allow_lan:c4_")) {
+            foundLan = true;
+            // Verify public IP 8.8.8.8 is NEVER accidentally included in Allow LAN
+            const quint32 googleDns = NetFormatUtil::textToIp4("8.8.8.8");
+            for (const WfpIp4Range &r : s.remoteIps4) {
+                EXPECT_FALSE(googleDns >= r.from && googleDns <= r.to);
+            }
+        } else if (s.tag.startsWith("sys:inet_allow:c4_")) {
+            foundAllow = true;
+            ASSERT_EQ(s.remoteIps4.size(), 3);
+            EXPECT_EQ(s.remoteIps4[0].from, NetFormatUtil::textToIp4("13.107.0.0"));
+            EXPECT_EQ(s.remoteIps4[0].to, NetFormatUtil::textToIp4("13.107.255.255"));
+            EXPECT_EQ(s.remoteIps4[1].from, NetFormatUtil::textToIp4("20.112.0.0"));
+            EXPECT_EQ(s.remoteIps4[1].to, NetFormatUtil::textToIp4("20.112.255.255"));
+            EXPECT_EQ(s.remoteIps4[2].from, NetFormatUtil::textToIp4("198.18.0.0"));
+            EXPECT_EQ(s.remoteIps4[2].to, NetFormatUtil::textToIp4("198.19.255.255"));
+        } else if (s.tag.startsWith("sys:inet_block:c4_")) {
+            foundBlock = true;
+            ASSERT_EQ(s.remoteIps4.size(), 3);
+            EXPECT_EQ(s.remoteIps4[0].from, NetFormatUtil::textToIp4("1.10.16.0"));
+            EXPECT_EQ(s.remoteIps4[0].to, NetFormatUtil::textToIp4("1.10.31.255"));
+            EXPECT_EQ(s.remoteIps4[1].from, NetFormatUtil::textToIp4("1.19.0.0"));
+            EXPECT_EQ(s.remoteIps4[1].to, NetFormatUtil::textToIp4("1.19.255.255"));
+            EXPECT_EQ(s.remoteIps4[2].from, NetFormatUtil::textToIp4("14.128.32.0"));
+            EXPECT_EQ(s.remoteIps4[2].to, NetFormatUtil::textToIp4("14.128.47.255"));
+        }
+    }
+
+    ASSERT_TRUE(foundLan);
+    ASSERT_TRUE(foundAllow);
+    ASSERT_TRUE(foundBlock);
 }
