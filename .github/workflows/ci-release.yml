@@ -2,11 +2,12 @@ name: Build, Test & Release ZeroWall (Windows x64)
 
 on:
   push:
-    branches: [ main ]
     tags: [ 'v*' ]
-  pull_request:
-    branches: [ main ]
   workflow_dispatch:
+
+concurrency:
+  group: zerowall-release-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: write
@@ -16,6 +17,12 @@ permissions:
 env:
   QT_VERSION: '6.8.3'
   SLINT_VERSION: '1.19.1'
+  JOM_VERSION: '1_1_4'
+  INNO_VERSION: '6.7.3'
+  GTEST_VERSION: 'v1.15.2'
+  SCCACHE_DIR: '${{ runner.temp }}\sccache'
+  SCCACHE_CACHE_SIZE: '2G'
+  SCCACHE_IDLE_TIMEOUT: '0'
 
 jobs:
   build-windows-x64:
@@ -31,44 +38,122 @@ jobs:
         with:
           arch: x64
 
-      - name: Install Qt ${{ env.QT_VERSION }}
+      - name: Install & Cache Qt ${{ env.QT_VERSION }}
         uses: jurplel/install-qt-action@v4
         with:
           version: ${{ env.QT_VERSION }}
           host: windows
           target: desktop
           arch: win64_msvc2022_64
+          cache: true
 
-      - name: Download & Extract Slint C++ SDK ${{ env.SLINT_VERSION }}
-        id: slint-sdk
+      - name: Setup sccache
+        uses: mozilla-actions/sccache-action@v0.0.11
+
+      - name: Cache sccache Compilation Cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.SCCACHE_DIR }}
+          key: sccache-win64-msvc2022-${{ env.QT_VERSION }}-${{ env.SLINT_VERSION }}-${{ github.sha }}
+          restore-keys: |
+            sccache-win64-msvc2022-${{ env.QT_VERSION }}-${{ env.SLINT_VERSION }}-
+            sccache-win64-msvc2022-
+
+      - name: Cache Build Toolchain (Slint SDK, jom, googletest, Inno Setup)
+        id: tools-cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}\zw-tools
+          key: zw-tools-win64-slint-${{ env.SLINT_VERSION }}-jom-${{ env.JOM_VERSION }}-inno-${{ env.INNO_VERSION }}-gtest-${{ env.GTEST_VERSION }}-v1
+
+      - name: Prepare Build Toolchain (on cache miss)
         shell: pwsh
         run: |
-          $sdkDir = "${{ runner.temp }}\slint-sdk"
-          $exePath = "${{ runner.temp }}\Slint-cpp-${{ env.SLINT_VERSION }}-win64-MSVC-AMD64.exe"
-          $url = "https://github.com/slint-ui/slint/releases/download/v${{ env.SLINT_VERSION }}/Slint-cpp-${{ env.SLINT_VERSION }}-win64-MSVC-AMD64.exe"
-          Invoke-WebRequest -Uri $url -OutFile $exePath
-          7z x $exePath "-o$sdkDir" -y | Out-Null
-          if ($LASTEXITCODE -ne 0) { throw "7z failed to extract Slint SDK (exit $LASTEXITCODE)" }
-          if (-not (Test-Path "$sdkDir\lib\cmake\Slint\SlintConfig.cmake")) {
-            throw "SlintConfig.cmake not found in $sdkDir"
-          }
-          "SLINT_PREFIX=$sdkDir" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          $ErrorActionPreference = 'Stop'
+          $toolsRoot = "${{ runner.temp }}\zw-tools"
+          $slintDir  = Join-Path $toolsRoot 'slint-sdk'
+          $jomDir    = Join-Path $toolsRoot 'jom'
+          $innoDir   = Join-Path $toolsRoot 'inno-setup'
+          $gtestDir  = Join-Path $toolsRoot 'googletest'
+          New-Item -ItemType Directory -Force -Path $toolsRoot | Out-Null
 
-      - name: Build Backend (ZeroWall.exe) & 6 GoogleTest Suites
-        shell: cmd
+          # 1. Slint C++ SDK
+          if (-not (Test-Path (Join-Path $slintDir 'lib\cmake\Slint\SlintConfig.cmake'))) {
+            Write-Output "Downloading Slint C++ SDK ${{ env.SLINT_VERSION }}..."
+            $slintExe = "${{ runner.temp }}\Slint-cpp-${{ env.SLINT_VERSION }}-win64-MSVC-AMD64.exe"
+            Invoke-WebRequest -Uri "https://github.com/slint-ui/slint/releases/download/v${{ env.SLINT_VERSION }}/Slint-cpp-${{ env.SLINT_VERSION }}-win64-MSVC-AMD64.exe" -OutFile $slintExe
+            7z x $slintExe "-o$slintDir" -y | Out-Null
+            if ($LASTEXITCODE -ne 0) { throw "7z failed extracting Slint SDK" }
+            Remove-Item -Force $slintExe
+          }
+
+          # 2. jom parallel make
+          if (-not (Test-Path (Join-Path $jomDir 'jom.exe'))) {
+            Write-Output "Downloading jom ${{ env.JOM_VERSION }}..."
+            $jomZip = "${{ runner.temp }}\jom.zip"
+            Invoke-WebRequest -Uri "https://download.qt.io/official_releases/jom/jom_${{ env.JOM_VERSION }}.zip" -OutFile $jomZip
+            Expand-Archive -Path $jomZip -DestinationPath $jomDir -Force
+            Remove-Item -Force $jomZip
+          }
+
+          # 3. GoogleTest
+          if (-not (Test-Path (Join-Path $gtestDir 'googletest\include\gtest\gtest.h'))) {
+            Write-Output "Cloning GoogleTest ${{ env.GTEST_VERSION }}..."
+            if (Test-Path $gtestDir) { Remove-Item -Recurse -Force $gtestDir }
+            git clone --depth 1 --branch ${{ env.GTEST_VERSION }} https://github.com/google/googletest.git $gtestDir
+            if ($LASTEXITCODE -ne 0) { throw "git clone googletest failed" }
+          }
+
+          # 4. Inno Setup 6.7.3 (SHA-256 verified)
+          if (-not (Test-Path (Join-Path $innoDir 'ISCC.exe'))) {
+            Write-Output "Downloading Inno Setup ${{ env.INNO_VERSION }}..."
+            $innoExe = "${{ runner.temp }}\innosetup-${{ env.INNO_VERSION }}.exe"
+            $expectedHash = '9C73C3BAE7ED48D44112A0F48E66742C00090BDB5BEF71D9D3C056C66E97B732'
+            Invoke-WebRequest -Uri "https://github.com/jrsoftware/issrc/releases/download/is-6_7_3/innosetup-${{ env.INNO_VERSION }}.exe" -OutFile $innoExe
+            $actualHash = (Get-FileHash $innoExe -Algorithm SHA256).Hash
+            if ($actualHash -ne $expectedHash) { throw "Inno Setup SHA256 mismatch: $actualHash" }
+            Start-Process -FilePath $innoExe -ArgumentList '/CURRENTUSER','/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/NOICONS',"/DIR=$innoDir" -Wait
+            Remove-Item -Force $innoExe
+          }
+
+          "SLINT_PREFIX=$slintDir"   | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "JOM_EXE=$(Join-Path $jomDir 'jom.exe')" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "ISCC_EXE=$(Join-Path $innoDir 'ISCC.exe')" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "GOOGLETEST_DIR=$gtestDir" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+
+      - name: Build Backend (ZeroWall.exe) & 6 GoogleTest Suites (jom + sccache)
+        shell: pwsh
         run: |
-          if not exist googletest (
-            git clone --depth 1 --branch v1.15.2 https://github.com/google/googletest.git googletest
-          )
-          set GOOGLETEST_DIR=%CD%\googletest
-          mkdir build\build-win10
-          cd build\build-win10
-          qmake.exe -r -o Makefile ..\..\src\ZeroWall.pro -spec win32-msvc "CONFIG-=qml_debug" "CONFIG+=tests"
-          nmake /NOLOGO
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force -Path 'build\build-win10' | Out-Null
+          Push-Location 'build\build-win10'
+          try {
+            & qmake.exe -r -o Makefile ..\..\src\ZeroWall.pro -spec win32-msvc `
+              "CONFIG-=qml_debug" "CONFIG+=tests" `
+              "QMAKE_CC=sccache cl" "QMAKE_CXX=sccache cl"
+            if ($LASTEXITCODE -ne 0) { throw "qmake failed" }
+
+            # Convert NMAKE batch inference rules (.obj::) to single-file rules (.obj:)
+            # so jom parallelizes every TU across all cores and maximizes sccache hit rate.
+            Get-ChildItem -Recurse -Filter 'Makefile*' | ForEach-Object {
+              $raw = Get-Content $_.FullName -Raw
+              if ($raw -match '\.obj::') {
+                ($raw -replace '\.obj::', '.obj:') | Set-Content -Path $_.FullName -NoNewline
+              }
+            }
+
+            $jobs = [Math]::Max(2, [int]$env:NUMBER_OF_PROCESSORS)
+            Write-Output "Building backend with jom -j $jobs + sccache..."
+            & $env:JOM_EXE -j $jobs
+            if ($LASTEXITCODE -ne 0) { throw "jom build failed" }
+          } finally {
+            Pop-Location
+          }
 
       - name: Run All 6 GoogleTest Suites
         shell: pwsh
         run: |
+          $ErrorActionPreference = 'Stop'
           $qtBin = Split-Path (Get-Command qmake.exe).Source -Parent
           $env:PATH = "$qtBin;$env:PATH"
           $suites = @('UtilTest', 'ConfTest', 'DnsTest', 'StatTest', 'ActivityTest', 'LogBufferTest')
@@ -84,18 +169,30 @@ jobs:
             }
           }
 
-      - name: Build Native Slint Frontend (ZeroWallUI.exe)
+      - name: Build Native Slint Frontend (ZeroWallUI.exe via Ninja + sccache)
         shell: pwsh
         run: |
-          cmake -S src\slint_ui -B build\build-slint-ui -G "Visual Studio 17 2022" -A x64 -DCMAKE_PREFIX_PATH="$env:SLINT_PREFIX"
+          $ErrorActionPreference = 'Stop'
+          cmake -S src\slint_ui -B build\build-slint-ui -G Ninja `
+            -DCMAKE_BUILD_TYPE=Release `
+            -DCMAKE_PREFIX_PATH="$env:SLINT_PREFIX" `
+            -DCMAKE_C_COMPILER_LAUNCHER=sccache `
+            -DCMAKE_CXX_COMPILER_LAUNCHER=sccache
           if ($LASTEXITCODE -ne 0) { throw "CMake configure failed" }
-          cmake --build build\build-slint-ui --config Release --parallel
+          cmake --build build\build-slint-ui --parallel
           if ($LASTEXITCODE -ne 0) { throw "CMake build failed" }
+
+      - name: Show sccache Statistics & Flush Cache
+        shell: pwsh
+        run: |
+          sccache --show-stats
+          sccache --stop-server | Out-Null
 
       - name: Verify PE Security Mitigations (CFG & CETCOMPAT)
         shell: pwsh
         run: |
-          foreach ($exe in @('build\build-win10\ui_bin\ZeroWall.exe', 'build\build-slint-ui\Release\ZeroWallUI.exe')) {
+          $ErrorActionPreference = 'Stop'
+          foreach ($exe in @('build\build-win10\ui_bin\ZeroWall.exe', 'build\build-slint-ui\ZeroWallUI.exe')) {
             Write-Output "=== Verifying $exe ==="
             $hdr = (& dumpbin /headers $exe | Out-String)
             foreach ($flag in @('Control Flow Guard', 'CET compatible', 'High Entropy Virtual Addresses', 'Dynamic base', 'NX compatible')) {
@@ -119,8 +216,8 @@ jobs:
           $dist = 'build\dist-zerowall'
           New-Item -ItemType Directory -Force -Path $dist | Out-Null
           Copy-Item -Force 'build\build-win10\ui_bin\ZeroWall.exe' $dist
-          Copy-Item -Force 'build\build-slint-ui\Release\ZeroWallUI.exe' $dist
-          Copy-Item -Force 'build\build-slint-ui\Release\slint_cpp.dll' $dist
+          Copy-Item -Force 'build\build-slint-ui\ZeroWallUI.exe' $dist
+          Copy-Item -Force 'build\build-slint-ui\slint_cpp.dll' $dist
           Copy-Item -Force 'LICENSE' $dist
           Copy-Item -Force 'SECURITY.md' $dist
           & (Join-Path $qtBin 'windeployqt.exe') --release --no-translations --no-compiler-runtime --no-opengl-sw --dir $dist (Join-Path $dist 'ZeroWall.exe')
@@ -144,26 +241,13 @@ jobs:
           $zipPath = Join-Path $outDir "ZeroWall-$ver-windows-x64-portable.zip"
           Compress-Archive -Path $stageApp -DestinationPath $zipPath -CompressionLevel Optimal
 
-          # Pinned Inno Setup 6.7.3 (verified SHA-256) for full x64os & language parity
-          $innoDir = "${{ runner.temp }}\inno-setup"
-          $innoExe = "${{ runner.temp }}\innosetup-6.7.3.exe"
-          $expectedInnoHash = '9C73C3BAE7ED48D44112A0F48E66742C00090BDB5BEF71D9D3C056C66E97B732'
-          Invoke-WebRequest -Uri 'https://github.com/jrsoftware/issrc/releases/download/is-6_7_3/innosetup-6.7.3.exe' -OutFile $innoExe
-          $actualInnoHash = (Get-FileHash $innoExe -Algorithm SHA256).Hash
-          if ($actualInnoHash -ne $expectedInnoHash) {
-            throw "Inno Setup SHA256 mismatch: $actualInnoHash"
-          }
-          Start-Process -FilePath $innoExe -ArgumentList '/CURRENTUSER','/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/NOICONS',"/DIR=$innoDir" -Wait
-          $iscc = Join-Path $innoDir 'ISCC.exe'
-          if (-not (Test-Path $iscc)) { throw "ISCC.exe not found at $iscc" }
-
           # Inno Setup Installer
           $deployBuild = 'deploy\build'
           if (Test-Path $deployBuild) { Remove-Item -Recurse -Force $deployBuild }
           Copy-Item -Recurse -Force $dist $deployBuild
           Push-Location 'deploy'
           try {
-            & $iscc 'ZeroWall.iss' '/DPROC_ARCHS=x64os' '/DFILE_SUFFIX=-windows-x64-setup' '/DCHECK_WIN10=Y'
+            & $env:ISCC_EXE 'ZeroWall.iss' '/DPROC_ARCHS=x64os' '/DFILE_SUFFIX=-windows-x64-setup' '/DCHECK_WIN10=Y'
             if ($LASTEXITCODE -ne 0) { throw "ISCC failed with code $LASTEXITCODE" }
           } finally {
             Pop-Location
