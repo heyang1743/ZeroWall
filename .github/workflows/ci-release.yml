@@ -1,0 +1,176 @@
+name: Build, Test & Release ZeroWall (Windows x64)
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+env:
+  QT_VERSION: '6.8.3'
+  SLINT_VERSION: '1.19.1'
+
+jobs:
+  build-windows-x64:
+    runs-on: windows-2022
+    steps:
+      - name: Checkout ZeroWall
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup MSVC 2022 (x64)
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Install Qt ${{ env.QT_VERSION }}
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION }}
+          host: windows
+          target: desktop
+          arch: win64_msvc2022_64
+
+      - name: Download & Cache Slint C++ SDK ${{ env.SLINT_VERSION }}
+        id: slint-sdk
+        shell: pwsh
+        run: |
+          $sdkDir = "${{ runner.temp }}\slint-sdk"
+          $zipPath = "${{ runner.temp }}\slint-cpp.zip"
+          $url = "https://github.com/slint-ui/slint/releases/download/v${{ env.SLINT_VERSION }}/Slint-cpp-${{ env.SLINT_VERSION }}-win64-MSVC.zip"
+          Invoke-WebRequest -Uri $url -OutFile $zipPath
+          Expand-Archive -Path $zipPath -DestinationPath $sdkDir -Force
+          $prefix = (Get-ChildItem -Path $sdkDir -Directory | Select-Object -First 1 -ExpandProperty FullName)
+          if (-not $prefix) { $prefix = $sdkDir }
+          "SLINT_PREFIX=$prefix" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+
+      - name: Build Backend (ZeroWall.exe) & 6 GoogleTest Suites
+        shell: cmd
+        run: |
+          if not exist googletest (
+            git clone --depth 1 --branch v1.15.2 https://github.com/google/googletest.git googletest
+          )
+          set GOOGLETEST_DIR=%CD%\googletest
+          mkdir build\build-win10
+          cd build\build-win10
+          qmake.exe -r -o Makefile ..\..\src\ZeroWall.pro -spec win32-msvc "CONFIG-=qml_debug" "CONFIG+=tests"
+          nmake /NOLOGO
+
+      - name: Run All 6 GoogleTest Suites
+        shell: pwsh
+        run: |
+          $env:PATH = "$env:Qt6_DIR\bin;$env:PATH"
+          $suites = @('UtilTest', 'ConfTest', 'DnsTest', 'StatTest', 'ActivityTest', 'LogBufferTest')
+          foreach ($s in $suites) {
+            Write-Output "=== Running $s ==="
+            $dir = "build\build-win10\tests\$s"
+            Push-Location $dir
+            try {
+              & ".\$s.exe"
+              if ($LASTEXITCODE -ne 0) { throw "$s failed with exit code $LASTEXITCODE" }
+            } finally {
+              Pop-Location
+            }
+          }
+
+      - name: Build Native Slint Frontend (ZeroWallUI.exe)
+        shell: pwsh
+        run: |
+          cmake -S src\slint_ui -B build\build-slint-ui -G "Visual Studio 17 2022" -A x64 -DCMAKE_PREFIX_PATH="$env:SLINT_PREFIX"
+          cmake --build build\build-slint-ui --config Release --parallel
+
+      - name: Verify PE Security Mitigations (CFG & CETCOMPAT)
+        shell: cmd
+        run: |
+          dumpbin /headers build\build-win10\ui_bin\ZeroWall.exe | findstr /I "Guard Control CET Dynamic NX"
+          dumpbin /headers build\build-slint-ui\Release\ZeroWallUI.exe | findstr /I "Guard Control CET Dynamic NX"
+
+      - name: Stage Distribution & Build Portable ZIP + Inno Setup Installer
+        id: package
+        shell: pwsh
+        run: |
+          $verMatch = Select-String -Path 'src\version\fort_version.h' -Pattern 'APP_VERSION_STR\s+"([^"]+)"'
+          $ver = $verMatch.Matches[0].Groups[1].Value
+          "APP_VER=$ver" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+
+          $dist = 'build\dist-zerowall'
+          New-Item -ItemType Directory -Force -Path $dist | Out-Null
+          Copy-Item -Force 'build\build-win10\ui_bin\ZeroWall.exe' $dist
+          Copy-Item -Force 'build\build-slint-ui\Release\ZeroWallUI.exe' $dist
+          Copy-Item -Force 'build\build-slint-ui\Release\slint_cpp.dll' $dist
+          Copy-Item -Force 'LICENSE' $dist
+          & "$env:Qt6_DIR\bin\windeployqt.exe" --release --no-translations --no-compiler-runtime --no-opengl-sw --dir $dist (Join-Path $dist 'ZeroWall.exe')
+
+          $outDir = "build\release-v$ver"
+          New-Item -ItemType Directory -Force -Path $outDir | Out-Null
+
+          # Portable ZIP
+          $stageApp = 'build\portable-stage\ZeroWall'
+          New-Item -ItemType Directory -Force -Path 'build\portable-stage' | Out-Null
+          Copy-Item -Recurse -Force $dist $stageApp
+          @(
+            "ZeroWall Portable Mode (v$ver)"
+            "==============================="
+            "Presence of this README.portable file enables Portable Mode:"
+            "- Zero Windows Services are installed by default."
+            "- Zero kernel drivers (.sys) are used."
+            "- All rules, domain presets, and settings are stored in .\Data\"
+          ) | Set-Content -Encoding UTF8 (Join-Path $stageApp 'README.portable')
+          $zipPath = Join-Path $outDir "ZeroWall-$ver-windows-x64-portable.zip"
+          Compress-Archive -Path $stageApp -DestinationPath $zipPath -CompressionLevel Optimal
+
+          # Inno Setup Installer
+          $deployBuild = 'deploy\build'
+          if (Test-Path $deployBuild) { Remove-Item -Recurse -Force $deployBuild }
+          Copy-Item -Recurse -Force $dist $deployBuild
+          Push-Location 'deploy'
+          try {
+            & 'iscc.exe' 'ZeroWall.iss' '/DPROC_ARCHS="x64os"' '/DFILE_SUFFIX=-windows-x64-setup' '/DCHECK_WIN10="Y"'
+            if ($LASTEXITCODE -ne 0) { throw "ISCC failed with code $LASTEXITCODE" }
+          } finally {
+            Pop-Location
+            Remove-Item -Recurse -Force $deployBuild
+          }
+          $exePath = Join-Path $outDir "ZeroWall-$ver-windows-x64-setup.exe"
+          Move-Item -Force "deploy\out\ZeroWall-$ver-windows-x64-setup.exe" $exePath
+
+          # SHA256SUMS.txt
+          $lines = @()
+          foreach ($f in @($exePath, $zipPath)) {
+            $fi = Get-Item $f
+            $h = (Get-FileHash $f -Algorithm SHA256).Hash.ToLowerInvariant()
+            $lines += ("{0}  {1}" -f $h, $fi.Name)
+          }
+          $lines | Set-Content -Encoding ASCII (Join-Path $outDir 'SHA256SUMS.txt')
+          Get-Content (Join-Path $outDir 'SHA256SUMS.txt')
+
+      - name: Generate GitHub Build Provenance Attestation
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            build/release-v${{ env.APP_VER }}/ZeroWall-${{ env.APP_VER }}-windows-x64-setup.exe
+            build/release-v${{ env.APP_VER }}/ZeroWall-${{ env.APP_VER }}-windows-x64-portable.zip
+
+      - name: Upload Build Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ZeroWall-${{ env.APP_VER }}-windows-x64
+          path: build/release-v${{ env.APP_VER }}/*
+
+      - name: Publish GitHub Release (on Tag)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            build/release-v${{ env.APP_VER }}/ZeroWall-${{ env.APP_VER }}-windows-x64-setup.exe
+            build/release-v${{ env.APP_VER }}/ZeroWall-${{ env.APP_VER }}-windows-x64-portable.zip
+            build/release-v${{ env.APP_VER }}/SHA256SUMS.txt

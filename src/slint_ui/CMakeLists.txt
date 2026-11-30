@@ -14,6 +14,7 @@ add_executable(ZeroWallUI WIN32
     src/trayhost.cpp
     src/trayhost.h
     ZeroWallUI.rc
+    ZeroWallUI.exe.manifest
 )
 
 set_target_properties(ZeroWallUI PROPERTIES
@@ -34,7 +35,13 @@ target_compile_definitions(ZeroWallUI PRIVATE
 )
 
 if (MSVC)
-    target_compile_options(ZeroWallUI PRIVATE /utf-8 /W3 /wd4244 /wd4267 /wd4305 /wd4060)
+    target_compile_options(ZeroWallUI PRIVATE
+        /utf-8 /W3 /wd4244 /wd4267 /wd4305 /wd4060
+        $<$<CONFIG:Release>:/guard:cf>
+    )
+    target_link_options(ZeroWallUI PRIVATE
+        $<$<CONFIG:Release>:/GUARD:CF /DYNAMICBASE /HIGHENTROPYVA /NXCOMPAT /CETCOMPAT /PDBALTPATH:%_PDB%>
+    )
 endif()
 
 target_link_libraries(ZeroWallUI PRIVATE
