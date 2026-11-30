@@ -163,7 +163,7 @@ jobs:
           Copy-Item -Recurse -Force $dist $deployBuild
           Push-Location 'deploy'
           try {
-            & $iscc 'ZeroWall.iss' '/DPROC_ARCHS="x64os"' '/DFILE_SUFFIX=-windows-x64-setup' '/DCHECK_WIN10="Y"'
+            & $iscc 'ZeroWall.iss' '/DPROC_ARCHS=x64os' '/DFILE_SUFFIX=-windows-x64-setup' '/DCHECK_WIN10=Y'
             if ($LASTEXITCODE -ne 0) { throw "ISCC failed with code $LASTEXITCODE" }
           } finally {
             Pop-Location
