@@ -2,6 +2,9 @@
 
 #include <QLoggingCategory>
 #include <QNetworkAccessManager>
+#include <QNetworkProxyFactory>
+
+#include <fort_version.h>
 
 namespace {
 
@@ -15,6 +18,7 @@ inline constexpr int DownloadMaxSize = 32 * 1024 * 1024;
 NetDownloader::NetDownloader(QObject *parent) :
     QObject(parent), m_manager(new QNetworkAccessManager(this))
 {
+    QNetworkProxyFactory::setUseSystemConfiguration(true);
     m_downloadTimer.setInterval(DownloadTimeout);
 
     connect(&m_downloadTimer, &QTimer::timeout, this, [&] {
@@ -51,6 +55,10 @@ void NetDownloader::start()
     m_downloadTimer.start();
 
     QNetworkRequest request(url());
+    request.setHeader(QNetworkRequest::UserAgentHeader,
+            QStringLiteral("ZeroWall/%1").arg(QLatin1String(APP_VERSION_STR)));
+    request.setAttribute(QNetworkRequest::RedirectPolicyAttribute,
+            QNetworkRequest::NoLessSafeRedirectPolicy);
 
     if (!m_data.isEmpty()) {
         request.setHeader(QNetworkRequest::ContentTypeHeader, "application/x-www-form-urlencoded");
@@ -106,7 +114,19 @@ void NetDownloader::onDownloadProgress(qint64 bytesReceived, qint64 /*bytesTotal
 
 void NetDownloader::onFinished()
 {
-    const bool success = (m_reply->error() == QNetworkReply::NoError);
+    if (m_reply && m_buffer.size() < DownloadMaxSize) {
+        const QByteArray remaining = m_reply->read(DownloadMaxSize - m_buffer.size());
+        if (!remaining.isEmpty()) {
+            m_buffer.append(remaining);
+        }
+    }
+
+    const bool success = (m_reply && m_reply->error() == QNetworkReply::NoError);
+    if (!success && m_reply) {
+        qCWarning(LC) << "Download failed for" << url() << ":" << m_reply->errorString();
+    } else if (success) {
+        qCInfo(LC) << "Downloaded" << m_buffer.size() << "bytes from" << url();
+    }
 
     finish(success && !m_buffer.isEmpty());
 }

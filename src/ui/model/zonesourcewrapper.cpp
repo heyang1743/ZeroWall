@@ -66,6 +66,11 @@ int ZoneSourceWrapper::idByCode(const QString &code)
         { "netapi_attackers", SourceNetApiAttackers },
         { "oisd_big", SourceOisdBig },
         { "stevenblack_hosts", SourceStevenBlackHosts },
+        { "feodo_tracker", SourceFeodoTracker },
+        { "spamhaus_drop", SourceSpamhausDrop },
+        { "tor_exit_nodes", SourceTorExitNodes },
+        { "hagezi_tif", SourceHageziTif },
+        { "hagezi_pro", SourceHageziPro },
     };
 
     return map.value(code, SourceText);

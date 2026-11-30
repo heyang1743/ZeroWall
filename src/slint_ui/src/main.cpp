@@ -1996,6 +1996,20 @@ private:
                                 + " domains (user rules preserved)"),
                         "success");
             }
+        } else if (event == "zonesUpdated") {
+            refreshZones();
+            const auto &names = data.get("updatedNames").asArray();
+            if (!names.empty()) {
+                std::string joined;
+                for (size_t i = 0; i < names.size(); ++i) {
+                    if (i > 0)
+                        joined += ", ";
+                    joined += names[i].asString();
+                }
+                showToast(m_zh ? ("威胁情报源已更新: " + joined)
+                               : ("Threat feeds updated: " + joined),
+                        "success");
+            }
         } else if (event == "riskAlert") {
             const int appId = data.get("appId").asInt(0);
             const std::string name = data.get("name").asString();

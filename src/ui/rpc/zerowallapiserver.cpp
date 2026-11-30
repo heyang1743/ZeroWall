@@ -482,6 +482,22 @@ void ZeroWallApiServer::setupBackendSignals()
             }
         });
     }
+    if (auto *tm = safeIoC<TaskManager>()) {
+        connect(tm, &TaskManager::zonesDownloaded, this, [this](const QStringList &zoneNames) {
+            if (!m_clients.isEmpty()) {
+                QJsonObject payload = handleZonesList();
+                payload.insert("updatedNames", QJsonArray::fromStringList(zoneNames));
+                broadcastEvent(QStringLiteral("zonesUpdated"), payload);
+            }
+        });
+    }
+    if (auto *czm = safeIoC<ConfZoneManager>()) {
+        connect(czm, &ConfZoneManager::zoneUpdated, this, [this] {
+            if (!m_clients.isEmpty()) {
+                broadcastEvent(QStringLiteral("zonesUpdated"), handleZonesList());
+            }
+        });
+    }
 }
 
 bool ZeroWallApiServer::listen(const QString &serverName)

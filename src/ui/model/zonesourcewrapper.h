@@ -19,6 +19,11 @@ public:
         SourceNetApiAttackers,
         SourceOisdBig,
         SourceStevenBlackHosts,
+        SourceFeodoTracker,
+        SourceSpamhausDrop,
+        SourceTorExitNodes,
+        SourceHageziTif,
+        SourceHageziPro,
     };
 
     explicit ZoneSourceWrapper(const QVariant &var = {});

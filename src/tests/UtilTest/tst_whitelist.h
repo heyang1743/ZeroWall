@@ -107,6 +107,14 @@ TEST_F(WhitelistTest, threatIntelZoneFeedsParseCleanly)
     ASSERT_TRUE(ipRange.fromList(list, /*sort=*/true));
     ASSERT_EQ(ipRange.ip4Size(), 2);
     ASSERT_EQ(ipRange.pair4Size(), 1);
+
+    // Regression: ensure all curated threat intelligence feed codes map to distinct non-text IDs
+    ASSERT_EQ(ZoneSourceWrapper::idByCode("feodo_tracker"), ZoneSourceWrapper::SourceFeodoTracker);
+    ASSERT_EQ(ZoneSourceWrapper::idByCode("spamhaus_drop"), ZoneSourceWrapper::SourceSpamhausDrop);
+    ASSERT_EQ(ZoneSourceWrapper::idByCode("tor_exit_nodes"), ZoneSourceWrapper::SourceTorExitNodes);
+    ASSERT_EQ(ZoneSourceWrapper::idByCode("hagezi_tif"), ZoneSourceWrapper::SourceHageziTif);
+    ASSERT_EQ(ZoneSourceWrapper::idByCode("hagezi_pro"), ZoneSourceWrapper::SourceHageziPro);
+    ASSERT_NE(ZoneSourceWrapper::idByCode("feodo_tracker"), ZoneSourceWrapper::SourceText);
 }
 
 TEST_F(WhitelistTest, processRiskAnalyzerAllDimensions)

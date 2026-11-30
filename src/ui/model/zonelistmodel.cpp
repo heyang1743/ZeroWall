@@ -224,7 +224,21 @@ QVariant ZoneListModel::zoneSourceById(int sourceId) const
 QVariant ZoneListModel::zoneSourceByCode(const QString &sourceCode) const
 {
     const int sourceId = ZoneSourceWrapper::idByCode(sourceCode);
-    return zoneSourceById(sourceId);
+    if (sourceId != ZoneSourceWrapper::SourceText || sourceCode == QLatin1String("text")) {
+        const QVariant v = zoneSourceById(sourceId);
+        if (v.isValid()) {
+            return v;
+        }
+    }
+
+    // Dynamic fallback: look up directly in loaded sources.json so any newly added feed works
+    for (const QVariant &item : zoneSources()) {
+        if (ZoneSourceWrapper(item).code() == sourceCode) {
+            return item;
+        }
+    }
+
+    return zoneSourceById(ZoneSourceWrapper::SourceText);
 }
 
 bool ZoneListModel::updateTableRow(const QVariantHash &vars, int /*row*/) const
@@ -302,6 +316,11 @@ QString ZoneListModel::zoneSourceTitleById(const int sourceId)
         QT_TR_NOOP("NetAPI Honeypot Attackers"),
         QT_TR_NOOP("OISD Big"),
         QT_TR_NOOP("StevenBlack Hosts"),
+        QT_TR_NOOP("Abuse.ch Feodo Tracker (Botnet C2)"),
+        QT_TR_NOOP("Spamhaus DROP (Malicious IP Ranges)"),
+        QT_TR_NOOP("Tor Exit Nodes"),
+        QT_TR_NOOP("HaGeZi Threat Intelligence (Malware/Phishing)"),
+        QT_TR_NOOP("HaGeZi Multi PRO (Ads/Trackers/Malware)"),
     };
 
     if (sourceId >= 0 && sourceId < std::ssize(sourceTitles)) {
