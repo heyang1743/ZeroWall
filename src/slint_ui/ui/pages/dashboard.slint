@@ -68,8 +68,8 @@ component ModeOption inherits Rectangle {
                     vertical-alignment: center;
                     overflow: elide;
                 }
-                if root.recommended : PillBadge {
-                    text: I18n.zh ? "推荐" : "REC";
+                if root.recommended && !I18n.zh : PillBadge {
+                    text: "REC";
                     fg: Theme.success;
                     bg: Theme.success-soft;
                 }

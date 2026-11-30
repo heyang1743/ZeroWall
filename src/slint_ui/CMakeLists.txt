@@ -52,6 +52,7 @@ target_link_libraries(ZeroWallUI PRIVATE
     advapi32
     ole32
     comdlg32
+    comctl32
 )
 
 # Copy slint_cpp.dll next to ZeroWallUI.exe after build

@@ -651,13 +651,32 @@ public:
             w->show();
             debugLog("showMainWindow: after w->show()");
             syncWindowWithCachedState();
-            if (newlyCreated && m_winGeom.valid) {
-                TrayHost::applyTopLevelWindowRect(
-                        m_winGeom.x, m_winGeom.y, m_winGeom.w, m_winGeom.h, m_winGeom.maximized);
-            }
-            const bool maxd = TrayHost::isTopLevelWindowMaximized();
-            w->set_is_maximized(maxd);
-            TrayHost::styleTopLevelWindow(m_darkMode, maxd);
+            auto attachNativeFrame = [this, newlyCreated]() {
+                TrayHost::installFramelessSubclass([this](bool maximized) {
+                    slint::invoke_from_event_loop([this, maximized] {
+                        if (auto *cur = win()) {
+                            cur->set_is_maximized(maximized);
+                        }
+                    });
+                });
+                TrayHost::setFramelessLayoutMetrics(m_winGeom.sidebarCollapsed ? 64 : 232, false);
+                if (newlyCreated && m_winGeom.valid) {
+                    TrayHost::applyTopLevelWindowRect(m_winGeom.x, m_winGeom.y, m_winGeom.w,
+                            m_winGeom.h, m_winGeom.maximized);
+                }
+                const bool maxd = TrayHost::isTopLevelWindowMaximized();
+                if (auto *cur = win()) {
+                    cur->set_is_maximized(maxd);
+                }
+                TrayHost::styleTopLevelWindow(m_darkMode, maxd);
+            };
+            attachNativeFrame();
+            // Also re-run on first event-loop tick in case winit creates/shows HWND lazily inside run_event_loop()
+            slint::Timer::single_shot(std::chrono::milliseconds(30), [this, attachNativeFrame] {
+                if (win()) {
+                    attachNativeFrame();
+                }
+            });
             refreshAllForActivePage();
             debugLog("showMainWindow: done");
         }
@@ -714,14 +733,7 @@ private:
             return slint::CloseRequestResponse::HideWindow;
         });
 
-        // Frameless window native Win32 operations
-        w->on_window_drag([this]() {
-            TrayHost::startWindowDrag();
-            if (auto *cur = win()) {
-                cur->set_is_maximized(TrayHost::isTopLevelWindowMaximized());
-            }
-        });
-
+        // Frameless window native Win32 operations (drag & 8-way resize handled natively in WM_NCHITTEST)
         w->on_window_minimize([]() { TrayHost::minimizeTopLevelWindow(); });
 
         w->on_window_toggle_maximize([this]() {
@@ -737,9 +749,9 @@ private:
             }
         });
 
-        w->on_window_resize_begin([](int edgeMask) { TrayHost::beginWindowResize(edgeMask); });
-        w->on_window_resize_update([]() { TrayHost::updateWindowResize(); });
-        w->on_window_resize_end([]() { TrayHost::endWindowResize(); });
+        w->on_sidebar_toggled([](bool collapsed) {
+            TrayHost::setFramelessLayoutMetrics(collapsed ? 64 : 232, false);
+        });
 
         w->on_page_selected([this](int page) {
             const bool changed = (page != m_activePage);

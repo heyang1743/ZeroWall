@@ -2,6 +2,8 @@
 
 #include <algorithm>
 #include <windows.h>
+#include <windowsx.h>
+#include <commctrl.h>
 #include <dwmapi.h>
 #include <shellapi.h>
 
@@ -56,10 +58,6 @@ BOOL CALLBACK styleWindowEnumProc(HWND hwnd, LPARAM lParam)
     // DWMWA_WINDOW_CORNER_PREFERENCE = 33 (Win11): DWMWCP_ROUND (2) when normal, DWMWCP_DONOTROUND (1) when maximized
     DWORD cornerPref = p->maximized ? 1u : 2u;
     DwmSetWindowAttribute(hwnd, 33, &cornerPref, sizeof(cornerPref));
-
-    // Subtle 1px DWM drop shadow under frameless window on Win10/Win11
-    MARGINS shadowMargins = p->maximized ? MARGINS { 0, 0, 0, 0 } : MARGINS { 0, 0, 0, 1 };
-    DwmExtendFrameIntoClientArea(hwnd, &shadowMargins);
 
     HICON smallIcon = loadCrispIcon(GetSystemMetrics(SM_CXSMICON), GetSystemMetrics(SM_CYSMICON));
     HICON bigIcon = loadCrispIcon(GetSystemMetrics(SM_CXICON), GetSystemMetrics(SM_CYICON));
@@ -150,16 +148,11 @@ namespace {
 
 struct FramelessState
 {
+    HWND subclassedHwnd = nullptr;
     bool maximized = false;
-    bool hasRestoreRect = false;
-    RECT restoreRect {};
-
-    bool resizing = false;
-    int resizeEdge = 0;
-    POINT resizeStartCursor {};
-    RECT resizeStartRect {};
-    int minW = 906;
-    int minH = 560;
+    std::atomic<int> sidebarWidthLogical { 232 };
+    std::atomic<bool> modalOpen { false };
+    std::function<void(bool)> onMaximizedChanged;
 };
 
 FramelessState g_frame;
@@ -177,7 +170,12 @@ HWND findOwnTopLevelWindow()
                 auto *fp = reinterpret_cast<FindParam *>(lParam);
                 DWORD pid = 0;
                 GetWindowThreadProcessId(hwnd, &pid);
-                if (pid != fp->pid || !IsWindowVisible(hwnd)) {
+                if (pid != fp->pid) {
+                    return TRUE;
+                }
+                wchar_t cls[64] = {};
+                GetClassNameW(hwnd, cls, 64);
+                if (wcscmp(cls, L"ZeroWallTrayHostWindow") == 0) {
                     return TRUE;
                 }
                 wchar_t title[64] = {};
@@ -191,6 +189,147 @@ HWND findOwnTopLevelWindow()
     return p.found;
 }
 
+void applyCornerPreference(HWND hwnd, bool maximized)
+{
+    // DWMWA_WINDOW_CORNER_PREFERENCE = 33 (Win11): DWMWCP_DONOTROUND (1) when maximized, DWMWCP_ROUND (2) when normal
+    DWORD cornerPref = maximized ? 1u : 2u;
+    DwmSetWindowAttribute(hwnd, 33, &cornerPref, sizeof(cornerPref));
+}
+
+LRESULT CALLBACK framelessSubclassProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam,
+        UINT_PTR uIdSubclass, DWORD_PTR /*dwRefData*/)
+{
+    switch (msg) {
+    case WM_NCDESTROY:
+        RemoveWindowSubclass(hwnd, framelessSubclassProc, uIdSubclass);
+        if (g_frame.subclassedHwnd == hwnd) {
+            g_frame.subclassedHwnd = nullptr;
+        }
+        return DefSubclassProc(hwnd, msg, wParam, lParam);
+
+    case WM_NCCALCSIZE: {
+        if (wParam == TRUE && IsZoomed(hwnd)) {
+            auto *params = reinterpret_cast<NCCALCSIZE_PARAMS *>(lParam);
+            HMONITOR mon = MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST);
+            MONITORINFO mi = {};
+            mi.cbSize = sizeof(mi);
+            if (GetMonitorInfoW(mon, &mi)) {
+                params->rgrc[0] = mi.rcWork;
+                return 0;
+            }
+        }
+        break;
+    }
+
+    case WM_GETMINMAXINFO: {
+        auto *mmi = reinterpret_cast<MINMAXINFO *>(lParam);
+        const UINT dpi = GetDpiForWindow(hwnd);
+        const int d = dpi ? static_cast<int>(dpi) : 96;
+        mmi->ptMinTrackSize.x = MulDiv(906, d, 96);
+        mmi->ptMinTrackSize.y = MulDiv(560, d, 96);
+
+        HMONITOR mon = MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST);
+        MONITORINFO mi = {};
+        mi.cbSize = sizeof(mi);
+        if (GetMonitorInfoW(mon, &mi)) {
+            mmi->ptMaxPosition.x = mi.rcWork.left - mi.rcMonitor.left;
+            mmi->ptMaxPosition.y = mi.rcWork.top - mi.rcMonitor.top;
+            mmi->ptMaxSize.x = mi.rcWork.right - mi.rcWork.left;
+            mmi->ptMaxSize.y = mi.rcWork.bottom - mi.rcWork.top;
+        }
+        return 0;
+    }
+
+    case WM_SIZE: {
+        const LRESULT r = DefSubclassProc(hwnd, msg, wParam, lParam);
+        const bool zoomed = (wParam == SIZE_MAXIMIZED) || (IsZoomed(hwnd) != FALSE);
+        if (zoomed != g_frame.maximized) {
+            g_frame.maximized = zoomed;
+            applyCornerPreference(hwnd, zoomed);
+            if (g_frame.onMaximizedChanged) {
+                g_frame.onMaximizedChanged(zoomed);
+            }
+        }
+        return r;
+    }
+
+    case WM_NCHITTEST: {
+        const LRESULT defHit = DefSubclassProc(hwnd, msg, wParam, lParam);
+        if (defHit != HTCLIENT) {
+            return defHit;
+        }
+
+        POINT pt { GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam) };
+        ScreenToClient(hwnd, &pt);
+        RECT cr {};
+        if (!GetClientRect(hwnd, &cr)) {
+            return HTCLIENT;
+        }
+        const int cw = cr.right - cr.left;
+        const int ch = cr.bottom - cr.top;
+        const UINT dpi = GetDpiForWindow(hwnd);
+        const int d = dpi ? static_cast<int>(dpi) : 96;
+
+        const bool modalOpen = g_frame.modalOpen.load(std::memory_order_relaxed);
+        const bool zoomed = (IsZoomed(hwnd) != FALSE);
+        const int titleH = MulDiv(40, d, 96);
+        const int captionBtnsW = MulDiv(140, d, 96); // 3 buttons * 46px + 2px safety margin
+
+        // 1. Native 8-direction resize edges & corners (only when not maximized and no modal open)
+        if (!zoomed && !modalOpen) {
+            const int edge = MulDiv(6, d, 96);
+            const int corner = MulDiv(10, d, 96);
+            // Keep top-right caption buttons (Close/Max/Min) easy to hit by using 3px border there
+            const int topEdge = (pt.x >= cw - captionBtnsW) ? MulDiv(3, d, 96) : edge;
+            const int rightEdge = (pt.y < titleH) ? MulDiv(3, d, 96) : edge;
+
+            const bool onLeft = (pt.x < edge);
+            const bool onRight = (pt.x >= cw - rightEdge);
+            const bool onTop = (pt.y < topEdge);
+            const bool onBottom = (pt.y >= ch - edge);
+
+            if (pt.x < corner && pt.y < topEdge)
+                return HTTOPLEFT;
+            if (pt.x >= cw - rightEdge && pt.y < topEdge)
+                return HTTOPRIGHT;
+            if (pt.x < corner && pt.y >= ch - corner)
+                return HTBOTTOMLEFT;
+            if (pt.x >= cw - corner && pt.y >= ch - corner)
+                return HTBOTTOMRIGHT;
+            if (onLeft)
+                return HTLEFT;
+            if (onRight)
+                return HTRIGHT;
+            if (onTop)
+                return HTTOP;
+            if (onBottom)
+                return HTBOTTOM;
+        }
+
+        // 2. Native Win32 draggable titlebar (HTCAPTION) — zero Slint mouse-grab conflicts!
+        // Supports native Aero Snap, double-click maximize/restore, and system context menu.
+        if (!modalOpen && pt.y >= 0 && pt.y < titleH) {
+            const int sidebarW = MulDiv(g_frame.sidebarWidthLogical.load(std::memory_order_relaxed), d, 96);
+            // Main titlebar strip (between sidebar and right caption buttons)
+            if (pt.x >= sidebarW && pt.x < (cw - captionBtnsW)) {
+                return HTCAPTION;
+            }
+            // Sidebar brand header area (excluding right-side collapse hamburger button)
+            if (sidebarW > MulDiv(100, d, 96) && pt.x >= 0 && pt.x < (sidebarW - MulDiv(48, d, 96))) {
+                return HTCAPTION;
+            }
+        }
+
+        return HTCLIENT;
+    }
+
+    default:
+        break;
+    }
+
+    return DefSubclassProc(hwnd, msg, wParam, lParam);
+}
+
 } // namespace
 
 bool TrayHost::getTopLevelWindowRect(int &x, int &y, int &w, int &h, bool &maximized)
@@ -199,13 +338,13 @@ bool TrayHost::getTopLevelWindowRect(int &x, int &y, int &w, int &h, bool &maxim
     if (!hwnd) {
         return false;
     }
-    maximized = g_frame.maximized || (IsZoomed(hwnd) != FALSE);
-    RECT rc {};
-    if (maximized && g_frame.hasRestoreRect) {
-        rc = g_frame.restoreRect;
-    } else if (!GetWindowRect(hwnd, &rc)) {
+    WINDOWPLACEMENT wp = {};
+    wp.length = sizeof(wp);
+    if (!GetWindowPlacement(hwnd, &wp)) {
         return false;
     }
+    maximized = (wp.showCmd == SW_SHOWMAXIMIZED) || (IsZoomed(hwnd) != FALSE);
+    const RECT &rc = wp.rcNormalPosition;
     x = rc.left;
     y = rc.top;
     w = rc.right - rc.left;
@@ -224,50 +363,37 @@ void TrayHost::applyTopLevelWindowRect(int x, int y, int w, int h, bool maximize
     }
     RECT rc { x, y, x + w, y + h };
     if (MonitorFromRect(&rc, MONITOR_DEFAULTTONULL) != nullptr) {
-        g_frame.restoreRect = rc;
-        g_frame.hasRestoreRect = true;
-        if (!maximized) {
-            SetWindowPos(hwnd, nullptr, x, y, w, h, SWP_NOZORDER | SWP_NOACTIVATE);
-            g_frame.maximized = false;
-            return;
-        }
+        SetWindowPos(hwnd, nullptr, x, y, w, h, SWP_NOZORDER | SWP_NOACTIVATE);
     }
     if (maximized) {
-        HMONITOR mon = MonitorFromRect(&rc, MONITOR_DEFAULTTONEAREST);
-        MONITORINFO mi = {};
-        mi.cbSize = sizeof(mi);
-        if (GetMonitorInfoW(mon, &mi)) {
-            const RECT &wa = mi.rcWork;
-            SetWindowPos(hwnd, nullptr, wa.left, wa.top, wa.right - wa.left, wa.bottom - wa.top,
-                    SWP_NOZORDER | SWP_NOACTIVATE | SWP_FRAMECHANGED);
-            g_frame.maximized = true;
-            DWORD cornerPref = 1u; // DWMWCP_DONOTROUND
-            DwmSetWindowAttribute(hwnd, 33, &cornerPref, sizeof(cornerPref));
-        }
+        ShowWindow(hwnd, SW_MAXIMIZE);
+        g_frame.maximized = true;
+        applyCornerPreference(hwnd, true);
+    } else {
+        g_frame.maximized = false;
+        applyCornerPreference(hwnd, false);
     }
 }
 
-void TrayHost::startWindowDrag()
+void TrayHost::installFramelessSubclass(std::function<void(bool maximized)> onMaximizedChanged)
 {
     HWND hwnd = findOwnTopLevelWindow();
     if (!hwnd) {
         return;
     }
-    if (g_frame.maximized) {
-        // Restore to normal size centered under cursor before dragging
-        POINT pt {};
-        GetCursorPos(&pt);
-        const int rw = g_frame.hasRestoreRect ? (g_frame.restoreRect.right - g_frame.restoreRect.left) : 1120;
-        const int rh = g_frame.hasRestoreRect ? (g_frame.restoreRect.bottom - g_frame.restoreRect.top) : 720;
-        const int nx = pt.x - rw / 2;
-        const int ny = pt.y - 18;
-        SetWindowPos(hwnd, nullptr, nx, ny, rw, rh, SWP_NOZORDER | SWP_FRAMECHANGED);
-        g_frame.maximized = false;
-        DWORD cornerPref = 2u; // DWMWCP_ROUND
-        DwmSetWindowAttribute(hwnd, 33, &cornerPref, sizeof(cornerPref));
+    g_frame.onMaximizedChanged = std::move(onMaximizedChanged);
+    g_frame.maximized = (IsZoomed(hwnd) != FALSE);
+    if (g_frame.subclassedHwnd != hwnd) {
+        if (SetWindowSubclass(hwnd, framelessSubclassProc, 1, 0)) {
+            g_frame.subclassedHwnd = hwnd;
+        }
     }
-    ReleaseCapture();
-    SendMessageW(hwnd, WM_NCLBUTTONDOWN, HTCAPTION, 0);
+}
+
+void TrayHost::setFramelessLayoutMetrics(int sidebarWidthLogical, bool modalOpen)
+{
+    g_frame.sidebarWidthLogical.store(sidebarWidthLogical, std::memory_order_relaxed);
+    g_frame.modalOpen.store(modalOpen, std::memory_order_relaxed);
 }
 
 void TrayHost::minimizeTopLevelWindow()
@@ -283,103 +409,26 @@ bool TrayHost::toggleMaximizeTopLevelWindow(bool currentlyMaximized)
     if (!hwnd) {
         return currentlyMaximized;
     }
-    if (!currentlyMaximized) {
-        RECT cur {};
-        if (GetWindowRect(hwnd, &cur)) {
-            g_frame.restoreRect = cur;
-            g_frame.hasRestoreRect = true;
-        }
-        HMONITOR mon = MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST);
-        MONITORINFO mi = {};
-        mi.cbSize = sizeof(mi);
-        if (GetMonitorInfoW(mon, &mi)) {
-            const RECT &wa = mi.rcWork;
-            SetWindowPos(hwnd, nullptr, wa.left, wa.top, wa.right - wa.left, wa.bottom - wa.top,
-                    SWP_NOZORDER | SWP_FRAMECHANGED);
-            g_frame.maximized = true;
-            DWORD cornerPref = 1u; // DWMWCP_DONOTROUND
-            DwmSetWindowAttribute(hwnd, 33, &cornerPref, sizeof(cornerPref));
-            MARGINS m { 0, 0, 0, 0 };
-            DwmExtendFrameIntoClientArea(hwnd, &m);
-            return true;
-        }
-        return false;
+    const bool zoomed = (IsZoomed(hwnd) != FALSE) || currentlyMaximized;
+    if (!zoomed) {
+        ShowWindow(hwnd, SW_MAXIMIZE);
+        g_frame.maximized = true;
+        applyCornerPreference(hwnd, true);
+        return true;
     } else {
-        RECT r = g_frame.hasRestoreRect ? g_frame.restoreRect : RECT { 120, 80, 1240, 800 };
-        if (MonitorFromRect(&r, MONITOR_DEFAULTTONULL) == nullptr) {
-            r = RECT { 120, 80, 1240, 800 };
-        }
-        SetWindowPos(hwnd, nullptr, r.left, r.top, r.right - r.left, r.bottom - r.top,
-                SWP_NOZORDER | SWP_FRAMECHANGED);
+        ShowWindow(hwnd, SW_RESTORE);
         g_frame.maximized = false;
-        DWORD cornerPref = 2u; // DWMWCP_ROUND
-        DwmSetWindowAttribute(hwnd, 33, &cornerPref, sizeof(cornerPref));
-        MARGINS m { 0, 0, 0, 1 };
-        DwmExtendFrameIntoClientArea(hwnd, &m);
+        applyCornerPreference(hwnd, false);
         return false;
     }
 }
 
 bool TrayHost::isTopLevelWindowMaximized()
 {
+    if (HWND hwnd = findOwnTopLevelWindow()) {
+        g_frame.maximized = (IsZoomed(hwnd) != FALSE);
+    }
     return g_frame.maximized;
-}
-
-void TrayHost::beginWindowResize(int edgeMask)
-{
-    if (g_frame.maximized || edgeMask <= 0) {
-        g_frame.resizing = false;
-        return;
-    }
-    HWND hwnd = findOwnTopLevelWindow();
-    if (!hwnd) {
-        return;
-    }
-    GetCursorPos(&g_frame.resizeStartCursor);
-    GetWindowRect(hwnd, &g_frame.resizeStartRect);
-    const UINT dpi = GetDpiForWindow(hwnd);
-    g_frame.minW = MulDiv(906, static_cast<int>(dpi ? dpi : 96), 96);
-    g_frame.minH = MulDiv(560, static_cast<int>(dpi ? dpi : 96), 96);
-    g_frame.resizeEdge = edgeMask;
-    g_frame.resizing = true;
-}
-
-void TrayHost::updateWindowResize()
-{
-    if (!g_frame.resizing) {
-        return;
-    }
-    HWND hwnd = findOwnTopLevelWindow();
-    if (!hwnd) {
-        g_frame.resizing = false;
-        return;
-    }
-    POINT cur {};
-    GetCursorPos(&cur);
-    const int dx = cur.x - g_frame.resizeStartCursor.x;
-    const int dy = cur.y - g_frame.resizeStartCursor.y;
-
-    RECT nr = g_frame.resizeStartRect;
-    const int e = g_frame.resizeEdge;
-    if (e & 1) { // Left
-        nr.left = std::min(nr.right - g_frame.minW, g_frame.resizeStartRect.left + dx);
-    }
-    if (e & 2) { // Right
-        nr.right = std::max(nr.left + g_frame.minW, g_frame.resizeStartRect.right + dx);
-    }
-    if (e & 4) { // Top
-        nr.top = std::min(nr.bottom - g_frame.minH, g_frame.resizeStartRect.top + dy);
-    }
-    if (e & 8) { // Bottom
-        nr.bottom = std::max(nr.top + g_frame.minH, g_frame.resizeStartRect.bottom + dy);
-    }
-    SetWindowPos(hwnd, nullptr, nr.left, nr.top, nr.right - nr.left, nr.bottom - nr.top,
-            SWP_NOZORDER | SWP_NOACTIVATE);
-}
-
-void TrayHost::endWindowResize()
-{
-    g_frame.resizing = false;
 }
 
 void TrayHost::addTrayIcon()

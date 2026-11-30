@@ -39,15 +39,12 @@ public:
     static bool getTopLevelWindowRect(int &x, int &y, int &w, int &h, bool &maximized);
     static void applyTopLevelWindowRect(int x, int y, int w, int h, bool maximized);
 
-    // Frameless window native Win32 operations (drag, minimize, taskbar-safe maximize, 8-way resize).
-    static void startWindowDrag();
+    // Frameless window native Win32 subclass (WM_NCHITTEST drag/resize/Aero Snap + WM_GETMINMAXINFO).
+    static void installFramelessSubclass(std::function<void(bool maximized)> onMaximizedChanged);
+    static void setFramelessLayoutMetrics(int sidebarWidthLogical, bool modalOpen);
     static void minimizeTopLevelWindow();
     static bool toggleMaximizeTopLevelWindow(bool currentlyMaximized);
     static bool isTopLevelWindowMaximized();
-    // edge bitmask: 1=Left, 2=Right, 4=Top, 8=Bottom (corners combine bits, e.g. 10=BottomRight)
-    static void beginWindowResize(int edgeMask);
-    static void updateWindowResize();
-    static void endWindowResize();
 
 private:
     void threadMain();
