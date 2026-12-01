@@ -795,8 +795,8 @@ export component SettingsPage inherits VerticalLayout {
                         last: true;
                         title: I18n.zh ? "防篡改保护总开关（Tamper Protection）" : "Tamper Protection Lock";
                         subtitle: I18n.zh
-                            ? "锁定 WFP 规则实时自愈、ZeroWallSvc 防恶意停服 DACL 与进程内存防注入保护"
-                            : "Enforces WFP auto-heal watchdog, service anti-stop DACL, and process DACL lockdown";
+                            ? "锁定 WFP 规则实时自愈、ZeroWallSvc 原生防停服控制与零信任 IPC 保护"
+                            : "Enforces WFP auto-heal watchdog, native SCM stop protection, and Zero-Trust IPC";
                         checked <=> root.sec-tamper-enabled;
                         enabled: root.connected;
                         toggled(v) => { root.set-tamper-protection(v); }

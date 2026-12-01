@@ -45,10 +45,6 @@ void SecurityManager::setUp()
 {
     if (!m_profilePath.isEmpty()) {
         QDir().mkpath(m_profilePath);
-        if (ZeroWallSecurity::isCurrentProcessSystem()) {
-            ZeroWallSecurity::hardenDirectoryAcl(
-                    QDir::toNativeSeparators(m_profilePath).toStdWString());
-        }
     }
 
     loadState();
@@ -71,19 +67,10 @@ void SecurityManager::setUp()
                 QStringLiteral("ZeroWallSvc"), sealMsg);
         emit securityAlert(QStringLiteral("CONFIG_SEAL"), sealMsg);
     }
-
-    // Apply process DACL lockdown in service mode when tamper protection is active
-    if (m_tamperProtectionEnabled && ZeroWallSecurity::isCurrentProcessSystem()) {
-        ZeroWallSecurity::setCurrentProcessDaclLocked(true);
-    }
 }
 
 void SecurityManager::tearDown()
 {
-    // Relax process DACL on clean service stop/shutdown
-    if (ZeroWallSecurity::lastHardeningReport().processDaclLocked) {
-        ZeroWallSecurity::setCurrentProcessDaclLocked(false);
-    }
     updateConfigSeal();
 }
 
@@ -544,10 +531,6 @@ bool SecurityManager::setTamperProtectionEnabled(bool enabled, QString &errorOut
         QMutexLocker locker(&m_mutex);
         m_tamperProtectionEnabled = enabled;
         saveStateLocked();
-    }
-
-    if (ZeroWallSecurity::isCurrentProcessSystem()) {
-        ZeroWallSecurity::setCurrentProcessDaclLocked(enabled);
     }
 
     recordAudit(enabled ? QStringLiteral("info") : QStringLiteral("warn"),

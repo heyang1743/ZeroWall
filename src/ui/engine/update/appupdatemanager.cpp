@@ -482,9 +482,6 @@ void AppUpdateManager::downloadBinaryAfterSums(const QString &expectedSha256)
                                         : (QDir::cleanPath(m_updateDir) + QStringLiteral("/update"));
     }
     QDir().mkpath(baseDir);
-    if (!portable && ZeroWallSecurity::isCurrentProcessSystem()) {
-        ZeroWallSecurity::hardenDirectoryAcl(QDir::toNativeSeparators(baseDir).toStdWString());
-    }
     const QString destPath = baseDir + QLatin1Char('/') + QFileInfo(fileName).fileName();
 
     QNetworkRequest req{ QUrl(url) };

@@ -45,14 +45,6 @@ const ProcessHardeningReport &lastHardeningReport();
 // Returns true if the current process token runs as NT AUTHORITY\SYSTEM.
 bool isCurrentProcessSystem();
 
-// Locks or restores the current process kernel object DACL (Tamper Protection mode).
-// When lockDown is true, strips PROCESS_VM_WRITE / PROCESS_CREATE_THREAD / PROCESS_TERMINATE
-// from non-SYSTEM callers while preserving read/query access for Administrators.
-bool setCurrentProcessDaclLocked(bool lockDown);
-
-// Applies strict NTFS directory ACL (SYSTEM + Administrators full, Users read-only) on a directory.
-bool hardenDirectoryAcl(const std::wstring &dirPath);
-
 // Computes lowercase hex SHA-256 of a file using Windows CNG (BCrypt). Returns empty on failure.
 std::string computeFileSha256Hex(const std::wstring &filePath);
 

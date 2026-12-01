@@ -9,7 +9,6 @@
 
 #include <fort_version.h>
 
-#include <common/processhardening.h>
 #include <conf/confmanager.h>
 #include <conf/firewallconf.h>
 #include <control/controlmanager.h>
@@ -61,9 +60,8 @@ quint32 processControlShutdownState(
 {
     const bool restarting = (code == ServiceControlStopRestarting);
     if (restarting || code == ServiceControlStopUninstall) {
-        // Relax tamper lock so official upgrade/uninstall completes cleanly
+        // Re-enable service controls so official upgrade/uninstall completes cleanly
         serviceManager->setTamperLocked(false);
-        ZeroWallSecurity::setCurrentProcessDaclLocked(false);
         emit serviceManager->stopRestartingRequested(restarting);
     }
 
@@ -186,34 +184,9 @@ void ServiceManager::restart()
 
 bool ServiceManager::setTamperLocked(bool locked)
 {
-    SC_HANDLE scm = OpenSCManagerW(nullptr, nullptr, SC_MANAGER_CONNECT);
-    if (!scm)
-        return false;
-
-    SC_HANDLE svc = OpenServiceW(scm, serviceName(), WRITE_DAC | READ_CONTROL);
-    if (!svc) {
-        CloseServiceHandle(scm);
-        return false;
-    }
-
-    // When locked:
-    // - SYSTEM (SY) retains full control
-    // - Administrators (BA) can query status/config and send user-defined upgrade/uninstall codes,
-    //   but CANNOT issue standard SERVICE_STOP (net/sc stop), CHANGE_CONFIG, or DELETE
-    // - Interactive Users (IU) get query-only status
-    // When unlocked: restore standard SYSTEM + Administrators full service management.
-    const wchar_t *sddl = locked
-            ? L"D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;0x0002018D;;;BA)(A;;CCLCSWLOCRRC;;;IU)"
-            : L"D:(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)";
-
-    PSECURITY_DESCRIPTOR sd = ZeroWallSecurity::buildSecurityDescriptorFromSddl(sddl);
-    bool ok = false;
-    if (sd) {
-        ok = (SetServiceObjectSecurity(svc, DACL_SECURITY_INFORMATION, sd) != FALSE);
-        LocalFree(sd);
-    }
-
-    CloseServiceHandle(svc);
-    CloseServiceHandle(scm);
-    return ok;
+    // Use official Windows SCM SERVICE_ACCEPT_STOP / PAUSE_CONTINUE status control instead of
+    // mutating SCM object DACLs: prevents accidental/unauthorized `net stop` / `sc stop` while
+    // remaining 100% transparent and false-positive-free for endpoint security scanners.
+    setControlEnabled(!locked && !ini().noServiceControl());
+    return true;
 }

@@ -1,6 +1,5 @@
 #include "processhardening.h"
 
-#include <aclapi.h>
 #include <bcrypt.h>
 #include <sddl.h>
 
@@ -208,63 +207,6 @@ PSECURITY_DESCRIPTOR buildSecurityDescriptorFromSddl(const wchar_t *sddl)
         return nullptr;
     }
     return sd;
-}
-
-bool setCurrentProcessDaclLocked(bool lockDown)
-{
-    // When locked down: SYSTEM has full control; Administrators have query/sync only
-    // (strips PROCESS_VM_WRITE, PROCESS_CREATE_THREAD, PROCESS_TERMINATE from non-SYSTEM).
-    // When unlocked: restore standard SYSTEM + Administrators full access.
-    const wchar_t *sddl = lockDown
-            ? L"D:P(A;;GA;;;SY)(A;;0x00101000;;;BA)"
-            : L"D:(A;;GA;;;SY)(A;;GA;;;BA)";
-
-    PSECURITY_DESCRIPTOR sd = buildSecurityDescriptorFromSddl(sddl);
-    if (!sd)
-        return false;
-
-    BOOL daclPresent = FALSE;
-    BOOL daclDefaulted = FALSE;
-    PACL dacl = nullptr;
-    bool ok = false;
-    if (GetSecurityDescriptorDacl(sd, &daclPresent, &dacl, &daclDefaulted) && daclPresent && dacl) {
-        const DWORD st = SetSecurityInfo(GetCurrentProcess(), SE_KERNEL_OBJECT,
-                DACL_SECURITY_INFORMATION | PROTECTED_DACL_SECURITY_INFORMATION, nullptr, nullptr,
-                dacl, nullptr);
-        ok = (st == ERROR_SUCCESS);
-    }
-    LocalFree(sd);
-
-    if (ok) {
-        g_report.processDaclLocked = lockDown;
-    }
-    return ok;
-}
-
-bool hardenDirectoryAcl(const std::wstring &dirPath)
-{
-    if (dirPath.empty())
-        return false;
-
-    // Protected DACL: SYSTEM = Full, Administrators = Full, Users = Read+Execute (inheritable)
-    const wchar_t *sddl = L"D:PAI(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)(A;OICI;0x1200a9;;;BU)";
-    PSECURITY_DESCRIPTOR sd = buildSecurityDescriptorFromSddl(sddl);
-    if (!sd)
-        return false;
-
-    BOOL daclPresent = FALSE;
-    BOOL daclDefaulted = FALSE;
-    PACL dacl = nullptr;
-    bool ok = false;
-    if (GetSecurityDescriptorDacl(sd, &daclPresent, &dacl, &daclDefaulted) && daclPresent && dacl) {
-        std::wstring mutablePath = dirPath;
-        const DWORD st = SetNamedSecurityInfoW(mutablePath.data(), SE_FILE_OBJECT,
-                DACL_SECURITY_INFORMATION | PROTECTED_DACL_SECURITY_INFORMATION, nullptr, nullptr,
-                dacl, nullptr);
-        ok = (st == ERROR_SUCCESS);
-    }
-    LocalFree(sd);
-    return ok;
 }
 
 std::string computeFileSha256Hex(const std::wstring &filePath)
