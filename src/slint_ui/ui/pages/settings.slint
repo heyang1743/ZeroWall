@@ -1,6 +1,14 @@
-import { ScrollView } from "std-widgets.slint";
+import { ScrollView, LineEdit } from "std-widgets.slint";
 import { Theme, Card, PillBadge, SoftButton, ToggleSwitch, FilterChip, SegmentedBar, SegmentedTab } from "../theme.slint";
 import { I18n } from "../i18n.slint";
+
+export struct SecurityAuditItem {
+    seq: int,
+    time-text: string,
+    severity: string,
+    category: string,
+    detail: string,
+}
 
 component SettingRow inherits Rectangle {
     in property <string> title;
@@ -76,7 +84,7 @@ export component SettingsPage inherits VerticalLayout {
     in property <bool> service-running: false;
 
     // Software Auto-Update
-    in property <string> current-version: "1.1.6";
+    in property <string> current-version: "1.1.7";
     in property <string> update-latest-version: "";
     in property <bool> update-has-new: false;
     in property <string> update-state: "idle";
@@ -87,6 +95,30 @@ export component SettingsPage inherits VerticalLayout {
     in property <string> update-error: "";
     in property <int> update-interval-days: 1;
     in property <string> update-last-check: "";
+
+    // Security & Tamper Protection (v1.1.7)
+    in property <bool> sec-process-hardened: false;
+    in property <bool> sec-ipc-auth: true;
+    in property <int> sec-ipc-blocked: 0;
+    in property <bool> sec-wfp-guard: false;
+    in property <int> sec-wfp-heals: 0;
+    in-out property <bool> sec-tamper-enabled: true;
+    in property <bool> sec-password-enabled: false;
+    in property <bool> sec-unlocked: true;
+    in property <int> sec-lock-timeout: 15;
+    in property <bool> sec-seal-valid: true;
+    in property <string> sec-seal-message: "";
+    in property <bool> sec-audit-valid: true;
+    in property <int> sec-audit-count: 0;
+    in property <[SecurityAuditItem]> sec-audit-items: [];
+    in property <bool> vt-configured: false;
+    in property <string> vt-masked-key: "";
+    in property <int> vt-cached-count: 0;
+
+    in-out property <string> input-unlock-pwd: "";
+    in-out property <string> input-cur-pwd: "";
+    in-out property <string> input-new-pwd: "";
+    in-out property <string> input-vt-key: "";
 
     callback update-bool-setting(string, bool);
     callback set-auto-run(bool);
@@ -104,6 +136,13 @@ export component SettingsPage inherits VerticalLayout {
     callback set-update-interval(int);
     callback open-release-url(string);
     callback open-data-folder();
+    callback set-tamper-protection(bool);
+    callback set-master-password(string, string);
+    callback unlock-security(string);
+    callback lock-security();
+    callback verify-security-audit();
+    callback reseal-config();
+    callback save-vt-api-key(string);
 
     spacing: Theme.space-md;
     padding-left: Theme.page-pad-x;
@@ -144,6 +183,13 @@ export component SettingsPage inherits VerticalLayout {
                 text: I18n.zh ? "引擎与服务" : "Engine & Service";
                 active: root.active-tab == 2;
                 clicked => { root.active-tab = 2; }
+            }
+            SegmentedTab {
+                text: (!root.sec-seal-valid || !root.sec-audit-valid)
+                    ? (I18n.zh ? "安全与防篡改 !" : "Security !")
+                    : (I18n.zh ? "安全与防篡改" : "Security");
+                active: root.active-tab == 4;
+                clicked => { root.active-tab = 4; }
             }
             SegmentedTab {
                 text: root.update-has-new
@@ -677,6 +723,298 @@ export component SettingsPage inherits VerticalLayout {
                                 text: "GitHub";
                                 clicked => { root.open-release-url("https://github.com/heyang1743/ZeroWall"); }
                             }
+                        }
+                    }
+                }
+            }
+
+            // TAB 4: Security, Tamper Protection & VirusTotal (v1.1.7)
+            if root.active-tab == 4 : Text {
+                text: I18n.zh ? "实时安全自检状态（纯用户态零信任纵深防御）" : "LIVE SECURITY SELF-CHECK";
+                color: Theme.text-muted;
+                font-size: 11px;
+                font-weight: 700;
+            }
+            if root.active-tab == 4 : Card {
+                vertical-stretch: 0;
+                VerticalLayout {
+                    padding: 16px;
+                    spacing: 10px;
+                    HorizontalLayout {
+                        spacing: 8px;
+                        alignment: start;
+                        PillBadge {
+                            text: root.sec-process-hardened
+                                ? (I18n.zh ? "进程防注入 ✓" : "Exploit Guard ✓")
+                                : (I18n.zh ? "进程防注入 ✗" : "Exploit Guard ✗");
+                            fg: root.sec-process-hardened ? Theme.success : Theme.warning;
+                            bg: root.sec-process-hardened ? Theme.success-soft : Theme.warning-soft;
+                        }
+                        PillBadge {
+                            text: (I18n.zh ? "零信任 IPC ✓" : "Zero-Trust IPC ✓")
+                                + (root.sec-ipc-blocked > 0 ? (" (" + root.sec-ipc-blocked + ")") : "");
+                            fg: Theme.success;
+                            bg: Theme.success-soft;
+                        }
+                        PillBadge {
+                            text: (root.sec-wfp-guard
+                                ? (I18n.zh ? "WFP 自愈守护 ✓" : "WFP Guard ✓")
+                                : (I18n.zh ? "WFP 守护待命" : "WFP Guard Idle"))
+                                + (root.sec-wfp-heals > 0 ? (" · 自愈 " + root.sec-wfp-heals) : "");
+                            fg: root.sec-wfp-guard ? Theme.success : Theme.text-secondary;
+                            bg: root.sec-wfp-guard ? Theme.success-soft : Theme.bg-elevated;
+                        }
+                        PillBadge {
+                            text: root.sec-seal-valid
+                                ? (I18n.zh ? "HMAC 配置封签 ✓" : "Config HMAC ✓")
+                                : (I18n.zh ? "配置疑似被离线篡改 !" : "Config Tampered !");
+                            fg: root.sec-seal-valid ? Theme.success : Theme.danger;
+                            bg: root.sec-seal-valid ? Theme.success-soft : Theme.danger-soft;
+                        }
+                        PillBadge {
+                            text: root.sec-audit-valid
+                                ? ((I18n.zh ? "审计哈希链 ✓ (" : "Audit Chain ✓ (") + root.sec-audit-count + ")")
+                                : (I18n.zh ? "审计链异常 !" : "Audit Chain Broken !");
+                            fg: root.sec-audit-valid ? Theme.success : Theme.danger;
+                            bg: root.sec-audit-valid ? Theme.success-soft : Theme.danger-soft;
+                        }
+                    }
+                    if root.sec-seal-message != "" : Text {
+                        text: root.sec-seal-message;
+                        color: root.sec-seal-valid ? Theme.text-secondary : Theme.danger;
+                        font-size: Theme.text-caption;
+                        wrap: word-wrap;
+                    }
+                }
+            }
+
+            if root.active-tab == 4 : Card {
+                vertical-stretch: 0;
+                VerticalLayout {
+                    SettingRow {
+                        last: true;
+                        title: I18n.zh ? "防篡改保护总开关（Tamper Protection）" : "Tamper Protection Lock";
+                        subtitle: I18n.zh
+                            ? "锁定 WFP 规则实时自愈、ZeroWallSvc 防恶意停服 DACL 与进程内存防注入保护"
+                            : "Enforces WFP auto-heal watchdog, service anti-stop DACL, and process DACL lockdown";
+                        checked <=> root.sec-tamper-enabled;
+                        enabled: root.connected;
+                        toggled(v) => { root.set-tamper-protection(v); }
+                    }
+                }
+            }
+
+            if root.active-tab == 4 : Text {
+                text: I18n.zh ? "管理主密码锁（PBKDF2-HMAC-SHA256 · 600,000 次迭代）" : "MASTER PASSWORD LOCK";
+                color: Theme.text-muted;
+                font-size: 11px;
+                font-weight: 700;
+            }
+            if root.active-tab == 4 : Card {
+                vertical-stretch: 0;
+                VerticalLayout {
+                    padding: 16px;
+                    spacing: 12px;
+
+                    HorizontalLayout {
+                        spacing: 8px;
+                        alignment: space-between;
+                        HorizontalLayout {
+                            spacing: 8px;
+                            PillBadge {
+                                text: !root.sec-password-enabled
+                                    ? (I18n.zh ? "未启用主密码" : "No Password")
+                                    : (root.sec-unlocked
+                                        ? (I18n.zh ? "已解锁（可修改规则）" : "Unlocked")
+                                        : (I18n.zh ? "已锁定（只读保护中）" : "Locked (Read-Only)"));
+                                fg: !root.sec-password-enabled ? Theme.text-secondary
+                                    : (root.sec-unlocked ? Theme.success : Theme.warning);
+                                bg: !root.sec-password-enabled ? Theme.bg-elevated
+                                    : (root.sec-unlocked ? Theme.success-soft : Theme.warning-soft);
+                            }
+                        }
+                        if root.sec-password-enabled && root.sec-unlocked : SoftButton {
+                            compact: true;
+                            text: I18n.zh ? "立即上锁" : "Lock Now";
+                            clicked => { root.lock-security(); }
+                        }
+                    }
+
+                    if root.sec-password-enabled && !root.sec-unlocked : HorizontalLayout {
+                        spacing: 8px;
+                        LineEdit {
+                            horizontal-stretch: 1;
+                            input-type: password;
+                            placeholder-text: I18n.zh ? "输入主密码以解锁规则修改..." : "Enter master password to unlock...";
+                            text <=> root.input-unlock-pwd;
+                            accepted(v) => {
+                                root.unlock-security(v);
+                                root.input-unlock-pwd = "";
+                            }
+                        }
+                        SoftButton {
+                            primary: true;
+                            text: I18n.zh ? "解锁" : "Unlock";
+                            clicked => {
+                                root.unlock-security(root.input-unlock-pwd);
+                                root.input-unlock-pwd = "";
+                            }
+                        }
+                    }
+
+                    HorizontalLayout {
+                        spacing: 8px;
+                        if root.sec-password-enabled : LineEdit {
+                            horizontal-stretch: 1;
+                            input-type: password;
+                            placeholder-text: I18n.zh ? "当前主密码" : "Current password";
+                            text <=> root.input-cur-pwd;
+                        }
+                        LineEdit {
+                            horizontal-stretch: 1;
+                            input-type: password;
+                            placeholder-text: I18n.zh ? "新主密码（至少 6 位，留空点击清除可取消）" : "New password (min 6 chars)";
+                            text <=> root.input-new-pwd;
+                        }
+                        SoftButton {
+                            primary: true;
+                            text: I18n.zh ? "设置/修改" : "Set Password";
+                            clicked => {
+                                root.set-master-password(root.input-cur-pwd, root.input-new-pwd);
+                                root.input-cur-pwd = "";
+                                root.input-new-pwd = "";
+                            }
+                        }
+                        if root.sec-password-enabled : SoftButton {
+                            danger: true;
+                            text: I18n.zh ? "清除密码" : "Clear";
+                            clicked => {
+                                root.set-master-password(root.input-cur-pwd, "");
+                                root.input-cur-pwd = "";
+                                root.input-new-pwd = "";
+                            }
+                        }
+                    }
+                }
+            }
+
+            if root.active-tab == 4 : Text {
+                text: I18n.zh ? "VIRUSTOTAL 多引擎查杀报告（DPAPI 加密存储 · 绝不上传用户文件）" : "VIRUSTOTAL SCAN REPORTS";
+                color: Theme.text-muted;
+                font-size: 11px;
+                font-weight: 700;
+            }
+            if root.active-tab == 4 : Card {
+                vertical-stretch: 0;
+                VerticalLayout {
+                    padding: 16px;
+                    spacing: 10px;
+                    HorizontalLayout {
+                        spacing: 8px;
+                        alignment: space-between;
+                        HorizontalLayout {
+                            spacing: 8px;
+                            PillBadge {
+                                text: root.vt-configured
+                                    ? ((I18n.zh ? "API Key 已加密存储: " : "Encrypted Key: ") + root.vt-masked-key)
+                                    : (I18n.zh ? "未配置 Key（仍支持免 Key 跳转网页报告）" : "No Key (Web SHA-256 Lookup Active)");
+                                fg: root.vt-configured ? Theme.success : Theme.accent;
+                                bg: root.vt-configured ? Theme.success-soft : Theme.accent-soft;
+                            }
+                            if root.vt-cached-count > 0 : PillBadge {
+                                text: (I18n.zh ? "本地缓存 " : "Cached: ") + root.vt-cached-count;
+                                fg: Theme.text-secondary;
+                                bg: Theme.bg-elevated;
+                            }
+                        }
+                        SoftButton {
+                            compact: true;
+                            text: I18n.zh ? "申请免费 Key ↗" : "Get Free Key ↗";
+                            clicked => { root.open-release-url("https://www.virustotal.com/gui/join-us"); }
+                        }
+                    }
+                    HorizontalLayout {
+                        spacing: 8px;
+                        LineEdit {
+                            horizontal-stretch: 1;
+                            input-type: password;
+                            placeholder-text: I18n.zh ? "输入 VirusTotal Public API Key（经 Windows DPAPI 加密保存）" : "Enter VirusTotal Public API Key (DPAPI encrypted)";
+                            text <=> root.input-vt-key;
+                        }
+                        SoftButton {
+                            primary: true;
+                            text: I18n.zh ? "加密保存" : "Save Key";
+                            clicked => {
+                                root.save-vt-api-key(root.input-vt-key);
+                                root.input-vt-key = "";
+                            }
+                        }
+                        if root.vt-configured : SoftButton {
+                            danger: true;
+                            text: I18n.zh ? "清除" : "Clear";
+                            clicked => { root.save-vt-api-key(""); }
+                        }
+                    }
+                }
+            }
+
+            if root.active-tab == 4 : Text {
+                text: I18n.zh ? "防篡改哈希链安全审计日志" : "TAMPER-EVIDENT SECURITY AUDIT CHAIN";
+                color: Theme.text-muted;
+                font-size: 11px;
+                font-weight: 700;
+            }
+            if root.active-tab == 4 : Card {
+                vertical-stretch: 0;
+                VerticalLayout {
+                    padding: 16px;
+                    spacing: 10px;
+                    HorizontalLayout {
+                        spacing: 8px;
+                        alignment: space-between;
+                        Text {
+                            text: (I18n.zh ? "每条安全事件均通过 SHA-256 哈希链首尾相扣，共 " : "SHA-256 hash-chained security events: ") + root.sec-audit-count;
+                            color: Theme.text-secondary;
+                            font-size: Theme.text-caption;
+                            vertical-alignment: center;
+                            horizontal-stretch: 1;
+                        }
+                        SoftButton {
+                            compact: true;
+                            text: I18n.zh ? "刷新封签" : "Reseal Config";
+                            clicked => { root.reseal-config(); }
+                        }
+                        SoftButton {
+                            compact: true;
+                            primary: true;
+                            text: I18n.zh ? "校验审计链" : "Verify Chain";
+                            clicked => { root.verify-security-audit(); }
+                        }
+                    }
+                    for ev in root.sec-audit-items : HorizontalLayout {
+                        spacing: 8px;
+                        Text {
+                            width: 120px;
+                            text: ev.time-text;
+                            color: Theme.text-muted;
+                            font-family: Theme.font-mono;
+                            font-size: Theme.text-micro;
+                            vertical-alignment: center;
+                        }
+                        PillBadge {
+                            text: ev.category;
+                            fg: ev.severity == "critical" ? Theme.danger
+                                : (ev.severity == "warn" ? Theme.warning : Theme.accent);
+                            bg: ev.severity == "critical" ? Theme.danger-soft
+                                : (ev.severity == "warn" ? Theme.warning-soft : Theme.accent-soft);
+                        }
+                        Text {
+                            text: ev.detail;
+                            color: Theme.text-primary;
+                            font-size: Theme.text-caption;
+                            vertical-alignment: center;
+                            horizontal-stretch: 1;
+                            overflow: elide;
                         }
                     }
                 }

@@ -56,6 +56,7 @@ TEST_F(ZeroWallApiTest, whitelistPresetsDispatch)
 TEST_F(ZeroWallApiTest, pipeRoundTrip)
 {
     ZeroWallApiServer server;
+    server.setStrictPeerAuth(false); // Allow UtilTest.exe to connect during unit test
     const QString pipeName = QStringLiteral("ZeroWallApiUnitTestPipe");
     ASSERT_TRUE(server.listen(pipeName));
 

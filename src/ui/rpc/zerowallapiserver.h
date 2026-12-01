@@ -11,6 +11,7 @@
 
 class QLocalServer;
 class QLocalSocket;
+class QWinEventNotifier;
 
 // Lightweight local Named-Pipe JSON-RPC server (\\.\pipe\ZeroWallApi) that decouples the
 // headless ZeroWallSvc backend from native UI frontends (Slint C++ ZeroWallUI.exe, CLI tools).
@@ -34,20 +35,37 @@ public:
     bool isListening() const;
     int clientCount() const { return m_clients.size(); }
 
+    // Allows unit tests to disable same-directory peer binary checks when testing locally.
+    void setStrictPeerAuth(bool strict) { m_strictPeerAuth = strict; }
+
     // Pure request dispatcher exposed for direct unit testing.
     QJsonObject dispatchRequest(const QJsonObject &request);
 
     void broadcastEvent(const QString &eventName, const QJsonObject &data);
 
 private slots:
-    void onNewConnection();
+    void onPipeConnected();
     void onClientReadyRead();
     void onClientDisconnected();
     void onTrafficTick();
+    void onWatchdogTick();
     void onStatusChanged();
     void onAppAlerted(bool alerted);
 
 private:
+    struct ClientState
+    {
+        QByteArray buffer;
+        double tokens = 120.0;
+        qint64 lastRefillMs = 0;
+        quint32 peerPid = 0;
+        QString peerImage;
+    };
+
+    bool armNextPipeInstance();
+    bool consumeRateToken(ClientState &state);
+    static bool methodRequiresUnlock(const QString &method);
+
     void setupBackendSignals();
     void sendJson(QLocalSocket *socket, const QJsonObject &obj);
     void processLine(QLocalSocket *socket, const QByteArray &line);
@@ -111,10 +129,38 @@ private:
     QJsonObject handleSettingsSet(const QJsonObject &params, QString &errorOut);
     QJsonObject handleBackendShutdown(QString &errorOut);
 
+    // Security, tamper protection & audit trail
+    QJsonObject handleSecurityStatus() const;
+    QJsonObject handleSecuritySetTamperProtection(const QJsonObject &params, QString &errorOut);
+    QJsonObject handleSecuritySetPassword(const QJsonObject &params, QString &errorOut);
+    QJsonObject handleSecurityUnlock(const QJsonObject &params, QString &errorOut);
+    QJsonObject handleSecurityLock();
+    QJsonObject handleSecuritySetLockTimeout(const QJsonObject &params, QString &errorOut);
+    QJsonObject handleSecurityAuditList(const QJsonObject &params) const;
+    QJsonObject handleSecurityVerifySeal();
+    QJsonObject handleSecurityReseal();
+
+    // VirusTotal file/IP threat intelligence reports
+    QJsonObject handleVtStatus() const;
+    QJsonObject handleVtSetApiKey(const QJsonObject &params, QString &errorOut);
+    QJsonObject handleVtLookupFile(const QJsonObject &params, QString &errorOut);
+    QJsonObject handleVtLookupIp(const QJsonObject &params, QString &errorOut);
+
 private:
-    QLocalServer *m_server = nullptr;
-    QHash<QLocalSocket *, QByteArray> m_clients;
+    QString m_pipeFullName;
+    void *m_pendingPipe = nullptr;
+    void *m_connectEvent = nullptr;
+    void *m_connectOv = nullptr;
+    void *m_pipeSd = nullptr;
+    QWinEventNotifier *m_pipeNotifier = nullptr;
+    bool m_listening = false;
+    bool m_strictPeerAuth = true;
+    QString m_expectedUiSha256;
+    QString m_expectedSelfSha256;
+
+    QHash<QLocalSocket *, ClientState> m_clients;
     QTimer m_trafficTimer;
+    QTimer m_watchdogTimer;
     QTimer m_pauseTimer;
     qint64 m_pauseEndEpoch = 0;
 };

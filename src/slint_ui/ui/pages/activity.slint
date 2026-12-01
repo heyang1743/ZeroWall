@@ -17,6 +17,7 @@ export component ActivityPage inherits VerticalLayout {
     callback allow-process-path(string);
     callback block-process-path(string);
     callback copy-text(string);
+    callback lookup-vt-file(string);
 
     spacing: Theme.space-md;
     padding-left: Theme.page-pad-x;
@@ -212,7 +213,7 @@ export component ActivityPage inherits VerticalLayout {
                     vertical-alignment: center;
                 }
                 Text {
-                    width: 146px;
+                    width: 186px;
                     text: I18n.zh ? "操作" : "ACTIONS";
                     color: Theme.text-muted;
                     font-size: Theme.text-caption;
@@ -335,9 +336,19 @@ export component ActivityPage inherits VerticalLayout {
 
                         // Col 3: Fixed-width Action Column
                         HorizontalLayout {
-                            width: 146px;
+                            width: 186px;
                             spacing: 6px;
                             alignment: end;
+
+                            if p.path != "" : Rectangle {
+                                height: 28px;
+                                y: (parent.height - self.height) / 2;
+                                SoftButton {
+                                    compact: true;
+                                    text: "VT";
+                                    clicked => { root.lookup-vt-file(p.path); }
+                                }
+                            }
 
                             if p.cmdline != "" || p.path != "" : Rectangle {
                                 height: 28px;

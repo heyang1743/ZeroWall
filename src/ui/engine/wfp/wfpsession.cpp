@@ -9,6 +9,7 @@
 
 #include <common/common.h>
 #include <common/fortguid.h>
+#include <common/processhardening.h>
 #include <util/fileutil.h>
 
 #include <aclapi.h>
@@ -303,12 +304,28 @@ WfpSession::~WfpSession()
     close();
 }
 
+void WfpSession::setTamperCallback(TamperCallback cb)
+{
+    QMutexLocker locker(&m_mutex);
+    m_tamperCb = std::move(cb);
+}
+
 bool WfpSession::open(bool bootFilter)
 {
     if (m_engine)
         return true;
 
     m_bootFilter = bootFilter;
+
+    // Build explicit SECURITY_DESCRIPTOR for WFP Provider/Sublayer/Filters:
+    // - When running as SYSTEM service: SYSTEM has full control, Administrators read-only.
+    // - When running as elevated Admin (portable mode): SYSTEM + Administrators full control.
+    if (!m_objectSd) {
+        const wchar_t *sddl = ZeroWallSecurity::isCurrentProcessSystem()
+                ? L"D:(A;;GA;;;SY)(A;;GR;;;BA)"
+                : L"D:(A;;GA;;;SY)(A;;GA;;;BA)";
+        m_objectSd = ZeroWallSecurity::buildSecurityDescriptorFromSddl(sddl);
+    }
 
     FWPM_SESSION0 session = {};
     session.displayData.name = const_cast<wchar_t *>(L"ZeroWallSession");
@@ -332,12 +349,15 @@ bool WfpSession::open(bool bootFilter)
     }
 
     purgeStaleProviderFilters();
+    startTamperWatchdog();
     m_lastError = 0;
     return true;
 }
 
 void WfpSession::close()
 {
+    stopTamperWatchdog();
+
     {
         QMutexLocker locker(&m_mutex);
         m_activeByTag.clear();
@@ -347,6 +367,11 @@ void WfpSession::close()
     if (m_engine) {
         FwpmEngineClose0(static_cast<HANDLE>(m_engine));
         m_engine = nullptr;
+    }
+
+    if (m_objectSd) {
+        LocalFree(m_objectSd);
+        m_objectSd = nullptr;
     }
 }
 
@@ -399,7 +424,8 @@ bool WfpSession::registerProviderAndSublayer(bool persistent)
             const_cast<wchar_t *>(L"ZeroWall User-Mode WFP Provider");
     provider.flags = persistent ? FWPM_PROVIDER_FLAG_PERSISTENT : 0;
 
-    status = FwpmProviderAdd0(engine, &provider, nullptr);
+    status = FwpmProviderAdd0(
+            engine, &provider, static_cast<PSECURITY_DESCRIPTOR>(m_objectSd));
     if (status != ERROR_SUCCESS && status != FWP_E_ALREADY_EXISTS) {
         FwpmTransactionAbort0(engine);
         m_lastError = status;
@@ -415,7 +441,8 @@ bool WfpSession::registerProviderAndSublayer(bool persistent)
     sublayer.flags = persistent ? FWPM_SUBLAYER_FLAG_PERSISTENT : 0;
     sublayer.weight = 0xFFFF;
 
-    status = FwpmSubLayerAdd0(engine, &sublayer, nullptr);
+    status = FwpmSubLayerAdd0(
+            engine, &sublayer, static_cast<PSECURITY_DESCRIPTOR>(m_objectSd));
     if (status != ERROR_SUCCESS && status != FWP_E_ALREADY_EXISTS) {
         FwpmTransactionAbort0(engine);
         m_lastError = status;
@@ -520,7 +547,8 @@ bool WfpSession::addFilter(const WfpFilterSpec &spec, quint64 &outFilterId)
     filter.filterCondition = arena.conditions.empty() ? nullptr : arena.conditions.data();
 
     UINT64 filterId = 0;
-    const DWORD status = FwpmFilterAdd0(static_cast<HANDLE>(m_engine), &filter, nullptr, &filterId);
+    const DWORD status = FwpmFilterAdd0(static_cast<HANDLE>(m_engine), &filter,
+            static_cast<PSECURITY_DESCRIPTOR>(m_objectSd), &filterId);
     if (status != ERROR_SUCCESS) {
         m_lastError = status;
         qCWarning(LC) << "FwpmFilterAdd0 failed for" << spec.tag << "status:" << Qt::hex << status;
@@ -557,8 +585,10 @@ bool WfpSession::applySpecs(const QVector<WfpFilterSpec> &specs)
         }
     }
 
+    m_applyingSpecs.store(true);
     DWORD status = FwpmTransactionBegin0(engine, 0);
     if (status != ERROR_SUCCESS) {
+        m_applyingSpecs.store(false);
         m_lastError = status;
         return false;
     }
@@ -588,6 +618,7 @@ bool WfpSession::applySpecs(const QVector<WfpFilterSpec> &specs)
     status = FwpmTransactionCommit0(engine);
     if (status != ERROR_SUCCESS) {
         FwpmTransactionAbort0(engine);
+        m_applyingSpecs.store(false);
         m_lastError = status;
         qCWarning(LC) << "FwpmTransactionCommit0 failed:" << Qt::hex << status;
         return false;
@@ -605,8 +636,124 @@ bool WfpSession::applySpecs(const QVector<WfpFilterSpec> &specs)
         }
     }
 
+    m_applyingSpecs.store(false);
     m_lastError = 0;
     return true;
+}
+
+void WfpSession::startTamperWatchdog()
+{
+    HANDLE engine = static_cast<HANDLE>(m_engine);
+    if (!engine || m_changeSubHandle)
+        return;
+
+    FWPM_FILTER_ENUM_TEMPLATE0 tmpl = {};
+    tmpl.providerKey = const_cast<GUID *>(&FORT_GUID_PROVIDER);
+    tmpl.enumType = FWP_FILTER_ENUM_OVERLAPPING;
+    tmpl.actionMask = 0xFFFFFFFF;
+
+    FWPM_FILTER_SUBSCRIPTION0 sub = {};
+    sub.enumTemplate = &tmpl;
+    sub.flags = FWPM_SUBSCRIPTION_FLAG_NOTIFY_ON_DELETE | FWPM_SUBSCRIPTION_FLAG_NOTIFY_ON_ADD;
+
+    auto callback = [](void *context, const FWPM_FILTER_CHANGE0 *change) {
+        if (!context || !change)
+            return;
+        auto *self = static_cast<WfpSession *>(context);
+        self->handleExternalFilterChange(static_cast<quint32>(change->changeType), change->filterId);
+    };
+
+    HANDLE subHandle = nullptr;
+    const DWORD st = FwpmFilterSubscribeChanges0(engine, &sub, callback, this, &subHandle);
+    if (st == ERROR_SUCCESS && subHandle) {
+        m_changeSubHandle = subHandle;
+    } else {
+        qCWarning(LC) << "FwpmFilterSubscribeChanges0 failed:" << Qt::hex << st;
+    }
+}
+
+void WfpSession::stopTamperWatchdog()
+{
+    if (m_engine && m_changeSubHandle) {
+        FwpmFilterUnsubscribeChanges0(
+                static_cast<HANDLE>(m_engine), static_cast<HANDLE>(m_changeSubHandle));
+        m_changeSubHandle = nullptr;
+    }
+}
+
+void WfpSession::handleExternalFilterChange(quint32 changeType, quint64 filterId)
+{
+    if (m_applyingSpecs.load())
+        return;
+
+    TamperCallback cb;
+    bool trackedId = false;
+    {
+        QMutexLocker locker(&m_mutex);
+        trackedId = m_metaById.contains(filterId);
+        cb = m_tamperCb;
+    }
+
+    if (changeType == FWPM_CHANGE_DELETE && trackedId) {
+        // Evict deleted ID from active map so immediate syncAll() re-adds it
+        {
+            QMutexLocker locker(&m_mutex);
+            m_metaById.remove(filterId);
+            for (auto it = m_activeByTag.begin(); it != m_activeByTag.end();) {
+                if (it->filterId == filterId) {
+                    it = m_activeByTag.erase(it);
+                } else {
+                    ++it;
+                }
+            }
+        }
+        if (cb) {
+            cb(QStringLiteral("External WFP filter deletion detected (filterId=%1); auto-healing")
+                            .arg(filterId));
+        }
+    } else if (changeType == FWPM_CHANGE_ADD && !trackedId) {
+        if (cb) {
+            cb(QStringLiteral("Unexpected external WFP filter injection in ZeroWall provider (filterId=%1)")
+                            .arg(filterId));
+        }
+    }
+}
+
+int WfpSession::verifyActiveFiltersIntegrity()
+{
+    HANDLE engine = static_cast<HANDLE>(m_engine);
+    if (!engine)
+        return 0;
+
+    QVector<QPair<QString, quint64>> snapshot;
+    {
+        QMutexLocker locker(&m_mutex);
+        snapshot.reserve(m_activeByTag.size());
+        for (auto it = m_activeByTag.constBegin(); it != m_activeByTag.constEnd(); ++it) {
+            snapshot.append({ it.key(), it->filterId });
+        }
+    }
+
+    QVector<QString> missingTags;
+    QVector<quint64> missingIds;
+    for (const auto &[tag, fid] : snapshot) {
+        FWPM_FILTER0 *f = nullptr;
+        if (FwpmFilterGetById0(engine, fid, &f) == ERROR_SUCCESS && f) {
+            FwpmFreeMemory0(reinterpret_cast<void **>(&f));
+        } else {
+            missingTags.append(tag);
+            missingIds.append(fid);
+        }
+    }
+
+    if (!missingTags.isEmpty()) {
+        QMutexLocker locker(&m_mutex);
+        for (int i = 0; i < missingTags.size(); ++i) {
+            m_activeByTag.remove(missingTags[i]);
+            m_metaById.remove(missingIds[i]);
+        }
+    }
+    return missingTags.size();
 }
 
 bool WfpSession::findMetaByFilterId(quint64 filterId, WfpFilterMeta &outMeta) const

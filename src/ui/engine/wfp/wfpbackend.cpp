@@ -1,11 +1,15 @@
 #include "wfpbackend.h"
 
+#include <QCoreApplication>
 #include <QLoggingCategory>
+#include <QMetaObject>
 
 #include <cstring>
 
+#include <engine/security/securitymanager.h>
 #include <util/dateutil.h>
 #include <util/fileutil.h>
+#include <util/ioc/ioccontainer.h>
 
 namespace {
 
@@ -31,17 +35,63 @@ WfpBackend::~WfpBackend()
 
 bool WfpBackend::open()
 {
-    return m_session.open(/*bootFilter=*/false);
+    m_session.setTamperCallback([this](const QString &detail) {
+        qCWarning(LC) << "WFP tamper detected:" << detail;
+        if (auto *app = QCoreApplication::instance()) {
+            QMetaObject::invokeMethod(
+                    app,
+                    [this, detail] {
+                        auto *sm = IoCPinned() ? IoCPinned()->resolve<SecurityManager>() : nullptr;
+                        if (!sm || sm->isTamperProtectionEnabled()) {
+                            syncAll();
+                            if (sm) {
+                                sm->noteWfpTamperHealed(detail);
+                            }
+                        }
+                    },
+                    Qt::QueuedConnection);
+        }
+    });
+
+    const bool ok = m_session.open(/*bootFilter=*/false);
+    if (ok) {
+        if (auto *sm = IoCPinned() ? IoCPinned()->resolve<SecurityManager>() : nullptr) {
+            sm->noteWfpTamperGuardActive(m_session.isTamperGuardActive());
+        }
+    }
+    return ok;
 }
 
 void WfpBackend::close()
 {
+    m_session.setTamperCallback({});
     m_session.close();
+
+    if (auto *sm = IoCPinned() ? IoCPinned()->resolve<SecurityManager>() : nullptr) {
+        sm->noteWfpTamperGuardActive(false);
+    }
 
     QMutexLocker locker(&m_stateMutex);
     m_tempAllows.clear();
     m_dynamicApps.clear();
     m_removedAppKeys.clear();
+}
+
+int WfpBackend::verifyIntegrityAndHeal()
+{
+    if (!m_session.isOpen())
+        return 0;
+
+    const int missing = m_session.verifyActiveFiltersIntegrity();
+    if (missing > 0) {
+        syncAll();
+        if (auto *sm = IoCPinned() ? IoCPinned()->resolve<SecurityManager>() : nullptr) {
+            sm->noteWfpTamperHealed(
+                    QStringLiteral("Watchdog restored %1 externally deleted WFP filter(s)")
+                            .arg(missing));
+        }
+    }
+    return missing;
 }
 
 bool WfpBackend::syncAll()

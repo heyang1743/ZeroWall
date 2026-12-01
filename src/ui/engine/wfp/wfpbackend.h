@@ -25,12 +25,14 @@ public:
 
     bool isOpen() const override { return m_session.isOpen(); }
     quint32 errorCode() const override { return m_session.lastError(); }
+    bool isTamperGuardActive() const { return m_session.isTamperGuardActive(); }
 
     void *engineHandle() const { return m_session.engineHandle(); }
 
     bool open() override;
     void close() override;
     bool syncAll() override;
+    int verifyIntegrityAndHeal();
 
     bool updateConf(const QByteArray &buf, bool onlyFlags);
     bool updateApp(const QByteArray &buf, bool remove);

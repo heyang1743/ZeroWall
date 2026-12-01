@@ -83,6 +83,11 @@ bool ServiceHandle::createService(const CreateServiceArg &csa)
     SERVICE_DESCRIPTION sd = { (LPWSTR) csa.serviceDescription };
     ChangeServiceConfig2(SC_HANDLE(m_serviceHandle), SERVICE_CONFIG_DESCRIPTION, &sd);
 
+    // Assign dedicated per-service SID (NT SERVICE\ZeroWallSvc) for fine-grained WFP/ACL isolation
+    SERVICE_SID_INFO sidInfo = {};
+    sidInfo.dwServiceSidType = SERVICE_SID_TYPE_UNRESTRICTED;
+    ChangeServiceConfig2(SC_HANDLE(m_serviceHandle), SERVICE_CONFIG_SERVICE_SID_INFO, &sidInfo);
+
     return true;
 }
 
@@ -97,14 +102,14 @@ bool ServiceHandle::setupServiceRestartConfig()
 
     SC_ACTION actions[actionsCount];
     actions[0].Type = SC_ACTION_RESTART;
-    actions[0].Delay = 150;
-    actions[1].Type = SC_ACTION_NONE;
-    actions[1].Delay = 0;
-    actions[2].Type = SC_ACTION_NONE;
-    actions[2].Delay = 0;
+    actions[0].Delay = 1000;
+    actions[1].Type = SC_ACTION_RESTART;
+    actions[1].Delay = 3000;
+    actions[2].Type = SC_ACTION_RESTART;
+    actions[2].Delay = 5000;
 
     SERVICE_FAILURE_ACTIONS sfa;
-    sfa.dwResetPeriod = 0;
+    sfa.dwResetPeriod = 86400; // reset failure counter after 24h
     sfa.lpCommand = nullptr;
     sfa.lpRebootMsg = nullptr;
     sfa.cActions = actionsCount;

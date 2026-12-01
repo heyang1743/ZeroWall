@@ -6,7 +6,8 @@ SOURCES += \
     $$PWD/fortconf_conn.c \
     $$PWD/fortconf_valid.c \
     $$PWD/fortlog.c \
-    $$PWD/fort_wildmatch.c
+    $$PWD/fort_wildmatch.c \
+    $$PWD/processhardening.cpp
 
 HEADERS += \
     $$PWD/common.h \
@@ -18,4 +19,5 @@ HEADERS += \
     $$PWD/fortdef.h \
     $$PWD/fortguid.h \
     $$PWD/fortlog.h \
-    $$PWD/fort_wildmatch.h
+    $$PWD/fort_wildmatch.h \
+    $$PWD/processhardening.h

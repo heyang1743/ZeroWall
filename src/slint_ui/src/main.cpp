@@ -23,6 +23,7 @@
 #include "apiclient.h"
 #include "minijson.h"
 #include "trayhost.h"
+#include <common/processhardening.h>
 
 namespace {
 
@@ -1313,15 +1314,145 @@ private:
         w->on_open_virustotal([this](slint::SharedString sha256) {
             const std::string token = sanitizeHexToken(std::string(sha256));
             if (!token.empty()) {
-                openExternalHttpsUrl("https://www.virustotal.com/gui/file/" + token);
+                lookupVtFileInternal("", token);
             }
         });
 
         w->on_open_ip_lookup([this](slint::SharedString ip) {
             const std::string token = sanitizeIpToken(std::string(ip));
             if (!token.empty()) {
-                openExternalHttpsUrl("https://www.abuseipdb.com/check/" + token);
+                lookupVtIpInternal(token);
             }
+        });
+
+        w->on_lookup_vt_file([this](slint::SharedString path) {
+            lookupVtFileInternal(std::string(path), "");
+        });
+
+        w->on_lookup_vt_ip([this](slint::SharedString ip) {
+            lookupVtIpInternal(std::string(ip));
+        });
+
+        w->on_set_tamper_protection([this](bool enabled) {
+            minijson::Value p = minijson::Value::object();
+            p.set("enabled", enabled);
+            m_api.callAsync("security.setTamperProtection", p,
+                    [this, enabled](bool ok, const minijson::Value &res, const std::string &err) {
+                        slint::invoke_from_event_loop([this, ok, enabled, res, err] {
+                            if (ok) {
+                                applySecurityStatus(res);
+                                refreshSecurityAudit();
+                                showToast(enabled
+                                        ? tr("防篡改保护已开启（WFP自愈 + 服务锁定）",
+                                                "Tamper protection enabled")
+                                        : tr("防篡改保护已关闭", "Tamper protection disabled"),
+                                        enabled ? "success" : "warning");
+                            } else {
+                                refreshSecurityStatus();
+                                showToast(tr("操作被拦截: ", "Blocked: ") + err, "danger");
+                            }
+                        });
+                    });
+        });
+
+        w->on_set_master_password(
+                [this](slint::SharedString curPwd, slint::SharedString newPwd) {
+                    minijson::Value p = minijson::Value::object();
+                    p.set("currentPassword", std::string(curPwd));
+                    p.set("newPassword", std::string(newPwd));
+                    const bool clearing = newPwd.empty();
+                    m_api.callAsync("security.setPassword", p,
+                            [this, clearing](
+                                    bool ok, const minijson::Value &res, const std::string &err) {
+                                slint::invoke_from_event_loop([this, ok, clearing, res, err] {
+                                    if (ok) {
+                                        applySecurityStatus(res);
+                                        refreshSecurityAudit();
+                                        showToast(clearing
+                                                ? tr("已清除管理主密码", "Master password cleared")
+                                                : tr("管理主密码已保存（PBKDF2-600k）",
+                                                        "Master password saved (PBKDF2-600k)"),
+                                                "success");
+                                    } else {
+                                        showToast(tr("密码设置失败: ", "Password error: ") + err,
+                                                "danger");
+                                    }
+                                });
+                            });
+                });
+
+        w->on_unlock_security([this](slint::SharedString pwd) {
+            minijson::Value p = minijson::Value::object();
+            p.set("password", std::string(pwd));
+            m_api.callAsync("security.unlock", p,
+                    [this](bool ok, const minijson::Value &res, const std::string &err) {
+                        slint::invoke_from_event_loop([this, ok, res, err] {
+                            if (ok) {
+                                applySecurityStatus(res);
+                                refreshSecurityAudit();
+                                showToast(tr("安全锁已解锁", "Security lock unlocked"), "success");
+                            } else {
+                                showToast(tr("解锁失败: ", "Unlock failed: ") + err, "danger");
+                            }
+                        });
+                    });
+        });
+
+        w->on_lock_security([this]() {
+            m_api.callAsync("security.lock", minijson::Value::object(),
+                    [this](bool ok, const minijson::Value &res, const std::string &) {
+                        if (ok) {
+                            slint::invoke_from_event_loop([this, res] {
+                                applySecurityStatus(res);
+                                refreshSecurityAudit();
+                                showToast(tr("已锁定规则修改权限", "Security lock engaged"), "info");
+                            });
+                        }
+                    });
+        });
+
+        w->on_verify_security_audit([this]() {
+            refreshSecurityStatus();
+            refreshSecurityAudit(true);
+        });
+
+        w->on_reseal_config([this]() {
+            m_api.callAsync("security.reseal", minijson::Value::object(),
+                    [this](bool ok, const minijson::Value &res, const std::string &err) {
+                        slint::invoke_from_event_loop([this, ok, res, err] {
+                            if (ok) {
+                                applySecurityStatus(res);
+                                refreshSecurityAudit();
+                                showToast(tr("已刷新配置 HMAC-SHA256 封签",
+                                        "Configuration HMAC seal refreshed"),
+                                        "success");
+                            } else {
+                                showToast(tr("刷新失败: ", "Reseal failed: ") + err, "danger");
+                            }
+                        });
+                    });
+        });
+
+        w->on_save_vt_api_key([this](slint::SharedString key) {
+            minijson::Value p = minijson::Value::object();
+            p.set("apiKey", std::string(key));
+            const bool cleared = key.empty();
+            m_api.callAsync("vt.setApiKey", p,
+                    [this, cleared](bool ok, const minijson::Value &, const std::string &err) {
+                        slint::invoke_from_event_loop([this, ok, cleared, err] {
+                            if (ok) {
+                                refreshSecurityStatus();
+                                refreshSecurityAudit();
+                                showToast(cleared
+                                        ? tr("已清除 VirusTotal API Key", "VirusTotal API key cleared")
+                                        : tr("VirusTotal API Key 已通过 DPAPI 加密保存",
+                                                "VirusTotal API key saved with DPAPI encryption"),
+                                        "success");
+                            } else {
+                                showToast(tr("保存失败: ", "Save failed: ") + err, "danger");
+                            }
+                        });
+                    });
         });
 
         w->on_language_changed([this](bool zh) {
@@ -1941,6 +2072,7 @@ private:
             refreshStatus();
             refreshSettings();
             refreshUpdateStatus();
+            refreshSecurityStatus();
             refreshAllForActivePage();
         }
     }
@@ -2010,6 +2142,16 @@ private:
                                : ("Threat feeds updated: " + joined),
                         "success");
             }
+        } else if (event == "securityStatus") {
+            applySecurityStatus(data);
+        } else if (event == "securityAlert") {
+            refreshSecurityStatus();
+            refreshSecurityAudit();
+            showToast(tr("安全防篡改告警: ", "Security Alert: ")
+                            + data.get("detail").asString(),
+                    "warning");
+        } else if (event == "vtReportReady") {
+            applyVtReport(data);
         } else if (event == "riskAlert") {
             const int appId = data.get("appId").asInt(0);
             const std::string name = data.get("name").asString();
@@ -2158,6 +2300,8 @@ private:
         } else if (m_activePage == 5) {
             refreshSettings();
             refreshUpdateStatus();
+            refreshSecurityStatus();
+            refreshSecurityAudit();
         }
     }
 
@@ -2751,6 +2895,187 @@ private:
                 });
     }
 
+    void refreshSecurityStatus()
+    {
+        m_api.callAsync("security.status", minijson::Value::object(),
+                [this](bool ok, const minijson::Value &res, const std::string &) {
+                    if (ok) {
+                        slint::invoke_from_event_loop([this, res] { applySecurityStatus(res); });
+                    }
+                });
+    }
+
+    void applySecurityStatus(const minijson::Value &r)
+    {
+        auto *w = win();
+        if (!w || !r.isObject())
+            return;
+        w->set_sec_process_hardened(r.get("processHardened").asBool(false));
+        w->set_sec_ipc_auth(r.get("ipcMutualAuthActive").asBool(true));
+        w->set_sec_ipc_blocked(r.get("ipcBlockedAttempts").asInt(0));
+        w->set_sec_wfp_guard(r.get("wfpTamperGuardActive").asBool(false));
+        w->set_sec_wfp_heals(r.get("wfpTamperHealCount").asInt(0));
+        w->set_sec_tamper_enabled(r.get("tamperProtectionEnabled").asBool(true));
+        w->set_sec_password_enabled(r.get("passwordEnabled").asBool(false));
+        w->set_sec_unlocked(r.get("unlocked").asBool(true));
+        w->set_sec_lock_timeout(r.get("lockTimeoutMinutes").asInt(15));
+        w->set_sec_seal_valid(r.get("configSealValid").asBool(true));
+        w->set_sec_seal_message(slint::SharedString(r.get("configSealMessage").asString()));
+        w->set_sec_audit_valid(r.get("auditChainValid").asBool(true));
+        w->set_sec_audit_count(r.get("auditEntryCount").asInt(0));
+        w->set_vt_configured(r.get("vtConfigured").asBool(false));
+        w->set_vt_masked_key(slint::SharedString(r.get("vtMaskedKey").asString()));
+        w->set_vt_cached_count(r.get("vtCachedCount").asInt(0));
+    }
+
+    void refreshSecurityAudit(bool notifyToast = false)
+    {
+        minijson::Value p = minijson::Value::object();
+        p.set("limit", 25);
+        m_api.callAsync("security.auditList", p,
+                [this, notifyToast](bool ok, const minijson::Value &res, const std::string &) {
+                    if (!ok)
+                        return;
+                    slint::invoke_from_event_loop([this, res, notifyToast] {
+                        auto *w = win();
+                        if (!w || !res.isObject())
+                            return;
+                        const bool valid = res.get("chainValid").asBool(true);
+                        const int total = res.get("totalCount").asInt(0);
+                        w->set_sec_audit_valid(valid);
+                        w->set_sec_audit_count(total);
+
+                        std::vector<SecurityAuditItem> rows;
+                        for (const auto &v : res.get("items").asArray()) {
+                            SecurityAuditItem it;
+                            it.seq = v.get("seq").asInt(0);
+                            const time_t ts = static_cast<time_t>(v.get("timestamp").asInt64(0));
+                            struct tm localTm = {};
+                            char tbuf[32] = {};
+                            if (ts > 0 && localtime_s(&localTm, &ts) == 0) {
+                                std::strftime(tbuf, sizeof(tbuf), "%m-%d %H:%M:%S", &localTm);
+                            }
+                            it.time_text = slint::SharedString(tbuf);
+                            it.severity = slint::SharedString(v.get("severity").asString("info"));
+                            it.category = slint::SharedString(v.get("category").asString());
+                            it.detail = slint::SharedString(v.get("detail").asString());
+                            rows.push_back(std::move(it));
+                        }
+                        w->set_sec_audit_items(
+                                std::make_shared<slint::VectorModel<SecurityAuditItem>>(
+                                        std::move(rows)));
+
+                        if (notifyToast) {
+                            showToast(valid
+                                    ? (m_zh ? ("审计哈希链校验通过（" + std::to_string(total)
+                                                      + " 条完整无篡改）")
+                                            : ("Audit hash chain verified ("
+                                                      + std::to_string(total) + " intact entries)"))
+                                    : tr("警告：检测到安全审计链损坏或被篡改！",
+                                            "Warning: security audit hash chain integrity failed!"),
+                                    valid ? "success" : "danger");
+                        }
+                    });
+                });
+    }
+
+    void applyVtReport(const minijson::Value &r)
+    {
+        auto *w = win();
+        if (!w || !r.isObject())
+            return;
+        w->set_vt_rep_type(slint::SharedString(r.get("targetType").asString("file")));
+        w->set_vt_rep_target(slint::SharedString(r.get("target").asString()));
+        w->set_vt_rep_sha256(slint::SharedString(r.get("sha256").asString()));
+        w->set_vt_rep_url(slint::SharedString(r.get("webUrl").asString()));
+        w->set_vt_rep_status(slint::SharedString(r.get("status").asString("error")));
+        w->set_vt_rep_malicious(r.get("malicious").asInt(0));
+        w->set_vt_rep_suspicious(r.get("suspicious").asInt(0));
+        w->set_vt_rep_total(r.get("totalEngines").asInt(0));
+        w->set_vt_rep_threat(slint::SharedString(r.get("threatLabel").asString()));
+        w->set_vt_rep_name(slint::SharedString(r.get("meaningfulName").asString()));
+        w->set_vt_rep_error(slint::SharedString(r.get("error").asString()));
+
+        std::vector<slint::SharedString> engines;
+        for (const auto &ev : r.get("flaggedEngines").asArray()) {
+            engines.emplace_back(ev.asString());
+        }
+        w->set_vt_rep_engines(
+                std::make_shared<slint::VectorModel<slint::SharedString>>(std::move(engines)));
+        w->set_show_vt_dialog(true);
+    }
+
+    void lookupVtFileInternal(const std::string &path, const std::string &sha256)
+    {
+        if (auto *w = win()) {
+            w->set_vt_rep_type("file");
+            w->set_vt_rep_target(slint::SharedString(path.empty() ? sha256 : path));
+            w->set_vt_rep_sha256(slint::SharedString(sha256));
+            w->set_vt_rep_url("");
+            w->set_vt_rep_status("loading");
+            w->set_vt_rep_malicious(0);
+            w->set_vt_rep_suspicious(0);
+            w->set_vt_rep_total(0);
+            w->set_vt_rep_threat("");
+            w->set_vt_rep_name("");
+            w->set_vt_rep_error("");
+            w->set_vt_rep_engines(
+                    std::make_shared<slint::VectorModel<slint::SharedString>>());
+            w->set_show_vt_dialog(true);
+        }
+
+        minijson::Value p = minijson::Value::object();
+        if (!path.empty())
+            p.set("path", path);
+        if (!sha256.empty())
+            p.set("sha256", sha256);
+        m_api.callAsync("vt.lookupFile", p,
+                [this](bool ok, const minijson::Value &res, const std::string &err) {
+                    slint::invoke_from_event_loop([this, ok, res, err] {
+                        if (ok) {
+                            applyVtReport(res);
+                        } else if (auto *w = win()) {
+                            w->set_vt_rep_status("error");
+                            w->set_vt_rep_error(slint::SharedString(err));
+                        }
+                    });
+                });
+    }
+
+    void lookupVtIpInternal(const std::string &ip)
+    {
+        if (auto *w = win()) {
+            w->set_vt_rep_type("ip");
+            w->set_vt_rep_target(slint::SharedString(ip));
+            w->set_vt_rep_sha256("");
+            w->set_vt_rep_url("");
+            w->set_vt_rep_status("loading");
+            w->set_vt_rep_malicious(0);
+            w->set_vt_rep_suspicious(0);
+            w->set_vt_rep_total(0);
+            w->set_vt_rep_threat("");
+            w->set_vt_rep_name("");
+            w->set_vt_rep_error("");
+            w->set_vt_rep_engines(
+                    std::make_shared<slint::VectorModel<slint::SharedString>>());
+            w->set_show_vt_dialog(true);
+        }
+
+        minijson::Value p = minijson::Value::object();
+        p.set("ip", ip);
+        m_api.callAsync("vt.lookupIp", p,
+                [this](bool ok, const minijson::Value &res, const std::string &err) {
+                    slint::invoke_from_event_loop([this, ok, res, err] {
+                        if (ok) {
+                            applyVtReport(res);
+                        } else if (auto *w = win()) {
+                            w->set_vt_rep_status("error");
+                            w->set_vt_rep_error(slint::SharedString(err));
+                        }
+                    });
+                });
+    }
+
     void loadWhitelistPresets()
     {
         m_api.callAsync("whitelist.presets", minijson::Value::object(),
@@ -2898,6 +3223,9 @@ private:
 
 int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR cmdLine, int)
 {
+    // Apply DLL search path & Exploit Guard process mitigations first
+    ZeroWallSecurity::applyProcessHardening(/*isServiceOrHeadless=*/false);
+
     debugLog("wWinMain: enter");
     SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
 

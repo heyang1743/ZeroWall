@@ -10,6 +10,7 @@
 #endif
 
 #include <breakpad/crashhandler.h>
+#include <common/processhardening.h>
 #include <fort_version.h>
 
 #include <control/controlmanager.h>
@@ -95,6 +96,9 @@ int processControlCommand(ControlManager &controlManager)
 
 int main(int argc, char *argv[])
 {
+    // Apply Microsoft SDL / Exploit Guard process mitigations before loading any plugins or Qt
+    ZeroWallSecurity::applyProcessHardening(/*isServiceOrHeadless=*/true);
+
     // Process global settings required before QApplication costruction
     FortSettings settings;
     settings.setupGlobal();

@@ -206,17 +206,17 @@ TEST_F(DomainFilterTest, appUpdateReleaseParserAndSha256Sums)
             {
                 "name": "ZeroWall-1.2.0-windows-x64-setup.exe",
                 "size": 24000000,
-                "browser_download_url": "https://example.com/setup.exe"
+                "browser_download_url": "https://github.com/heyang1743/ZeroWall/releases/download/v1.2.0/ZeroWall-1.2.0-windows-x64-setup.exe"
             },
             {
                 "name": "ZeroWall-1.2.0-windows-x64-portable.zip",
                 "size": 30000000,
-                "browser_download_url": "https://example.com/portable.zip"
+                "browser_download_url": "https://github.com/heyang1743/ZeroWall/releases/download/v1.2.0/ZeroWall-1.2.0-windows-x64-portable.zip"
             },
             {
                 "name": "SHA256SUMS.txt",
                 "size": 200,
-                "browser_download_url": "https://example.com/SHA256SUMS.txt"
+                "browser_download_url": "https://github.com/heyang1743/ZeroWall/releases/download/v1.2.0/SHA256SUMS.txt"
             }
         ]
     })";

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(ZeroWallUI VERSION 1.1.6 LANGUAGES CXX)
+project(ZeroWallUI VERSION 1.1.7 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -13,6 +13,8 @@ add_executable(ZeroWallUI WIN32
     src/minijson.h
     src/trayhost.cpp
     src/trayhost.h
+    ../common/processhardening.cpp
+    ../common/processhardening.h
     ZeroWallUI.rc
     ZeroWallUI.exe.manifest
 )
@@ -25,6 +27,7 @@ slint_target_sources(ZeroWallUI ui/app.slint)
 
 target_include_directories(ZeroWallUI PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/..
 )
 
 target_compile_definitions(ZeroWallUI PRIVATE
@@ -53,6 +56,7 @@ target_link_libraries(ZeroWallUI PRIVATE
     ole32
     comdlg32
     comctl32
+    bcrypt
 )
 
 # Copy slint_cpp.dll next to ZeroWallUI.exe after build

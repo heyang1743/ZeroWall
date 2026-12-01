@@ -18,7 +18,10 @@
 
 #include <fort_version.h>
 #include <fortsettings.h>
+#include <common/processhardening.h>
+#include <engine/security/securitymanager.h>
 #include <util/dateutil.h>
+#include <util/ioc/ioccontainer.h>
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -70,6 +73,30 @@ QString AppUpdateManager::currentArchTag()
 #else
     return QStringLiteral("x64");
 #endif
+}
+
+bool AppUpdateManager::isAllowedUpdateUrl(const QUrl &url)
+{
+    if (!url.isValid() || url.scheme().compare(QLatin1String("https"), Qt::CaseInsensitive) != 0)
+        return false;
+
+    const QString host = url.host().toLower();
+    return host == QLatin1String("api.github.com") || host == QLatin1String("github.com")
+            || host == QLatin1String("objects.githubusercontent.com")
+            || host == QLatin1String("release-assets.githubusercontent.com");
+}
+
+bool AppUpdateManager::isValidSha256Hex(const QString &hex)
+{
+    if (hex.size() != 64)
+        return false;
+    for (QChar c : hex) {
+        const ushort u = c.unicode();
+        const bool isHex = (u >= '0' && u <= '9') || (u >= 'a' && u <= 'f') || (u >= 'A' && u <= 'F');
+        if (!isHex)
+            return false;
+    }
+    return true;
 }
 
 QString AppUpdateManager::prefsFilePath() const
@@ -182,11 +209,15 @@ bool AppUpdateManager::parseLatestReleaseJson(const QByteArray &json, bool isPor
         const QString name = ao.value(QStringLiteral("name")).toString();
         const QString url = ao.value(QStringLiteral("browser_download_url")).toString();
         if (name.compare(QStringLiteral("SHA256SUMS.txt"), Qt::CaseInsensitive) == 0) {
-            sumsUrl = url;
+            if (isAllowedUpdateUrl(QUrl(url))) {
+                sumsUrl = url;
+            }
         } else if (name.endsWith(wantedSuffix, Qt::CaseInsensitive)) {
-            assetName = name;
-            assetUrl = url;
-            assetSize = qint64(ao.value(QStringLiteral("size")).toDouble(0));
+            if (isAllowedUpdateUrl(QUrl(url))) {
+                assetName = name;
+                assetUrl = url;
+                assetSize = qint64(ao.value(QStringLiteral("size")).toDouble(0));
+            }
         }
     }
 
@@ -285,6 +316,56 @@ void AppUpdateManager::checkNow()
     });
 }
 
+bool AppUpdateManager::verifyFileBeforeInstall(
+        const QString &filePath, const QString &expectedSha256, QString &errorOut)
+{
+    if (filePath.isEmpty() || !QFileInfo::exists(filePath)) {
+        errorOut = QStringLiteral("Downloaded update file not found");
+        return false;
+    }
+    if (!isValidSha256Hex(expectedSha256)) {
+        errorOut = QStringLiteral("Missing trusted SHA-256 digest (fail-closed)");
+        return false;
+    }
+
+    // Open with FILE_SHARE_READ only so no non-privileged writer can swap bytes (TOCTOU guard)
+    const std::wstring wpath = QDir::toNativeSeparators(filePath).toStdWString();
+    HANDLE hFile = CreateFileW(wpath.c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING,
+            FILE_ATTRIBUTE_NORMAL | FILE_FLAG_SEQUENTIAL_SCAN, nullptr);
+    if (hFile == INVALID_HANDLE_VALUE) {
+        errorOut = QStringLiteral("Unable to lock update file for pre-install verification");
+        return false;
+    }
+
+    QCryptographicHash hasher(QCryptographicHash::Sha256);
+    QByteArray ioBuf(64 * 1024, Qt::Uninitialized);
+    DWORD bytesRead = 0;
+    bool readOk = true;
+    while (ReadFile(hFile, ioBuf.data(), DWORD(ioBuf.size()), &bytesRead, nullptr) != FALSE) {
+        if (bytesRead == 0)
+            break;
+        hasher.addData(QByteArrayView(ioBuf.constData(), qsizetype(bytesRead)));
+    }
+    if (GetLastError() != ERROR_SUCCESS && bytesRead != 0) {
+        readOk = false;
+    }
+    CloseHandle(hFile);
+
+    if (!readOk) {
+        errorOut = QStringLiteral("Failed reading update file during integrity check");
+        return false;
+    }
+
+    const QByteArray actualHex = hasher.result().toHex().toLower();
+    const QByteArray expectedHex = expectedSha256.toLower().toLatin1();
+    if (!SecurityManager::constantTimeEquals(actualHex, expectedHex)) {
+        QFile::remove(filePath);
+        errorOut = QStringLiteral("Pre-install SHA-256 mismatch (TOCTOU tampering blocked)");
+        return false;
+    }
+    return true;
+}
+
 bool AppUpdateManager::startDownload(QString &errorOut)
 {
     QString downloadUrl;
@@ -299,10 +380,28 @@ bool AppUpdateManager::startDownload(QString &errorOut)
             errorOut = QStringLiteral("No downloadable release asset available; check updates first");
             return false;
         }
+        // Anti-Rollback: strictly reject any version <= current installed version
+        const QVersionNumber curV = QVersionNumber::fromString(m_status.currentVersion);
+        const QVersionNumber latV = QVersionNumber::fromString(m_status.latestVersion);
+        if (latV <= curV) {
+            errorOut = QStringLiteral("Anti-rollback: target version is not newer than current version");
+            return false;
+        }
+        // Fail-Closed Supply Chain: require trusted HTTPS URLs and mandatory SHA256SUMS.txt
+        if (!isAllowedUpdateUrl(QUrl(m_status.downloadUrl))) {
+            errorOut = QStringLiteral("Untrusted update download URL rejected");
+            return false;
+        }
+        if (m_status.sumsUrl.isEmpty() || !isAllowedUpdateUrl(QUrl(m_status.sumsUrl))) {
+            errorOut = QStringLiteral("Release is missing trusted SHA256SUMS.txt (fail-closed)");
+            return false;
+        }
+
         m_status.state = QStringLiteral("downloading");
         m_status.progressPercent = 0;
         m_status.bytesReceived = 0;
         m_status.sha256Verified = false;
+        m_status.expectedSha256.clear();
         m_status.error.clear();
         downloadUrl = m_status.downloadUrl;
         sumsUrl = m_status.sumsUrl;
@@ -312,42 +411,81 @@ bool AppUpdateManager::startDownload(QString &errorOut)
 
     ensureNetworkManager();
 
-    if (!sumsUrl.isEmpty()) {
-        QNetworkRequest sreq{ QUrl(sumsUrl) };
-        sreq.setHeader(QNetworkRequest::UserAgentHeader,
-                QStringLiteral("ZeroWall/%1").arg(QLatin1String(APP_VERSION_STR)));
-        sreq.setAttribute(QNetworkRequest::RedirectPolicyAttribute,
-                QNetworkRequest::NoLessSafeRedirectPolicy);
+    QNetworkRequest sreq{ QUrl(sumsUrl) };
+    sreq.setHeader(QNetworkRequest::UserAgentHeader,
+            QStringLiteral("ZeroWall/%1").arg(QLatin1String(APP_VERSION_STR)));
+    sreq.setAttribute(QNetworkRequest::RedirectPolicyAttribute,
+            QNetworkRequest::NoLessSafeRedirectPolicy);
 
-        QNetworkReply *sreply = m_nam->get(sreq);
-        connect(sreply, &QNetworkReply::finished, this, [this, sreply, fileName] {
-            sreply->deleteLater();
-            QString expected;
-            if (sreply->error() == QNetworkReply::NoError) {
-                expected = parseSha256FromSums(QString::fromUtf8(sreply->readAll()), fileName);
+    QNetworkReply *sreply = m_nam->get(sreq);
+    connect(sreply, &QNetworkReply::finished, this, [this, sreply, fileName] {
+        sreply->deleteLater();
+        QString expected;
+        if (sreply->error() == QNetworkReply::NoError) {
+            expected = parseSha256FromSums(QString::fromUtf8(sreply->readAll()), fileName);
+        }
+        if (!isValidSha256Hex(expected)) {
+            {
+                QMutexLocker locker(&m_mutex);
+                m_status.state = QStringLiteral("error");
+                m_status.sha256Verified = false;
+                m_status.error = QStringLiteral(
+                        "Fail-closed: SHA256SUMS.txt unavailable or missing entry for %1")
+                                         .arg(fileName);
             }
-            downloadBinaryAfterSums(expected);
-        });
-    } else {
-        downloadBinaryAfterSums(QString());
-    }
+            emit statusChanged();
+            return;
+        }
+        downloadBinaryAfterSums(expected);
+    });
     return true;
 }
 
 void AppUpdateManager::downloadBinaryAfterSums(const QString &expectedSha256)
 {
+    if (!isValidSha256Hex(expectedSha256)) {
+        {
+            QMutexLocker locker(&m_mutex);
+            m_status.state = QStringLiteral("error");
+            m_status.error = QStringLiteral("Fail-closed: empty or invalid expected SHA-256");
+        }
+        emit statusChanged();
+        return;
+    }
+
     QString url;
     QString fileName;
+    bool portable = false;
     {
         QMutexLocker locker(&m_mutex);
         url = m_status.downloadUrl;
         fileName = m_status.fileName;
+        portable = m_status.isPortable;
     }
 
-    const QString baseDir =
-            m_updateDir.isEmpty() ? QDir::tempPath() : (QDir::cleanPath(m_updateDir) + "/update");
+    if (!isAllowedUpdateUrl(QUrl(url))) {
+        {
+            QMutexLocker locker(&m_mutex);
+            m_status.state = QStringLiteral("error");
+            m_status.error = QStringLiteral("Untrusted update download URL rejected");
+        }
+        emit statusChanged();
+        return;
+    }
+
+    // Installed mode stages into ACL-hardened %ProgramData%\ZeroWall\updates to block TOCTOU
+    QString baseDir;
+    if (!portable && !m_profilePath.isEmpty()) {
+        baseDir = QDir::cleanPath(m_profilePath) + QStringLiteral("/updates");
+    } else {
+        baseDir = m_updateDir.isEmpty() ? QDir::tempPath()
+                                        : (QDir::cleanPath(m_updateDir) + QStringLiteral("/update"));
+    }
     QDir().mkpath(baseDir);
-    const QString destPath = baseDir + QLatin1Char('/') + fileName;
+    if (!portable && ZeroWallSecurity::isCurrentProcessSystem()) {
+        ZeroWallSecurity::hardenDirectoryAcl(QDir::toNativeSeparators(baseDir).toStdWString());
+    }
+    const QString destPath = baseDir + QLatin1Char('/') + QFileInfo(fileName).fileName();
 
     QNetworkRequest req{ QUrl(url) };
     req.setHeader(QNetworkRequest::UserAgentHeader,
@@ -381,8 +519,14 @@ void AppUpdateManager::downloadBinaryAfterSums(const QString &expectedSha256)
                 QCryptographicHash::hash(payload, QCryptographicHash::Sha256).toHex())
                                              .toLower();
 
-        if (!expectedSha256.isEmpty() && actualSha256 != expectedSha256) {
+        if (!SecurityManager::constantTimeEquals(
+                    actualSha256.toLatin1(), expectedSha256.toLower().toLatin1())) {
             QFile::remove(destPath);
+            if (auto *sm = IoCPinned() ? IoCPinned()->resolve<SecurityManager>() : nullptr) {
+                sm->recordAudit(QStringLiteral("critical"), QStringLiteral("UPDATE"),
+                        QStringLiteral("AppUpdateManager"),
+                        QStringLiteral("Blocked tampered update download (SHA-256 mismatch)"));
+            }
             QMutexLocker locker(&m_mutex);
             m_status.state = QStringLiteral("error");
             m_status.sha256Verified = false;
@@ -406,11 +550,17 @@ void AppUpdateManager::downloadBinaryAfterSums(const QString &expectedSha256)
         {
             QMutexLocker locker(&m_mutex);
             m_status.downloadedPath = QDir::toNativeSeparators(destPath);
+            m_status.expectedSha256 = expectedSha256.toLower();
             m_status.progressPercent = 100;
             m_status.bytesReceived = payload.size();
-            m_status.sha256Verified = !expectedSha256.isEmpty();
+            m_status.sha256Verified = true;
             m_status.state = QStringLiteral("downloaded");
             m_status.error.clear();
+        }
+        if (auto *sm = IoCPinned() ? IoCPinned()->resolve<SecurityManager>() : nullptr) {
+            sm->recordAudit(QStringLiteral("info"), QStringLiteral("UPDATE"),
+                    QStringLiteral("AppUpdateManager"),
+                    QStringLiteral("Verified update package SHA-256: %1").arg(actualSha256.left(16)));
         }
         qCInfo(LC) << "Update downloaded & verified:" << destPath;
         emit statusChanged();
@@ -420,15 +570,21 @@ void AppUpdateManager::downloadBinaryAfterSums(const QString &expectedSha256)
 bool AppUpdateManager::installDownloaded(QString &errorOut)
 {
     QString path;
+    QString expectedSha256;
     bool portable = false;
     {
         QMutexLocker locker(&m_mutex);
         path = m_status.downloadedPath;
+        expectedSha256 = m_status.expectedSha256;
         portable = m_status.isPortable;
     }
 
-    if (path.isEmpty() || !QFileInfo::exists(path)) {
-        errorOut = QStringLiteral("Downloaded update file not found");
+    // TOCTOU elimination: re-verify SHA-256 on disk immediately prior to elevated launch
+    if (!verifyFileBeforeInstall(path, expectedSha256, errorOut)) {
+        if (auto *sm = IoCPinned() ? IoCPinned()->resolve<SecurityManager>() : nullptr) {
+            sm->recordAudit(QStringLiteral("critical"), QStringLiteral("UPDATE"),
+                    QStringLiteral("AppUpdateManager"), errorOut);
+        }
         return false;
     }
 

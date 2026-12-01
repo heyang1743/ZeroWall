@@ -189,6 +189,7 @@ void compileBlockAllAndDns(CompileCtx &ctx)
         blk.tag = QStringLiteral("sys:block_all");
         blk.name = QStringLiteral("ZeroWall Block All Traffic");
         blk.action = WfpAction::Block;
+        blk.hardAction = true;
         blk.weight = WfpWeights::TierBlockAll;
         blk.meta.reason = FORT_CONN_REASON_IP_BLOCK_INET;
         appendLayers(ctx.specs, blk, true, true, true, true);
@@ -274,6 +275,7 @@ void compileAddressGroups(CompileCtx &ctx)
         blk.tag = QStringLiteral("sys:inet_block");
         blk.name = QStringLiteral("ZeroWall Block Addresses");
         blk.action = WfpAction::Block;
+        blk.hardAction = true;
         blk.weight = WfpWeights::TierInetBlockList;
         blk.meta.reason = FORT_CONN_REASON_IP_BLOCK_INET;
         emitChunkedIps(ctx.specs, blk, blockIp4, blockIp6, true, true);
@@ -314,6 +316,7 @@ void compileAddressGroups(CompileCtx &ctx)
         dblk.tag = QStringLiteral("sys:domain_block");
         dblk.name = QStringLiteral("ZeroWall Passive Domain Block");
         dblk.action = WfpAction::Block;
+        dblk.hardAction = true;
         dblk.weight = WfpWeights::TierDomainBlock;
         dblk.meta.reason = FORT_CONN_REASON_IP_BLOCK_INET;
         emitChunkedIps(ctx.specs, dblk, ctx.in.domainBlockIp4, ctx.in.domainBlockIp6, true, true);
@@ -668,6 +671,7 @@ void compileAppTarget(CompileCtx &ctx, const AppTarget &t)
         blk.tag = t.tagPrefix + QStringLiteral(":blk");
         blk.name = QStringLiteral("ZeroWall App Block");
         blk.action = WfpAction::Block;
+        blk.hardAction = true;
         blk.weight = WfpWeights::TierAppHardBlock;
         blk.meta.reason =
                 isAppGroupBlocked(ctx, t.data) ? FORT_CONN_REASON_GROUP : FORT_CONN_REASON_PROGRAM;

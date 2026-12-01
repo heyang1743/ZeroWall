@@ -82,6 +82,8 @@ SOURCES += \
     engine/domain/domainfiltermanager.cpp \
     engine/qos/qospolicymanager.cpp \
     engine/risk/processriskanalyzer.cpp \
+    engine/security/securitymanager.cpp \
+    engine/security/virustotalmanager.cpp \
     engine/telemetry/etwmonitor.cpp \
     engine/telemetry/iphelpersnapshot.cpp \
     engine/telemetry/telemetrymanager.cpp \
@@ -486,6 +488,8 @@ HEADERS += \
     engine/domain/domainfiltermanager.h \
     engine/qos/qospolicymanager.h \
     engine/risk/processriskanalyzer.h \
+    engine/security/securitymanager.h \
+    engine/security/virustotalmanager.h \
     engine/telemetry/etwmonitor.h \
     engine/telemetry/iphelpersnapshot.h \
     engine/telemetry/telemetrymanager.h \

@@ -18,6 +18,7 @@ export component ProgramsPage inherits VerticalLayout {
     callback add-program-dialog();
     callback request-delete-app(int, string);
     callback copy-text(string);
+    callback lookup-vt-file(string);
     callback clear-alerts();
     callback open-whitelist-dialog();
 
@@ -220,7 +221,7 @@ export component ProgramsPage inherits VerticalLayout {
                     vertical-alignment: center;
                 }
                 Text {
-                    width: 196px;
+                    width: 236px;
                     text: I18n.zh ? "快捷操作" : "ACTIONS";
                     color: Theme.text-muted;
                     font-size: Theme.text-caption;
@@ -376,9 +377,19 @@ export component ProgramsPage inherits VerticalLayout {
 
                         // Col 3: Fixed-width Right-Aligned Actions Column
                         HorizontalLayout {
-                            width: 196px;
+                            width: 236px;
                             spacing: 6px;
                             alignment: end;
+
+                            if app.path != "" : Rectangle {
+                                height: 28px;
+                                y: (parent.height - self.height) / 2;
+                                SoftButton {
+                                    compact: true;
+                                    text: "VT";
+                                    clicked => { root.lookup-vt-file(app.path); }
+                                }
+                            }
 
                             if app.path != "" : Rectangle {
                                 height: 28px;

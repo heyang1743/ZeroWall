@@ -29,6 +29,8 @@ public:
 
     void restart();
 
+    bool setTamperLocked(bool locked);
+
 signals:
     void pauseRequested();
     void continueRequested();

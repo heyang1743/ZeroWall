@@ -10,4 +10,4 @@ PRE_TARGETDEPS *= $$builddir/ui/ZeroWallCoreLib.lib
 include($$PWD/../dns/ZeroWallDns.pri)
 
 # Windows
-LIBS *= -lntdll -lwinmm
+LIBS *= -lntdll -lwinmm -lbcrypt -lcrypt32 -ladvapi32

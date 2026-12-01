@@ -19,13 +19,14 @@ import { ProgramsPage } from "pages/programs.slint";
 import { ActivityPage } from "pages/activity.slint";
 import { HistoryPage } from "pages/history.slint";
 import { ZonesPage } from "pages/zones.slint";
-import { SettingsPage } from "pages/settings.slint";
+import { SettingsPage, SecurityAuditItem } from "pages/settings.slint";
 import { WhitelistDialog } from "dialogs/whitelist_dialog.slint";
 import { RiskAlertDialog } from "dialogs/risk_alert.slint";
 import { AppEditDialog } from "dialogs/app_edit_dialog.slint";
 import { ConfirmDialog } from "dialogs/confirm_dialog.slint";
+import { VtReportDialog } from "dialogs/vt_report_dialog.slint";
 
-export { Theme, I18n }
+export { Theme, I18n, SecurityAuditItem }
 
 component CaptionButton inherits Rectangle {
     in property <string> icon-name: "win-min";
@@ -217,6 +218,40 @@ export component AppWindow inherits Window {
     in-out property <string> confirm-label: "";
     in-out property <bool> confirm-danger: true;
 
+    // Security & Tamper Protection (v1.1.7)
+    in-out property <bool> sec-process-hardened: false;
+    in-out property <bool> sec-ipc-auth: true;
+    in-out property <int> sec-ipc-blocked: 0;
+    in-out property <bool> sec-wfp-guard: false;
+    in-out property <int> sec-wfp-heals: 0;
+    in-out property <bool> sec-tamper-enabled: true;
+    in-out property <bool> sec-password-enabled: false;
+    in-out property <bool> sec-unlocked: true;
+    in-out property <int> sec-lock-timeout: 15;
+    in-out property <bool> sec-seal-valid: true;
+    in-out property <string> sec-seal-message: "";
+    in-out property <bool> sec-audit-valid: true;
+    in-out property <int> sec-audit-count: 0;
+    in-out property <[SecurityAuditItem]> sec-audit-items: [];
+    in-out property <bool> vt-configured: false;
+    in-out property <string> vt-masked-key: "";
+    in-out property <int> vt-cached-count: 0;
+
+    // Modal: VirusTotal Scan Report
+    in-out property <bool> show-vt-dialog: false;
+    in-out property <string> vt-rep-type: "file";
+    in-out property <string> vt-rep-target: "";
+    in-out property <string> vt-rep-sha256: "";
+    in-out property <string> vt-rep-url: "";
+    in-out property <string> vt-rep-status: "loading";
+    in-out property <int> vt-rep-malicious: 0;
+    in-out property <int> vt-rep-suspicious: 0;
+    in-out property <int> vt-rep-total: 0;
+    in-out property <string> vt-rep-threat: "";
+    in-out property <string> vt-rep-name: "";
+    in-out property <[string]> vt-rep-engines: [];
+    in-out property <string> vt-rep-error: "";
+
     // Frameless Window Callbacks (dragging & 8-way resizing handled natively by Win32 WM_NCHITTEST)
     callback window-minimize();
     callback window-toggle-maximize();
@@ -300,6 +335,15 @@ export component AppWindow inherits Window {
     callback uninstall-service();
     callback language-changed(bool);
     callback theme-changed(bool);
+    callback set-tamper-protection(bool);
+    callback set-master-password(string, string);
+    callback unlock-security(string);
+    callback lock-security();
+    callback verify-security-audit();
+    callback reseal-config();
+    callback save-vt-api-key(string);
+    callback lookup-vt-file(string);
+    callback lookup-vt-ip(string);
 
     // Global Keyboard Shortcuts
     key-scope := FocusScope {
@@ -307,6 +351,10 @@ export component AppWindow inherits Window {
             if (ev.text == Key.Escape) {
                 if (root.show-confirm) {
                     root.show-confirm = false;
+                    return accept;
+                }
+                if (root.show-vt-dialog) {
+                    root.show-vt-dialog = false;
                     return accept;
                 }
                 if (root.show-app-edit) {
@@ -869,6 +917,7 @@ export component AppWindow inherits Window {
                             root.show-confirm = true;
                         }
                         copy-text(t) => { root.copy-text(t); }
+                        lookup-vt-file(p) => { root.lookup-vt-file(p); }
                         clear-alerts => { root.clear-alerts(); }
                         open-whitelist-dialog => { root.open-whitelist-dialog(); }
                     }
@@ -889,6 +938,7 @@ export component AppWindow inherits Window {
                         allow-process-path(p) => { root.allow-process-path(p); }
                         block-process-path(p) => { root.block-process-path(p); }
                         copy-text(t) => { root.copy-text(t); }
+                        lookup-vt-file(p) => { root.lookup-vt-file(p); }
                     }
 
                     if root.active-page == 3 : HistoryPage {
@@ -1013,6 +1063,23 @@ export component AppWindow inherits Window {
                         update-error: root.update-error;
                         update-interval-days: root.update-interval-days;
                         update-last-check: root.update-last-check;
+                        sec-process-hardened: root.sec-process-hardened;
+                        sec-ipc-auth: root.sec-ipc-auth;
+                        sec-ipc-blocked: root.sec-ipc-blocked;
+                        sec-wfp-guard: root.sec-wfp-guard;
+                        sec-wfp-heals: root.sec-wfp-heals;
+                        sec-tamper-enabled: root.sec-tamper-enabled;
+                        sec-password-enabled: root.sec-password-enabled;
+                        sec-unlocked: root.sec-unlocked;
+                        sec-lock-timeout: root.sec-lock-timeout;
+                        sec-seal-valid: root.sec-seal-valid;
+                        sec-seal-message: root.sec-seal-message;
+                        sec-audit-valid: root.sec-audit-valid;
+                        sec-audit-count: root.sec-audit-count;
+                        sec-audit-items: root.sec-audit-items;
+                        vt-configured: root.vt-configured;
+                        vt-masked-key: root.vt-masked-key;
+                        vt-cached-count: root.vt-cached-count;
 
                         update-bool-setting(k, v) => { root.update-bool-setting(k, v); }
                         set-auto-run(v) => { root.set-auto-run(v); }
@@ -1030,6 +1097,13 @@ export component AppWindow inherits Window {
                         set-update-interval(days) => { root.set-update-interval(days); }
                         open-release-url(u) => { root.open-release-url(u); }
                         open-data-folder => { root.open-data-folder(); }
+                        set-tamper-protection(v) => { root.set-tamper-protection(v); }
+                        set-master-password(cur, np) => { root.set-master-password(cur, np); }
+                        unlock-security(p) => { root.unlock-security(p); }
+                        lock-security => { root.lock-security(); }
+                        verify-security-audit => { root.verify-security-audit(); }
+                        reseal-config => { root.reseal-config(); }
+                        save-vt-api-key(k) => { root.save-vt-api-key(k); }
                     }
                 }
             }
@@ -1167,6 +1241,31 @@ export component AppWindow inherits Window {
         open-virustotal(h) => { root.open-virustotal(h); }
         copy-text(t) => { root.copy-text(t); }
         dismiss => { root.show-risk-alert = false; }
+    }
+
+    if root.show-vt-dialog : VtReportDialog {
+        target-type: root.vt-rep-type;
+        target: root.vt-rep-target;
+        sha256: root.vt-rep-sha256;
+        web-url: root.vt-rep-url;
+        status: root.vt-rep-status;
+        malicious: root.vt-rep-malicious;
+        suspicious: root.vt-rep-suspicious;
+        total-engines: root.vt-rep-total;
+        threat-label: root.vt-rep-threat;
+        meaningful-name: root.vt-rep-name;
+        flagged-engines: root.vt-rep-engines;
+        error-text: root.vt-rep-error;
+
+        close-dialog => { root.show-vt-dialog = false; }
+        open-web-report(u) => { root.open-release-url(u); }
+        copy-text(t) => { root.copy-text(t); }
+        open-vt-settings => {
+            root.show-vt-dialog = false;
+            root.active-page = 5;
+            root.settings-active-tab = 4;
+            root.page-selected(5);
+        }
     }
 
     if root.show-confirm : ConfirmDialog {

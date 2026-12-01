@@ -1,0 +1,233 @@
+import { ScrollView } from "std-widgets.slint";
+import { Theme, Card, PillBadge, SoftButton } from "../theme.slint";
+import { I18n } from "../i18n.slint";
+
+export component VtReportDialog inherits Rectangle {
+    in property <string> target-type: "file";
+    in property <string> target: "";
+    in property <string> sha256: "";
+    in property <string> web-url: "";
+    in property <string> status: "loading"; // loading, clean, suspicious, malicious, not_found, no_api_key, error
+    in property <int> malicious: 0;
+    in property <int> suspicious: 0;
+    in property <int> total-engines: 0;
+    in property <string> threat-label: "";
+    in property <string> meaningful-name: "";
+    in property <[string]> flagged-engines: [];
+    in property <string> error-text: "";
+
+    callback close-dialog();
+    callback open-web-report(string);
+    callback copy-text(string);
+    callback open-vt-settings();
+
+    background: #00000088;
+
+    TouchArea {
+        clicked => { root.close-dialog(); }
+    }
+
+    Rectangle {
+        width: min(560px, parent.width - 48px);
+        height: min(460px, parent.height - 64px);
+        x: (parent.width - self.width) / 2;
+        y: (parent.height - self.height) / 2;
+        border-radius: 12px;
+        background: Theme.bg-surface;
+        border-width: 1px;
+        border-color: Theme.border-strong;
+
+        TouchArea {}
+
+        VerticalLayout {
+            padding: 20px;
+            spacing: 14px;
+
+            HorizontalLayout {
+                alignment: space-between;
+                spacing: 10px;
+
+                VerticalLayout {
+                    spacing: 2px;
+                    horizontal-stretch: 1;
+                    Text {
+                        text: I18n.zh ? "VirusTotal 多引擎安全检查报告" : "VirusTotal Multi-Engine Scan Report";
+                        color: Theme.text-primary;
+                        font-size: Theme.text-h2;
+                        font-weight: 700;
+                    }
+                    Text {
+                        text: I18n.zh
+                            ? "隐私保护：仅在本地计算 SHA-256 哈希查询公开报告，绝不自动上传您的文件"
+                            : "Privacy-first: computes local SHA-256 hash lookup only — never uploads your files";
+                        color: Theme.text-muted;
+                        font-size: Theme.text-micro;
+                        wrap: word-wrap;
+                    }
+                }
+
+                SoftButton {
+                    compact: true;
+                    text: I18n.zh ? "关闭" : "Close";
+                    clicked => { root.close-dialog(); }
+                }
+            }
+
+            // Target & SHA-256 Card
+            Card {
+                vertical-stretch: 0;
+                VerticalLayout {
+                    padding: 12px;
+                    spacing: 6px;
+                    Text {
+                        text: (root.target-type == "ip"
+                            ? (I18n.zh ? "目标 IP: " : "Target IP: ")
+                            : (I18n.zh ? "目标文件: " : "Target File: ")) + root.target;
+                        color: Theme.text-primary;
+                        font-size: Theme.text-body;
+                        font-weight: 600;
+                        overflow: elide;
+                    }
+                    if root.sha256 != "" : HorizontalLayout {
+                        spacing: 8px;
+                        Text {
+                            text: "SHA-256: " + root.sha256;
+                            color: Theme.text-secondary;
+                            font-family: Theme.font-mono;
+                            font-size: Theme.text-micro;
+                            vertical-alignment: center;
+                            horizontal-stretch: 1;
+                            overflow: elide;
+                        }
+                        SoftButton {
+                            compact: true;
+                            text: I18n.zh ? "复制" : "Copy";
+                            clicked => { root.copy-text(root.sha256); }
+                        }
+                    }
+                }
+            }
+
+            // Status Banner
+            Card {
+                vertical-stretch: 0;
+                HorizontalLayout {
+                    padding: 14px;
+                    spacing: 12px;
+                    alignment: space-between;
+
+                    VerticalLayout {
+                        spacing: 4px;
+                        horizontal-stretch: 1;
+                        HorizontalLayout {
+                            spacing: 8px;
+                            alignment: start;
+                            PillBadge {
+                                text: root.status == "loading"
+                                    ? (I18n.zh ? "正在查询 VirusTotal..." : "Querying VirusTotal...")
+                                    : root.status == "clean"
+                                        ? (root.malicious + "/" + root.total-engines + (I18n.zh ? " 安全未检出" : " Clean"))
+                                        : root.status == "malicious"
+                                            ? (root.malicious + "/" + root.total-engines + (I18n.zh ? " 检出恶意" : " Malicious"))
+                                            : root.status == "suspicious"
+                                                ? (root.suspicious + "/" + root.total-engines + (I18n.zh ? " 可疑" : " Suspicious"))
+                                                : root.status == "not_found"
+                                                    ? (I18n.zh ? "VT 库无此哈希记录" : "Not Found on VT")
+                                                    : root.status == "no_api_key"
+                                                        ? (I18n.zh ? "已生成 SHA-256（免 Key 查验）" : "SHA-256 Ready (Web Lookup)")
+                                                        : (I18n.zh ? "查询失败" : "Lookup Error");
+                                fg: root.status == "clean" ? Theme.success
+                                    : (root.status == "malicious" || root.status == "error") ? Theme.danger
+                                    : (root.status == "suspicious" ? Theme.warning : Theme.accent);
+                                bg: root.status == "clean" ? Theme.success-soft
+                                    : (root.status == "malicious" || root.status == "error") ? Theme.danger-soft
+                                    : (root.status == "suspicious" ? Theme.warning-soft : Theme.accent-soft);
+                            }
+                            if root.threat-label != "" : PillBadge {
+                                text: root.threat-label;
+                                fg: Theme.danger;
+                                bg: Theme.danger-soft;
+                            }
+                        }
+
+                        if root.meaningful-name != "" : Text {
+                            text: (I18n.zh ? "标识名称 / 归属：" : "Label / Owner: ") + root.meaningful-name;
+                            color: Theme.text-secondary;
+                            font-size: Theme.text-caption;
+                            overflow: elide;
+                        }
+                        if root.status == "no_api_key" : Text {
+                            text: I18n.zh
+                                ? "点击下方按钮可直接打开 VirusTotal 网页查看完整报告；在「设置 → 安全与防篡改」中填入免费 VT API Key 可在软件内直接显示 70+ 杀软检出比。"
+                                : "Click below to view the full VirusTotal web report, or add your free VT API Key in Settings → Security to display 70+ AV engine stats inline.";
+                            color: Theme.text-secondary;
+                            font-size: Theme.text-caption;
+                            wrap: word-wrap;
+                        }
+                        if root.status == "not_found" : Text {
+                            text: I18n.zh
+                                ? "VirusTotal 公开库中暂无该文件哈希记录（可能为本地编译程序或全新版本，未曾公开上传）。"
+                                : "This SHA-256 has not been previously submitted to VirusTotal.";
+                            color: Theme.text-secondary;
+                            font-size: Theme.text-caption;
+                            wrap: word-wrap;
+                        }
+                        if root.error-text != "" : Text {
+                            text: root.error-text;
+                            color: Theme.danger;
+                            font-size: Theme.text-caption;
+                            wrap: word-wrap;
+                        }
+                    }
+                }
+            }
+
+            // Flagged engines list (if any)
+            if root.flagged-engines.length > 0 : ScrollView {
+                vertical-stretch: 1;
+                VerticalLayout {
+                    spacing: 4px;
+                    Text {
+                        text: I18n.zh ? "报毒 / 可疑引擎明细：" : "Flagged AV Engines:";
+                        color: Theme.text-muted;
+                        font-size: Theme.text-caption;
+                        font-weight: 700;
+                    }
+                    for eng in root.flagged-engines : Text {
+                        text: "• " + eng;
+                        color: Theme.danger;
+                        font-family: Theme.font-mono;
+                        font-size: Theme.text-caption;
+                        wrap: word-wrap;
+                    }
+                }
+            }
+
+            if root.flagged-engines.length == 0 : Rectangle {
+                vertical-stretch: 1;
+            }
+
+            // Footer Actions
+            HorizontalLayout {
+                alignment: space-between;
+                spacing: 8px;
+
+                if root.status == "no_api_key" : SoftButton {
+                    compact: true;
+                    text: I18n.zh ? "去配置 VT API Key" : "Configure VT API Key";
+                    clicked => { root.open-vt-settings(); }
+                }
+                if root.status != "no_api_key" : Rectangle { horizontal-stretch: 1; }
+
+                HorizontalLayout {
+                    spacing: 8px;
+                    if root.web-url != "" : SoftButton {
+                        primary: true;
+                        text: I18n.zh ? "在 VirusTotal 官网查看完整报告 ↗" : "Open Full Report on VirusTotal ↗";
+                        clicked => { root.open-web-report(root.web-url); }
+                    }
+                }
+            }
+        }
+    }
+}

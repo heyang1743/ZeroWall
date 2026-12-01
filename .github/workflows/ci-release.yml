@@ -155,13 +155,13 @@ jobs:
             Pop-Location
           }
 
-      - name: Run All 6 GoogleTest Suites
+      - name: Run All 7 GoogleTest Suites (incl. SecurityTest)
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
           $qtBin = Split-Path (Get-Command qmake.exe).Source -Parent
           $env:PATH = "$qtBin;$env:PATH"
-          $suites = @('UtilTest', 'ConfTest', 'DnsTest', 'StatTest', 'ActivityTest', 'LogBufferTest')
+          $suites = @('UtilTest', 'ConfTest', 'DnsTest', 'StatTest', 'ActivityTest', 'LogBufferTest', 'SecurityTest')
           foreach ($s in $suites) {
             Write-Output "=== Running $s ==="
             $dir = "build\build-win10\tests\$s"
@@ -271,6 +271,85 @@ jobs:
           $lines | Set-Content -Encoding ASCII (Join-Path $outDir 'SHA256SUMS.txt')
           Get-Content (Join-Path $outDir 'SHA256SUMS.txt')
 
+      - name: VirusTotal Multi-Engine Scan & Security Report
+        shell: pwsh
+        env:
+          VT_API_KEY: ${{ secrets.VT_API_KEY }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $ver = $env:APP_VER
+          $outDir = "build\release-v$ver"
+          $targets = @(
+            @{ Label = "ZeroWall-$ver-windows-x64-setup.exe"; Path = Join-Path $outDir "ZeroWall-$ver-windows-x64-setup.exe" },
+            @{ Label = "ZeroWall-$ver-windows-x64-portable.zip"; Path = Join-Path $outDir "ZeroWall-$ver-windows-x64-portable.zip" },
+            @{ Label = "ZeroWall.exe (Core Service / WFP Engine)"; Path = 'build\build-win10\ui_bin\ZeroWall.exe' },
+            @{ Label = "ZeroWallUI.exe (Native Slint UI)"; Path = 'build\build-slint-ui\ZeroWallUI.exe' }
+          )
+
+          $md = @()
+          $md += "## VirusTotal Multi-Engine Security Scan Report (v$ver)"
+          $md += ""
+          $md += "| Artifact | SHA-256 | Detection Ratio | VirusTotal Report |"
+          $md += "| --- | --- | :---: | --- |"
+
+          $hasKey = -not [string]::IsNullOrWhiteSpace($env:VT_API_KEY)
+          foreach ($t in $targets) {
+            $sha = (Get-FileHash $t.Path -Algorithm SHA256).Hash.ToLowerInvariant()
+            $vtUrl = "https://www.virustotal.com/gui/file/$sha"
+            $ratio = "Direct SHA-256 Verification"
+
+            if ($hasKey) {
+              $headers = @{ 'x-apikey' = $env:VT_API_KEY; 'Accept' = 'application/json' }
+              $stats = $null
+              try {
+                $resp = Invoke-RestMethod -Uri "https://www.virustotal.com/api/v3/files/$sha" -Headers $headers -Method Get -TimeoutSec 30
+                $stats = $resp.data.attributes.last_analysis_stats
+              } catch {
+                # Not yet analyzed on VT: submit file if <= 32 MB
+                $fileLen = (Get-Item $t.Path).Length
+                if ($fileLen -le 32MB) {
+                  try {
+                    $uploadOut = & curl.exe -sS -X POST "https://www.virustotal.com/api/v3/files" `
+                      -H "x-apikey: $($env:VT_API_KEY)" `
+                      -F "file=@$($t.Path)" | ConvertFrom-Json
+                    $analysisId = $uploadOut.data.id
+                    if ($analysisId) {
+                      for ($i = 0; $i -lt 6; $i++) {
+                        Start-Sleep -Seconds 10
+                        $aResp = Invoke-RestMethod -Uri "https://www.virustotal.com/api/v3/analyses/$analysisId" -Headers $headers -Method Get -TimeoutSec 30
+                        if ($aResp.data.attributes.status -eq 'completed') {
+                          $stats = $aResp.data.attributes.stats
+                          break
+                        }
+                      }
+                    }
+                  } catch {
+                    $ratio = "Submitted (Pending)"
+                  }
+                } else {
+                  $ratio = "Check via SHA-256 Link"
+                }
+              }
+
+              if ($stats) {
+                $mal = [int]$stats.malicious
+                $susp = [int]$stats.suspicious
+                $tot = $mal + $susp + [int]$stats.harmless + [int]$stats.undetected
+                $badge = if ($mal -eq 0 -and $susp -eq 0) { "0/$tot Clean" } else { "$mal malicious, $susp suspicious / $tot" }
+                $ratio = $badge
+              }
+            }
+
+            $shortSha = $sha.Substring(0, 16) + "..."
+            $md += "| ``$($t.Label)`` | ``$shortSha`` | **$ratio** | [View on VirusTotal]($vtUrl) |"
+          }
+
+          $md += ""
+          $md += "> ZeroWall is 100% open-source (GPLv3), pure user-mode (zero kernel drivers), compiled with MSVC `/guard:cf`, `/CETCOMPAT`, `/HIGHENTROPYVA`, `/NXCOMPAT`, and GitHub Build Provenance Attestation."
+          $reportPath = Join-Path $outDir 'VIRUSTOTAL_REPORT.md'
+          $md -join "`n" | Set-Content -Encoding UTF8 $reportPath
+          Get-Content $reportPath
+
       - name: Generate GitHub Build Provenance Attestation
         uses: actions/attest-build-provenance@v2
         with:
@@ -289,7 +368,9 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true
+          body_path: build/release-v${{ env.APP_VER }}/VIRUSTOTAL_REPORT.md
           files: |
             build/release-v${{ env.APP_VER }}/ZeroWall-${{ env.APP_VER }}-windows-x64-setup.exe
             build/release-v${{ env.APP_VER }}/ZeroWall-${{ env.APP_VER }}-windows-x64-portable.zip
             build/release-v${{ env.APP_VER }}/SHA256SUMS.txt
+            build/release-v${{ env.APP_VER }}/VIRUSTOTAL_REPORT.md

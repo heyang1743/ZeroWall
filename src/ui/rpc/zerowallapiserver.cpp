@@ -16,9 +16,14 @@
 #include <QRegularExpression>
 #include <QSet>
 #include <QUrl>
+#include <QWinEventNotifier>
 
 #include <cstring>
 
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+
+#include <common/processhardening.h>
 #include <fort_version.h>
 
 #include <sqlite/dbquery.h>
@@ -38,11 +43,15 @@
 #include <dns/dnsmanager.h>
 #include <driver/drivermanager.h>
 #include <engine/domain/domainfiltermanager.h>
+#include <engine/security/securitymanager.h>
+#include <engine/security/virustotalmanager.h>
 #include <engine/update/appupdatemanager.h>
+#include <engine/wfp/wfpbackend.h>
 #include <engine/wfp/wfprulecompiler.h>
 #include <engine/whitelist/whitelistmanager.h>
 #include <fortglobal.h>
 #include <fortsettings.h>
+#include <manager/servicemanager.h>
 #include <model/connlistmodel.h>
 #include <stat/statconnmanager.h>
 #include <stat/statmanager.h>
@@ -426,6 +435,9 @@ ZeroWallApiServer::ZeroWallApiServer(QObject *parent) : QObject(parent)
     m_trafficTimer.setInterval(TrafficTickIntervalMs);
     connect(&m_trafficTimer, &QTimer::timeout, this, &ZeroWallApiServer::onTrafficTick);
 
+    m_watchdogTimer.setInterval(15000);
+    connect(&m_watchdogTimer, &QTimer::timeout, this, &ZeroWallApiServer::onWatchdogTick);
+
     m_pauseTimer.setSingleShot(true);
     connect(&m_pauseTimer, &QTimer::timeout, this, [this] {
         m_pauseEndEpoch = 0;
@@ -498,36 +510,192 @@ void ZeroWallApiServer::setupBackendSignals()
             }
         });
     }
+    if (auto *sm = safeIoC<SecurityManager>()) {
+        connect(sm, &SecurityManager::securityStateChanged, this, [this] {
+            if (!m_clients.isEmpty()) {
+                broadcastEvent(QStringLiteral("securityStatus"), handleSecurityStatus());
+            }
+        });
+        connect(sm, &SecurityManager::securityAlert, this,
+                [this](const QString &category, const QString &detail) {
+                    if (!m_clients.isEmpty()) {
+                        QJsonObject ev;
+                        ev.insert("category", category);
+                        ev.insert("detail", detail);
+                        ev.insert("timestamp", double(DateUtil::getUnixTime()));
+                        broadcastEvent(QStringLiteral("securityAlert"), ev);
+                    }
+                });
+        if (auto *cm = safeIoC<ConfManager>()) {
+            connect(cm, &ConfManager::confChanged, sm, [sm] { sm->updateConfigSeal(); });
+        }
+        if (auto *dfm = safeIoC<DomainFilterManager>()) {
+            connect(dfm, &DomainFilterManager::rulesChanged, sm, [sm] { sm->updateConfigSeal(); });
+        }
+    }
+    if (auto *vtm = safeIoC<VirusTotalManager>()) {
+        connect(vtm, &VirusTotalManager::reportReady, this, [this](const VirusTotalReport &rep) {
+            if (m_clients.isEmpty())
+                return;
+            QJsonObject o;
+            o.insert("targetType", rep.targetType);
+            o.insert("target", rep.target);
+            o.insert("sha256", rep.sha256);
+            o.insert("webUrl", rep.webUrl);
+            o.insert("status", rep.status);
+            o.insert("malicious", rep.malicious);
+            o.insert("suspicious", rep.suspicious);
+            o.insert("harmless", rep.harmless);
+            o.insert("undetected", rep.undetected);
+            o.insert("totalEngines", rep.totalEngines);
+            o.insert("threatLabel", rep.threatLabel);
+            o.insert("meaningfulName", rep.meaningfulName);
+            o.insert("flaggedEngines", QJsonArray::fromStringList(rep.flaggedEngines));
+            o.insert("lastAnalysisDate", double(rep.lastAnalysisDate));
+            o.insert("error", rep.error);
+            broadcastEvent(QStringLiteral("vtReportReady"), o);
+        });
+    }
 }
 
 bool ZeroWallApiServer::listen(const QString &serverName)
 {
-    if (m_server) {
-        return m_server->isListening();
+    if (m_listening) {
+        return true;
     }
 
     const QString name = serverName.isEmpty() ? defaultServerName() : serverName;
-    QLocalServer::removeServer(name);
+    m_pipeFullName = name.startsWith(QLatin1String("\\\\.\\pipe\\"))
+            ? name
+            : (QStringLiteral("\\\\.\\pipe\\") + name);
 
-    m_server = new QLocalServer(this);
-    m_server->setMaxPendingConnections(MaxClients);
-    m_server->setSocketOptions(QLocalServer::WorldAccessOption);
+    // Pre-compute trusted sibling executable SHA-256 digests for peer binary verification
+    const std::wstring selfPath = ZeroWallSecurity::currentExecutablePath();
+    if (!selfPath.empty()) {
+        const std::string selfHex = ZeroWallSecurity::computeFileSha256Hex(selfPath);
+        m_expectedSelfSha256 = QString::fromLatin1(selfHex.data(), int(selfHex.size()));
+    }
+    const std::wstring selfDir = ZeroWallSecurity::currentExecutableDir();
+    if (!selfDir.empty()) {
+        const std::string uiHex =
+                ZeroWallSecurity::computeFileSha256Hex(selfDir + L"\\ZeroWallUI.exe");
+        m_expectedUiSha256 = QString::fromLatin1(uiHex.data(), int(uiHex.size()));
+    }
 
-    if (!m_server->listen(name)) {
-        qCWarning(LC) << "API pipe listen failed:" << name << m_server->errorString();
-        delete m_server;
-        m_server = nullptr;
+    // Build hardened SDDL:
+    // - DENY NETWORK (NU) & ANONYMOUS (AN) to block SMB lateral pipe access
+    // - ALLOW SYSTEM (SY), Administrators (BA), INTERACTIVE user (IU)
+    // - Mandatory Label >= Medium (blocks Low / Untrusted / browser sandbox / AppContainer)
+    const wchar_t *sddlWithSacl =
+            L"D:(D;;GA;;;NU)(D;;GA;;;AN)(A;;GA;;;SY)(A;;GA;;;BA)(A;;GRGW;;;IU)S:(ML;;NW;;;ME)";
+    const wchar_t *sddlDaclOnly =
+            L"D:(D;;GA;;;NU)(D;;GA;;;AN)(A;;GA;;;SY)(A;;GA;;;BA)(A;;GRGW;;;IU)";
+
+    m_pipeSd = ZeroWallSecurity::buildSecurityDescriptorFromSddl(sddlWithSacl);
+    m_connectEvent = CreateEventW(nullptr, TRUE, FALSE, nullptr);
+    m_connectOv = new OVERLAPPED();
+    std::memset(m_connectOv, 0, sizeof(OVERLAPPED));
+    static_cast<OVERLAPPED *>(m_connectOv)->hEvent = static_cast<HANDLE>(m_connectEvent);
+
+    if (!armNextPipeInstance()) {
+        // Fallback without SACL if running in non-elevated portable/test context
+        if (m_pipeSd) {
+            LocalFree(m_pipeSd);
+        }
+        m_pipeSd = ZeroWallSecurity::buildSecurityDescriptorFromSddl(sddlDaclOnly);
+        if (!armNextPipeInstance()) {
+            qCWarning(LC) << "API pipe listen failed:" << m_pipeFullName
+                          << "err:" << GetLastError();
+            close();
+            return false;
+        }
+    }
+
+    m_pipeNotifier = new QWinEventNotifier(static_cast<HANDLE>(m_connectEvent), this);
+    connect(m_pipeNotifier, &QWinEventNotifier::activated, this,
+            &ZeroWallApiServer::onPipeConnected);
+    m_listening = true;
+    m_watchdogTimer.start();
+
+    qCInfo(LC) << "ZeroWall Zero-Trust JSON-RPC API listening on:" << m_pipeFullName;
+    return true;
+}
+
+bool ZeroWallApiServer::armNextPipeInstance()
+{
+    if (!m_connectEvent || !m_connectOv)
+        return false;
+
+    ResetEvent(static_cast<HANDLE>(m_connectEvent));
+    auto *ov = static_cast<OVERLAPPED *>(m_connectOv);
+    std::memset(ov, 0, sizeof(OVERLAPPED));
+    ov->hEvent = static_cast<HANDLE>(m_connectEvent);
+
+    SECURITY_ATTRIBUTES sa = {};
+    sa.nLength = sizeof(sa);
+    sa.lpSecurityDescriptor = m_pipeSd;
+    sa.bInheritHandle = FALSE;
+
+    const std::wstring wname = m_pipeFullName.toStdWString();
+    HANDLE pipe = CreateNamedPipeW(wname.c_str(),
+            PIPE_ACCESS_DUPLEX | FILE_FLAG_OVERLAPPED,
+            PIPE_TYPE_BYTE | PIPE_READMODE_BYTE | PIPE_WAIT | PIPE_REJECT_REMOTE_CLIENTS,
+            PIPE_UNLIMITED_INSTANCES, 64 * 1024, 64 * 1024, 0, m_pipeSd ? &sa : nullptr);
+    if (pipe == INVALID_HANDLE_VALUE) {
         return false;
     }
 
-    connect(m_server, &QLocalServer::newConnection, this, &ZeroWallApiServer::onNewConnection);
-    qCInfo(LC) << "ZeroWall JSON-RPC API listening on:" << m_server->fullServerName();
-    return true;
+    m_pendingPipe = pipe;
+    const BOOL connected = ConnectNamedPipe(pipe, ov);
+    if (connected) {
+        SetEvent(static_cast<HANDLE>(m_connectEvent));
+        return true;
+    }
+
+    const DWORD err = GetLastError();
+    if (err == ERROR_IO_PENDING) {
+        return true;
+    }
+    if (err == ERROR_PIPE_CONNECTED) {
+        SetEvent(static_cast<HANDLE>(m_connectEvent));
+        return true;
+    }
+
+    CloseHandle(pipe);
+    m_pendingPipe = nullptr;
+    return false;
 }
 
 void ZeroWallApiServer::close()
 {
+    m_listening = false;
     m_trafficTimer.stop();
+    m_watchdogTimer.stop();
+
+    if (m_pipeNotifier) {
+        m_pipeNotifier->setEnabled(false);
+        delete m_pipeNotifier;
+        m_pipeNotifier = nullptr;
+    }
+
+    if (m_pendingPipe) {
+        HANDLE h = static_cast<HANDLE>(m_pendingPipe);
+        CancelIoEx(h, nullptr);
+        CloseHandle(h);
+        m_pendingPipe = nullptr;
+    }
+    if (m_connectEvent) {
+        CloseHandle(static_cast<HANDLE>(m_connectEvent));
+        m_connectEvent = nullptr;
+    }
+    if (m_connectOv) {
+        delete static_cast<OVERLAPPED *>(m_connectOv);
+        m_connectOv = nullptr;
+    }
+    if (m_pipeSd) {
+        LocalFree(m_pipeSd);
+        m_pipeSd = nullptr;
+    }
 
     const auto sockets = m_clients.keys();
     m_clients.clear();
@@ -536,35 +704,153 @@ void ZeroWallApiServer::close()
         s->close();
         s->deleteLater();
     }
-
-    if (m_server) {
-        m_server->close();
-        delete m_server;
-        m_server = nullptr;
-    }
 }
 
 bool ZeroWallApiServer::isListening() const
 {
-    return m_server && m_server->isListening();
+    return m_listening;
 }
 
-void ZeroWallApiServer::onNewConnection()
+void ZeroWallApiServer::onPipeConnected()
 {
-    while (QLocalSocket *socket = m_server->nextPendingConnection()) {
-        if (m_clients.size() >= MaxClients) {
-            socket->close();
-            socket->deleteLater();
-            continue;
+    if (!m_listening || !m_pendingPipe)
+        return;
+
+    HANDLE connectedPipe = static_cast<HANDLE>(m_pendingPipe);
+    m_pendingPipe = nullptr;
+
+    DWORD transferred = 0;
+    const BOOL ovOk = GetOverlappedResult(
+            connectedPipe, static_cast<OVERLAPPED *>(m_connectOv), &transferred, FALSE);
+    const DWORD err = GetLastError();
+
+    // Immediately arm next pipe instance so concurrent clients never stall
+    armNextPipeInstance();
+
+    if (!ovOk && err != ERROR_PIPE_CONNECTED && err != ERROR_SUCCESS) {
+        CloseHandle(connectedPipe);
+        return;
+    }
+
+    if (m_clients.size() >= MaxClients) {
+        DisconnectNamedPipe(connectedPipe);
+        CloseHandle(connectedPipe);
+        return;
+    }
+
+    // Zero-Trust Peer Verification: inspect client PID, integrity level, path & SHA-256
+    ZeroWallSecurity::PeerProcessInfo peerInfo = {};
+    const bool peerOk = ZeroWallSecurity::verifyNamedPipePeerProcess(connectedPipe,
+            /*isServerSide=*/true, /*strictSameDir=*/m_strictPeerAuth,
+            /*requireSystemServer=*/false, /*expectedSha256=*/{}, peerInfo);
+
+    bool hashOk = peerOk;
+    if (hashOk && m_strictPeerAuth) {
+        const std::string peerHex = ZeroWallSecurity::computeFileSha256Hex(peerInfo.imagePath);
+        const QString peerSha = QString::fromLatin1(peerHex.data(), int(peerHex.size()));
+        const bool matchesUi = !m_expectedUiSha256.isEmpty() && peerSha == m_expectedUiSha256;
+        const bool matchesSelf = !m_expectedSelfSha256.isEmpty() && peerSha == m_expectedSelfSha256;
+        if (!matchesUi && !matchesSelf) {
+            hashOk = false;
+            peerInfo.rejectReason = "Client executable SHA-256 does not match trusted ZeroWall binaries";
         }
+    }
 
-        m_clients.insert(socket, QByteArray());
-        connect(socket, &QLocalSocket::readyRead, this, &ZeroWallApiServer::onClientReadyRead);
-        connect(socket, &QLocalSocket::disconnected, this,
-                &ZeroWallApiServer::onClientDisconnected);
+    if (!hashOk) {
+        const QString actor = QStringLiteral("PID %1 (%2)")
+                                      .arg(peerInfo.pid)
+                                      .arg(QString::fromStdWString(peerInfo.imagePath));
+        const QString reason = QString::fromStdString(peerInfo.rejectReason);
+        qCWarning(LC) << "Rejected unauthorized IPC client:" << actor << "-" << reason;
+        if (auto *sm = safeIoC<SecurityManager>()) {
+            sm->noteIpcBlockedAttempt(actor, reason);
+        }
+        DisconnectNamedPipe(connectedPipe);
+        CloseHandle(connectedPipe);
+        return;
+    }
 
-        if (!m_trafficTimer.isActive()) {
-            m_trafficTimer.start();
+    auto *socket = new QLocalSocket(this);
+    if (!socket->setSocketDescriptor(
+                reinterpret_cast<qintptr>(connectedPipe), QLocalSocket::ConnectedState)) {
+        delete socket;
+        DisconnectNamedPipe(connectedPipe);
+        CloseHandle(connectedPipe);
+        return;
+    }
+
+    ClientState st;
+    st.peerPid = peerInfo.pid;
+    st.peerImage = QString::fromStdWString(peerInfo.imagePath);
+    st.lastRefillMs = QDateTime::currentMSecsSinceEpoch();
+    m_clients.insert(socket, std::move(st));
+
+    connect(socket, &QLocalSocket::readyRead, this, &ZeroWallApiServer::onClientReadyRead);
+    connect(socket, &QLocalSocket::disconnected, this, &ZeroWallApiServer::onClientDisconnected);
+
+    if (!m_trafficTimer.isActive()) {
+        m_trafficTimer.start();
+    }
+}
+
+bool ZeroWallApiServer::consumeRateToken(ClientState &state)
+{
+    constexpr double MaxTokens = 120.0;
+    constexpr double RefillPerSec = 60.0;
+
+    const qint64 nowMs = QDateTime::currentMSecsSinceEpoch();
+    if (state.lastRefillMs > 0 && nowMs > state.lastRefillMs) {
+        const double elapsedSec = double(nowMs - state.lastRefillMs) / 1000.0;
+        state.tokens = qMin(MaxTokens, state.tokens + elapsedSec * RefillPerSec);
+    }
+    state.lastRefillMs = nowMs;
+    if (state.tokens < 1.0)
+        return false;
+    state.tokens -= 1.0;
+    return true;
+}
+
+bool ZeroWallApiServer::methodRequiresUnlock(const QString &method)
+{
+    static const QSet<QString> protectedMethods = {
+        QStringLiteral("filter.setEnabled"),
+        QStringLiteral("filter.pause"),
+        QStringLiteral("filter.setMode"),
+        QStringLiteral("filter.setBlockTraffic"),
+        QStringLiteral("apps.update"),
+        QStringLiteral("apps.setAction"),
+        QStringLiteral("apps.addPath"),
+        QStringLiteral("apps.delete"),
+        QStringLiteral("whitelist.import"),
+        QStringLiteral("zones.subscribe"),
+        QStringLiteral("zones.toggle"),
+        QStringLiteral("zones.delete"),
+        QStringLiteral("zones.disableAll"),
+        QStringLiteral("netguard.addAllowIp"),
+        QStringLiteral("netguard.removeAllowIp"),
+        QStringLiteral("domains.upsert"),
+        QStringLiteral("domains.toggle"),
+        QStringLiteral("domains.delete"),
+        QStringLiteral("domains.applyPreset"),
+        QStringLiteral("domains.removePreset"),
+        QStringLiteral("settings.set"),
+        QStringLiteral("security.setTamperProtection"),
+        QStringLiteral("security.setLockTimeout"),
+        QStringLiteral("security.reseal"),
+        QStringLiteral("backend.shutdown"),
+    };
+    return protectedMethods.contains(method);
+}
+
+void ZeroWallApiServer::onWatchdogTick()
+{
+    auto *sm = safeIoC<SecurityManager>();
+    if (sm && !sm->isTamperProtectionEnabled())
+        return;
+
+    if (auto *dm = safeIoC<DriverManager>()) {
+        if (WfpBackend *wfp = dm->wfpBackend()) {
+            wfp->verifyIntegrityAndHeal();
         }
     }
 }
@@ -575,20 +861,24 @@ void ZeroWallApiServer::onClientReadyRead()
     if (!socket || !m_clients.contains(socket))
         return;
 
-    QByteArray &buf = m_clients[socket];
-    buf.append(socket->readAll());
+    ClientState &state = m_clients[socket];
+    state.buffer.append(socket->readAll());
 
-    if (buf.size() > MaxLineBytes) {
-        buf.clear();
+    if (state.buffer.size() > MaxLineBytes) {
+        state.buffer.clear();
         sendJson(socket, makeError(QJsonValue(), QStringLiteral("Request too large")));
         return;
     }
 
     int nlPos = -1;
-    while ((nlPos = buf.indexOf('\n')) >= 0) {
-        const QByteArray line = buf.left(nlPos).trimmed();
-        buf.remove(0, nlPos + 1);
+    while ((nlPos = state.buffer.indexOf('\n')) >= 0) {
+        const QByteArray line = state.buffer.left(nlPos).trimmed();
+        state.buffer.remove(0, nlPos + 1);
         if (!line.isEmpty()) {
+            if (!consumeRateToken(state)) {
+                sendJson(socket, makeError(QJsonValue(), QStringLiteral("Rate limit exceeded")));
+                continue;
+            }
             processLine(socket, line);
         }
     }
@@ -722,6 +1012,16 @@ QJsonObject ZeroWallApiServer::dispatchRequest(const QJsonObject &request)
 QJsonObject ZeroWallApiServer::dispatchMethod(
         const QString &method, const QJsonObject &params, QString &errorOut)
 {
+    if (methodRequiresUnlock(method)) {
+        if (auto *sm = safeIoC<SecurityManager>()) {
+            if (sm->isLocked()) {
+                errorOut = QStringLiteral(
+                        "Security lock active: please unlock with master password first");
+                return {};
+            }
+        }
+    }
+
     if (method == QLatin1String("ping")) {
         QJsonObject r;
         r.insert("pong", true);
@@ -822,6 +1122,32 @@ QJsonObject ZeroWallApiServer::dispatchMethod(
         return handleSettingsSet(params, errorOut);
     if (method == QLatin1String("backend.shutdown"))
         return handleBackendShutdown(errorOut);
+    if (method == QLatin1String("security.status"))
+        return handleSecurityStatus();
+    if (method == QLatin1String("security.setTamperProtection"))
+        return handleSecuritySetTamperProtection(params, errorOut);
+    if (method == QLatin1String("security.setPassword"))
+        return handleSecuritySetPassword(params, errorOut);
+    if (method == QLatin1String("security.unlock"))
+        return handleSecurityUnlock(params, errorOut);
+    if (method == QLatin1String("security.lock"))
+        return handleSecurityLock();
+    if (method == QLatin1String("security.setLockTimeout"))
+        return handleSecuritySetLockTimeout(params, errorOut);
+    if (method == QLatin1String("security.auditList"))
+        return handleSecurityAuditList(params);
+    if (method == QLatin1String("security.verifySeal"))
+        return handleSecurityVerifySeal();
+    if (method == QLatin1String("security.reseal"))
+        return handleSecurityReseal();
+    if (method == QLatin1String("vt.status"))
+        return handleVtStatus();
+    if (method == QLatin1String("vt.setApiKey"))
+        return handleVtSetApiKey(params, errorOut);
+    if (method == QLatin1String("vt.lookupFile"))
+        return handleVtLookupFile(params, errorOut);
+    if (method == QLatin1String("vt.lookupIp"))
+        return handleVtLookupIp(params, errorOut);
 
     errorOut = QStringLiteral("Unknown method: ") + method;
     return {};
@@ -1211,9 +1537,13 @@ QJsonObject ZeroWallApiServer::handleAppsAddPath(const QJsonObject &params, QStr
     }
 
     const QString path = params.value("path").toString().trimmed();
+    QString pathErr;
+    if (!SecurityManager::isSafeFilePath(path, pathErr)) {
+        errorOut = pathErr;
+        return {};
+    }
     App::Action action = App::ActionAllow;
-    if (path.isEmpty()
-            || !parseAppAction(params.value("action").toString(QStringLiteral("allow")), action)) {
+    if (!parseAppAction(params.value("action").toString(QStringLiteral("allow")), action)) {
         errorOut = QStringLiteral("Invalid path or action");
         return {};
     }
@@ -2736,4 +3066,259 @@ QJsonObject ZeroWallApiServer::handleBackendShutdown(QString &errorOut)
     QJsonObject r;
     r.insert("shuttingDown", true);
     return r;
+}
+
+namespace {
+
+QJsonObject vtReportToJson(const VirusTotalReport &rep)
+{
+    QJsonObject o;
+    o.insert("targetType", rep.targetType);
+    o.insert("target", rep.target);
+    o.insert("sha256", rep.sha256);
+    o.insert("webUrl", rep.webUrl);
+    o.insert("status", rep.status);
+    o.insert("malicious", rep.malicious);
+    o.insert("suspicious", rep.suspicious);
+    o.insert("harmless", rep.harmless);
+    o.insert("undetected", rep.undetected);
+    o.insert("totalEngines", rep.totalEngines);
+    o.insert("threatLabel", rep.threatLabel);
+    o.insert("meaningfulName", rep.meaningfulName);
+    o.insert("flaggedEngines", QJsonArray::fromStringList(rep.flaggedEngines));
+    o.insert("lastAnalysisDate", double(rep.lastAnalysisDate));
+    o.insert("error", rep.error);
+    return o;
+}
+
+} // namespace
+
+QJsonObject ZeroWallApiServer::handleSecurityStatus() const
+{
+    QJsonObject r;
+    if (auto *sm = safeIoC<SecurityManager>()) {
+        const SecurityHealthStatus st = sm->healthStatus();
+        r.insert("processHardened", st.processHardened);
+        r.insert("dllSearchHardened", st.dllSearchHardened);
+        r.insert("strictHandleCheck", st.strictHandleCheck);
+        r.insert("imageLoadPolicy", st.imageLoadPolicy);
+        r.insert("extensionPointDisable", st.extensionPointDisable);
+        r.insert("redirectionTrust", st.redirectionTrust);
+        r.insert("processDaclLocked", st.processDaclLocked);
+        r.insert("ipcMutualAuthActive", st.ipcMutualAuthActive);
+        r.insert("ipcBlockedAttempts", st.ipcBlockedAttempts);
+        r.insert("wfpTamperGuardActive", st.wfpTamperGuardActive);
+        r.insert("wfpTamperHealCount", st.wfpTamperHealCount);
+        r.insert("tamperProtectionEnabled", st.tamperProtectionEnabled);
+        r.insert("passwordEnabled", st.passwordEnabled);
+        r.insert("unlocked", st.unlocked);
+        r.insert("lockTimeoutMinutes", st.lockTimeoutMinutes);
+        r.insert("lockoutRemainingSec", double(st.lockoutRemainingSec));
+        r.insert("configSealValid", st.configSealValid);
+        r.insert("configSealMessage", st.configSealMessage);
+        r.insert("auditChainValid", st.auditChainValid);
+        r.insert("auditEntryCount", st.auditEntryCount);
+        r.insert("auditBrokenSeq", st.auditBrokenSeq);
+        r.insert("auditLogPath", sm->auditLogFilePath());
+    }
+    if (auto *vtm = safeIoC<VirusTotalManager>()) {
+        r.insert("vtConfigured", vtm->hasApiKey());
+        r.insert("vtMaskedKey", vtm->maskedApiKey());
+        r.insert("vtCachedCount", vtm->cachedReportCount());
+    }
+    return r;
+}
+
+QJsonObject ZeroWallApiServer::handleSecuritySetTamperProtection(
+        const QJsonObject &params, QString &errorOut)
+{
+    auto *sm = safeIoC<SecurityManager>();
+    if (!sm) {
+        errorOut = QStringLiteral("SecurityManager unavailable");
+        return {};
+    }
+
+    const bool enabled = params.value("enabled").toBool(true);
+    if (!sm->setTamperProtectionEnabled(enabled, errorOut)) {
+        return {};
+    }
+
+    if (auto *svcMgr = safeIoC<ServiceManager>()) {
+        svcMgr->setTamperLocked(enabled);
+    }
+
+    return handleSecurityStatus();
+}
+
+QJsonObject ZeroWallApiServer::handleSecuritySetPassword(
+        const QJsonObject &params, QString &errorOut)
+{
+    auto *sm = safeIoC<SecurityManager>();
+    if (!sm) {
+        errorOut = QStringLiteral("SecurityManager unavailable");
+        return {};
+    }
+
+    const QString currentPassword = params.value("currentPassword").toString();
+    const QString newPassword = params.value("newPassword").toString();
+    if (!sm->setMasterPassword(currentPassword, newPassword, errorOut)) {
+        return {};
+    }
+    return handleSecurityStatus();
+}
+
+QJsonObject ZeroWallApiServer::handleSecurityUnlock(const QJsonObject &params, QString &errorOut)
+{
+    auto *sm = safeIoC<SecurityManager>();
+    if (!sm) {
+        errorOut = QStringLiteral("SecurityManager unavailable");
+        return {};
+    }
+
+    QString token;
+    if (!sm->unlock(params.value("password").toString(), token, errorOut)) {
+        return {};
+    }
+
+    QJsonObject r = handleSecurityStatus();
+    r.insert("sessionToken", token);
+    return r;
+}
+
+QJsonObject ZeroWallApiServer::handleSecurityLock()
+{
+    if (auto *sm = safeIoC<SecurityManager>()) {
+        sm->lockNow();
+    }
+    return handleSecurityStatus();
+}
+
+QJsonObject ZeroWallApiServer::handleSecuritySetLockTimeout(
+        const QJsonObject &params, QString &errorOut)
+{
+    auto *sm = safeIoC<SecurityManager>();
+    if (!sm) {
+        errorOut = QStringLiteral("SecurityManager unavailable");
+        return {};
+    }
+    sm->setLockTimeoutMinutes(params.value("minutes").toInt(15));
+    return handleSecurityStatus();
+}
+
+QJsonObject ZeroWallApiServer::handleSecurityAuditList(const QJsonObject &params) const
+{
+    QJsonObject r;
+    QJsonArray items;
+    if (auto *sm = safeIoC<SecurityManager>()) {
+        const int limit = qBound(1, params.value("limit").toInt(40), 200);
+        int totalCount = 0;
+        int brokenSeq = 0;
+        const bool chainValid = sm->verifyAuditChain(&totalCount, &brokenSeq);
+        r.insert("chainValid", chainValid);
+        r.insert("totalCount", totalCount);
+        r.insert("brokenSeq", brokenSeq);
+        r.insert("auditLogPath", sm->auditLogFilePath());
+
+        for (const SecurityAuditEntry &e : sm->recentAuditEntries(limit)) {
+            QJsonObject o;
+            o.insert("seq", double(e.seq));
+            o.insert("timestamp", double(e.timestamp));
+            o.insert("severity", e.severity);
+            o.insert("category", e.category);
+            o.insert("actor", e.actor);
+            o.insert("detail", e.detail);
+            o.insert("hash", e.entryHash.left(16));
+            items.append(o);
+        }
+    }
+    r.insert("items", items);
+    return r;
+}
+
+QJsonObject ZeroWallApiServer::handleSecurityVerifySeal()
+{
+    QJsonObject r = handleSecurityStatus();
+    if (auto *sm = safeIoC<SecurityManager>()) {
+        QString msg;
+        const bool ok = sm->verifyConfigSeal(QByteArray(), msg);
+        r.insert("configSealValid", ok);
+        r.insert("configSealMessage", msg);
+    }
+    return r;
+}
+
+QJsonObject ZeroWallApiServer::handleSecurityReseal()
+{
+    if (auto *sm = safeIoC<SecurityManager>()) {
+        sm->updateConfigSeal();
+        sm->recordAudit(QStringLiteral("info"), QStringLiteral("CONFIG_SEAL"),
+                QStringLiteral("ZeroWallUI"),
+                QStringLiteral("User refreshed baseline HMAC-SHA256 configuration seal"));
+    }
+    return handleSecurityStatus();
+}
+
+QJsonObject ZeroWallApiServer::handleVtStatus() const
+{
+    QJsonObject r;
+    if (auto *vtm = safeIoC<VirusTotalManager>()) {
+        r.insert("configured", vtm->hasApiKey());
+        r.insert("maskedKey", vtm->maskedApiKey());
+        r.insert("cachedCount", vtm->cachedReportCount());
+    }
+    return r;
+}
+
+QJsonObject ZeroWallApiServer::handleVtSetApiKey(const QJsonObject &params, QString &errorOut)
+{
+    auto *vtm = safeIoC<VirusTotalManager>();
+    if (!vtm) {
+        errorOut = QStringLiteral("VirusTotalManager unavailable");
+        return {};
+    }
+    const QString apiKey = params.value("apiKey").toString().trimmed();
+    vtm->setApiKey(apiKey);
+    if (auto *sm = safeIoC<SecurityManager>()) {
+        sm->recordAudit(QStringLiteral("info"), QStringLiteral("VIRUSTOTAL"),
+                QStringLiteral("ZeroWallUI"),
+                apiKey.isEmpty() ? QStringLiteral("VirusTotal API key cleared")
+                                 : QStringLiteral("VirusTotal API key saved (DPAPI encrypted)"));
+    }
+    return handleVtStatus();
+}
+
+QJsonObject ZeroWallApiServer::handleVtLookupFile(const QJsonObject &params, QString &errorOut)
+{
+    auto *vtm = safeIoC<VirusTotalManager>();
+    if (!vtm) {
+        errorOut = QStringLiteral("VirusTotalManager unavailable");
+        return {};
+    }
+    const QString path = params.value("path").toString().trimmed();
+    const QString sha256 = params.value("sha256").toString().trimmed();
+    if (!path.isEmpty()) {
+        QString pathErr;
+        if (!SecurityManager::isSafeFilePath(path, pathErr)) {
+            errorOut = pathErr;
+            return {};
+        }
+    }
+    const VirusTotalReport rep = vtm->lookupFile(path, sha256);
+    return vtReportToJson(rep);
+}
+
+QJsonObject ZeroWallApiServer::handleVtLookupIp(const QJsonObject &params, QString &errorOut)
+{
+    auto *vtm = safeIoC<VirusTotalManager>();
+    if (!vtm) {
+        errorOut = QStringLiteral("VirusTotalManager unavailable");
+        return {};
+    }
+    const QString ip = params.value("ip").toString().trimmed();
+    if (ip.isEmpty()) {
+        errorOut = QStringLiteral("IP address is empty");
+        return {};
+    }
+    const VirusTotalReport rep = vtm->lookupIp(ip);
+    return vtReportToJson(rep);
 }

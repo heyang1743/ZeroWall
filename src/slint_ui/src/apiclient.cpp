@@ -1,5 +1,7 @@
 #include "apiclient.h"
 
+#include <common/processhardening.h>
+
 #include <windows.h>
 #include <shellapi.h>
 
@@ -104,8 +106,24 @@ bool ApiClient::tryConnect()
 {
     HANDLE h = CreateFileW(
             PipeName, GENERIC_READ | GENERIC_WRITE, 0, nullptr, OPEN_EXISTING,
-            FILE_FLAG_OVERLAPPED, nullptr);
+            FILE_FLAG_OVERLAPPED | SECURITY_SQOS_PRESENT | SECURITY_IDENTIFICATION, nullptr);
     if (h == INVALID_HANDLE_VALUE) {
+        return false;
+    }
+
+    // Zero-Trust Mutual Authentication: verify the pipe server is the legitimate ZeroWall.exe
+    // in our installation directory (and SYSTEM when running under ZeroWallSvc) to prevent
+    // Named Pipe Squatting / MITM attacks.
+    const bool portable = isPortableMode();
+    ZeroWallSecurity::PeerProcessInfo peerInfo = {};
+    if (!ZeroWallSecurity::verifyNamedPipePeerProcess(h, /*isServerSide=*/false,
+                /*strictSameDir=*/true, /*requireSystemServer=*/false, /*expectedSha256=*/{},
+                peerInfo)) {
+        CloseHandle(h);
+        return false;
+    }
+    if (!portable && !peerInfo.isLocalSystem && peerInfo.integrityRid < SECURITY_MANDATORY_HIGH_RID) {
+        CloseHandle(h);
         return false;
     }
 

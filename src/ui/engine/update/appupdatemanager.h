@@ -26,6 +26,7 @@ struct AppUpdateStatus
     QString fileName;
     QString downloadUrl;
     QString sumsUrl;
+    QString expectedSha256;
     QString downloadedPath;
     bool sha256Verified = false;
     QString error;
@@ -49,10 +50,14 @@ public:
     void tearDown() override;
 
     static QString currentArchTag();
+    static bool isAllowedUpdateUrl(const QUrl &url);
+    static bool isValidSha256Hex(const QString &hex);
     static bool parseLatestReleaseJson(const QByteArray &json, bool isPortable,
             const QString &archTag, const QString &currentVer, AppUpdateStatus &outStatus,
             QString &outError);
     static QString parseSha256FromSums(const QString &sumsText, const QString &fileName);
+    static bool verifyFileBeforeInstall(
+            const QString &filePath, const QString &expectedSha256, QString &errorOut);
 
     bool loadPrefs();
     bool savePrefs() const;
