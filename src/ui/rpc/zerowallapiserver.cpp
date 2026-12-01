@@ -16,7 +16,6 @@
 #include <QRegularExpression>
 #include <QSet>
 #include <QUrl>
-#include <QWinEventNotifier>
 
 #include <cstring>
 
@@ -560,16 +559,14 @@ void ZeroWallApiServer::setupBackendSignals()
 
 bool ZeroWallApiServer::listen(const QString &serverName)
 {
-    if (m_listening) {
-        return true;
+    if (m_server) {
+        return m_server->isListening();
     }
 
     const QString name = serverName.isEmpty() ? defaultServerName() : serverName;
-    m_pipeFullName = name.startsWith(QLatin1String("\\\\.\\pipe\\"))
-            ? name
-            : (QStringLiteral("\\\\.\\pipe\\") + name);
+    QLocalServer::removeServer(name);
 
-    // Pre-compute trusted sibling executable SHA-256 digests for peer binary verification
+    // Pre-compute trusted sibling executable SHA-256 digests for zero-trust peer verification
     const std::wstring selfPath = ZeroWallSecurity::currentExecutablePath();
     if (!selfPath.empty()) {
         const std::string selfHex = ZeroWallSecurity::computeFileSha256Hex(selfPath);
@@ -582,120 +579,28 @@ bool ZeroWallApiServer::listen(const QString &serverName)
         m_expectedUiSha256 = QString::fromLatin1(uiHex.data(), int(uiHex.size()));
     }
 
-    // Build hardened SDDL:
-    // - DENY NETWORK (NU) & ANONYMOUS (AN) to block SMB lateral pipe access
-    // - ALLOW SYSTEM (SY), Administrators (BA), INTERACTIVE user (IU)
-    // - Mandatory Label >= Medium (blocks Low / Untrusted / browser sandbox / AppContainer)
-    const wchar_t *sddlWithSacl =
-            L"D:(D;;GA;;;NU)(D;;GA;;;AN)(A;;GA;;;SY)(A;;GA;;;BA)(A;;GRGW;;;IU)S:(ML;;NW;;;ME)";
-    const wchar_t *sddlDaclOnly =
-            L"D:(D;;GA;;;NU)(D;;GA;;;AN)(A;;GA;;;SY)(A;;GA;;;BA)(A;;GRGW;;;IU)";
+    m_server = new QLocalServer(this);
+    m_server->setMaxPendingConnections(MaxClients);
+    m_server->setSocketOptions(QLocalServer::WorldAccessOption);
 
-    m_pipeSd = ZeroWallSecurity::buildSecurityDescriptorFromSddl(sddlWithSacl);
-    m_connectEvent = CreateEventW(nullptr, TRUE, FALSE, nullptr);
-    m_connectOv = new OVERLAPPED();
-    std::memset(m_connectOv, 0, sizeof(OVERLAPPED));
-    static_cast<OVERLAPPED *>(m_connectOv)->hEvent = static_cast<HANDLE>(m_connectEvent);
-
-    if (!armNextPipeInstance()) {
-        // Fallback without SACL if running in non-elevated portable/test context
-        if (m_pipeSd) {
-            LocalFree(m_pipeSd);
-        }
-        m_pipeSd = ZeroWallSecurity::buildSecurityDescriptorFromSddl(sddlDaclOnly);
-        if (!armNextPipeInstance()) {
-            qCWarning(LC) << "API pipe listen failed:" << m_pipeFullName
-                          << "err:" << GetLastError();
-            close();
-            return false;
-        }
+    if (!m_server->listen(name)) {
+        qCWarning(LC) << "API pipe listen failed:" << name << m_server->errorString();
+        delete m_server;
+        m_server = nullptr;
+        return false;
     }
 
-    m_pipeNotifier = new QWinEventNotifier(static_cast<HANDLE>(m_connectEvent), this);
-    connect(m_pipeNotifier, &QWinEventNotifier::activated, this,
-            &ZeroWallApiServer::onPipeConnected);
-    m_listening = true;
+    connect(m_server, &QLocalServer::newConnection, this, &ZeroWallApiServer::onNewConnection);
     m_watchdogTimer.start();
 
-    qCInfo(LC) << "ZeroWall Zero-Trust JSON-RPC API listening on:" << m_pipeFullName;
+    qCInfo(LC) << "ZeroWall Zero-Trust JSON-RPC API listening on:" << m_server->fullServerName();
     return true;
-}
-
-bool ZeroWallApiServer::armNextPipeInstance()
-{
-    if (!m_connectEvent || !m_connectOv)
-        return false;
-
-    ResetEvent(static_cast<HANDLE>(m_connectEvent));
-    auto *ov = static_cast<OVERLAPPED *>(m_connectOv);
-    std::memset(ov, 0, sizeof(OVERLAPPED));
-    ov->hEvent = static_cast<HANDLE>(m_connectEvent);
-
-    SECURITY_ATTRIBUTES sa = {};
-    sa.nLength = sizeof(sa);
-    sa.lpSecurityDescriptor = m_pipeSd;
-    sa.bInheritHandle = FALSE;
-
-    const std::wstring wname = m_pipeFullName.toStdWString();
-    HANDLE pipe = CreateNamedPipeW(wname.c_str(),
-            PIPE_ACCESS_DUPLEX | FILE_FLAG_OVERLAPPED,
-            PIPE_TYPE_BYTE | PIPE_READMODE_BYTE | PIPE_WAIT | PIPE_REJECT_REMOTE_CLIENTS,
-            PIPE_UNLIMITED_INSTANCES, 64 * 1024, 64 * 1024, 0, m_pipeSd ? &sa : nullptr);
-    if (pipe == INVALID_HANDLE_VALUE) {
-        return false;
-    }
-
-    m_pendingPipe = pipe;
-    const BOOL connected = ConnectNamedPipe(pipe, ov);
-    if (connected) {
-        SetEvent(static_cast<HANDLE>(m_connectEvent));
-        return true;
-    }
-
-    const DWORD err = GetLastError();
-    if (err == ERROR_IO_PENDING) {
-        return true;
-    }
-    if (err == ERROR_PIPE_CONNECTED) {
-        SetEvent(static_cast<HANDLE>(m_connectEvent));
-        return true;
-    }
-
-    CloseHandle(pipe);
-    m_pendingPipe = nullptr;
-    return false;
 }
 
 void ZeroWallApiServer::close()
 {
-    m_listening = false;
     m_trafficTimer.stop();
     m_watchdogTimer.stop();
-
-    if (m_pipeNotifier) {
-        m_pipeNotifier->setEnabled(false);
-        delete m_pipeNotifier;
-        m_pipeNotifier = nullptr;
-    }
-
-    if (m_pendingPipe) {
-        HANDLE h = static_cast<HANDLE>(m_pendingPipe);
-        CancelIoEx(h, nullptr);
-        CloseHandle(h);
-        m_pendingPipe = nullptr;
-    }
-    if (m_connectEvent) {
-        CloseHandle(static_cast<HANDLE>(m_connectEvent));
-        m_connectEvent = nullptr;
-    }
-    if (m_connectOv) {
-        delete static_cast<OVERLAPPED *>(m_connectOv);
-        m_connectOv = nullptr;
-    }
-    if (m_pipeSd) {
-        LocalFree(m_pipeSd);
-        m_pipeSd = nullptr;
-    }
 
     const auto sockets = m_clients.keys();
     m_clients.clear();
@@ -704,92 +609,78 @@ void ZeroWallApiServer::close()
         s->close();
         s->deleteLater();
     }
+
+    if (m_server) {
+        m_server->close();
+        delete m_server;
+        m_server = nullptr;
+    }
 }
 
 bool ZeroWallApiServer::isListening() const
 {
-    return m_listening;
+    return m_server && m_server->isListening();
 }
 
-void ZeroWallApiServer::onPipeConnected()
+void ZeroWallApiServer::onNewConnection()
 {
-    if (!m_listening || !m_pendingPipe)
-        return;
-
-    HANDLE connectedPipe = static_cast<HANDLE>(m_pendingPipe);
-    m_pendingPipe = nullptr;
-
-    DWORD transferred = 0;
-    const BOOL ovOk = GetOverlappedResult(
-            connectedPipe, static_cast<OVERLAPPED *>(m_connectOv), &transferred, FALSE);
-    const DWORD err = GetLastError();
-
-    // Immediately arm next pipe instance so concurrent clients never stall
-    armNextPipeInstance();
-
-    if (!ovOk && err != ERROR_PIPE_CONNECTED && err != ERROR_SUCCESS) {
-        CloseHandle(connectedPipe);
-        return;
-    }
-
-    if (m_clients.size() >= MaxClients) {
-        DisconnectNamedPipe(connectedPipe);
-        CloseHandle(connectedPipe);
-        return;
-    }
-
-    // Zero-Trust Peer Verification: inspect client PID, integrity level, path & SHA-256
-    ZeroWallSecurity::PeerProcessInfo peerInfo = {};
-    const bool peerOk = ZeroWallSecurity::verifyNamedPipePeerProcess(connectedPipe,
-            /*isServerSide=*/true, /*strictSameDir=*/m_strictPeerAuth,
-            /*requireSystemServer=*/false, /*expectedSha256=*/{}, peerInfo);
-
-    bool hashOk = peerOk;
-    if (hashOk && m_strictPeerAuth) {
-        const std::string peerHex = ZeroWallSecurity::computeFileSha256Hex(peerInfo.imagePath);
-        const QString peerSha = QString::fromLatin1(peerHex.data(), int(peerHex.size()));
-        const bool matchesUi = !m_expectedUiSha256.isEmpty() && peerSha == m_expectedUiSha256;
-        const bool matchesSelf = !m_expectedSelfSha256.isEmpty() && peerSha == m_expectedSelfSha256;
-        if (!matchesUi && !matchesSelf) {
-            hashOk = false;
-            peerInfo.rejectReason = "Client executable SHA-256 does not match trusted ZeroWall binaries";
+    while (QLocalSocket *socket = m_server->nextPendingConnection()) {
+        if (m_clients.size() >= MaxClients) {
+            socket->close();
+            socket->deleteLater();
+            continue;
         }
-    }
 
-    if (!hashOk) {
-        const QString actor = QStringLiteral("PID %1 (%2)")
-                                      .arg(peerInfo.pid)
-                                      .arg(QString::fromStdWString(peerInfo.imagePath));
-        const QString reason = QString::fromStdString(peerInfo.rejectReason);
-        qCWarning(LC) << "Rejected unauthorized IPC client:" << actor << "-" << reason;
-        if (auto *sm = safeIoC<SecurityManager>()) {
-            sm->noteIpcBlockedAttempt(actor, reason);
+        // Zero-Trust Peer Verification BEFORE reading a single byte:
+        // verifies local PID (implicitly blocks remote SMB), integrity >= Medium,
+        // same installation directory, and trusted ZeroWallUI.exe / ZeroWall.exe SHA-256.
+        HANDLE pipeHandle = reinterpret_cast<HANDLE>(socket->socketDescriptor());
+        ZeroWallSecurity::PeerProcessInfo peerInfo = {};
+        const bool peerOk = ZeroWallSecurity::verifyNamedPipePeerProcess(pipeHandle,
+                /*isServerSide=*/true, /*strictSameDir=*/m_strictPeerAuth,
+                /*requireSystemServer=*/false, /*expectedSha256=*/{}, peerInfo);
+
+        bool hashOk = peerOk;
+        if (hashOk && m_strictPeerAuth) {
+            const std::string peerHex = ZeroWallSecurity::computeFileSha256Hex(peerInfo.imagePath);
+            const QString peerSha = QString::fromLatin1(peerHex.data(), int(peerHex.size()));
+            const bool matchesUi = !m_expectedUiSha256.isEmpty() && peerSha == m_expectedUiSha256;
+            const bool matchesSelf =
+                    !m_expectedSelfSha256.isEmpty() && peerSha == m_expectedSelfSha256;
+            if (!matchesUi && !matchesSelf) {
+                hashOk = false;
+                peerInfo.rejectReason =
+                        "Client executable SHA-256 does not match trusted ZeroWall binaries";
+            }
         }
-        DisconnectNamedPipe(connectedPipe);
-        CloseHandle(connectedPipe);
-        return;
-    }
 
-    auto *socket = new QLocalSocket(this);
-    if (!socket->setSocketDescriptor(
-                reinterpret_cast<qintptr>(connectedPipe), QLocalSocket::ConnectedState)) {
-        delete socket;
-        DisconnectNamedPipe(connectedPipe);
-        CloseHandle(connectedPipe);
-        return;
-    }
+        if (!hashOk) {
+            const QString actor = QStringLiteral("PID %1 (%2)")
+                                          .arg(peerInfo.pid)
+                                          .arg(QString::fromStdWString(peerInfo.imagePath));
+            const QString reason = QString::fromStdString(peerInfo.rejectReason);
+            qCWarning(LC) << "Rejected unauthorized IPC client:" << actor << "-" << reason;
+            if (auto *sm = safeIoC<SecurityManager>()) {
+                sm->noteIpcBlockedAttempt(actor, reason);
+            }
+            socket->abort();
+            socket->deleteLater();
+            continue;
+        }
 
-    ClientState st;
-    st.peerPid = peerInfo.pid;
-    st.peerImage = QString::fromStdWString(peerInfo.imagePath);
-    st.lastRefillMs = QDateTime::currentMSecsSinceEpoch();
-    m_clients.insert(socket, std::move(st));
+        ClientState st;
+        st.peerPid = peerInfo.pid;
+        st.peerImage = QString::fromStdWString(peerInfo.imagePath);
+        st.lastRefillMs = QDateTime::currentMSecsSinceEpoch();
+        m_clients.insert(socket, std::move(st));
 
-    connect(socket, &QLocalSocket::readyRead, this, &ZeroWallApiServer::onClientReadyRead);
-    connect(socket, &QLocalSocket::disconnected, this, &ZeroWallApiServer::onClientDisconnected);
+        connect(socket, &QLocalSocket::readyRead, this, &ZeroWallApiServer::onClientReadyRead);
+        connect(socket, &QLocalSocket::disconnected, this,
+                &ZeroWallApiServer::onClientDisconnected);
 
-    if (!m_trafficTimer.isActive()) {
-        m_trafficTimer.start();
+        if (!m_trafficTimer.isActive()) {
+            m_trafficTimer.start();
+        }
     }
 }
 

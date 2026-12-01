@@ -11,7 +11,6 @@
 
 class QLocalServer;
 class QLocalSocket;
-class QWinEventNotifier;
 
 // Lightweight local Named-Pipe JSON-RPC server (\\.\pipe\ZeroWallApi) that decouples the
 // headless ZeroWallSvc backend from native UI frontends (Slint C++ ZeroWallUI.exe, CLI tools).
@@ -44,7 +43,7 @@ public:
     void broadcastEvent(const QString &eventName, const QJsonObject &data);
 
 private slots:
-    void onPipeConnected();
+    void onNewConnection();
     void onClientReadyRead();
     void onClientDisconnected();
     void onTrafficTick();
@@ -62,7 +61,6 @@ private:
         QString peerImage;
     };
 
-    bool armNextPipeInstance();
     bool consumeRateToken(ClientState &state);
     static bool methodRequiresUnlock(const QString &method);
 
@@ -147,13 +145,7 @@ private:
     QJsonObject handleVtLookupIp(const QJsonObject &params, QString &errorOut);
 
 private:
-    QString m_pipeFullName;
-    void *m_pendingPipe = nullptr;
-    void *m_connectEvent = nullptr;
-    void *m_connectOv = nullptr;
-    void *m_pipeSd = nullptr;
-    QWinEventNotifier *m_pipeNotifier = nullptr;
-    bool m_listening = false;
+    QLocalServer *m_server = nullptr;
     bool m_strictPeerAuth = true;
     QString m_expectedUiSha256;
     QString m_expectedSelfSha256;

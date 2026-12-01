@@ -64,9 +64,6 @@ std::wstring currentExecutablePath();
 bool verifyNamedPipePeerProcess(HANDLE pipeHandle, bool isServerSide, bool strictSameDir,
         bool requireSystemServer, const std::string &expectedSha256, PeerProcessInfo &outInfo);
 
-// Builds a Win32 SECURITY_DESCRIPTOR from an SDDL string. Caller frees with LocalFree().
-PSECURITY_DESCRIPTOR buildSecurityDescriptorFromSddl(const wchar_t *sddl);
-
 } // namespace ZeroWallSecurity
 
 #endif // ZEROWALL_PROCESSHARDENING_H

@@ -63,7 +63,6 @@ private:
     quint32 m_lastError = 0;
     void *m_engine = nullptr;
     void *m_changeSubHandle = nullptr;
-    void *m_objectSd = nullptr;
     std::atomic<bool> m_applyingSpecs { false };
 
     mutable QMutex m_mutex;

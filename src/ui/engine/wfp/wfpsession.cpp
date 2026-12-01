@@ -317,16 +317,6 @@ bool WfpSession::open(bool bootFilter)
 
     m_bootFilter = bootFilter;
 
-    // Build explicit SECURITY_DESCRIPTOR for WFP Provider/Sublayer/Filters:
-    // - When running as SYSTEM service: SYSTEM has full control, Administrators read-only.
-    // - When running as elevated Admin (portable mode): SYSTEM + Administrators full control.
-    if (!m_objectSd) {
-        const wchar_t *sddl = ZeroWallSecurity::isCurrentProcessSystem()
-                ? L"D:(A;;GA;;;SY)(A;;GR;;;BA)"
-                : L"D:(A;;GA;;;SY)(A;;GA;;;BA)";
-        m_objectSd = ZeroWallSecurity::buildSecurityDescriptorFromSddl(sddl);
-    }
-
     FWPM_SESSION0 session = {};
     session.displayData.name = const_cast<wchar_t *>(L"ZeroWallSession");
     session.displayData.description =
@@ -367,11 +357,6 @@ void WfpSession::close()
     if (m_engine) {
         FwpmEngineClose0(static_cast<HANDLE>(m_engine));
         m_engine = nullptr;
-    }
-
-    if (m_objectSd) {
-        LocalFree(m_objectSd);
-        m_objectSd = nullptr;
     }
 }
 
@@ -424,8 +409,7 @@ bool WfpSession::registerProviderAndSublayer(bool persistent)
             const_cast<wchar_t *>(L"ZeroWall User-Mode WFP Provider");
     provider.flags = persistent ? FWPM_PROVIDER_FLAG_PERSISTENT : 0;
 
-    status = FwpmProviderAdd0(
-            engine, &provider, static_cast<PSECURITY_DESCRIPTOR>(m_objectSd));
+    status = FwpmProviderAdd0(engine, &provider, nullptr);
     if (status != ERROR_SUCCESS && status != FWP_E_ALREADY_EXISTS) {
         FwpmTransactionAbort0(engine);
         m_lastError = status;
@@ -441,8 +425,7 @@ bool WfpSession::registerProviderAndSublayer(bool persistent)
     sublayer.flags = persistent ? FWPM_SUBLAYER_FLAG_PERSISTENT : 0;
     sublayer.weight = 0xFFFF;
 
-    status = FwpmSubLayerAdd0(
-            engine, &sublayer, static_cast<PSECURITY_DESCRIPTOR>(m_objectSd));
+    status = FwpmSubLayerAdd0(engine, &sublayer, nullptr);
     if (status != ERROR_SUCCESS && status != FWP_E_ALREADY_EXISTS) {
         FwpmTransactionAbort0(engine);
         m_lastError = status;
@@ -547,8 +530,7 @@ bool WfpSession::addFilter(const WfpFilterSpec &spec, quint64 &outFilterId)
     filter.filterCondition = arena.conditions.empty() ? nullptr : arena.conditions.data();
 
     UINT64 filterId = 0;
-    const DWORD status = FwpmFilterAdd0(static_cast<HANDLE>(m_engine), &filter,
-            static_cast<PSECURITY_DESCRIPTOR>(m_objectSd), &filterId);
+    const DWORD status = FwpmFilterAdd0(static_cast<HANDLE>(m_engine), &filter, nullptr, &filterId);
     if (status != ERROR_SUCCESS) {
         m_lastError = status;
         qCWarning(LC) << "FwpmFilterAdd0 failed for" << spec.tag << "status:" << Qt::hex << status;

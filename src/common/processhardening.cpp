@@ -1,7 +1,6 @@
 #include "processhardening.h"
 
 #include <bcrypt.h>
-#include <sddl.h>
 
 #include <algorithm>
 #include <cwctype>
@@ -194,19 +193,6 @@ ProcessHardeningReport applyProcessHardening(bool isServiceOrHeadless)
 const ProcessHardeningReport &lastHardeningReport()
 {
     return g_report;
-}
-
-PSECURITY_DESCRIPTOR buildSecurityDescriptorFromSddl(const wchar_t *sddl)
-{
-    if (!sddl || !*sddl)
-        return nullptr;
-
-    PSECURITY_DESCRIPTOR sd = nullptr;
-    if (!ConvertStringSecurityDescriptorToSecurityDescriptorW(
-                sddl, SDDL_REVISION_1, &sd, nullptr)) {
-        return nullptr;
-    }
-    return sd;
 }
 
 std::string computeFileSha256Hex(const std::wstring &filePath)

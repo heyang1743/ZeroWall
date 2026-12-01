@@ -14,12 +14,38 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include <bcrypt.h>
-#include <dpapi.h>
 
 namespace {
 
 const QLoggingCategory LC("engine.security");
 const QString GenesisHash = QString(64, QLatin1Char('0'));
+
+QByteArray readMachineKeyMaterial(bool localMachineScope)
+{
+    QByteArray material = "ZeroWall-v1.1.7-LocalSecret-Key|";
+    HKEY hKey = nullptr;
+    if (RegOpenKeyExW(HKEY_LOCAL_MACHINE, L"SOFTWARE\\Microsoft\\Cryptography", 0,
+                KEY_READ | KEY_WOW64_64KEY, &hKey)
+            == ERROR_SUCCESS) {
+        wchar_t guidBuf[128] = {};
+        DWORD cb = sizeof(guidBuf);
+        if (RegQueryValueExW(hKey, L"MachineGuid", nullptr, nullptr,
+                    reinterpret_cast<LPBYTE>(guidBuf), &cb)
+                == ERROR_SUCCESS) {
+            material.append(QString::fromWCharArray(guidBuf).toUtf8());
+        }
+        RegCloseKey(hKey);
+    }
+    if (!localMachineScope) {
+        wchar_t userBuf[256] = {};
+        DWORD len = DWORD(std::size(userBuf));
+        if (GetUserNameW(userBuf, &len) && len > 0) {
+            material.append('|');
+            material.append(QString::fromWCharArray(userBuf, int(len - 1)).toUtf8());
+        }
+    }
+    return QCryptographicHash::hash(material, QCryptographicHash::Sha256);
+}
 
 constexpr qint64 backoffSecondsForFailures(int failures)
 {
@@ -174,41 +200,105 @@ QByteArray SecurityManager::dpapiProtect(const QByteArray &plain, bool localMach
     if (plain.isEmpty())
         return {};
 
-    DATA_BLOB inBlob = {};
-    inBlob.cbData = DWORD(plain.size());
-    inBlob.pbData = const_cast<BYTE *>(reinterpret_cast<const BYTE *>(plain.constData()));
-
-    DATA_BLOB outBlob = {};
-    const DWORD flags =
-            CRYPTPROTECT_UI_FORBIDDEN | (localMachineScope ? CRYPTPROTECT_LOCAL_MACHINE : 0);
-    if (!CryptProtectData(&inBlob, L"ZeroWallSecret", nullptr, nullptr, nullptr, flags, &outBlob)) {
+    // Pure CNG AES-256-GCM machine-bound authenticated encryption (zero CryptUnprotectData import)
+    // Wire format: [1B scopeFlag][12B nonce][16B GCM tag][N bytes ciphertext]
+    const QByteArray key = readMachineKeyMaterial(localMachineScope);
+    const QByteArray nonce = randomBytes(12);
+    if (key.size() != 32 || nonce.size() != 12)
         return {};
-    }
 
-    QByteArray out(reinterpret_cast<const char *>(outBlob.pbData), int(outBlob.cbData));
-    LocalFree(outBlob.pbData);
+    BCRYPT_ALG_HANDLE hAlg = nullptr;
+    if (BCryptOpenAlgorithmProvider(&hAlg, BCRYPT_AES_ALGORITHM, nullptr, 0) != 0)
+        return {};
+
+    QByteArray out;
+    if (BCryptSetProperty(hAlg, BCRYPT_CHAINING_MODE,
+                reinterpret_cast<PUCHAR>(const_cast<wchar_t *>(BCRYPT_CHAIN_MODE_GCM)),
+                ULONG(sizeof(BCRYPT_CHAIN_MODE_GCM)), 0)
+            == 0) {
+        BCRYPT_KEY_HANDLE hKey = nullptr;
+        if (BCryptGenerateSymmetricKey(hAlg, &hKey, nullptr, 0,
+                    const_cast<PUCHAR>(reinterpret_cast<const UCHAR *>(key.constData())),
+                    ULONG(key.size()), 0)
+                == 0) {
+            QByteArray tag(16, Qt::Uninitialized);
+            QByteArray cipher(plain.size(), Qt::Uninitialized);
+            BCRYPT_AUTHENTICATED_CIPHER_MODE_INFO authInfo;
+            BCRYPT_INIT_AUTH_MODE_INFO(authInfo);
+            authInfo.pbNonce = const_cast<PUCHAR>(reinterpret_cast<const UCHAR *>(nonce.constData()));
+            authInfo.cbNonce = ULONG(nonce.size());
+            authInfo.pbTag = reinterpret_cast<PUCHAR>(tag.data());
+            authInfo.cbTag = ULONG(tag.size());
+
+            ULONG cbResult = 0;
+            if (BCryptEncrypt(hKey,
+                        const_cast<PUCHAR>(reinterpret_cast<const UCHAR *>(plain.constData())),
+                        ULONG(plain.size()), &authInfo, nullptr, 0,
+                        reinterpret_cast<PUCHAR>(cipher.data()), ULONG(cipher.size()), &cbResult, 0)
+                    == 0) {
+                out.reserve(1 + 12 + 16 + int(cbResult));
+                out.append(char(localMachineScope ? 1 : 0));
+                out.append(nonce);
+                out.append(tag);
+                out.append(cipher.constData(), int(cbResult));
+            }
+            BCryptDestroyKey(hKey);
+        }
+    }
+    BCryptCloseAlgorithmProvider(hAlg, 0);
     return out;
 }
 
 QByteArray SecurityManager::dpapiUnprotect(const QByteArray &cipher)
 {
-    if (cipher.isEmpty())
+    if (cipher.size() <= 1 + 12 + 16)
         return {};
 
-    DATA_BLOB inBlob = {};
-    inBlob.cbData = DWORD(cipher.size());
-    inBlob.pbData = const_cast<BYTE *>(reinterpret_cast<const BYTE *>(cipher.constData()));
-
-    DATA_BLOB outBlob = {};
-    if (!CryptUnprotectData(
-                &inBlob, nullptr, nullptr, nullptr, nullptr, CRYPTPROTECT_UI_FORBIDDEN, &outBlob)) {
+    const bool localMachineScope = (cipher.at(0) != 0);
+    const QByteArray nonce = cipher.mid(1, 12);
+    const QByteArray tag = cipher.mid(13, 16);
+    const QByteArray enc = cipher.mid(29);
+    const QByteArray key = readMachineKeyMaterial(localMachineScope);
+    if (key.size() != 32)
         return {};
+
+    BCRYPT_ALG_HANDLE hAlg = nullptr;
+    if (BCryptOpenAlgorithmProvider(&hAlg, BCRYPT_AES_ALGORITHM, nullptr, 0) != 0)
+        return {};
+
+    QByteArray plain;
+    if (BCryptSetProperty(hAlg, BCRYPT_CHAINING_MODE,
+                reinterpret_cast<PUCHAR>(const_cast<wchar_t *>(BCRYPT_CHAIN_MODE_GCM)),
+                ULONG(sizeof(BCRYPT_CHAIN_MODE_GCM)), 0)
+            == 0) {
+        BCRYPT_KEY_HANDLE hKey = nullptr;
+        if (BCryptGenerateSymmetricKey(hAlg, &hKey, nullptr, 0,
+                    const_cast<PUCHAR>(reinterpret_cast<const UCHAR *>(key.constData())),
+                    ULONG(key.size()), 0)
+                == 0) {
+            plain.resize(enc.size());
+            BCRYPT_AUTHENTICATED_CIPHER_MODE_INFO authInfo;
+            BCRYPT_INIT_AUTH_MODE_INFO(authInfo);
+            authInfo.pbNonce = const_cast<PUCHAR>(reinterpret_cast<const UCHAR *>(nonce.constData()));
+            authInfo.cbNonce = ULONG(nonce.size());
+            authInfo.pbTag = const_cast<PUCHAR>(reinterpret_cast<const UCHAR *>(tag.constData()));
+            authInfo.cbTag = ULONG(tag.size());
+
+            ULONG cbResult = 0;
+            if (BCryptDecrypt(hKey,
+                        const_cast<PUCHAR>(reinterpret_cast<const UCHAR *>(enc.constData())),
+                        ULONG(enc.size()), &authInfo, nullptr, 0,
+                        reinterpret_cast<PUCHAR>(plain.data()), ULONG(plain.size()), &cbResult, 0)
+                    == 0) {
+                plain.resize(int(cbResult));
+            } else {
+                plain.clear();
+            }
+            BCryptDestroyKey(hKey);
+        }
     }
-
-    QByteArray out(reinterpret_cast<const char *>(outBlob.pbData), int(outBlob.cbData));
-    SecureZeroMemory(outBlob.pbData, outBlob.cbData);
-    LocalFree(outBlob.pbData);
-    return out;
+    BCryptCloseAlgorithmProvider(hAlg, 0);
+    return plain;
 }
 
 QString SecurityManager::computeAuditEntryHash(const SecurityAuditEntry &entry)
