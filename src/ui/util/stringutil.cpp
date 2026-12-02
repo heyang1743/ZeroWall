@@ -1,5 +1,8 @@
 #include "stringutil.h"
 
+#include <cstring>
+#include <string>
+
 #include <QCryptographicHash>
 
 QString StringUtil::capitalize(const QString &text)
@@ -85,15 +88,24 @@ bool StringUtil::buildMultiString(QByteArray &buffer, const QStringList &list)
 QStringList StringUtil::parseMultiString(const char *data)
 {
     QStringList list;
-    const wchar_t *cp = (const wchar_t *) data;
+    if (!data)
+        return list;
+
+    const char *p = data;
     for (;;) {
-        const QString s = QString::fromWCharArray(cp);
-        if (s.isEmpty())
+        std::wstring ws;
+        for (;;) {
+            wchar_t ch = L'\0';
+            std::memcpy(&ch, p, sizeof(wchar_t));
+            p += sizeof(wchar_t);
+            if (ch == L'\0')
+                break;
+            ws.push_back(ch);
+        }
+        if (ws.empty())
             break; // Multi-String value cannot contain an empty string
 
-        list.append(s);
-
-        cp += s.size() + 1; // + terminating null character
+        list.append(QString::fromStdWString(ws));
     }
     return list;
 }

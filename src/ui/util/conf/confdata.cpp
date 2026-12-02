@@ -1,5 +1,8 @@
 #include "confdata.h"
 
+#include <cstring>
+#include <string>
+
 #include <conf/firewallconf.h>
 #include <qtcompat.h>
 #include <util/net/actionrange.h>
@@ -370,11 +373,10 @@ void ConfData::writeArray(const QByteArray &array)
 
 void ConfData::writeString(const QString &s)
 {
-    wchar_t *array = (wchar_t *) m_data;
+    const std::wstring ws = s.toStdWString();
+    const size_t bytes = (ws.size() + 1) * sizeof(wchar_t); // +1 for the null terminator
 
-    const int n = s.toWCharArray(array);
+    std::memcpy(m_data, ws.c_str(), bytes);
 
-    array[n] = L'\0';
-
-    m_data += (n + 1) * sizeof(wchar_t); // +1 for the null terminator
+    m_data += bytes;
 }
