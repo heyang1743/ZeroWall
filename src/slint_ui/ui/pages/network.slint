@@ -1,0 +1,992 @@
+import { ScrollView, LineEdit } from "std-widgets.slint";
+import { Theme, Card, PillBadge, SoftButton, ToggleSwitch, FilterChip, SegmentedBar, SegmentedTab, SearchBox, TableHeaderBar } from "../theme.slint";
+import { I18n } from "../i18n.slint";
+import { NetworkAdapterItem, KnownNetworkItem, PortServiceItem, ListeningPortItem } from "../types.slint";
+
+component PolicySwitchRow inherits Rectangle {
+    in property <string> title;
+    in property <string> subtitle;
+    in-out property <bool> checked: false;
+    in property <bool> last: false;
+    callback toggled(bool);
+
+    height: 60px;
+
+    HorizontalLayout {
+        padding-left: 16px;
+        padding-right: 16px;
+        spacing: 16px;
+
+        VerticalLayout {
+            alignment: center;
+            spacing: 2px;
+            horizontal-stretch: 1;
+            Text {
+                text: root.title;
+                color: Theme.text-primary;
+                font-size: Theme.text-h3;
+                font-weight: 600;
+                overflow: elide;
+            }
+            Text {
+                text: root.subtitle;
+                color: Theme.text-secondary;
+                font-size: Theme.text-caption;
+                overflow: elide;
+            }
+        }
+
+        Rectangle {
+            width: 44px;
+            height: 24px;
+            y: (parent.height - self.height) / 2;
+            ToggleSwitch {
+                checked <=> root.checked;
+                toggled(v) => { root.toggled(v); }
+            }
+        }
+    }
+
+    if !root.last : Rectangle {
+        x: 16px;
+        y: parent.height - 1px;
+        width: parent.width - 32px;
+        height: 1px;
+        background: Theme.border-subtle;
+    }
+}
+
+export component NetworkPage inherits VerticalLayout {
+    in-out property <int> active-tab: 0;
+
+    // Network profile state
+    in property <string> active-profile: "home";
+    in property <string> active-network-key: "";
+    in property <string> primary-name: "";
+    in property <string> primary-description: "";
+    in property <string> primary-kind: "ethernet";
+    in property <string> primary-ipv4: "";
+    in property <string> primary-gateway: "";
+    in property <string> primary-subnet: "";
+    in-out property <bool> auto-follow-network: true;
+    in-out property <bool> auto-stealth-on-public: true;
+    in-out property <bool> block-inbound-on-public: true;
+    in property <bool> effective-block-inbound: false;
+    in property <[NetworkAdapterItem]> adapters: [];
+    in property <[KnownNetworkItem]> known-networks: [];
+    in property <[string]> trusted-subnets: [];
+    in-out property <string> new-subnet-input: "";
+
+    // Port & system services state
+    in property <[PortServiceItem]> port-rules: [];
+    in property <[ListeningPortItem]> listening-ports: [];
+    in-out property <string> listen-search: "";
+
+    // Custom port form
+    in-out property <string> new-port-name: "";
+    in-out property <string> new-port-spec: "";
+    in-out property <string> new-port-proto: "tcp";
+    in-out property <string> new-port-dir: "in";
+    in-out property <string> new-port-action: "block";
+
+    callback refresh-network();
+    callback set-network-profile(string, string);
+    callback set-network-policy(bool, bool, bool);
+    callback add-trusted-subnet(string);
+    callback remove-trusted-subnet(string);
+
+    callback refresh-ports();
+    callback toggle-port-rule(string, bool, string);
+    callback upsert-port-rule(string, string, string, string, string);
+    callback delete-port-rule(string);
+    callback quick-block-listening-port(string, int, string);
+
+    spacing: Theme.space-md;
+    padding-left: Theme.page-pad-x;
+    padding-right: Theme.page-pad-x;
+    padding-top: Theme.page-pad-y;
+    padding-bottom: Theme.page-pad-y;
+
+    // 1. Page Header
+    HorizontalLayout {
+        alignment: space-between;
+        spacing: Theme.space-md;
+
+        VerticalLayout {
+            spacing: 3px;
+            horizontal-stretch: 1;
+            Text {
+                text: I18n.zh ? "我的网络与端口服务" : "Network Profiles & System Ports";
+                color: Theme.text-primary;
+                font-size: Theme.text-h1;
+                font-weight: 700;
+            }
+            Text {
+                text: I18n.zh
+                    ? "按家庭 / 工作 / 公共情景自动切换防护强度，可视化管控高危系统端口与本机监听端口"
+                    : "Adaptive Home / Work / Public network profiles and user-mode WFP port service control";
+                color: Theme.text-secondary;
+                font-size: Theme.text-caption;
+                overflow: elide;
+            }
+        }
+
+        Rectangle {
+            height: 28px;
+            y: (parent.height - self.height) / 2;
+            SoftButton {
+                compact: true;
+                primary: true;
+                text: I18n.btn-refresh;
+                clicked => {
+                    if (root.active-tab == 0) {
+                        root.refresh-network();
+                    } else {
+                        root.refresh-ports();
+                    }
+                }
+            }
+        }
+    }
+
+    // 2. Segmented Tabs
+    HorizontalLayout {
+        alignment: start;
+        SegmentedBar {
+            SegmentedTab {
+                text: I18n.zh ? "我的网络连接（情景模式）" : "My Networks (Profiles)";
+                active: root.active-tab == 0;
+                clicked => {
+                    root.active-tab = 0;
+                    root.refresh-network();
+                }
+            }
+            SegmentedTab {
+                text: (I18n.zh ? "端口与系统服务" : "Ports & Services")
+                    + " (" + root.port-rules.length + ")";
+                active: root.active-tab == 1;
+                clicked => {
+                    root.active-tab = 1;
+                    root.refresh-ports();
+                }
+            }
+            SegmentedTab {
+                text: (I18n.zh ? "本机活跃监听端口" : "Listening Ports")
+                    + " (" + root.listening-ports.length + ")";
+                active: root.active-tab == 2;
+                clicked => {
+                    root.active-tab = 2;
+                    root.refresh-ports();
+                }
+            }
+        }
+    }
+
+    // Main scrollable content
+    sv := ScrollView {
+        vertical-stretch: 1;
+        content-width: self.visible-width;
+
+        VerticalLayout {
+            width: min(sv.visible-width, Theme.reading-max-w + 80px);
+            alignment: start;
+            spacing: Theme.section-gap;
+            padding-right: 8px;
+            padding-bottom: 16px;
+
+            // =================================================================
+            // TAB 0: Network Profiles (Home / Work / Public)
+            // =================================================================
+            if root.active-tab == 0 : Card {
+                vertical-stretch: 0;
+                border-color: root.active-profile == "public" ? Theme.warning
+                    : root.active-profile == "work" ? Theme.accent : Theme.success;
+
+                VerticalLayout {
+                    padding: 18px;
+                    spacing: 14px;
+
+                    HorizontalLayout {
+                        alignment: space-between;
+                        spacing: 12px;
+
+                        VerticalLayout {
+                            spacing: 4px;
+                            horizontal-stretch: 1;
+                            HorizontalLayout {
+                                spacing: 8px;
+                                alignment: start;
+                                Text {
+                                    text: root.primary-name != "" ? root.primary-name
+                                        : (I18n.zh ? "当前活跃网络" : "Active Network");
+                                    color: Theme.text-primary;
+                                    font-size: 16px;
+                                    font-weight: 700;
+                                    vertical-alignment: center;
+                                }
+                                PillBadge {
+                                    text: root.active-profile == "public"
+                                        ? (I18n.zh ? "公共网络 · 强化防护" : "Public · Hardened")
+                                        : root.active-profile == "work"
+                                        ? (I18n.zh ? "工作网络 · 专用" : "Work · Private")
+                                        : (I18n.zh ? "家庭网络 · 信任" : "Home · Trusted");
+                                    fg: root.active-profile == "public" ? Theme.warning
+                                        : root.active-profile == "work" ? Theme.accent : Theme.success;
+                                    bg: root.active-profile == "public" ? Theme.warning-soft
+                                        : root.active-profile == "work" ? Theme.accent-soft : Theme.success-soft;
+                                }
+                            }
+                            Text {
+                                text: root.primary-description != ""
+                                    ? root.primary-description
+                                    : (I18n.zh ? "自动检测本机活跃网卡与子网环境" : "Auto-detected active network interface");
+                                color: Theme.text-secondary;
+                                font-size: Theme.text-caption;
+                                overflow: elide;
+                            }
+                            HorizontalLayout {
+                                spacing: 14px;
+                                alignment: start;
+                                if root.primary-ipv4 != "" : Text {
+                                    text: "IPv4: " + root.primary-ipv4;
+                                    color: Theme.text-muted;
+                                    font-family: Theme.font-mono;
+                                    font-size: Theme.text-caption;
+                                }
+                                if root.primary-subnet != "" : Text {
+                                    text: (I18n.zh ? "子网: " : "Subnet: ") + root.primary-subnet;
+                                    color: Theme.text-muted;
+                                    font-family: Theme.font-mono;
+                                    font-size: Theme.text-caption;
+                                }
+                                if root.primary-gateway != "" : Text {
+                                    text: (I18n.zh ? "网关: " : "Gateway: ") + root.primary-gateway;
+                                    color: Theme.text-muted;
+                                    font-family: Theme.font-mono;
+                                    font-size: Theme.text-caption;
+                                }
+                            }
+                        }
+
+                        HorizontalLayout {
+                            spacing: 6px;
+                            alignment: end;
+                            Rectangle {
+                                height: 28px;
+                                y: (parent.height - self.height) / 2;
+                                SoftButton {
+                                    compact: true;
+                                    success: root.active-profile == "home";
+                                    text: I18n.zh ? "家庭信任" : "Home";
+                                    clicked => { root.set-network-profile(root.active-network-key, "home"); }
+                                }
+                            }
+                            Rectangle {
+                                height: 28px;
+                                y: (parent.height - self.height) / 2;
+                                SoftButton {
+                                    compact: true;
+                                    primary: root.active-profile == "work";
+                                    text: I18n.zh ? "工作专用" : "Work";
+                                    clicked => { root.set-network-profile(root.active-network-key, "work"); }
+                                }
+                            }
+                            Rectangle {
+                                height: 28px;
+                                y: (parent.height - self.height) / 2;
+                                SoftButton {
+                                    compact: true;
+                                    danger: root.active-profile == "public";
+                                    text: I18n.zh ? "公共网络" : "Public";
+                                    clicked => { root.set-network-profile(root.active-network-key, "public"); }
+                                }
+                            }
+                        }
+                    }
+
+                    if root.effective-block-inbound : Rectangle {
+                        height: 30px;
+                        border-radius: 6px;
+                        background: Theme.warning-soft;
+                        HorizontalLayout {
+                            padding-left: 12px;
+                            padding-right: 12px;
+                            Text {
+                                text: I18n.zh
+                                    ? "当前处于公共网络强化模式：WFP 已自动阻止所有外部未授权入站连接并启用隐身防探测。"
+                                    : "Public Network Hardening active: unsolicited external inbound traffic is blocked via WFP.";
+                                color: Theme.warning;
+                                font-size: Theme.text-caption;
+                                font-weight: 600;
+                                vertical-alignment: center;
+                                overflow: elide;
+                            }
+                        }
+                    }
+                }
+            }
+
+            if root.active-tab == 0 : Text {
+                text: I18n.zh ? "公共网络自动加固策略" : "PUBLIC NETWORK AUTO-HARDENING";
+                color: Theme.text-muted;
+                font-size: 11px;
+                font-weight: 700;
+            }
+            if root.active-tab == 0 : Card {
+                vertical-stretch: 0;
+                VerticalLayout {
+                    PolicySwitchRow {
+                        title: I18n.zh ? "自动跟随网络环境切换情景" : "Auto-Follow Active Network Profile";
+                        subtitle: I18n.zh
+                            ? "根据活跃子网与网关自动匹配对应的家庭 / 工作 / 公共情景"
+                            : "Automatically apply saved Home / Work / Public profile when switching networks";
+                        checked <=> root.auto-follow-network;
+                        toggled(v) => {
+                            root.set-network-policy(v, root.auto-stealth-on-public, root.block-inbound-on-public);
+                        }
+                    }
+                    PolicySwitchRow {
+                        title: I18n.zh ? "公共网络下自动启用隐身模式（Stealth Mode）" : "Auto-Enable Stealth Mode on Public Networks";
+                        subtitle: I18n.zh
+                            ? "隐藏本机对公网端口扫描的响应，切回家庭/工作网络时自动恢复"
+                            : "Hide host from port probes on Public Wi-Fi; restores previous state on Home/Work";
+                        checked <=> root.auto-stealth-on-public;
+                        toggled(v) => {
+                            root.set-network-policy(root.auto-follow-network, v, root.block-inbound-on-public);
+                        }
+                    }
+                    PolicySwitchRow {
+                        last: true;
+                        title: I18n.zh ? "公共网络下阻止所有未授权入站连接" : "Block All Unsolicited Inbound on Public Networks";
+                        subtitle: I18n.zh
+                            ? "通过 WFP 静态过滤器拦截所有非回环外部入站请求（不影响正常出站上网）"
+                            : "Enforces WFP inbound drop for external hosts while keeping outbound access intact";
+                        checked <=> root.block-inbound-on-public;
+                        toggled(v) => {
+                            root.set-network-policy(root.auto-follow-network, root.auto-stealth-on-public, v);
+                        }
+                    }
+                }
+            }
+
+            if root.active-tab == 0 : Text {
+                text: I18n.zh ? "信任局域网子网（用于“仅局域网”端口规则）" : "TRUSTED LAN SUBNETS (FOR LAN-ONLY PORT RULES)";
+                color: Theme.text-muted;
+                font-size: 11px;
+                font-weight: 700;
+            }
+            if root.active-tab == 0 : Card {
+                vertical-stretch: 0;
+                VerticalLayout {
+                    padding: 16px;
+                    spacing: 10px;
+
+                    Text {
+                        text: I18n.zh
+                            ? "系统默认信任标准私有网段（10.0.0.0/8、172.16.0.0/12、192.168.0.0/16、fe80::/10）。可额外添加公司内网或 VPN 信任子网："
+                            : "Standard RFC1918 private subnets are trusted by default. Add extra office/VPN CIDRs below:";
+                        color: Theme.text-secondary;
+                        font-size: Theme.text-caption;
+                        wrap: word-wrap;
+                    }
+
+                    HorizontalLayout {
+                        spacing: 8px;
+                        LineEdit {
+                            horizontal-stretch: 1;
+                            placeholder-text: "10.8.0.0/24";
+                            text <=> root.new-subnet-input;
+                            accepted => {
+                                if (root.new-subnet-input != "") {
+                                    root.add-trusted-subnet(root.new-subnet-input);
+                                    root.new-subnet-input = "";
+                                }
+                            }
+                        }
+                        SoftButton {
+                            primary: true;
+                            text: I18n.zh ? "+ 添加信任子网" : "+ Add Subnet";
+                            clicked => {
+                                if (root.new-subnet-input != "") {
+                                    root.add-trusted-subnet(root.new-subnet-input);
+                                    root.new-subnet-input = "";
+                                }
+                            }
+                        }
+                    }
+
+                    for cidr in root.trusted-subnets : Rectangle {
+                        height: 36px;
+                        border-radius: 7px;
+                        background: Theme.bg-elevated;
+                        border-width: 1px;
+                        border-color: Theme.border;
+                        HorizontalLayout {
+                            padding-left: 12px;
+                            padding-right: 8px;
+                            alignment: space-between;
+                            Text {
+                                text: cidr;
+                                color: Theme.text-primary;
+                                font-family: Theme.font-mono;
+                                font-size: Theme.text-body;
+                                vertical-alignment: center;
+                            }
+                            SoftButton {
+                                compact: true;
+                                ghost: true;
+                                text: I18n.btn-remove;
+                                clicked => { root.remove-trusted-subnet(cidr); }
+                            }
+                        }
+                    }
+                }
+            }
+
+            if root.active-tab == 0 && root.adapters.length > 0 : Text {
+                text: I18n.zh ? "本机活跃网络适配器" : "ACTIVE NETWORK ADAPTERS";
+                color: Theme.text-muted;
+                font-size: 11px;
+                font-weight: 700;
+            }
+            if root.active-tab == 0 && root.adapters.length > 0 : Card {
+                vertical-stretch: 0;
+                VerticalLayout {
+                    for ad[idx] in root.adapters : Rectangle {
+                        height: 56px;
+                        HorizontalLayout {
+                            padding-left: 16px;
+                            padding-right: 16px;
+                            spacing: 12px;
+                            alignment: space-between;
+
+                            VerticalLayout {
+                                alignment: center;
+                                spacing: 2px;
+                                horizontal-stretch: 1;
+                                HorizontalLayout {
+                                    spacing: 8px;
+                                    alignment: start;
+                                    Text {
+                                        text: ad.friendly-name;
+                                        color: Theme.text-primary;
+                                        font-size: Theme.text-h3;
+                                        font-weight: 600;
+                                        vertical-alignment: center;
+                                    }
+                                    PillBadge {
+                                        text: ad.kind == "wifi" ? "Wi-Fi"
+                                            : ad.kind == "ethernet" ? (I18n.zh ? "以太网" : "Ethernet")
+                                            : ad.kind == "vpn" ? "VPN" : "Other";
+                                        fg: Theme.accent;
+                                        bg: Theme.accent-soft;
+                                    }
+                                    if ad.is-primary : PillBadge {
+                                        text: I18n.zh ? "主出口" : "Primary";
+                                        fg: Theme.success;
+                                        bg: Theme.success-soft;
+                                    }
+                                }
+                                Text {
+                                    text: ad.description;
+                                    color: Theme.text-muted;
+                                    font-size: Theme.text-caption;
+                                    overflow: elide;
+                                }
+                            }
+
+                            VerticalLayout {
+                                alignment: center;
+                                spacing: 2px;
+                                Text {
+                                    text: ad.ipv4 != "" ? ad.ipv4 : ad.ipv6;
+                                    color: Theme.text-primary;
+                                    font-family: Theme.font-mono;
+                                    font-size: Theme.text-body;
+                                    horizontal-alignment: right;
+                                }
+                                Text {
+                                    text: ad.subnet-cidr != "" ? ad.subnet-cidr : ad.gateway;
+                                    color: Theme.text-muted;
+                                    font-family: Theme.font-mono;
+                                    font-size: Theme.text-caption;
+                                    horizontal-alignment: right;
+                                }
+                            }
+                        }
+                        if idx < root.adapters.length - 1 : Rectangle {
+                            x: 16px;
+                            y: parent.height - 1px;
+                            width: parent.width - 32px;
+                            height: 1px;
+                            background: Theme.border-subtle;
+                        }
+                    }
+                }
+            }
+
+            if root.active-tab == 0 && root.known-networks.length > 0 : Text {
+                text: I18n.zh ? "已记录的网络情景" : "KNOWN NETWORK PROFILES";
+                color: Theme.text-muted;
+                font-size: 11px;
+                font-weight: 700;
+            }
+            if root.active-tab == 0 && root.known-networks.length > 0 : Card {
+                vertical-stretch: 0;
+                VerticalLayout {
+                    for kn[idx] in root.known-networks : Rectangle {
+                        height: 52px;
+                        HorizontalLayout {
+                            padding-left: 16px;
+                            padding-right: 16px;
+                            spacing: 12px;
+                            alignment: space-between;
+
+                            VerticalLayout {
+                                alignment: center;
+                                spacing: 2px;
+                                horizontal-stretch: 1;
+                                Text {
+                                    text: kn.label;
+                                    color: Theme.text-primary;
+                                    font-size: Theme.text-body;
+                                    font-weight: 600;
+                                    overflow: elide;
+                                }
+                                Text {
+                                    text: kn.key;
+                                    color: Theme.text-muted;
+                                    font-family: Theme.font-mono;
+                                    font-size: Theme.text-micro;
+                                    overflow: elide;
+                                }
+                            }
+
+                            HorizontalLayout {
+                                spacing: 6px;
+                                alignment: end;
+                                Rectangle {
+                                    height: 26px;
+                                    y: (parent.height - self.height) / 2;
+                                    FilterChip {
+                                        text: I18n.zh ? "家庭" : "Home";
+                                        active: kn.profile == "home";
+                                        clicked => { root.set-network-profile(kn.key, "home"); }
+                                    }
+                                }
+                                Rectangle {
+                                    height: 26px;
+                                    y: (parent.height - self.height) / 2;
+                                    FilterChip {
+                                        text: I18n.zh ? "工作" : "Work";
+                                        active: kn.profile == "work";
+                                        clicked => { root.set-network-profile(kn.key, "work"); }
+                                    }
+                                }
+                                Rectangle {
+                                    height: 26px;
+                                    y: (parent.height - self.height) / 2;
+                                    FilterChip {
+                                        text: I18n.zh ? "公共" : "Public";
+                                        active: kn.profile == "public";
+                                        clicked => { root.set-network-profile(kn.key, "public"); }
+                                    }
+                                }
+                            }
+                        }
+                        if idx < root.known-networks.length - 1 : Rectangle {
+                            x: 16px;
+                            y: parent.height - 1px;
+                            width: parent.width - 32px;
+                            height: 1px;
+                            background: Theme.border-subtle;
+                        }
+                    }
+                }
+            }
+
+            // =================================================================
+            // TAB 1: Ports & System Services
+            // =================================================================
+            if root.active-tab == 1 : Card {
+                vertical-stretch: 0;
+                VerticalLayout {
+                    padding: 16px;
+                    spacing: 10px;
+                    Text {
+                        text: I18n.zh ? "添加自定义端口服务规则" : "Add Custom Port Service Rule";
+                        color: Theme.text-primary;
+                        font-size: Theme.text-h3;
+                        font-weight: 700;
+                    }
+                    HorizontalLayout {
+                        spacing: 8px;
+                        LineEdit {
+                            horizontal-stretch: 1;
+                            placeholder-text: I18n.zh ? "服务名称（如：本地开发服务）" : "Rule name (e.g. Dev Server)";
+                            text <=> root.new-port-name;
+                        }
+                        LineEdit {
+                            width: 190px;
+                            placeholder-text: I18n.zh ? "端口（如 8080, 8000-8010）" : "Ports (e.g. 8080, 8000-8010)";
+                            text <=> root.new-port-spec;
+                        }
+                    }
+                    HorizontalLayout {
+                        spacing: 8px;
+                        alignment: space-between;
+
+                        HorizontalLayout {
+                            spacing: 6px;
+                            FilterChip {
+                                text: "TCP";
+                                active: root.new-port-proto == "tcp";
+                                clicked => { root.new-port-proto = "tcp"; }
+                            }
+                            FilterChip {
+                                text: "UDP";
+                                active: root.new-port-proto == "udp";
+                                clicked => { root.new-port-proto = "udp"; }
+                            }
+                            FilterChip {
+                                text: "TCP+UDP";
+                                active: root.new-port-proto == "both";
+                                clicked => { root.new-port-proto = "both"; }
+                            }
+                            Rectangle { width: 8px; }
+                            FilterChip {
+                                text: I18n.zh ? "入站" : "In";
+                                active: root.new-port-dir == "in";
+                                clicked => { root.new-port-dir = "in"; }
+                            }
+                            FilterChip {
+                                text: I18n.zh ? "出站" : "Out";
+                                active: root.new-port-dir == "out";
+                                clicked => { root.new-port-dir = "out"; }
+                            }
+                            FilterChip {
+                                text: I18n.zh ? "双向" : "Both";
+                                active: root.new-port-dir == "both";
+                                clicked => { root.new-port-dir = "both"; }
+                            }
+                            Rectangle { width: 8px; }
+                            FilterChip {
+                                text: I18n.zh ? "阻止" : "Block";
+                                active: root.new-port-action == "block";
+                                clicked => { root.new-port-action = "block"; }
+                            }
+                            FilterChip {
+                                text: I18n.zh ? "仅局域网" : "LAN Only";
+                                active: root.new-port-action == "lan_only";
+                                clicked => { root.new-port-action = "lan_only"; }
+                            }
+                            FilterChip {
+                                text: I18n.zh ? "放行" : "Allow";
+                                active: root.new-port-action == "allow";
+                                clicked => { root.new-port-action = "allow"; }
+                            }
+                        }
+
+                        SoftButton {
+                            compact: true;
+                            primary: true;
+                            text: I18n.zh ? "+ 添加规则" : "+ Add Rule";
+                            clicked => {
+                                if (root.new-port-name != "" && root.new-port-spec != "") {
+                                    root.upsert-port-rule(root.new-port-name, root.new-port-spec,
+                                        root.new-port-proto, root.new-port-dir, root.new-port-action);
+                                    root.new-port-name = "";
+                                    root.new-port-spec = "";
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            if root.active-tab == 1 : Card {
+                vertical-stretch: 0;
+                VerticalLayout {
+                    TableHeaderBar {
+                        Text {
+                            horizontal-stretch: 1;
+                            text: I18n.zh ? "系统服务 / 端口规则" : "PORT SERVICE RULE";
+                            color: Theme.text-muted;
+                            font-size: Theme.text-caption;
+                            font-weight: 700;
+                            vertical-alignment: center;
+                        }
+                        Text {
+                            width: 150px;
+                            text: I18n.zh ? "协议与端口" : "PROTOCOL & PORTS";
+                            color: Theme.text-muted;
+                            font-size: Theme.text-caption;
+                            font-weight: 700;
+                            vertical-alignment: center;
+                        }
+                        Text {
+                            width: 240px;
+                            text: I18n.zh ? "管控策略与开关" : "POLICY & ENABLE";
+                            color: Theme.text-muted;
+                            font-size: Theme.text-caption;
+                            font-weight: 700;
+                            horizontal-alignment: right;
+                            vertical-alignment: center;
+                        }
+                    }
+
+                    for pr[idx] in root.port-rules : Rectangle {
+                        height: 68px;
+                        HorizontalLayout {
+                            padding-left: 16px;
+                            padding-right: 16px;
+                            spacing: 12px;
+
+                            VerticalLayout {
+                                alignment: center;
+                                spacing: 3px;
+                                horizontal-stretch: 1;
+                                HorizontalLayout {
+                                    spacing: 8px;
+                                    alignment: start;
+                                    Text {
+                                        text: pr.name;
+                                        color: Theme.text-primary;
+                                        font-size: Theme.text-h3;
+                                        font-weight: 600;
+                                        overflow: elide;
+                                        vertical-alignment: center;
+                                    }
+                                    PillBadge {
+                                        text: pr.risk-level == "high"
+                                            ? (I18n.zh ? "高危" : "High")
+                                            : pr.risk-level == "medium"
+                                            ? (I18n.zh ? "中风险" : "Medium")
+                                            : (I18n.zh ? "低风险" : "Low");
+                                        fg: pr.risk-level == "high" ? Theme.danger
+                                            : pr.risk-level == "medium" ? Theme.warning : Theme.success;
+                                        bg: pr.risk-level == "high" ? Theme.danger-soft
+                                            : pr.risk-level == "medium" ? Theme.warning-soft : Theme.success-soft;
+                                    }
+                                }
+                                Text {
+                                    text: pr.description;
+                                    color: Theme.text-secondary;
+                                    font-size: Theme.text-caption;
+                                    overflow: elide;
+                                }
+                            }
+
+                            VerticalLayout {
+                                width: 150px;
+                                alignment: center;
+                                spacing: 2px;
+                                Text {
+                                    text: pr.ports;
+                                    color: Theme.text-primary;
+                                    font-family: Theme.font-mono;
+                                    font-size: Theme.text-body;
+                                    font-weight: 600;
+                                    overflow: elide;
+                                }
+                                Text {
+                                    text: (pr.protocol == "both" ? "TCP/UDP" : pr.protocol == "tcp" ? "TCP" : "UDP")
+                                        + " · "
+                                        + (pr.direction == "in" ? (I18n.zh ? "入站" : "In")
+                                            : pr.direction == "out" ? (I18n.zh ? "出站" : "Out")
+                                            : (I18n.zh ? "双向" : "Both"));
+                                    color: Theme.text-muted;
+                                    font-size: Theme.text-micro;
+                                }
+                            }
+
+                            HorizontalLayout {
+                                spacing: 6px;
+                                alignment: end;
+
+                                Rectangle {
+                                    height: 26px;
+                                    y: (parent.height - self.height) / 2;
+                                    FilterChip {
+                                        text: I18n.zh ? "放行" : "Allow";
+                                        active: pr.action == "allow";
+                                        clicked => { root.toggle-port-rule(pr.id, true, "allow"); }
+                                    }
+                                }
+                                Rectangle {
+                                    height: 26px;
+                                    y: (parent.height - self.height) / 2;
+                                    FilterChip {
+                                        text: I18n.zh ? "仅局域网" : "LAN";
+                                        active: pr.action == "lan_only";
+                                        clicked => { root.toggle-port-rule(pr.id, true, "lan_only"); }
+                                    }
+                                }
+                                Rectangle {
+                                    height: 26px;
+                                    y: (parent.height - self.height) / 2;
+                                    FilterChip {
+                                        text: I18n.zh ? "阻止" : "Block";
+                                        active: pr.action == "block";
+                                        clicked => { root.toggle-port-rule(pr.id, true, "block"); }
+                                    }
+                                }
+                                if !pr.builtin : Rectangle {
+                                    height: 26px;
+                                    y: (parent.height - self.height) / 2;
+                                    SoftButton {
+                                        compact: true;
+                                        ghost: true;
+                                        text: I18n.btn-remove;
+                                        clicked => { root.delete-port-rule(pr.id); }
+                                    }
+                                }
+                                Rectangle {
+                                    width: 44px;
+                                    height: 24px;
+                                    y: (parent.height - self.height) / 2;
+                                    ToggleSwitch {
+                                        checked: pr.enabled;
+                                        toggled(v) => { root.toggle-port-rule(pr.id, v, pr.action); }
+                                    }
+                                }
+                            }
+                        }
+
+                        if idx < root.port-rules.length - 1 : Rectangle {
+                            x: 16px;
+                            y: parent.height - 1px;
+                            width: parent.width - 32px;
+                            height: 1px;
+                            background: Theme.border-subtle;
+                        }
+                    }
+                }
+            }
+
+            // =================================================================
+            // TAB 2: Live Listening Ports
+            // =================================================================
+            if root.active-tab == 2 : SearchBox {
+                placeholder: I18n.zh ? "搜索端口号、进程名或本地监听地址..." : "Filter by port, process name, or address...";
+                text <=> root.listen-search;
+                edited(_) => { root.refresh-ports(); }
+                accepted(_) => { root.refresh-ports(); }
+            }
+
+            if root.active-tab == 2 : Card {
+                vertical-stretch: 0;
+                VerticalLayout {
+                    TableHeaderBar {
+                        Text {
+                            width: 60px;
+                            text: I18n.zh ? "协议" : "PROTO";
+                            color: Theme.text-muted;
+                            font-size: Theme.text-caption;
+                            font-weight: 700;
+                            vertical-alignment: center;
+                        }
+                        Text {
+                            width: 180px;
+                            text: I18n.zh ? "本地监听地址 : 端口" : "LOCAL ADDRESS : PORT";
+                            color: Theme.text-muted;
+                            font-size: Theme.text-caption;
+                            font-weight: 700;
+                            vertical-alignment: center;
+                        }
+                        Text {
+                            horizontal-stretch: 1;
+                            text: I18n.zh ? "所属进程 / PID" : "PROCESS / PID";
+                            color: Theme.text-muted;
+                            font-size: Theme.text-caption;
+                            font-weight: 700;
+                            vertical-alignment: center;
+                        }
+                        Text {
+                            width: 100px;
+                            text: I18n.zh ? "快捷操作" : "ACTION";
+                            color: Theme.text-muted;
+                            font-size: Theme.text-caption;
+                            font-weight: 700;
+                            horizontal-alignment: right;
+                            vertical-alignment: center;
+                        }
+                    }
+
+                    for lp[idx] in root.listening-ports : Rectangle {
+                        height: 46px;
+                        HorizontalLayout {
+                            padding-left: 16px;
+                            padding-right: 16px;
+                            spacing: 12px;
+
+                            Rectangle {
+                                width: 60px;
+                                PillBadge {
+                                    x: 0px;
+                                    y: (parent.height - self.height) / 2;
+                                    text: lp.proto;
+                                    fg: lp.proto == "TCP" ? Theme.accent : Theme.upload-color;
+                                    bg: lp.proto == "TCP" ? Theme.accent-soft : Theme.upload-soft;
+                                }
+                            }
+
+                            Text {
+                                width: 180px;
+                                text: lp.local-address + ":" + lp.local-port;
+                                color: Theme.text-primary;
+                                font-family: Theme.font-mono;
+                                font-size: Theme.text-body;
+                                font-weight: 600;
+                                vertical-alignment: center;
+                                overflow: elide;
+                            }
+
+                            VerticalLayout {
+                                alignment: center;
+                                spacing: 1px;
+                                horizontal-stretch: 1;
+                                Text {
+                                    text: lp.process-name + " (PID " + lp.pid + ")";
+                                    color: Theme.text-primary;
+                                    font-size: Theme.text-body;
+                                    font-weight: 600;
+                                    overflow: elide;
+                                }
+                                if lp.exe-path != "" : Text {
+                                    text: lp.exe-path;
+                                    color: Theme.text-muted;
+                                    font-size: Theme.text-micro;
+                                    overflow: elide;
+                                }
+                            }
+
+                            Rectangle {
+                                width: 100px;
+                                height: 26px;
+                                y: (parent.height - self.height) / 2;
+                                SoftButton {
+                                    x: parent.width - self.width;
+                                    compact: true;
+                                    danger: true;
+                                    text: I18n.zh ? "阻止端口" : "Block Port";
+                                    clicked => {
+                                        root.quick-block-listening-port(lp.proto, lp.local-port, lp.process-name);
+                                    }
+                                }
+                            }
+                        }
+
+                        if idx < root.listening-ports.length - 1 : Rectangle {
+                            x: 16px;
+                            y: parent.height - 1px;
+                            width: parent.width - 32px;
+                            height: 1px;
+                            background: Theme.border-subtle;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

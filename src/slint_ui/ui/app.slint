@@ -13,12 +13,17 @@ import {
     RecentDnsItem,
     DomainPresetItem,
     TrafficSample,
+    NetworkAdapterItem,
+    KnownNetworkItem,
+    PortServiceItem,
+    ListeningPortItem,
 } from "types.slint";
 import { DashboardPage } from "pages/dashboard.slint";
 import { ProgramsPage } from "pages/programs.slint";
 import { ActivityPage } from "pages/activity.slint";
 import { HistoryPage } from "pages/history.slint";
 import { ZonesPage } from "pages/zones.slint";
+import { NetworkPage } from "pages/network.slint";
 import { SettingsPage, SecurityAuditItem } from "pages/settings.slint";
 import { WhitelistDialog } from "dialogs/whitelist_dialog.slint";
 import { RiskAlertDialog } from "dialogs/risk_alert.slint";
@@ -72,7 +77,7 @@ export component AppWindow inherits Window {
     in-out property <int> active-page: 0;
     in-out property <bool> sidebar-collapsed: false;
     in-out property <int> settings-active-tab: 0;
-    in property <string> app-version: "1.1.6";
+    in property <string> app-version: "1.2.0";
     in property <bool> connected: false;
     in property <bool> is-portable: false;
     in property <bool> is-headless: false;
@@ -132,6 +137,29 @@ export component AppWindow inherits Window {
     in property <[StatTopAppItem]> stats-top-apps: [];
     in-out property <string> stats-period: "today";
     in property <string> stats-grand-total: "0 B";
+    in-out property <bool> history-noise-ignore: true;
+    in property <int> history-skipped-noise: 0;
+
+    // Network Profiles & Ports / System Services
+    in-out property <int> network-active-tab: 0;
+    in property <string> net-active-profile: "home";
+    in property <string> net-active-key: "";
+    in property <string> net-primary-name: "";
+    in property <string> net-primary-desc: "";
+    in property <string> net-primary-kind: "ethernet";
+    in property <string> net-primary-ipv4: "";
+    in property <string> net-primary-gateway: "";
+    in property <string> net-primary-subnet: "";
+    in-out property <bool> net-auto-follow: true;
+    in-out property <bool> net-auto-stealth: true;
+    in-out property <bool> net-block-inbound: true;
+    in property <bool> net-effective-block-in: false;
+    in property <[NetworkAdapterItem]> net-adapters: [];
+    in property <[KnownNetworkItem]> net-known: [];
+    in property <[string]> net-trusted-subnets: [];
+    in property <[PortServiceItem]> port-rules: [];
+    in property <[ListeningPortItem]> listening-ports: [];
+    in-out property <string> listen-search: "";
 
     in-out property <int> zones-active-tab: 0;
     in property <bool> dns-etw-active: false;
@@ -344,6 +372,19 @@ export component AppWindow inherits Window {
     callback save-vt-api-key(string);
     callback lookup-vt-file(string);
     callback lookup-vt-ip(string);
+    callback toggle-noise-filter(bool);
+    callback refresh-network();
+    callback set-network-profile(string, string);
+    callback set-network-policy(bool, bool, bool);
+    callback add-trusted-subnet(string);
+    callback remove-trusted-subnet(string);
+    callback refresh-ports();
+    callback toggle-port-rule(string, bool, string);
+    callback upsert-port-rule(string, string, string, string, string);
+    callback delete-port-rule(string);
+    callback quick-block-listening-port(string, int, string);
+    callback export-config-backup();
+    callback import-config-backup();
 
     // Global Keyboard Shortcuts
     key-scope := FocusScope {
@@ -377,6 +418,7 @@ export component AppWindow inherits Window {
                 if (ev.text == "4") { root.active-page = 3; root.page-selected(3); return accept; }
                 if (ev.text == "5") { root.active-page = 4; root.page-selected(4); return accept; }
                 if (ev.text == "6") { root.active-page = 5; root.page-selected(5); return accept; }
+                if (ev.text == "7") { root.active-page = 6; root.page-selected(6); return accept; }
             }
             return reject;
         }
@@ -500,7 +542,7 @@ export component AppWindow inherits Window {
 
                     // Navigation container with smoothly gliding active accent pill!
                     Rectangle {
-                        height: 6 * 40px + 5 * 4px;
+                        height: 7 * 40px + 6 * 4px;
 
                         // Gliding 3px active indicator pill
                         Rectangle {
@@ -566,14 +608,24 @@ export component AppWindow inherits Window {
                                 }
                             }
                             NavItem {
-                                label: I18n.nav-settings;
-                                icon-name: "settings";
+                                label: I18n.nav-network;
+                                icon-name: "network";
                                 collapsed: root.sidebar-collapsed;
                                 active: root.active-page == 5;
-                                badge-count: root.update-has-new ? 1 : 0;
                                 clicked => {
                                     root.active-page = 5;
                                     root.page-selected(5);
+                                }
+                            }
+                            NavItem {
+                                label: I18n.nav-settings;
+                                icon-name: "settings";
+                                collapsed: root.sidebar-collapsed;
+                                active: root.active-page == 6;
+                                badge-count: root.update-has-new ? 1 : 0;
+                                clicked => {
+                                    root.active-page = 6;
+                                    root.page-selected(6);
                                 }
                             }
                         }
@@ -594,8 +646,8 @@ export component AppWindow inherits Window {
                             mouse-cursor: pointer;
                             clicked => {
                                 root.settings-active-tab = 2;
-                                root.active-page = 5;
-                                root.page-selected(5);
+                                root.active-page = 6;
+                                root.page-selected(6);
                             }
                         }
 
@@ -681,6 +733,7 @@ export component AppWindow inherits Window {
                                         : root.active-page == 2 ? I18n.nav-activity
                                         : root.active-page == 3 ? I18n.nav-history
                                         : root.active-page == 4 ? I18n.nav-zones
+                                        : root.active-page == 5 ? I18n.nav-network
                                         : I18n.nav-settings;
                                     color: Theme.text-secondary;
                                     font-size: Theme.text-h3;
@@ -806,8 +859,8 @@ export component AppWindow inherits Window {
                                 primary: true;
                                 clicked => {
                                     root.settings-active-tab = 3;
-                                    root.active-page = 5;
-                                    root.page-selected(5);
+                                    root.active-page = 6;
+                                    root.page-selected(6);
                                 }
                             }
                         }
@@ -950,8 +1003,11 @@ export component AppWindow inherits Window {
                         top-apps: root.stats-top-apps;
                         stats-period <=> root.stats-period;
                         grand-total-text: root.stats-grand-total;
+                        noise-ignore-enabled <=> root.history-noise-ignore;
+                        skipped-noise-count: root.history-skipped-noise;
 
                         refresh-connections(s, f) => { root.refresh-connections(s, f); }
+                        toggle-noise-filter(en) => { root.toggle-noise-filter(en); }
                         request-clear-connections => {
                             root.confirm-action = "clear-connections";
                             root.confirm-title = I18n.zh ? "清空连接历史日志" : "Clear Connection History";
@@ -1034,7 +1090,42 @@ export component AppWindow inherits Window {
                         remove-allow-ip(ip) => { root.remove-allow-ip(ip); }
                     }
 
-                    if root.active-page == 5 : SettingsPage {
+                    if root.active-page == 5 : NetworkPage {
+                        width: parent.width;
+                        height: parent.height;
+                        active-tab <=> root.network-active-tab;
+                        active-profile: root.net-active-profile;
+                        active-network-key: root.net-active-key;
+                        primary-name: root.net-primary-name;
+                        primary-description: root.net-primary-desc;
+                        primary-kind: root.net-primary-kind;
+                        primary-ipv4: root.net-primary-ipv4;
+                        primary-gateway: root.net-primary-gateway;
+                        primary-subnet: root.net-primary-subnet;
+                        auto-follow-network <=> root.net-auto-follow;
+                        auto-stealth-on-public <=> root.net-auto-stealth;
+                        block-inbound-on-public <=> root.net-block-inbound;
+                        effective-block-inbound: root.net-effective-block-in;
+                        adapters: root.net-adapters;
+                        known-networks: root.net-known;
+                        trusted-subnets: root.net-trusted-subnets;
+                        port-rules: root.port-rules;
+                        listening-ports: root.listening-ports;
+                        listen-search <=> root.listen-search;
+
+                        refresh-network => { root.refresh-network(); }
+                        set-network-profile(k, p) => { root.set-network-profile(k, p); }
+                        set-network-policy(af, as, bi) => { root.set-network-policy(af, as, bi); }
+                        add-trusted-subnet(c) => { root.add-trusted-subnet(c); }
+                        remove-trusted-subnet(c) => { root.remove-trusted-subnet(c); }
+                        refresh-ports => { root.refresh-ports(); }
+                        toggle-port-rule(id, en, act) => { root.toggle-port-rule(id, en, act); }
+                        upsert-port-rule(n, sp, pr, dr, act) => { root.upsert-port-rule(n, sp, pr, dr, act); }
+                        delete-port-rule(id) => { root.delete-port-rule(id); }
+                        quick-block-listening-port(pr, pt, proc) => { root.quick-block-listening-port(pr, pt, proc); }
+                    }
+
+                    if root.active-page == 6 : SettingsPage {
                         width: parent.width;
                         height: parent.height;
                         active-tab <=> root.settings-active-tab;
@@ -1104,6 +1195,8 @@ export component AppWindow inherits Window {
                         verify-security-audit => { root.verify-security-audit(); }
                         reseal-config => { root.reseal-config(); }
                         save-vt-api-key(k) => { root.save-vt-api-key(k); }
+                        export-config-backup => { root.export-config-backup(); }
+                        import-config-backup => { root.import-config-backup(); }
                     }
                 }
             }
@@ -1262,9 +1355,9 @@ export component AppWindow inherits Window {
         copy-text(t) => { root.copy-text(t); }
         open-vt-settings => {
             root.show-vt-dialog = false;
-            root.active-page = 5;
+            root.active-page = 6;
             root.settings-active-tab = 4;
-            root.page-selected(5);
+            root.page-selected(6);
         }
     }
 

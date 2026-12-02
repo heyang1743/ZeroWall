@@ -15,6 +15,7 @@ HEADERS += \
     tst_formatutil.h \
     tst_ioccontainer.h \
     tst_netutil.h \
+    tst_networkport.h \
     tst_ruletextparser.h \
     tst_stringutil.h \
     tst_telemetry.h \

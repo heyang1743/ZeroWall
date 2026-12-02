@@ -117,6 +117,10 @@ WfpCompileInput WfpBackend::buildCompileInputLocked(qint64 nowUnixTime) const
     input.domainAllowIp6 = m_domainAllowIp6;
     input.domainBlockIp4 = m_domainBlockIp4;
     input.domainBlockIp6 = m_domainBlockIp6;
+    input.portServiceRules = m_portServiceRules;
+    input.trustedLanIp4 = m_trustedLanIp4;
+    input.trustedLanIp6 = m_trustedLanIp6;
+    input.publicBlockInbound = m_publicBlockInbound;
     return input;
 }
 
@@ -362,6 +366,18 @@ bool WfpBackend::updateDomainIps(const QVector<WfpIp4Range> &allow4,
     m_domainAllowIp6 = allow6;
     m_domainBlockIp4 = block4;
     m_domainBlockIp6 = block6;
+    return syncAllLocked();
+}
+
+bool WfpBackend::updateNetworkPolicies(const QVector<WfpPortServiceRule> &portRules,
+        const QVector<WfpIp4Range> &trustedLan4, const QVector<WfpIp6Range> &trustedLan6,
+        bool publicBlockInbound)
+{
+    QMutexLocker locker(&m_stateMutex);
+    m_portServiceRules = portRules;
+    m_trustedLanIp4 = trustedLan4;
+    m_trustedLanIp6 = trustedLan6;
+    m_publicBlockInbound = publicBlockInbound;
     return syncAllLocked();
 }
 

@@ -127,3 +127,43 @@ export struct TrafficSample {
     out-text: string,
     age-text: string,
 }
+
+export struct NetworkAdapterItem {
+    id: string,
+    friendly-name: string,
+    description: string,
+    kind: string,
+    ipv4: string,
+    ipv6: string,
+    gateway: string,
+    subnet-cidr: string,
+    is-primary: bool,
+}
+
+export struct KnownNetworkItem {
+    key: string,
+    label: string,
+    profile: string,
+}
+
+export struct PortServiceItem {
+    id: string,
+    name: string,
+    description: string,
+    risk-level: string,
+    protocol: string,
+    ports: string,
+    direction: string,
+    action: string,
+    builtin: bool,
+    enabled: bool,
+}
+
+export struct ListeningPortItem {
+    proto: string,
+    local-address: string,
+    local-port: int,
+    pid: int,
+    process-name: string,
+    exe-path: string,
+}

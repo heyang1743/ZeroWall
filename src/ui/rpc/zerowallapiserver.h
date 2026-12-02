@@ -144,6 +144,24 @@ private:
     QJsonObject handleVtLookupFile(const QJsonObject &params, QString &errorOut);
     QJsonObject handleVtLookupIp(const QJsonObject &params, QString &errorOut);
 
+    // Network Profiles (Home / Work / Public), Ports & System Services, and Config Backup/Restore
+    QJsonObject handleNetworkStatus() const;
+    QJsonObject handleNetworkRefresh();
+    QJsonObject handleNetworkSetProfile(const QJsonObject &params, QString &errorOut);
+    QJsonObject handleNetworkSetPolicy(const QJsonObject &params, QString &errorOut);
+    QJsonObject handleNetworkAddTrustedSubnet(const QJsonObject &params, QString &errorOut);
+    QJsonObject handleNetworkRemoveTrustedSubnet(const QJsonObject &params, QString &errorOut);
+
+    QJsonObject handlePortsList() const;
+    QJsonObject handlePortsUpsert(const QJsonObject &params, QString &errorOut);
+    QJsonObject handlePortsToggle(const QJsonObject &params, QString &errorOut);
+    QJsonObject handlePortsDelete(const QJsonObject &params, QString &errorOut);
+    QJsonObject handlePortsListening() const;
+    QJsonObject handlePortsSetNoiseFilter(const QJsonObject &params, QString &errorOut);
+
+    QJsonObject handleConfigExport() const;
+    QJsonObject handleConfigImport(const QJsonObject &params, QString &errorOut);
+
 private:
     QLocalServer *m_server = nullptr;
     bool m_strictPeerAuth = true;

@@ -13,7 +13,11 @@ export component HistoryPage inherits VerticalLayout {
     in-out property <string> stats-period: "today";
     in property <string> grand-total-text: "0 B";
 
+    in-out property <bool> noise-ignore-enabled: true;
+    in property <int> skipped-noise-count: 0;
+
     callback refresh-connections(string, string);
+    callback toggle-noise-filter(bool);
     callback request-clear-connections();
     callback export-connections-csv();
     callback block-app-path(string);
@@ -174,6 +178,20 @@ export component HistoryPage inherits VerticalLayout {
                     clicked => {
                         root.active-filter = "alerted";
                         root.refresh-connections(root.search-text, "alerted");
+                    }
+                }
+            }
+            Rectangle {
+                height: 28px;
+                y: (parent.height - self.height) / 2;
+                FilterChip {
+                    text: root.noise-ignore-enabled && root.skipped-noise-count > 0
+                        ? (I18n.zh ? "已降噪 (" + root.skipped-noise-count + ")" : "Noise Hidden (" + root.skipped-noise-count + ")")
+                        : (I18n.zh ? "忽略广播噪音" : "Hide Noise");
+                    active: root.noise-ignore-enabled;
+                    clicked => {
+                        root.noise-ignore-enabled = !root.noise-ignore-enabled;
+                        root.toggle-noise-filter(root.noise-ignore-enabled);
                     }
                 }
             }

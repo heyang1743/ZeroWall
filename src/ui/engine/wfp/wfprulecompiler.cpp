@@ -898,6 +898,106 @@ void compileFilterModeCatchAll(CompileCtx &ctx)
     appendLayers(ctx.specs, catchAll, true, true, true, true);
 }
 
+void compilePortServicesAndPublicPolicy(CompileCtx &ctx)
+{
+    QVector<WfpIp4Range> lan4 = ctx.in.trustedLanIp4;
+    QVector<WfpIp6Range> lan6 = ctx.in.trustedLanIp6;
+    if (lan4.isEmpty()) {
+        // Fallback to standard RFC1918 + link-local + loopback ranges
+        lan4.append({ 0x7F000000u, 0x7FFFFFFFu }); // 127.0.0.0/8
+        lan4.append({ 0x0A000000u, 0x0AFFFFFFu }); // 10.0.0.0/8
+        lan4.append({ 0xAC100000u, 0xAC1FFFFFu }); // 172.16.0.0/12
+        lan4.append({ 0xC0A80000u, 0xC0A8FFFFu }); // 192.168.0.0/16
+        lan4.append({ 0xA9FE0000u, 0xA9FEFFFFu }); // 169.254.0.0/16
+    }
+
+    quint32 ruleOrder = 0;
+    for (const auto &ps : ctx.in.portServiceRules) {
+        if (ps.ports.isEmpty() || ps.protoMask == 0 || (!ps.inbound && !ps.outbound))
+            continue;
+
+        QVector<quint8> protos;
+        if (ps.protoMask & 0x1)
+            protos.append(IpProtoTcp);
+        if (ps.protoMask & 0x2)
+            protos.append(IpProtoUdp);
+
+        const quint64 allowWeight = WfpWeights::orderedWeight(
+                WfpWeights::TierPortServiceAllow, ruleOrder);
+        const quint64 blockWeight = WfpWeights::orderedWeight(
+                WfpWeights::TierPortServiceBlock, ruleOrder);
+
+        for (const quint8 proto : protos) {
+            const QString protoTag = (proto == IpProtoTcp) ? QStringLiteral("tcp")
+                                                           : QStringLiteral("udp");
+            const auto emitDir = [&](bool isInbound) {
+                const QString dirTag = isInbound ? QStringLiteral("in") : QStringLiteral("out");
+                const QString baseTag = QStringLiteral("ps:%1:%2:%3")
+                                                .arg(ps.id, protoTag, dirTag);
+
+                auto makeSpec = [&](const QString &suffix, WfpAction act, quint64 wt,
+                                        bool hard) -> WfpFilterSpec {
+                    WfpFilterSpec spec;
+                    spec.tag = baseTag + suffix;
+                    spec.name = QStringLiteral("ZeroWall Port Service: %1").arg(ps.name);
+                    spec.action = act;
+                    spec.hardAction = hard;
+                    spec.ipProto = proto;
+                    spec.weight = wt;
+                    spec.meta.reason = FORT_CONN_REASON_RULE_GLOB_PRE;
+                    if (isInbound) {
+                        spec.localPorts = ps.ports;
+                    } else {
+                        spec.remotePorts = ps.ports;
+                    }
+                    return spec;
+                };
+
+                if (ps.action == QLatin1String("allow")) {
+                    const WfpFilterSpec spec = makeSpec(
+                            QStringLiteral(":allow"), WfpAction::Permit, allowWeight, false);
+                    appendLayers(ctx.specs, spec, !isInbound, isInbound, true, true);
+                } else if (ps.action == QLatin1String("block")) {
+                    WfpFilterSpec spec = makeSpec(
+                            QStringLiteral(":block"), WfpAction::Block, blockWeight, true);
+                    spec.nonLoopbackOnly = true;
+                    appendLayers(ctx.specs, spec, !isInbound, isInbound, true, true);
+                } else if (ps.action == QLatin1String("lan_only")) {
+                    WfpFilterSpec lanSpec = makeSpec(
+                            QStringLiteral(":lan"), WfpAction::Permit, allowWeight, false);
+                    emitChunkedIp4(ctx.specs, lanSpec, lan4, !isInbound, isInbound);
+                    emitChunkedIp6(ctx.specs, lanSpec, lan6, !isInbound, isInbound);
+
+                    WfpFilterSpec blockSpec = makeSpec(
+                            QStringLiteral(":nonlan"), WfpAction::Block, blockWeight, true);
+                    blockSpec.nonLoopbackOnly = true;
+                    appendLayers(ctx.specs, blockSpec, !isInbound, isInbound, true, true);
+                }
+            };
+
+            if (ps.inbound) {
+                emitDir(true);
+            }
+            if (ps.outbound) {
+                emitDir(false);
+            }
+        }
+        ++ruleOrder;
+    }
+
+    if (ctx.in.publicBlockInbound) {
+        WfpFilterSpec pubBlock;
+        pubBlock.tag = QStringLiteral("netprofile:public:block_in");
+        pubBlock.name = QStringLiteral("ZeroWall Public Network Block Inbound");
+        pubBlock.action = WfpAction::Block;
+        pubBlock.hardAction = true;
+        pubBlock.nonLoopbackOnly = true;
+        pubBlock.weight = WfpWeights::TierPublicInboundBlock;
+        pubBlock.meta.reason = FORT_CONN_REASON_FILTER_MODE;
+        appendLayers(ctx.specs, pubBlock, /*hasOut=*/false, /*hasIn=*/true, true, true);
+    }
+}
+
 } // namespace
 
 void WfpRuleCompiler::extractAddrList(
@@ -982,6 +1082,7 @@ QVector<WfpFilterSpec> WfpRuleCompiler::compile(const WfpCompileInput &input)
         return ctx.specs;
 
     compileAddressGroups(ctx);
+    compilePortServicesAndPublicPolicy(ctx);
     compileGlobalRules(ctx, /*isPost=*/false);
     compileTempAllows(ctx);
     compileExeApps(ctx);

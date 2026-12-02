@@ -80,6 +80,8 @@ SOURCES += \
     driver/drivercommon.cpp \
     driver/drivermanager.cpp \
     engine/domain/domainfiltermanager.cpp \
+    engine/network/networkprofilemanager.cpp \
+    engine/network/portservicemanager.cpp \
     engine/qos/qospolicymanager.cpp \
     engine/risk/processriskanalyzer.cpp \
     engine/security/securitymanager.cpp \
@@ -486,6 +488,8 @@ HEADERS += \
     driver/drivermanager.h \
     engine/ifirewallbackend.h \
     engine/domain/domainfiltermanager.h \
+    engine/network/networkprofilemanager.h \
+    engine/network/portservicemanager.h \
     engine/qos/qospolicymanager.h \
     engine/risk/processriskanalyzer.h \
     engine/security/securitymanager.h \

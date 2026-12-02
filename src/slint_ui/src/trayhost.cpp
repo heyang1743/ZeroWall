@@ -17,6 +17,8 @@ constexpr UINT IDI_ZEROWALL = 101;
 
 constexpr UINT CMD_OPEN = 1001;
 constexpr UINT CMD_TOGGLE_FILTER = 1002;
+constexpr UINT CMD_PAUSE_15M = 1003;
+constexpr UINT CMD_TOGGLE_LOCKDOWN = 1004;
 constexpr UINT CMD_MODE_ALLOW_ALL = 1010;
 constexpr UINT CMD_MODE_BLOCK_ALL = 1011;
 constexpr UINT CMD_MODE_ASK = 1012;
@@ -99,12 +101,14 @@ void TrayHost::stop()
     }
 }
 
-void TrayHost::updateStatus(bool connected, bool filterEnabled, int filterMode, int alertCount)
+void TrayHost::updateStatus(
+        bool connected, bool filterEnabled, int filterMode, int alertCount, int blockTraffic)
 {
     m_connected.store(connected);
     m_filterEnabled.store(filterEnabled);
     m_filterMode.store(filterMode);
     m_alertCount.store(alertCount);
+    m_blockTraffic.store(blockTraffic);
 
     if (m_hwnd) {
         PostMessageW(static_cast<HWND>(m_hwnd), WM_TRAY_UPDATE_TIP, 0, 0);
@@ -474,8 +478,13 @@ void TrayHost::showContextMenu()
     AppendMenuW(menu, MF_SEPARATOR, 0, nullptr);
 
     const bool enabled = m_filterEnabled.load();
+    const bool lockedDown = (m_blockTraffic.load() == 4);
     AppendMenuW(menu, MF_STRING | (enabled ? MF_CHECKED : 0), CMD_TOGGLE_FILTER,
             zh ? L"启用防火墙保护" : L"Firewall Protection Enabled");
+    AppendMenuW(menu, MF_STRING, CMD_PAUSE_15M,
+            zh ? L"暂停防护 15 分钟" : L"Pause Protection (15 min)");
+    AppendMenuW(menu, MF_STRING | (lockedDown ? MF_CHECKED : 0), CMD_TOGGLE_LOCKDOWN,
+            zh ? L"紧急锁定（断开全部网络）" : L"Emergency Lockdown (Block All)");
     AppendMenuW(menu, MF_SEPARATOR, 0, nullptr);
 
     const int mode = m_filterMode.load();
@@ -511,6 +520,16 @@ void TrayHost::showContextMenu()
     case CMD_TOGGLE_FILTER:
         if (m_callbacks.onToggleFilter) {
             m_callbacks.onToggleFilter(!enabled);
+        }
+        break;
+    case CMD_PAUSE_15M:
+        if (m_callbacks.onPause15Min) {
+            m_callbacks.onPause15Min();
+        }
+        break;
+    case CMD_TOGGLE_LOCKDOWN:
+        if (m_callbacks.onToggleLockdown) {
+            m_callbacks.onToggleLockdown(!lockedDown);
         }
         break;
     case CMD_MODE_ALLOW_ALL:

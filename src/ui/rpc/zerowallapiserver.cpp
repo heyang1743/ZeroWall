@@ -42,8 +42,11 @@
 #include <dns/dnsmanager.h>
 #include <driver/drivermanager.h>
 #include <engine/domain/domainfiltermanager.h>
+#include <engine/network/networkprofilemanager.h>
+#include <engine/network/portservicemanager.h>
 #include <engine/security/securitymanager.h>
 #include <engine/security/virustotalmanager.h>
+#include <engine/telemetry/iphelpersnapshot.h>
 #include <engine/update/appupdatemanager.h>
 #include <engine/wfp/wfpbackend.h>
 #include <engine/wfp/wfprulecompiler.h>
@@ -531,6 +534,29 @@ void ZeroWallApiServer::setupBackendSignals()
         if (auto *dfm = safeIoC<DomainFilterManager>()) {
             connect(dfm, &DomainFilterManager::rulesChanged, sm, [sm] { sm->updateConfigSeal(); });
         }
+        if (auto *npm = safeIoC<NetworkProfileManager>()) {
+            connect(npm, &NetworkProfileManager::policyChanged, sm,
+                    [sm] { sm->updateConfigSeal(); });
+        }
+        if (auto *psm = safeIoC<PortServiceManager>()) {
+            connect(psm, &PortServiceManager::rulesChanged, sm, [sm] { sm->updateConfigSeal(); });
+        }
+    }
+    if (auto *npm = safeIoC<NetworkProfileManager>()) {
+        connect(npm, &NetworkProfileManager::networkStateChanged, this, [this] {
+            if (!m_clients.isEmpty()) {
+                broadcastEvent(QStringLiteral("networkStatus"), handleNetworkStatus());
+            }
+            onStatusChanged();
+        });
+    }
+    if (auto *psm = safeIoC<PortServiceManager>()) {
+        connect(psm, &PortServiceManager::rulesChanged, this, [this] {
+            if (!m_clients.isEmpty()) {
+                broadcastEvent(QStringLiteral("portsChanged"), handlePortsList());
+            }
+            onStatusChanged();
+        });
     }
     if (auto *vtm = safeIoC<VirusTotalManager>()) {
         connect(vtm, &VirusTotalManager::reportReady, this, [this](const VirusTotalReport &rep) {
@@ -728,6 +754,15 @@ bool ZeroWallApiServer::methodRequiresUnlock(const QString &method)
         QStringLiteral("security.setTamperProtection"),
         QStringLiteral("security.setLockTimeout"),
         QStringLiteral("security.reseal"),
+        QStringLiteral("network.setProfile"),
+        QStringLiteral("network.setPolicy"),
+        QStringLiteral("network.addTrustedSubnet"),
+        QStringLiteral("network.removeTrustedSubnet"),
+        QStringLiteral("ports.upsert"),
+        QStringLiteral("ports.toggle"),
+        QStringLiteral("ports.delete"),
+        QStringLiteral("ports.setNoiseFilter"),
+        QStringLiteral("config.import"),
         QStringLiteral("backend.shutdown"),
     };
     return protectedMethods.contains(method);
@@ -1039,6 +1074,34 @@ QJsonObject ZeroWallApiServer::dispatchMethod(
         return handleVtLookupFile(params, errorOut);
     if (method == QLatin1String("vt.lookupIp"))
         return handleVtLookupIp(params, errorOut);
+    if (method == QLatin1String("network.status"))
+        return handleNetworkStatus();
+    if (method == QLatin1String("network.refresh"))
+        return handleNetworkRefresh();
+    if (method == QLatin1String("network.setProfile"))
+        return handleNetworkSetProfile(params, errorOut);
+    if (method == QLatin1String("network.setPolicy"))
+        return handleNetworkSetPolicy(params, errorOut);
+    if (method == QLatin1String("network.addTrustedSubnet"))
+        return handleNetworkAddTrustedSubnet(params, errorOut);
+    if (method == QLatin1String("network.removeTrustedSubnet"))
+        return handleNetworkRemoveTrustedSubnet(params, errorOut);
+    if (method == QLatin1String("ports.list"))
+        return handlePortsList();
+    if (method == QLatin1String("ports.upsert"))
+        return handlePortsUpsert(params, errorOut);
+    if (method == QLatin1String("ports.toggle"))
+        return handlePortsToggle(params, errorOut);
+    if (method == QLatin1String("ports.delete"))
+        return handlePortsDelete(params, errorOut);
+    if (method == QLatin1String("ports.listening"))
+        return handlePortsListening();
+    if (method == QLatin1String("ports.setNoiseFilter"))
+        return handlePortsSetNoiseFilter(params, errorOut);
+    if (method == QLatin1String("config.export"))
+        return handleConfigExport();
+    if (method == QLatin1String("config.import"))
+        return handleConfigImport(params, errorOut);
 
     errorOut = QStringLiteral("Unknown method: ") + method;
     return {};
@@ -1089,6 +1152,18 @@ QJsonObject ZeroWallApiServer::handleStatusGet() const
     }
     r.insert("pausedMinutesLeft", pausedMinsLeft);
     r.insert("hasNrptRule", DnsManager::hasNrptRule());
+
+    if (auto *npm = safeIoC<NetworkProfileManager>()) {
+        r.insert("networkProfile", npm->activeProfile());
+        const auto pa = npm->primaryAdapter();
+        r.insert("activeNetworkName",
+                pa.friendlyName.isEmpty() ? QString() : pa.friendlyName);
+    }
+    if (auto *psm = safeIoC<PortServiceManager>()) {
+        r.insert("noiseIgnoreEnabled", psm->noiseIgnoreEnabled());
+        r.insert("noisePortsSpec", psm->noisePortsSpec());
+        r.insert("activePortRulesCount", psm->compiledActiveRules().size());
+    }
 
     const LiveTrafficSummary traf = queryLiveTraffic(am ? am->sqliteDb() : nullptr);
     r.insert("inSpeed", traf.inSpeed);
@@ -1694,6 +1769,10 @@ QJsonObject ZeroWallApiServer::handleConnectionsList(const QJsonObject &params) 
     const QString search = params.value("search").toString().trimmed();
     const QString filter = params.value("filter").toString(QStringLiteral("all")).toLower();
     const int limit = qBound(1, params.value("limit").toInt(200), 500);
+    auto *psm = safeIoC<PortServiceManager>();
+    const bool ignoreNoise = params.contains("ignoreNoise")
+            ? params.value("ignoreNoise").toBool(true)
+            : (psm ? psm->noiseIgnoreEnabled() : false);
 
     QStringList where;
     QVariantList vars;
@@ -1721,11 +1800,22 @@ QJsonObject ZeroWallApiServer::handleConnectionsList(const QJsonObject &params) 
                                 " FROM conn t"
                                 " JOIN app a ON a.app_id = t.app_id")
             + whereSql + QStringLiteral(" ORDER BY t.conn_id DESC LIMIT ?;");
-    vars << limit;
+    vars << (ignoreNoise ? qMin(limit * 3, 1500) : limit);
 
     SqliteStmt stmt;
+    int skippedNoise = 0;
     if (DbQuery(db).sql(sql).vars(vars).prepare(stmt)) {
         while (stmt.step() == SqliteStmt::StepRow) {
+            const quint16 localPort = quint16(stmt.columnInt(8));
+            const quint16 remotePort = quint16(stmt.columnInt(9));
+            if (ignoreNoise && psm
+                    && (psm->isNoisePort(localPort) || psm->isNoisePort(remotePort))) {
+                ++skippedNoise;
+                continue;
+            }
+            if (items.size() >= limit)
+                break;
+
             const bool isV6 = NetDbUtil::columnIsIPv6(stmt, 10);
             const ip_addr_t remoteIp = NetDbUtil::columnIp(stmt, 10, 11, isV6);
             const QString path = stmt.columnText(13);
@@ -1743,8 +1833,8 @@ QJsonObject ZeroWallApiServer::handleConnectionsList(const QJsonObject &params) 
             o.insert("alerted", stmt.columnBool(5));
             o.insert("inbound", stmt.columnBool(6));
             o.insert("proto", NetUtil::protocolName(quint8(stmt.columnInt(7))));
-            o.insert("localPort", stmt.columnInt(8));
-            o.insert("remotePort", stmt.columnInt(9));
+            o.insert("localPort", int(localPort));
+            o.insert("remotePort", int(remotePort));
             o.insert("remoteIp", NetFormatUtil::ipToText(remoteIp, isV6));
             o.insert("remoteHost", stmt.columnText(12));
             o.insert("path", path);
@@ -1754,6 +1844,9 @@ QJsonObject ZeroWallApiServer::handleConnectionsList(const QJsonObject &params) 
     }
 
     r.insert("items", items);
+    r.insert("noiseIgnoreEnabled", ignoreNoise);
+    r.insert("noisePortsSpec", psm ? psm->noisePortsSpec() : QString());
+    r.insert("skippedNoiseCount", skippedNoise);
     return r;
 }
 
@@ -3212,4 +3305,501 @@ QJsonObject ZeroWallApiServer::handleVtLookupIp(const QJsonObject &params, QStri
     }
     const VirusTotalReport rep = vtm->lookupIp(ip);
     return vtReportToJson(rep);
+}
+
+QJsonObject ZeroWallApiServer::handleNetworkStatus() const
+{
+    QJsonObject r;
+    auto *npm = safeIoC<NetworkProfileManager>();
+    if (!npm) {
+        r.insert("activeProfile", QStringLiteral("home"));
+        r.insert("adapters", QJsonArray());
+        r.insert("knownNetworks", QJsonArray());
+        r.insert("trustedSubnets", QJsonArray());
+        return r;
+    }
+
+    const NetworkAdapterInfo pa = npm->primaryAdapter();
+    const NetworkProfilePolicy pol = npm->policy();
+
+    r.insert("activeProfile", npm->activeProfile());
+    r.insert("activeNetworkKey", npm->activeNetworkKey());
+    r.insert("primaryName", pa.friendlyName);
+    r.insert("primaryDescription", pa.description);
+    r.insert("primaryKind", pa.kind);
+    r.insert("primaryIpv4", pa.ipv4);
+    r.insert("primaryIpv6", pa.ipv6);
+    r.insert("primaryGateway", pa.gateway);
+    r.insert("primarySubnet", pa.subnetCidr);
+
+    r.insert("autoFollowNetwork", pol.autoFollowNetwork);
+    r.insert("autoStealthOnPublic", pol.autoStealthOnPublic);
+    r.insert("blockInboundOnPublic", pol.blockInboundOnPublic);
+    r.insert("effectiveBlockInbound", npm->effectiveBlockInbound());
+    r.insert("effectiveAutoStealth", npm->effectiveAutoStealth());
+
+    QJsonArray subnets;
+    for (const QString &s : pol.trustedSubnets) {
+        subnets.append(s);
+    }
+    r.insert("trustedSubnets", subnets);
+
+    QJsonArray adapters;
+    for (const auto &a : npm->adapters()) {
+        QJsonObject o;
+        o.insert("id", a.id);
+        o.insert("friendlyName", a.friendlyName);
+        o.insert("description", a.description);
+        o.insert("kind", a.kind);
+        o.insert("ipv4", a.ipv4);
+        o.insert("ipv6", a.ipv6);
+        o.insert("gateway", a.gateway);
+        o.insert("subnetCidr", a.subnetCidr);
+        o.insert("hasGateway", a.hasGateway);
+        o.insert("isPrimary", a.isPrimary);
+        adapters.append(o);
+    }
+    r.insert("adapters", adapters);
+
+    QJsonArray known;
+    for (const auto &kn : npm->knownNetworks()) {
+        QJsonObject o;
+        o.insert("key", kn.key);
+        o.insert("label", kn.label);
+        o.insert("profile", kn.profile);
+        o.insert("lastSeenAt", double(kn.lastSeenAt));
+        known.append(o);
+    }
+    r.insert("knownNetworks", known);
+    return r;
+}
+
+QJsonObject ZeroWallApiServer::handleNetworkRefresh()
+{
+    if (auto *npm = safeIoC<NetworkProfileManager>()) {
+        npm->refreshAdapters();
+    }
+    return handleNetworkStatus();
+}
+
+QJsonObject ZeroWallApiServer::handleNetworkSetProfile(
+        const QJsonObject &params, QString &errorOut)
+{
+    auto *npm = safeIoC<NetworkProfileManager>();
+    if (!npm) {
+        errorOut = QStringLiteral("NetworkProfileManager unavailable");
+        return {};
+    }
+    const QString key = params.value("networkKey").toString().trimmed();
+    const QString profile = params.value("profile").toString().trimmed().toLower();
+    const QString label = params.value("label").toString().trimmed();
+    if (!npm->setProfileForNetwork(key, profile, label, &errorOut)) {
+        return {};
+    }
+    if (auto *sm = safeIoC<SecurityManager>()) {
+        sm->recordAudit(QStringLiteral("info"), QStringLiteral("NETWORK_PROFILE"),
+                QStringLiteral("ZeroWallUI"),
+                QStringLiteral("Set network profile '%1' -> %2")
+                        .arg(key.isEmpty() ? npm->activeNetworkKey() : key, profile));
+    }
+    return handleNetworkStatus();
+}
+
+QJsonObject ZeroWallApiServer::handleNetworkSetPolicy(
+        const QJsonObject &params, QString &errorOut)
+{
+    auto *npm = safeIoC<NetworkProfileManager>();
+    if (!npm) {
+        errorOut = QStringLiteral("NetworkProfileManager unavailable");
+        return {};
+    }
+    const NetworkProfilePolicy cur = npm->policy();
+    const bool autoFollow = params.contains("autoFollowNetwork")
+            ? params.value("autoFollowNetwork").toBool()
+            : cur.autoFollowNetwork;
+    const bool autoStealth = params.contains("autoStealthOnPublic")
+            ? params.value("autoStealthOnPublic").toBool()
+            : cur.autoStealthOnPublic;
+    const bool blockIn = params.contains("blockInboundOnPublic")
+            ? params.value("blockInboundOnPublic").toBool()
+            : cur.blockInboundOnPublic;
+
+    npm->setPolicy(autoFollow, autoStealth, blockIn);
+    if (auto *sm = safeIoC<SecurityManager>()) {
+        sm->recordAudit(QStringLiteral("info"), QStringLiteral("NETWORK_POLICY"),
+                QStringLiteral("ZeroWallUI"),
+                QStringLiteral("Updated public network policy (autoFollow=%1, stealth=%2, blockIn=%3)")
+                        .arg(autoFollow)
+                        .arg(autoStealth)
+                        .arg(blockIn));
+    }
+    return handleNetworkStatus();
+}
+
+QJsonObject ZeroWallApiServer::handleNetworkAddTrustedSubnet(
+        const QJsonObject &params, QString &errorOut)
+{
+    auto *npm = safeIoC<NetworkProfileManager>();
+    if (!npm) {
+        errorOut = QStringLiteral("NetworkProfileManager unavailable");
+        return {};
+    }
+    const QString cidr = params.value("cidr").toString().trimmed();
+    if (!npm->addTrustedSubnet(cidr, errorOut)) {
+        return {};
+    }
+    return handleNetworkStatus();
+}
+
+QJsonObject ZeroWallApiServer::handleNetworkRemoveTrustedSubnet(
+        const QJsonObject &params, QString &errorOut)
+{
+    auto *npm = safeIoC<NetworkProfileManager>();
+    if (!npm) {
+        errorOut = QStringLiteral("NetworkProfileManager unavailable");
+        return {};
+    }
+    const QString cidr = params.value("cidr").toString().trimmed();
+    npm->removeTrustedSubnet(cidr);
+    return handleNetworkStatus();
+}
+
+QJsonObject ZeroWallApiServer::handlePortsList() const
+{
+    QJsonObject r;
+    QJsonArray rulesArr;
+    if (auto *psm = safeIoC<PortServiceManager>()) {
+        for (const auto &rule : psm->rules()) {
+            QJsonObject o;
+            o.insert("id", rule.id);
+            o.insert("name", rule.name);
+            o.insert("nameZh", rule.nameZh);
+            o.insert("description", rule.description);
+            o.insert("descriptionZh", rule.descriptionZh);
+            o.insert("riskLevel", rule.riskLevel);
+            o.insert("protocol", rule.protocol);
+            o.insert("ports", rule.ports);
+            o.insert("direction", rule.direction);
+            o.insert("action", rule.action);
+            o.insert("builtin", rule.builtin);
+            o.insert("enabled", rule.enabled);
+            rulesArr.append(o);
+        }
+        r.insert("noiseIgnoreEnabled", psm->noiseIgnoreEnabled());
+        r.insert("noisePortsSpec", psm->noisePortsSpec());
+    }
+    r.insert("rules", rulesArr);
+    return r;
+}
+
+QJsonObject ZeroWallApiServer::handlePortsUpsert(const QJsonObject &params, QString &errorOut)
+{
+    auto *psm = safeIoC<PortServiceManager>();
+    if (!psm) {
+        errorOut = QStringLiteral("PortServiceManager unavailable");
+        return {};
+    }
+    PortServiceRule rule;
+    rule.id = params.value("id").toString().trimmed();
+    rule.name = params.value("name").toString().trimmed();
+    rule.nameZh = params.value("nameZh").toString().trimmed();
+    rule.description = params.value("description").toString();
+    rule.descriptionZh = params.value("descriptionZh").toString();
+    rule.riskLevel = params.value("riskLevel").toString(QStringLiteral("medium"));
+    rule.protocol = params.value("protocol").toString(QStringLiteral("tcp"));
+    rule.ports = params.value("ports").toString().trimmed();
+    rule.direction = params.value("direction").toString(QStringLiteral("in"));
+    rule.action = params.value("action").toString(QStringLiteral("block"));
+    rule.enabled = params.value("enabled").toBool(true);
+
+    if (!psm->upsertRule(rule, errorOut)) {
+        return {};
+    }
+    if (auto *sm = safeIoC<SecurityManager>()) {
+        sm->recordAudit(QStringLiteral("info"), QStringLiteral("PORT_SERVICE"),
+                QStringLiteral("ZeroWallUI"),
+                QStringLiteral("Upserted port rule '%1' (%2 %3 -> %4)")
+                        .arg(rule.name, rule.protocol, rule.ports, rule.action));
+    }
+    return handlePortsList();
+}
+
+QJsonObject ZeroWallApiServer::handlePortsToggle(const QJsonObject &params, QString &errorOut)
+{
+    auto *psm = safeIoC<PortServiceManager>();
+    if (!psm) {
+        errorOut = QStringLiteral("PortServiceManager unavailable");
+        return {};
+    }
+    const QString id = params.value("id").toString().trimmed();
+    const bool enabled = params.value("enabled").toBool(false);
+    const QString action = params.value("action").toString().trimmed();
+    if (!psm->toggleRule(id, enabled, action, errorOut)) {
+        return {};
+    }
+    if (auto *sm = safeIoC<SecurityManager>()) {
+        sm->recordAudit(QStringLiteral("info"), QStringLiteral("PORT_SERVICE"),
+                QStringLiteral("ZeroWallUI"),
+                QStringLiteral("Updated port rule '%1' (enabled=%2, action=%3)")
+                        .arg(id)
+                        .arg(enabled)
+                        .arg(action));
+    }
+    return handlePortsList();
+}
+
+QJsonObject ZeroWallApiServer::handlePortsDelete(const QJsonObject &params, QString &errorOut)
+{
+    auto *psm = safeIoC<PortServiceManager>();
+    if (!psm) {
+        errorOut = QStringLiteral("PortServiceManager unavailable");
+        return {};
+    }
+    const QString id = params.value("id").toString().trimmed();
+    if (!psm->deleteRule(id, errorOut)) {
+        return {};
+    }
+    return handlePortsList();
+}
+
+QJsonObject ZeroWallApiServer::handlePortsListening() const
+{
+    QJsonObject r;
+    QJsonArray arr;
+    const auto list = IpHelperSnapshot::enumerateListeningPorts();
+    for (const auto &item : list) {
+        QJsonObject o;
+        o.insert("proto", item.ipProto == 6 ? QStringLiteral("TCP") : QStringLiteral("UDP"));
+        o.insert("isIPv6", item.isIPv6);
+        o.insert("localAddress", item.localAddress);
+        o.insert("localPort", int(item.localPort));
+        o.insert("pid", qint64(item.pid));
+        o.insert("processName", item.processName);
+        o.insert("exePath", item.exePath);
+        arr.append(o);
+    }
+    r.insert("items", arr);
+    return r;
+}
+
+QJsonObject ZeroWallApiServer::handlePortsSetNoiseFilter(
+        const QJsonObject &params, QString &errorOut)
+{
+    auto *psm = safeIoC<PortServiceManager>();
+    if (!psm) {
+        errorOut = QStringLiteral("PortServiceManager unavailable");
+        return {};
+    }
+    const bool enabled = params.contains("enabled")
+            ? params.value("enabled").toBool()
+            : psm->noiseIgnoreEnabled();
+    const QString portsSpec = params.value("portsSpec").toString();
+    if (!psm->setNoiseFilter(enabled, portsSpec, errorOut)) {
+        return {};
+    }
+    QJsonObject r;
+    r.insert("noiseIgnoreEnabled", psm->noiseIgnoreEnabled());
+    r.insert("noisePortsSpec", psm->noisePortsSpec());
+    return r;
+}
+
+QJsonObject ZeroWallApiServer::handleConfigExport() const
+{
+    QJsonObject payload;
+    payload.insert("settings", handleSettingsGet());
+    payload.insert("allowIps", handleNetGuardAllowList().value("items").toArray());
+
+    QJsonArray appsArr;
+    const QJsonObject appsObj = handleAppsList(QJsonObject {});
+    for (const QJsonValue &v : appsObj.value("apps").toArray()) {
+        const QJsonObject a = v.toObject();
+        QJsonObject slim;
+        slim.insert("path", a.value("path").toString());
+        slim.insert("name", a.value("name").toString());
+        slim.insert("action", a.value("action").toString());
+        slim.insert("lanOnly", a.value("lanOnly").toBool());
+        slim.insert("blockInbound", a.value("blockInbound").toBool());
+        slim.insert("blockOutbound", a.value("blockOutbound").toBool());
+        slim.insert("notes", a.value("notes").toString());
+        appsArr.append(slim);
+    }
+    payload.insert("apps", appsArr);
+
+    QJsonArray domArr;
+    if (auto *dfm = safeIoC<DomainFilterManager>()) {
+        for (const auto &dr : dfm->rules()) {
+            QJsonObject o;
+            o.insert("domain", dr.domain);
+            o.insert("blocked", dr.blocked);
+            o.insert("enabled", dr.enabled);
+            o.insert("auditOnly", dr.auditOnly);
+            o.insert("notes", dr.notes);
+            domArr.append(o);
+        }
+    }
+    payload.insert("domainRules", domArr);
+
+    if (auto *npm = safeIoC<NetworkProfileManager>()) {
+        payload.insert("networkProfiles", npm->exportConfigJson());
+    }
+    if (auto *psm = safeIoC<PortServiceManager>()) {
+        payload.insert("portServices", psm->exportConfigJson());
+    }
+
+    const QByteArray canonical = QJsonDocument(payload).toJson(QJsonDocument::Compact);
+    const QString digest = QString::fromLatin1(
+            QCryptographicHash::hash(canonical, QCryptographicHash::Sha256).toHex());
+
+    QJsonObject backup;
+    backup.insert("schemaVersion", 1);
+    backup.insert("product", QStringLiteral("ZeroWall"));
+    backup.insert("appVersion", QStringLiteral(APP_VERSION_STR));
+    backup.insert("exportedAt", QDateTime::currentDateTimeUtc().toString(Qt::ISODate));
+    backup.insert("sha256", digest);
+    backup.insert("payload", payload);
+
+    QJsonObject r;
+    r.insert("backup", backup);
+    r.insert("jsonText", QString::fromUtf8(QJsonDocument(backup).toJson(QJsonDocument::Indented)));
+    r.insert("sha256", digest);
+    return r;
+}
+
+QJsonObject ZeroWallApiServer::handleConfigImport(const QJsonObject &params, QString &errorOut)
+{
+    QJsonObject backup;
+    if (params.contains("backup") && params.value("backup").isObject()) {
+        backup = params.value("backup").toObject();
+    } else if (params.contains("jsonText")) {
+        const QByteArray raw = params.value("jsonText").toString().toUtf8();
+        QJsonParseError pe;
+        const QJsonDocument doc = QJsonDocument::fromJson(raw, &pe);
+        if (pe.error != QJsonParseError::NoError || !doc.isObject()) {
+            errorOut = QStringLiteral("Invalid backup JSON: ") + pe.errorString();
+            return {};
+        }
+        backup = doc.object();
+    } else {
+        errorOut = QStringLiteral("Missing backup payload");
+        return {};
+    }
+
+    if (backup.value("schemaVersion").toInt(0) != 1 || !backup.value("payload").isObject()) {
+        errorOut = QStringLiteral("Unsupported ZeroWall backup schemaVersion");
+        return {};
+    }
+
+    const QJsonObject payload = backup.value("payload").toObject();
+    const QString expectedHash = backup.value("sha256").toString().trimmed().toLower();
+    if (!expectedHash.isEmpty()) {
+        const QByteArray canonical = QJsonDocument(payload).toJson(QJsonDocument::Compact);
+        const QString actualHash = QString::fromLatin1(
+                QCryptographicHash::hash(canonical, QCryptographicHash::Sha256).toHex());
+        if (!SecurityManager::constantTimeEquals(actualHash.toLatin1(), expectedHash.toLatin1())) {
+            errorOut = QStringLiteral("Backup SHA-256 integrity mismatch (file modified)");
+            return {};
+        }
+    }
+
+    int importedApps = 0;
+    int importedDomains = 0;
+    int importedAllowIps = 0;
+
+    // 1. Core settings
+    if (payload.value("settings").isObject()) {
+        QJsonObject s = payload.value("settings").toObject();
+        s.remove("autoRunMode"); // Never force host auto-run registry changes from a backup
+        QString sErr;
+        handleSettingsSet(s, sErr);
+    }
+
+    // 2. Allowlist IP exceptions
+    if (payload.value("allowIps").isArray()) {
+        QStringList ips;
+        for (const QJsonValue &v : payload.value("allowIps").toArray()) {
+            const QString ip = v.toString().trimmed();
+            if (!ip.isEmpty())
+                ips.append(ip);
+        }
+        if (!ips.isEmpty()) {
+            QJsonObject p;
+            p.insert("ip", ips.join(QLatin1Char(',')));
+            QString ipErr;
+            const QJsonObject res = handleNetGuardAddAllowIp(p, ipErr);
+            importedAllowIps = res.value("addedCount").toInt(0);
+        }
+    }
+
+    // 3. Program rules (strict path validation)
+    if (auto *cam = safeIoC<ConfAppManager>()) {
+        for (const QJsonValue &v : payload.value("apps").toArray()) {
+            const QJsonObject a = v.toObject();
+            const QString path = a.value("path").toString().trimmed();
+            QString pathErr;
+            if (!SecurityManager::isSafeFilePath(path, pathErr))
+                continue;
+
+            App::Action act = App::ActionAllow;
+            if (!parseAppAction(a.value("action").toString(QStringLiteral("allow")), act))
+                act = App::ActionAllow;
+
+            if (cam->addOrUpdateAppPath(path, act)) {
+                ++importedApps;
+            }
+        }
+    }
+
+    // 4. Domain rules
+    if (auto *dfm = safeIoC<DomainFilterManager>()) {
+        for (const QJsonValue &v : payload.value("domainRules").toArray()) {
+            const QJsonObject o = v.toObject();
+            DomainRule dr;
+            dr.domain = DomainFilterManager::normalizeDomain(o.value("domain").toString());
+            if (dr.domain.isEmpty())
+                continue;
+            dr.blocked = o.value("blocked").toBool(true);
+            dr.enabled = o.value("enabled").toBool(true);
+            dr.auditOnly = o.value("auditOnly").toBool(false);
+            dr.notes = o.value("notes").toString();
+            if (dfm->upsertRule(dr, /*triggerLookup=*/false)) {
+                ++importedDomains;
+            }
+        }
+    }
+
+    // 5. Network profiles
+    if (auto *npm = safeIoC<NetworkProfileManager>()) {
+        if (payload.value("networkProfiles").isObject()) {
+            QString nErr;
+            npm->importConfigJson(payload.value("networkProfiles").toObject(), nErr);
+        }
+    }
+
+    // 6. Port & system services
+    if (auto *psm = safeIoC<PortServiceManager>()) {
+        if (payload.value("portServices").isObject()) {
+            QString pErr;
+            psm->importConfigJson(payload.value("portServices").toObject(), pErr);
+        }
+    }
+
+    if (auto *dm = safeIoC<DriverManager>()) {
+        dm->syncNetworkPolicies();
+    }
+    if (auto *sm = safeIoC<SecurityManager>()) {
+        sm->updateConfigSeal();
+        sm->recordAudit(QStringLiteral("info"), QStringLiteral("CONFIG_IMPORT"),
+                QStringLiteral("ZeroWallUI"),
+                QStringLiteral("Imported ZeroWall backup (apps=%1, domains=%2, allowIps=%3)")
+                        .arg(importedApps)
+                        .arg(importedDomains)
+                        .arg(importedAllowIps));
+    }
+
+    QJsonObject r;
+    r.insert("imported", true);
+    r.insert("importedApps", importedApps);
+    r.insert("importedDomains", importedDomains);
+    r.insert("importedAllowIps", importedAllowIps);
+    return r;
 }

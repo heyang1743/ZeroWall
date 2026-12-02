@@ -13,6 +13,8 @@
 #include <control/controlmanager.h>
 #include <dns/dnsclientmanager.h>
 #include <engine/domain/domainfiltermanager.h>
+#include <engine/network/networkprofilemanager.h>
+#include <engine/network/portservicemanager.h>
 #include <engine/security/securitymanager.h>
 #include <engine/security/virustotalmanager.h>
 #include <engine/update/appupdatemanager.h>
@@ -103,6 +105,10 @@ inline void setupMasterServices(IocContainer *ioc, const FortSettings *settings)
     ioc->setService(new DnsClientManager(settings->dnsHostsFilePath()));
     ioc->setService(
             new DomainFilterManager(settings->profilePath() + QStringLiteral("domain_rules.json")));
+    ioc->setService(new NetworkProfileManager(
+            settings->profilePath() + QStringLiteral("network_profiles.json")));
+    ioc->setService(new PortServiceManager(
+            settings->profilePath() + QStringLiteral("port_services.json")));
     ioc->setService(new AppUpdateManager(settings->profilePath(), settings->updatePath()));
     ioc->setService(new SecurityManager(settings->profilePath()));
     ioc->setService(new VirusTotalManager(settings->profilePath()));

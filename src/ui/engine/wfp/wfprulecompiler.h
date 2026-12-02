@@ -8,6 +8,7 @@
 
 #include <common/common_types.h>
 #include <common/fortconf.h>
+#include <engine/network/portservicemanager.h>
 
 #include "hostiptable.h"
 #include "wfpfilterspec.h"
@@ -58,6 +59,11 @@ struct WfpCompileInput
     QVector<WfpIp6Range> domainAllowIp6;
     QVector<WfpIp4Range> domainBlockIp4;
     QVector<WfpIp6Range> domainBlockIp6;
+
+    QVector<WfpPortServiceRule> portServiceRules;
+    QVector<WfpIp4Range> trustedLanIp4;
+    QVector<WfpIp6Range> trustedLanIp6;
+    bool publicBlockInbound = false;
 };
 
 class WfpRuleCompiler

@@ -64,6 +64,7 @@ public slots:
     bool allowProcess(quint32 processId, quint32 seconds);
 
     bool setWinFirewallEnabled(bool enabled);
+    bool syncNetworkPolicies();
 
     virtual bool readSpeedLimitStatus(QByteArray &buf);
 

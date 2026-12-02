@@ -671,6 +671,8 @@ QStringList SecurityManager::defaultSealedFiles() const
     return {
         base + QStringLiteral("ZeroWall.ini"),
         base + QStringLiteral("domain_rules.json"),
+        base + QStringLiteral("network_profiles.json"),
+        base + QStringLiteral("port_services.json"),
     };
 }
 

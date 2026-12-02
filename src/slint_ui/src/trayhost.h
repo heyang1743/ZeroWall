@@ -16,6 +16,8 @@ public:
         std::function<void()> onShowWindow;
         std::function<void(bool enabled)> onToggleFilter;
         std::function<void(int mode)> onSetFilterMode;
+        std::function<void()> onPause15Min;
+        std::function<void(bool lockAll)> onToggleLockdown;
         std::function<void()> onQuit;
     };
 
@@ -28,7 +30,8 @@ public:
     void start(Callbacks callbacks);
     void stop();
 
-    void updateStatus(bool connected, bool filterEnabled, int filterMode, int alertCount);
+    void updateStatus(bool connected, bool filterEnabled, int filterMode, int alertCount,
+            int blockTraffic = 0);
     void setChinese(bool zh);
     void showBalloon(const std::wstring &title, const std::wstring &text);
 
@@ -62,6 +65,7 @@ private:
     std::atomic<bool> m_zh { true };
     std::atomic<int> m_filterMode { 3 };
     std::atomic<int> m_alertCount { 0 };
+    std::atomic<int> m_blockTraffic { 0 };
 
     void *m_hwnd = nullptr; // HWND
     void *m_icon = nullptr; // HICON

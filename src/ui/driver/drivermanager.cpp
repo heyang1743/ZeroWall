@@ -3,12 +3,15 @@
 #include <QLoggingCategory>
 
 #include <driver/drivercommon.h>
+#include <engine/network/networkprofilemanager.h>
+#include <engine/network/portservicemanager.h>
 #include <engine/qos/qospolicymanager.h>
 #include <engine/telemetry/telemetrymanager.h>
 #include <engine/wfp/wfpbackend.h>
 #include <engine/winfw/winfwbackend.h>
 #include <util/dateutil.h>
 #include <util/fileutil.h>
+#include <util/ioc/ioccontainer.h>
 #include <util/osutil.h>
 #include <util/processinfo.h>
 
@@ -77,7 +80,43 @@ bool DriverManager::isDeviceOpened() const
     return m_isOpened;
 }
 
-void DriverManager::setUp() { }
+void DriverManager::setUp()
+{
+    if (auto *ioc = IoCPinned()) {
+        if (auto *npm = ioc->resolve<NetworkProfileManager>()) {
+            connect(npm, &NetworkProfileManager::policyChanged, this,
+                    &DriverManager::syncNetworkPolicies);
+        }
+        if (auto *psm = ioc->resolve<PortServiceManager>()) {
+            connect(psm, &PortServiceManager::rulesChanged, this,
+                    &DriverManager::syncNetworkPolicies);
+        }
+    }
+}
+
+bool DriverManager::syncNetworkPolicies()
+{
+    if (!m_wfpBackend)
+        return false;
+
+    QVector<WfpPortServiceRule> portRules;
+    QVector<WfpIp4Range> trustedLan4;
+    QVector<WfpIp6Range> trustedLan6;
+    bool publicBlockInbound = false;
+
+    if (auto *ioc = IoCPinned()) {
+        if (auto *psm = ioc->resolve<PortServiceManager>()) {
+            portRules = psm->compiledActiveRules();
+        }
+        if (auto *npm = ioc->resolve<NetworkProfileManager>()) {
+            npm->effectiveTrustedLanRanges(trustedLan4, trustedLan6);
+            publicBlockInbound = npm->effectiveBlockInbound();
+        }
+    }
+
+    return m_wfpBackend->updateNetworkPolicies(
+            portRules, trustedLan4, trustedLan6, publicBlockInbound);
+}
 
 void DriverManager::tearDown()
 {
@@ -97,6 +136,7 @@ bool DriverManager::openDevice()
     setOpened(ok);
 
     if (ok) {
+        syncNetworkPolicies();
         if (m_telemetry) {
             m_telemetry->start();
         }

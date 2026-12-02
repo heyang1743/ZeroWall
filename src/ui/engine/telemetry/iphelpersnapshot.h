@@ -25,11 +25,23 @@ struct SnapshotFlow
     ip_addr_t remoteIp = {};
 };
 
+struct SnapshotListeningPort
+{
+    bool isIPv6 = false;
+    quint8 ipProto = 0; // 6 = TCP, 17 = UDP
+    quint16 localPort = 0;
+    quint32 pid = 0;
+    QString localAddress;
+    QString exePath;
+    QString processName;
+};
+
 class IpHelperSnapshot
 {
 public:
     static QVector<SnapshotProcess> enumerateProcesses();
     static QVector<SnapshotFlow> enumerateFlows();
+    static QVector<SnapshotListeningPort> enumerateListeningPorts();
 };
 
 #endif // IPHELPERSNAPSHOT_H

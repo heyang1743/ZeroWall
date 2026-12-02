@@ -53,6 +53,10 @@ public:
     bool updateDomainIps(const QVector<WfpIp4Range> &allow4, const QVector<WfpIp6Range> &allow6,
             const QVector<WfpIp4Range> &block4, const QVector<WfpIp6Range> &block6);
 
+    bool updateNetworkPolicies(const QVector<WfpPortServiceRule> &portRules,
+            const QVector<WfpIp4Range> &trustedLan4, const QVector<WfpIp6Range> &trustedLan6,
+            bool publicBlockInbound);
+
     void purgeExpired();
 
     bool findMetaByFilterId(quint64 filterId, WfpFilterMeta &outMeta) const;
@@ -90,6 +94,11 @@ private:
     QVector<WfpIp6Range> m_domainAllowIp6;
     QVector<WfpIp4Range> m_domainBlockIp4;
     QVector<WfpIp6Range> m_domainBlockIp6;
+
+    QVector<WfpPortServiceRule> m_portServiceRules;
+    QVector<WfpIp4Range> m_trustedLanIp4;
+    QVector<WfpIp6Range> m_trustedLanIp6;
+    bool m_publicBlockInbound = false;
 
     WfpSession m_session;
 };

@@ -143,6 +143,8 @@ export component SettingsPage inherits VerticalLayout {
     callback verify-security-audit();
     callback reseal-config();
     callback save-vt-api-key(string);
+    callback export-config-backup();
+    callback import-config-backup();
 
     spacing: Theme.space-md;
     padding-left: Theme.page-pad-x;
@@ -257,6 +259,52 @@ export component SettingsPage inherits VerticalLayout {
             }
 
             if root.active-tab == 0 : Text {
+                text: I18n.zh ? "配置备份与恢复" : "BACKUP & RESTORE";
+                color: Theme.text-muted;
+                font-size: 11px;
+                font-weight: 700;
+            }
+            if root.active-tab == 0 : Card {
+                vertical-stretch: 0;
+                VerticalLayout {
+                    padding: 16px;
+                    spacing: 10px;
+                    alignment: start;
+                    Text {
+                        text: I18n.zh ? "规则与策略一键备份（JSON + SHA-256 校验）" : "One-Click Policy Backup & Restore (JSON + SHA-256)";
+                        color: Theme.text-primary;
+                        font-size: 13px;
+                        font-weight: 600;
+                    }
+                    Text {
+                        text: I18n.zh
+                            ? "完整备份程序规则、网站域名规则、放行 IP 例外、网络情景模式与端口服务策略，支持换机或重装后一键恢复。"
+                            : "Exports program rules, domain filters, IP allowlists, network profiles, and port service rules with SHA-256 verification.";
+                        color: Theme.text-secondary;
+                        font-size: 11px;
+                        wrap: word-wrap;
+                    }
+                    HorizontalLayout {
+                        spacing: 10px;
+                        alignment: start;
+                        SoftButton {
+                            primary: true;
+                            icon-name: "download";
+                            enabled: root.connected;
+                            text: I18n.zh ? "导出配置备份 (.json)" : "Export Backup (.json)";
+                            clicked => { root.export-config-backup(); }
+                        }
+                        SoftButton {
+                            icon-name: "upload";
+                            enabled: root.connected;
+                            text: I18n.zh ? "导入恢复备份 (.json)" : "Import Backup (.json)";
+                            clicked => { root.import-config-backup(); }
+                        }
+                    }
+                }
+            }
+
+            if root.active-tab == 0 : Text {
                 text: I18n.zh ? "快捷操作" : "KEYBOARD SHORTCUTS";
                 color: Theme.text-muted;
                 font-size: 11px;
@@ -276,8 +324,8 @@ export component SettingsPage inherits VerticalLayout {
                     }
                     Text {
                         text: I18n.zh
-                            ? "Ctrl+1~6 切换页面  ·  F5 刷新当前视图  ·  Esc 关闭弹窗  ·  双击程序行快速编辑规则"
-                            : "Ctrl+1~6 switch pages  ·  F5 refresh current view  ·  Esc close dialog  ·  Double-click program row to edit";
+                            ? "Ctrl+1~7 切换页面  ·  F5 刷新当前视图  ·  Esc 关闭弹窗  ·  双击程序行快速编辑规则"
+                            : "Ctrl+1~7 switch pages  ·  F5 refresh current view  ·  Esc close dialog  ·  Double-click program row to edit";
                         color: Theme.text-secondary;
                         font-size: 11px;
                         wrap: word-wrap;

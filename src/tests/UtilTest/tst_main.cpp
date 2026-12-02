@@ -11,6 +11,7 @@
 #include "tst_formatutil.h"
 #include "tst_ioccontainer.h"
 #include "tst_netutil.h"
+#include "tst_networkport.h"
 #include "tst_ruletextparser.h"
 #include "tst_stringutil.h"
 #include "tst_telemetry.h"

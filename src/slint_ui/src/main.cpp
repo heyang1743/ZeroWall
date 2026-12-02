@@ -369,6 +369,43 @@ std::string browseForExe(bool zh)
     return {};
 }
 
+std::wstring browseSaveJsonBackup(bool zh)
+{
+    wchar_t fileBuf[MAX_PATH * 4] = L"ZeroWall-backup.json";
+    OPENFILENAMEW ofn = {};
+    ofn.lStructSize = sizeof(ofn);
+    ofn.hwndOwner = FindWindowW(nullptr, L"ZeroWall — Smart Firewall");
+    ofn.lpstrFilter = zh ? L"ZeroWall 配置备份 (*.json)\0*.json\0所有文件 (*.*)\0*.*\0"
+                         : L"ZeroWall Backup (*.json)\0*.json\0All Files (*.*)\0*.*\0";
+    ofn.lpstrFile = fileBuf;
+    ofn.nMaxFile = static_cast<DWORD>(std::size(fileBuf));
+    ofn.lpstrDefExt = L"json";
+    ofn.lpstrTitle = zh ? L"导出 ZeroWall 配置备份" : L"Export ZeroWall Configuration Backup";
+    ofn.Flags = OFN_OVERWRITEPROMPT | OFN_PATHMUSTEXIST | OFN_NOCHANGEDIR;
+    if (GetSaveFileNameW(&ofn)) {
+        return fileBuf;
+    }
+    return {};
+}
+
+std::wstring browseOpenJsonBackup(bool zh)
+{
+    wchar_t fileBuf[MAX_PATH * 4] = {};
+    OPENFILENAMEW ofn = {};
+    ofn.lStructSize = sizeof(ofn);
+    ofn.hwndOwner = FindWindowW(nullptr, L"ZeroWall — Smart Firewall");
+    ofn.lpstrFilter = zh ? L"ZeroWall 配置备份 (*.json)\0*.json\0所有文件 (*.*)\0*.*\0"
+                         : L"ZeroWall Backup (*.json)\0*.json\0All Files (*.*)\0*.*\0";
+    ofn.lpstrFile = fileBuf;
+    ofn.nMaxFile = static_cast<DWORD>(std::size(fileBuf));
+    ofn.lpstrTitle = zh ? L"选择 ZeroWall 配置备份文件" : L"Select ZeroWall Backup File";
+    ofn.Flags = OFN_FILEMUSTEXIST | OFN_PATHMUSTEXIST | OFN_NOCHANGEDIR;
+    if (GetOpenFileNameW(&ofn)) {
+        return fileBuf;
+    }
+    return {};
+}
+
 void openExternalHttpsUrl(const std::string &url)
 {
     if (url.rfind("https://", 0) != 0) {
@@ -614,6 +651,41 @@ public:
                         if (ok) {
                             slint::invoke_from_event_loop([this, res] { applyStatus(res); });
                         }
+                    });
+        };
+        cbs.onPause15Min = [this] {
+            minijson::Value p = minijson::Value::object();
+            p.set("minutes", 15);
+            m_api.callAsync("filter.pause", p,
+                    [this](bool ok, const minijson::Value &res, const std::string &err) {
+                        slint::invoke_from_event_loop([this, ok, res, err] {
+                            if (ok) {
+                                applyStatus(res);
+                                showToast(tr("已暂停防护 15 分钟（到期自动恢复）",
+                                                  "Protection paused for 15 minutes"),
+                                        "warning");
+                            } else {
+                                showToast(tr("暂停失败: ", "Pause failed: ") + err, "danger");
+                            }
+                        });
+                    });
+        };
+        cbs.onToggleLockdown = [this](bool lockAll) {
+            minijson::Value p = minijson::Value::object();
+            p.set("blockTraffic", lockAll ? 4 : 0);
+            m_api.callAsync("filter.setBlockTraffic", p,
+                    [this, lockAll](bool ok, const minijson::Value &res, const std::string &err) {
+                        slint::invoke_from_event_loop([this, ok, lockAll, res, err] {
+                            if (ok) {
+                                applyStatus(res);
+                                showToast(lockAll
+                                                ? tr("已开启紧急断网锁定", "Emergency Lockdown enabled")
+                                                : tr("已解除紧急锁定", "Emergency Lockdown disabled"),
+                                        lockAll ? "danger" : "success");
+                            } else {
+                                showToast(tr("操作失败: ", "Failed: ") + err, "danger");
+                            }
+                        });
                     });
         };
         cbs.onQuit = [this] {
@@ -2031,6 +2103,218 @@ private:
                 });
             }).detach();
         });
+
+        w->on_toggle_noise_filter([this](bool enabled) {
+            minijson::Value p = minijson::Value::object();
+            p.set("enabled", enabled);
+            m_api.callAsync("ports.setNoiseFilter", p,
+                    [this](bool ok, const minijson::Value &, const std::string &err) {
+                        slint::invoke_from_event_loop([this, ok, err] {
+                            if (ok) {
+                                refreshConnections();
+                            } else {
+                                showToast(tr("更新降噪配置失败: ", "Failed to update noise filter: ")
+                                                + err,
+                                        "danger");
+                            }
+                        });
+                    });
+        });
+
+        w->on_refresh_network([this]() {
+            m_api.callAsync("network.refresh", minijson::Value::object(),
+                    [this](bool ok, const minijson::Value &res, const std::string &) {
+                        if (ok) {
+                            slint::invoke_from_event_loop([this, res] { applyNetworkStatus(res); });
+                        }
+                    });
+        });
+
+        w->on_set_network_profile(
+                [this](slint::SharedString key, slint::SharedString profile) {
+                    minijson::Value p = minijson::Value::object();
+                    p.set("networkKey", std::string(key));
+                    p.set("profile", std::string(profile));
+                    m_api.callAsync("network.setProfile", p,
+                            [this, profile](
+                                    bool ok, const minijson::Value &res, const std::string &err) {
+                                slint::invoke_from_event_loop([this, ok, profile, res, err] {
+                                    if (ok) {
+                                        applyNetworkStatus(res);
+                                        refreshSettings();
+                                        const std::string pr(profile);
+                                        showToast(pr == "public"
+                                                        ? tr("已切换为「公共网络」强化防护",
+                                                                  "Switched to Public hardened profile")
+                                                        : pr == "work"
+                                                        ? tr("已切换为「工作专用网络」",
+                                                                  "Switched to Work private profile")
+                                                        : tr("已切换为「家庭信任网络」",
+                                                                  "Switched to Home trusted profile"),
+                                                pr == "public" ? "warning" : "success");
+                                    } else {
+                                        showToast(tr("切换网络情景失败: ",
+                                                          "Failed to switch profile: ")
+                                                        + err,
+                                                "danger");
+                                    }
+                                });
+                            });
+                });
+
+        w->on_set_network_policy([this](bool autoFollow, bool autoStealth, bool blockIn) {
+            minijson::Value p = minijson::Value::object();
+            p.set("autoFollowNetwork", autoFollow);
+            p.set("autoStealthOnPublic", autoStealth);
+            p.set("blockInboundOnPublic", blockIn);
+            m_api.callAsync("network.setPolicy", p,
+                    [this](bool ok, const minijson::Value &res, const std::string &err) {
+                        slint::invoke_from_event_loop([this, ok, res, err] {
+                            if (ok) {
+                                applyNetworkStatus(res);
+                                refreshSettings();
+                            } else {
+                                showToast(tr("更新网络策略失败: ", "Policy update failed: ") + err,
+                                        "danger");
+                            }
+                        });
+                    });
+        });
+
+        w->on_add_trusted_subnet([this](slint::SharedString cidr) {
+            minijson::Value p = minijson::Value::object();
+            p.set("cidr", std::string(cidr));
+            m_api.callAsync("network.addTrustedSubnet", p,
+                    [this](bool ok, const minijson::Value &res, const std::string &err) {
+                        slint::invoke_from_event_loop([this, ok, res, err] {
+                            if (ok) {
+                                applyNetworkStatus(res);
+                                showToast(tr("已添加信任局域网子网", "Trusted subnet added"),
+                                        "success");
+                            } else {
+                                showToast(tr("子网格式无效: ", "Invalid subnet: ") + err, "danger");
+                            }
+                        });
+                    });
+        });
+
+        w->on_remove_trusted_subnet([this](slint::SharedString cidr) {
+            minijson::Value p = minijson::Value::object();
+            p.set("cidr", std::string(cidr));
+            m_api.callAsync("network.removeTrustedSubnet", p,
+                    [this](bool ok, const minijson::Value &res, const std::string &) {
+                        if (ok) {
+                            slint::invoke_from_event_loop([this, res] { applyNetworkStatus(res); });
+                        }
+                    });
+        });
+
+        w->on_refresh_ports([this]() {
+            refreshPorts();
+            refreshListeningPorts();
+        });
+
+        w->on_toggle_port_rule(
+                [this](slint::SharedString id, bool enabled, slint::SharedString action) {
+                    minijson::Value p = minijson::Value::object();
+                    p.set("id", std::string(id));
+                    p.set("enabled", enabled);
+                    p.set("action", std::string(action));
+                    m_api.callAsync("ports.toggle", p,
+                            [this](bool ok, const minijson::Value &res, const std::string &err) {
+                                slint::invoke_from_event_loop([this, ok, res, err] {
+                                    if (ok) {
+                                        applyPortRules(res);
+                                        showToast(tr("端口规则已更新并实时下发 WFP",
+                                                          "Port rule updated in WFP"),
+                                                "success");
+                                    } else {
+                                        showToast(tr("更新端口规则失败: ",
+                                                          "Failed to update port rule: ")
+                                                        + err,
+                                                "danger");
+                                    }
+                                });
+                            });
+                });
+
+        w->on_upsert_port_rule([this](slint::SharedString name, slint::SharedString ports,
+                                       slint::SharedString proto, slint::SharedString dir,
+                                       slint::SharedString action) {
+            minijson::Value p = minijson::Value::object();
+            p.set("name", std::string(name));
+            p.set("ports", std::string(ports));
+            p.set("protocol", std::string(proto));
+            p.set("direction", std::string(dir));
+            p.set("action", std::string(action));
+            p.set("enabled", true);
+            m_api.callAsync("ports.upsert", p,
+                    [this](bool ok, const minijson::Value &res, const std::string &err) {
+                        slint::invoke_from_event_loop([this, ok, res, err] {
+                            if (ok) {
+                                applyPortRules(res);
+                                showToast(tr("已添加自定义端口规则", "Custom port rule added"),
+                                        "success");
+                            } else {
+                                showToast(tr("添加端口规则失败: ", "Invalid port rule: ") + err,
+                                        "danger");
+                            }
+                        });
+                    });
+        });
+
+        w->on_delete_port_rule([this](slint::SharedString id) {
+            minijson::Value p = minijson::Value::object();
+            p.set("id", std::string(id));
+            m_api.callAsync("ports.delete", p,
+                    [this](bool ok, const minijson::Value &res, const std::string &err) {
+                        slint::invoke_from_event_loop([this, ok, res, err] {
+                            if (ok) {
+                                applyPortRules(res);
+                                showToast(tr("已删除自定义端口规则", "Port rule removed"), "info");
+                            } else {
+                                showToast(tr("删除失败: ", "Delete failed: ") + err, "danger");
+                            }
+                        });
+                    });
+        });
+
+        w->on_quick_block_listening_port(
+                [this](slint::SharedString proto, int port, slint::SharedString procName) {
+                    minijson::Value p = minijson::Value::object();
+                    const std::string pr = toLowerAscii(std::string(proto));
+                    p.set("name",
+                            (m_zh ? "阻止端口 " : "Block Port ") + std::to_string(port) + " ("
+                                    + std::string(procName) + ")");
+                    p.set("ports", std::to_string(port));
+                    p.set("protocol", (pr == "udp") ? "udp" : "tcp");
+                    p.set("direction", "in");
+                    p.set("action", "block");
+                    p.set("enabled", true);
+                    m_api.callAsync("ports.upsert", p,
+                            [this, port](
+                                    bool ok, const minijson::Value &res, const std::string &err) {
+                                slint::invoke_from_event_loop([this, ok, port, res, err] {
+                                    if (ok) {
+                                        applyPortRules(res);
+                                        showToast(m_zh
+                                                        ? ("已通过 WFP 阻止入站端口 "
+                                                                + std::to_string(port))
+                                                        : ("Blocked inbound port "
+                                                                + std::to_string(port)
+                                                                + " via WFP"),
+                                                "success");
+                                    } else {
+                                        showToast(tr("阻止端口失败: ", "Failed to block port: ")
+                                                        + err,
+                                                "danger");
+                                    }
+                                });
+                            });
+                });
+
+        w->on_export_config_backup([this]() { exportConfigBackup(); });
+        w->on_import_config_backup([this]() { importConfigBackup(); });
     }
 
     void syncWindowWithCachedState()
@@ -2152,6 +2436,10 @@ private:
                     "warning");
         } else if (event == "vtReportReady") {
             applyVtReport(data);
+        } else if (event == "networkStatus") {
+            applyNetworkStatus(data);
+        } else if (event == "portsChanged") {
+            applyPortRules(data);
         } else if (event == "riskAlert") {
             const int appId = data.get("appId").asInt(0);
             const std::string name = data.get("name").asString();
@@ -2231,8 +2519,10 @@ private:
         m_filterEnabled = r.get("filterEnabled").asBool(true);
         m_filterMode = r.get("filterMode").asInt(3);
         m_alertedApps = r.get("alertedApps").asInt(0);
+        m_blockTraffic = r.get("blockTraffic").asInt(0);
         m_isHeadless = r.get("isHeadless").asBool(false);
-        m_tray.updateStatus(m_connected, m_filterEnabled, m_filterMode, m_alertedApps);
+        m_tray.updateStatus(
+                m_connected, m_filterEnabled, m_filterMode, m_alertedApps, m_blockTraffic);
 
         auto *w = win();
         if (!w)
@@ -2298,6 +2588,10 @@ private:
             refreshZones();
             refreshAllowIps();
         } else if (m_activePage == 5) {
+            refreshNetworkStatus();
+            refreshPorts();
+            refreshListeningPorts();
+        } else if (m_activePage == 6) {
             refreshSettings();
             refreshUpdateStatus();
             refreshSecurityStatus();
@@ -2549,9 +2843,228 @@ private:
                             c.reason = slint::SharedString(v.get("reason").asString());
                             m_connectionsCache.push_back(std::move(c));
                         }
+                        w->set_history_noise_ignore(res.get("noiseIgnoreEnabled").asBool(true));
+                        w->set_history_skipped_noise(res.get("skippedNoiseCount").asInt(0));
                         w->set_history_connections(
                                 std::make_shared<slint::VectorModel<ConnectionLogItem>>(
                                         m_connectionsCache));
+                    });
+                });
+    }
+
+    void refreshNetworkStatus()
+    {
+        m_api.callAsync("network.status", minijson::Value::object(),
+                [this](bool ok, const minijson::Value &res, const std::string &) {
+                    if (ok) {
+                        slint::invoke_from_event_loop([this, res] { applyNetworkStatus(res); });
+                    }
+                });
+    }
+
+    void applyNetworkStatus(const minijson::Value &r)
+    {
+        auto *w = win();
+        if (!w)
+            return;
+
+        w->set_net_active_profile(slint::SharedString(r.get("activeProfile").asString("home")));
+        w->set_net_active_key(slint::SharedString(r.get("activeNetworkKey").asString()));
+        w->set_net_primary_name(slint::SharedString(r.get("primaryName").asString()));
+        w->set_net_primary_desc(slint::SharedString(r.get("primaryDescription").asString()));
+        w->set_net_primary_kind(slint::SharedString(r.get("primaryKind").asString("ethernet")));
+        w->set_net_primary_ipv4(slint::SharedString(r.get("primaryIpv4").asString()));
+        w->set_net_primary_gateway(slint::SharedString(r.get("primaryGateway").asString()));
+        w->set_net_primary_subnet(slint::SharedString(r.get("primarySubnet").asString()));
+        w->set_net_auto_follow(r.get("autoFollowNetwork").asBool(true));
+        w->set_net_auto_stealth(r.get("autoStealthOnPublic").asBool(true));
+        w->set_net_block_inbound(r.get("blockInboundOnPublic").asBool(true));
+        w->set_net_effective_block_in(r.get("effectiveBlockInbound").asBool(false));
+
+        std::vector<slint::SharedString> subnets;
+        for (const auto &v : r.get("trustedSubnets").asArray()) {
+            subnets.emplace_back(v.asString());
+        }
+        w->set_net_trusted_subnets(
+                std::make_shared<slint::VectorModel<slint::SharedString>>(std::move(subnets)));
+
+        std::vector<NetworkAdapterItem> adapters;
+        for (const auto &v : r.get("adapters").asArray()) {
+            NetworkAdapterItem a;
+            a.id = slint::SharedString(v.get("id").asString());
+            a.friendly_name = slint::SharedString(v.get("friendlyName").asString());
+            a.description = slint::SharedString(v.get("description").asString());
+            a.kind = slint::SharedString(v.get("kind").asString("other"));
+            a.ipv4 = slint::SharedString(v.get("ipv4").asString());
+            a.ipv6 = slint::SharedString(v.get("ipv6").asString());
+            a.gateway = slint::SharedString(v.get("gateway").asString());
+            a.subnet_cidr = slint::SharedString(v.get("subnetCidr").asString());
+            a.is_primary = v.get("isPrimary").asBool(false);
+            adapters.push_back(std::move(a));
+        }
+        w->set_net_adapters(
+                std::make_shared<slint::VectorModel<NetworkAdapterItem>>(std::move(adapters)));
+
+        std::vector<KnownNetworkItem> known;
+        for (const auto &v : r.get("knownNetworks").asArray()) {
+            KnownNetworkItem kn;
+            kn.key = slint::SharedString(v.get("key").asString());
+            kn.label = slint::SharedString(v.get("label").asString());
+            kn.profile = slint::SharedString(v.get("profile").asString("home"));
+            known.push_back(std::move(kn));
+        }
+        w->set_net_known(std::make_shared<slint::VectorModel<KnownNetworkItem>>(std::move(known)));
+    }
+
+    void refreshPorts()
+    {
+        m_api.callAsync("ports.list", minijson::Value::object(),
+                [this](bool ok, const minijson::Value &res, const std::string &) {
+                    if (ok) {
+                        slint::invoke_from_event_loop([this, res] { applyPortRules(res); });
+                    }
+                });
+    }
+
+    void applyPortRules(const minijson::Value &r)
+    {
+        auto *w = win();
+        if (!w)
+            return;
+
+        std::vector<PortServiceItem> list;
+        for (const auto &v : r.get("rules").asArray()) {
+            PortServiceItem p;
+            p.id = slint::SharedString(v.get("id").asString());
+            const std::string nameZh = v.get("nameZh").asString();
+            const std::string nameEn = v.get("name").asString();
+            p.name = slint::SharedString((m_zh && !nameZh.empty()) ? nameZh : nameEn);
+            const std::string descZh = v.get("descriptionZh").asString();
+            const std::string descEn = v.get("description").asString();
+            p.description = slint::SharedString((m_zh && !descZh.empty()) ? descZh : descEn);
+            p.risk_level = slint::SharedString(v.get("riskLevel").asString("medium"));
+            p.protocol = slint::SharedString(v.get("protocol").asString("tcp"));
+            p.ports = slint::SharedString(v.get("ports").asString());
+            p.direction = slint::SharedString(v.get("direction").asString("in"));
+            p.action = slint::SharedString(v.get("action").asString("lan_only"));
+            p.builtin = v.get("builtin").asBool(false);
+            p.enabled = v.get("enabled").asBool(false);
+            list.push_back(std::move(p));
+        }
+        w->set_port_rules(std::make_shared<slint::VectorModel<PortServiceItem>>(std::move(list)));
+    }
+
+    void refreshListeningPorts()
+    {
+        m_api.callAsync("ports.listening", minijson::Value::object(),
+                [this](bool ok, const minijson::Value &res, const std::string &) {
+                    if (!ok)
+                        return;
+                    slint::invoke_from_event_loop([this, res] {
+                        auto *w = win();
+                        if (!w)
+                            return;
+                        const std::string filterLower =
+                                toLowerAscii(std::string(w->get_listen_search()));
+                        std::vector<ListeningPortItem> list;
+                        for (const auto &v : res.get("items").asArray()) {
+                            ListeningPortItem item;
+                            item.proto = slint::SharedString(v.get("proto").asString("TCP"));
+                            item.local_address =
+                                    slint::SharedString(v.get("localAddress").asString());
+                            item.local_port = v.get("localPort").asInt(0);
+                            item.pid = v.get("pid").asInt(0);
+                            item.process_name =
+                                    slint::SharedString(v.get("processName").asString());
+                            item.exe_path = slint::SharedString(v.get("exePath").asString());
+
+                            if (!filterLower.empty()) {
+                                const std::string hay = std::string(item.proto) + " "
+                                        + std::string(item.local_address) + ":"
+                                        + std::to_string(item.local_port) + " "
+                                        + std::string(item.process_name) + " "
+                                        + std::string(item.exe_path);
+                                if (!containsIcase(hay, filterLower))
+                                    continue;
+                            }
+                            list.push_back(std::move(item));
+                        }
+                        w->set_listening_ports(
+                                std::make_shared<slint::VectorModel<ListeningPortItem>>(
+                                        std::move(list)));
+                    });
+                });
+    }
+
+    void exportConfigBackup()
+    {
+        m_api.callAsync("config.export", minijson::Value::object(),
+                [this](bool ok, const minijson::Value &res, const std::string &err) {
+                    slint::invoke_from_event_loop([this, ok, res, err] {
+                        if (!ok) {
+                            showToast(tr("导出配置失败: ", "Backup export failed: ") + err,
+                                    "danger");
+                            return;
+                        }
+                        const std::string jsonText = res.get("jsonText").asString();
+                        const std::wstring path = browseSaveJsonBackup(m_zh);
+                        if (path.empty())
+                            return;
+                        FILE *fp = nullptr;
+                        _wfopen_s(&fp, path.c_str(), L"wb");
+                        if (!fp) {
+                            showToast(tr("无法写入备份文件", "Cannot write backup file"), "danger");
+                            return;
+                        }
+                        std::fwrite(jsonText.data(), 1, jsonText.size(), fp);
+                        std::fclose(fp);
+                        showToast(tr("已导出 ZeroWall 配置备份（含 SHA-256 校验）",
+                                          "ZeroWall configuration backup exported"),
+                                "success");
+                    });
+                });
+    }
+
+    void importConfigBackup()
+    {
+        const std::wstring path = browseOpenJsonBackup(m_zh);
+        if (path.empty())
+            return;
+        FILE *fp = nullptr;
+        _wfopen_s(&fp, path.c_str(), L"rb");
+        if (!fp) {
+            showToast(tr("无法读取备份文件", "Cannot read backup file"), "danger");
+            return;
+        }
+        std::string content;
+        char buf[8192];
+        size_t n = 0;
+        while ((n = std::fread(buf, 1, sizeof(buf), fp)) > 0) {
+            content.append(buf, n);
+            if (content.size() > 8 * 1024 * 1024)
+                break;
+        }
+        std::fclose(fp);
+
+        minijson::Value p = minijson::Value::object();
+        p.set("jsonText", content);
+        m_api.callAsync("config.import", p,
+                [this](bool ok, const minijson::Value &res, const std::string &err) {
+                    slint::invoke_from_event_loop([this, ok, res, err] {
+                        if (ok) {
+                            const int apps = res.get("importedApps").asInt(0);
+                            const int doms = res.get("importedDomains").asInt(0);
+                            refreshAllForActivePage();
+                            showToast(m_zh
+                                            ? ("备份已恢复（程序 " + std::to_string(apps) + " 条，域名 "
+                                                    + std::to_string(doms) + " 条）")
+                                            : ("Backup restored (" + std::to_string(apps)
+                                                    + " apps, " + std::to_string(doms)
+                                                    + " domains)"),
+                                    "success");
+                        } else {
+                            showToast(tr("恢复备份失败: ", "Restore failed: ") + err, "danger");
+                        }
                     });
                 });
     }
@@ -3178,6 +3691,7 @@ private:
     int m_chartMode = 0;
     int m_filterMode = 3;
     int m_alertedApps = 0;
+    int m_blockTraffic = 0;
     int m_activePage = 0;
     int m_activityTickCounter = 0;
     int m_toastSeq = 0;
