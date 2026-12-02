@@ -30,6 +30,28 @@ std::wstring siblingBackendExe()
     return siblingFile(L"ZeroWall.exe");
 }
 
+uint32_t runningServiceProcessId()
+{
+    SC_HANDLE scm = OpenSCManagerW(nullptr, nullptr, SC_MANAGER_CONNECT);
+    if (!scm) {
+        return 0;
+    }
+    SC_HANDLE svc = OpenServiceW(scm, ServiceName, SERVICE_QUERY_STATUS);
+    uint32_t pid = 0;
+    if (svc) {
+        SERVICE_STATUS_PROCESS ssp = {};
+        DWORD needed = 0;
+        if (QueryServiceStatusEx(svc, SC_STATUS_PROCESS_INFO,
+                    reinterpret_cast<LPBYTE>(&ssp), sizeof(ssp), &needed)
+                && ssp.dwCurrentState == SERVICE_RUNNING) {
+            pid = ssp.dwProcessId;
+        }
+        CloseServiceHandle(svc);
+    }
+    CloseServiceHandle(scm);
+    return pid;
+}
+
 bool runBackendElevated(const wchar_t *args, bool waitForExit = true)
 {
     const std::wstring exe = siblingBackendExe();
@@ -111,20 +133,28 @@ bool ApiClient::tryConnect()
         return false;
     }
 
-    // Zero-Trust Mutual Authentication: verify the pipe server is the legitimate ZeroWall.exe
-    // in our installation directory (and SYSTEM when running under ZeroWallSvc) to prevent
-    // Named Pipe Squatting / MITM attacks.
-    const bool portable = isPortableMode();
-    ZeroWallSecurity::PeerProcessInfo peerInfo = {};
-    if (!ZeroWallSecurity::verifyNamedPipePeerProcess(h, /*isServerSide=*/false,
-                /*strictSameDir=*/true, /*requireSystemServer=*/false, /*expectedSha256=*/{},
-                peerInfo)) {
-        CloseHandle(h);
-        return false;
-    }
-    if (!portable && !peerInfo.isLocalSystem && peerInfo.integrityRid < SECURITY_MANDATORY_HIGH_RID) {
-        CloseHandle(h);
-        return false;
+    // Zero-Trust Mutual Authentication: verify the pipe server is the legitimate ZeroWallSvc
+    // (authoritative Windows SCM PID check — works from non-elevated Medium-IL UI without
+    // needing SeDebugPrivilege) or the sibling elevated ZeroWall.exe in Portable/Headless mode.
+    ULONG serverPid = 0;
+    const BOOL gotServerPid = GetNamedPipeServerProcessId(h, &serverPid);
+    const uint32_t svcPid = runningServiceProcessId();
+    const bool verifiedByScm = (gotServerPid && serverPid != 0 && svcPid != 0 && serverPid == svcPid);
+
+    if (!verifiedByScm) {
+        const bool portable = isPortableMode();
+        ZeroWallSecurity::PeerProcessInfo peerInfo = {};
+        if (!ZeroWallSecurity::verifyNamedPipePeerProcess(h, /*isServerSide=*/false,
+                    /*strictSameDir=*/true, /*requireSystemServer=*/false, /*expectedSha256=*/{},
+                    peerInfo)) {
+            CloseHandle(h);
+            return false;
+        }
+        if (!portable && !peerInfo.isLocalSystem
+                && peerInfo.integrityRid < SECURITY_MANDATORY_HIGH_RID) {
+            CloseHandle(h);
+            return false;
+        }
     }
 
     DWORD mode = PIPE_READMODE_BYTE;

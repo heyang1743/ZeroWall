@@ -19,6 +19,7 @@ namespace {
 
 const QLoggingCategory LC("engine.security");
 const QString GenesisHash = QString(64, QLatin1Char('0'));
+constexpr int CurrentSealSchemaVersion = 2;
 
 QByteArray readMachineKeyMaterial(bool localMachineScope)
 {
@@ -411,6 +412,7 @@ bool SecurityManager::loadState()
             o.value(QStringLiteral("passwordIterations")).toInt(int(Pbkdf2Iterations)));
     m_lockTimeoutMinutes = qBound(1, o.value(QStringLiteral("lockTimeoutMinutes")).toInt(15), 240);
     m_savedSealHex = o.value(QStringLiteral("configSealHmac")).toString().toLower();
+    m_sealedSchemaVersion = o.value(QStringLiteral("configSealSchemaVersion")).toInt(1);
     return true;
 }
 
@@ -429,6 +431,7 @@ bool SecurityManager::saveStateLocked() const
     o.insert(QStringLiteral("passwordIterations"), int(m_passwordIterations));
     o.insert(QStringLiteral("lockTimeoutMinutes"), m_lockTimeoutMinutes);
     o.insert(QStringLiteral("configSealHmac"), m_savedSealHex);
+    o.insert(QStringLiteral("configSealSchemaVersion"), m_sealedSchemaVersion);
 
     QDir().mkpath(QFileInfo(path).absolutePath());
     QFile f(path);
@@ -711,6 +714,7 @@ bool SecurityManager::sealFileSet(const QStringList &filePaths, const QByteArray
         return false;
 
     m_savedSealHex = QString::fromLatin1(mac.toHex());
+    m_sealedSchemaVersion = CurrentSealSchemaVersion;
     m_configSealValid = true;
     m_configSealMessage = QStringLiteral("HMAC-SHA256 integrity seal verified");
     saveStateLocked();
@@ -726,6 +730,13 @@ bool SecurityManager::verifyFileSet(
         locker.unlock();
         sealFileSet(filePaths, extraDigest);
         outMessage = QStringLiteral("Initialized baseline HMAC-SHA256 integrity seal");
+        return true;
+    }
+    if (m_sealedSchemaVersion < CurrentSealSchemaVersion) {
+        // Software upgrade expanded the set of sealed config files: re-baseline cleanly
+        locker.unlock();
+        sealFileSet(filePaths, extraDigest);
+        outMessage = QStringLiteral("Migrated HMAC-SHA256 integrity seal baseline for new version");
         return true;
     }
 

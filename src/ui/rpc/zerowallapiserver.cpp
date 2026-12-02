@@ -668,6 +668,14 @@ void ZeroWallApiServer::onNewConnection()
 
         bool hashOk = peerOk;
         if (hashOk && m_strictPeerAuth) {
+            if (m_expectedUiSha256.isEmpty()) {
+                const std::wstring selfDir = ZeroWallSecurity::currentExecutableDir();
+                if (!selfDir.empty()) {
+                    const std::string uiHex =
+                            ZeroWallSecurity::computeFileSha256Hex(selfDir + L"\\ZeroWallUI.exe");
+                    m_expectedUiSha256 = QString::fromLatin1(uiHex.data(), int(uiHex.size()));
+                }
+            }
             const std::string peerHex = ZeroWallSecurity::computeFileSha256Hex(peerInfo.imagePath);
             const QString peerSha = QString::fromLatin1(peerHex.data(), int(peerHex.size()));
             const bool matchesUi = !m_expectedUiSha256.isEmpty() && peerSha == m_expectedUiSha256;

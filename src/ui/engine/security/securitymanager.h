@@ -149,6 +149,7 @@ private:
 
     QByteArray m_sealKey;
     QString m_savedSealHex;
+    int m_sealedSchemaVersion = 0;
     bool m_configSealValid = true;
     QString m_configSealMessage;
 

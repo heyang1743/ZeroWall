@@ -54,14 +54,22 @@ std::wstring fileNameOf(const std::wstring &normalizedPath)
     return normalizedPath.substr(pos + 1);
 }
 
-bool queryProcessTokenInfo(HANDLE proc, uint32_t &outIntegrityRid, bool &outIsSystem)
+bool queryProcessTokenInfo(
+        HANDLE proc, uint32_t &outIntegrityRid, bool &outIsSystem, bool *outAccessDenied = nullptr)
 {
     outIntegrityRid = 0;
     outIsSystem = false;
+    if (outAccessDenied) {
+        *outAccessDenied = false;
+    }
 
     HANDLE token = nullptr;
-    if (!OpenProcessToken(proc, TOKEN_QUERY, &token))
+    if (!OpenProcessToken(proc, TOKEN_QUERY, &token)) {
+        if (outAccessDenied && GetLastError() == ERROR_ACCESS_DENIED) {
+            *outAccessDenied = true;
+        }
         return false;
+    }
 
     // 1. Integrity level
     DWORD needed = 0;
@@ -288,12 +296,21 @@ bool verifyNamedPipePeerProcess(HANDLE pipeHandle, bool isServerSide, bool stric
         outInfo.imagePath = normalizePath(std::wstring(pathBuf, pathLen));
     }
 
-    queryProcessTokenInfo(proc, outInfo.integrityRid, outInfo.isLocalSystem);
+    bool tokenAccessDenied = false;
+    const bool gotToken = queryProcessTokenInfo(
+            proc, outInfo.integrityRid, outInfo.isLocalSystem, &tokenAccessDenied);
     CloseHandle(proc);
 
     if (outInfo.imagePath.empty()) {
         outInfo.rejectReason = "Unable to resolve peer executable image path";
         return false;
+    }
+
+    // When a standard Medium-IL client verifies an elevated (High-IL / SYSTEM) server,
+    // QueryFullProcessImageNameW succeeds while OpenProcessToken returns ERROR_ACCESS_DENIED
+    // (a Medium-IL client CAN read Low/Medium tokens, so ACCESS_DENIED indicates higher privilege).
+    if (!isServerSide && !gotToken && tokenAccessDenied) {
+        outInfo.integrityRid = SECURITY_MANDATORY_HIGH_RID;
     }
 
     // Reject Low / Untrusted / AppContainer / Browser sandbox callers
