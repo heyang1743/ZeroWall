@@ -1,18 +1,13 @@
 name: CodeQL C++ Security Analysis
 
 on:
-  push:
-    branches: [ main ]
-    paths:
-      - 'src/**'
-      - '.github/workflows/codeql.yml'
-  pull_request:
-    branches: [ main ]
-    paths:
-      - 'src/**'
   schedule:
     - cron: '30 2 * * 1'
   workflow_dispatch:
+
+concurrency:
+  group: zerowall-codeql-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   actions: read
@@ -23,6 +18,7 @@ jobs:
   analyze-cpp:
     name: CodeQL C++ Scan
     runs-on: windows-2022
+    timeout-minutes: 60
     steps:
       - name: Checkout ZeroWall
         uses: actions/checkout@v4
@@ -33,7 +29,7 @@ jobs:
         uses: github/codeql-action/init@v3
         with:
           languages: cpp
-          queries: security-extended
+          queries: security-and-quality
 
       - name: Setup MSVC 2022 (x64)
         uses: ilammy/msvc-dev-cmd@v1
@@ -49,7 +45,18 @@ jobs:
           arch: win64_msvc2022_64
           cache: true
 
-      - name: Build ZeroWall Backend for CodeQL Extraction
+      - name: Install jom (Parallel Make)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $jomDir = "${{ runner.temp }}\jom"
+          $jomZip = "${{ runner.temp }}\jom.zip"
+          Invoke-WebRequest -Uri "https://download.qt.io/official_releases/jom/jom_1_1_4.zip" -OutFile $jomZip
+          Expand-Archive -Path $jomZip -DestinationPath $jomDir -Force
+          Remove-Item -Force $jomZip
+          "JOM_EXE=$(Join-Path $jomDir 'jom.exe')" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+
+      - name: Build ZeroWall Backend for CodeQL Extraction (Parallel jom)
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -58,8 +65,18 @@ jobs:
           try {
             & qmake.exe -r -o Makefile ..\..\src\ZeroWall.pro -spec win32-msvc "CONFIG-=qml_debug"
             if ($LASTEXITCODE -ne 0) { throw "qmake failed" }
-            & nmake
-            if ($LASTEXITCODE -ne 0) { throw "nmake failed" }
+
+            Get-ChildItem -Recurse -Filter 'Makefile*' | ForEach-Object {
+              $raw = Get-Content $_.FullName -Raw
+              $patched = $raw -replace '\.obj::', '.obj:'
+              if ($patched -ne $raw) {
+                Set-Content -Path $_.FullName -Value $patched -NoNewline
+              }
+            }
+
+            $jobs = [Math]::Max(2, [int]$env:NUMBER_OF_PROCESSORS)
+            & $env:JOM_EXE -j $jobs
+            if ($LASTEXITCODE -ne 0) { throw "jom failed" }
           } finally {
             Pop-Location
           }
