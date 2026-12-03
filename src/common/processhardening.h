@@ -64,17 +64,33 @@ std::wstring currentExecutablePath();
 bool verifyNamedPipePeerProcess(HANDLE pipeHandle, bool isServerSide, bool strictSameDir,
         bool requireSystemServer, const std::string &expectedSha256, PeerProcessInfo &outInfo);
 
-// --- Pure Windows CNG (BCrypt) IPC Authenticated Channel Primitives ---
+// --- Pure Windows CNG (BCrypt) IPC Authenticated Channel Primitives (CNSA 2.0 HMAC-SHA384) ---
 // Zero AV-sensitive imports; shared identically by ZeroWall.exe (Qt) and ZeroWallUI.exe (Slint).
+
+inline constexpr size_t IpcSessionKeyBytes = 48; // 384-bit CNSA 2.0 session key
+inline constexpr size_t IpcMacHexLen = 96; // 384-bit HMAC-SHA384 hex tag
+
+struct SystemPqcStatus
+{
+    bool cngSha384 = false;
+    bool cngEcdsaP384 = false;
+    bool cngMlKem = false;
+    bool cngMlDsa = false;
+};
+
+// Probes native Windows CNG (SymCrypt) support for CNSA 2.0 & Post-Quantum algorithms.
+SystemPqcStatus probeSystemPqcStatus();
 
 // Generates cryptographically strong random bytes via BCryptGenRandom, returned as lowercase hex.
 std::string randomHexBytes(size_t numBytes);
 
-// Computes HMAC-SHA256 via Windows CNG; returns 32 raw bytes (empty on error).
+// Computes HMAC-SHA256 via Windows CNG; returns 32 raw bytes / 64 hex chars (empty on error).
 std::string computeHmacSha256Raw(const std::string &keyBytes, const std::string &message);
-
-// Computes HMAC-SHA256 via Windows CNG; returns 64 lowercase hex chars (empty on error).
 std::string computeHmacSha256Hex(const std::string &keyBytes, const std::string &message);
+
+// Computes HMAC-SHA384 (CNSA 2.0) via Windows CNG; returns 48 raw bytes / 96 hex chars.
+std::string computeHmacSha384Raw(const std::string &keyBytes, const std::string &message);
+std::string computeHmacSha384Hex(const std::string &keyBytes, const std::string &message);
 
 // Constant-time equality comparison for MACs / tokens (returns false if empty or length differs).
 bool constantTimeEquals(const std::string &a, const std::string &b);
@@ -82,19 +98,19 @@ bool constantTimeEquals(const std::string &a, const std::string &b);
 // Securely wipes sensitive key/token material in std::string memory before releasing.
 void secureZeroString(std::string &s);
 
-// Derives a 32-byte ephemeral per-connection IPC session key bound to both random nonces,
-// both OS-verified process IDs, and both verified executable SHA-256 digests.
+// Derives a 48-byte (384-bit, CNSA 2.0) ephemeral per-connection IPC session key bound to both
+// random nonces, both OS-verified process IDs, and both verified executable SHA-256 digests.
 std::string deriveIpcSessionKey(const std::string &serverNonce, const std::string &clientNonce,
         uint32_t serverPid, uint32_t clientPid, const std::string &serverSha256,
         const std::string &clientSha256);
 
-// Computes 64-char hex handshake proof for mutual cryptographic channel binding.
+// Computes 96-char hex HMAC-SHA384 handshake proof for mutual cryptographic channel binding.
 // direction: "C2S_AUTH" (client proof) or "S2C_AUTH" (server proof).
 std::string computeIpcHandshakeProof(const std::string &sessionKey, const char *direction,
         const std::string &sessionId, const std::string &firstNonce,
         const std::string &secondNonce);
 
-// Computes 64-char hex per-message anti-tamper / anti-replay MAC for an IPC JSON envelope.
+// Computes 96-char hex per-message HMAC-SHA384 anti-tamper / anti-replay MAC for an IPC envelope.
 // direction: "C2S" (client -> server) or "S2C" (server -> client).
 std::string computeIpcFrameMac(const std::string &sessionKey, const char *direction, uint64_t seq,
         const std::string &payloadUtf8);

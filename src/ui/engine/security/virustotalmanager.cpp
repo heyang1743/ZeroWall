@@ -20,6 +20,7 @@
 #include <engine/security/securitymanager.h>
 #include <fort_version.h>
 #include <util/dateutil.h>
+#include <util/net/netdownloader.h>
 
 namespace {
 
@@ -513,6 +514,7 @@ void VirusTotalManager::fetchRemoteReport(
 
     const QUrl url(QStringLiteral("https://www.virustotal.com") + apiPath);
     QNetworkRequest req(url);
+    NetDownloader::applyHardenedTls(req);
     req.setHeader(QNetworkRequest::UserAgentHeader,
             QStringLiteral("ZeroWall/%1").arg(QLatin1String(APP_VERSION_STR)));
     req.setRawHeader("Accept", "application/json");

@@ -360,6 +360,86 @@ bool verifyNamedPipePeerProcess(HANDLE pipeHandle, bool isServerSide, bool stric
     return true;
 }
 
+namespace {
+
+bool probeCngAlg(const wchar_t *algId)
+{
+    BCRYPT_ALG_HANDLE hAlg = nullptr;
+    if (BCryptOpenAlgorithmProvider(&hAlg, algId, nullptr, 0) == 0 && hAlg) {
+        BCryptCloseAlgorithmProvider(hAlg, 0);
+        return true;
+    }
+    return false;
+}
+
+std::string computeCngHmacRaw(
+        const wchar_t *algId, size_t expectedLen, const std::string &keyBytes,
+        const std::string &message)
+{
+    if (keyBytes.empty() || expectedLen == 0 || expectedLen > 64)
+        return {};
+
+    BCRYPT_ALG_HANDLE hAlg = nullptr;
+    if (BCryptOpenAlgorithmProvider(&hAlg, algId, nullptr, BCRYPT_ALG_HANDLE_HMAC_FLAG) != 0) {
+        return {};
+    }
+
+    DWORD objLen = 0;
+    DWORD cbData = 0;
+    std::string mac;
+    if (BCryptGetProperty(hAlg, BCRYPT_OBJECT_LENGTH, reinterpret_cast<PUCHAR>(&objLen),
+                sizeof(objLen), &cbData, 0)
+            == 0) {
+        std::vector<BYTE> hashObj(objLen);
+        BCRYPT_HASH_HANDLE hHash = nullptr;
+        if (BCryptCreateHash(hAlg, &hHash, hashObj.data(), objLen,
+                    const_cast<PUCHAR>(reinterpret_cast<const UCHAR *>(keyBytes.data())),
+                    static_cast<ULONG>(keyBytes.size()), 0)
+                == 0) {
+            if (message.empty()
+                    || BCryptHashData(hHash,
+                               const_cast<PUCHAR>(reinterpret_cast<const UCHAR *>(message.data())),
+                               static_cast<ULONG>(message.size()), 0)
+                            == 0) {
+                BYTE digest[64] = {};
+                if (BCryptFinishHash(hHash, digest, static_cast<ULONG>(expectedLen), 0) == 0) {
+                    mac.assign(reinterpret_cast<const char *>(digest), expectedLen);
+                }
+                SecureZeroMemory(digest, sizeof(digest));
+            }
+            BCryptDestroyHash(hHash);
+        }
+        SecureZeroMemory(hashObj.data(), hashObj.size());
+    }
+
+    BCryptCloseAlgorithmProvider(hAlg, 0);
+    return mac;
+}
+
+std::string bytesToHexLower(const std::string &raw)
+{
+    static constexpr char Hex[] = "0123456789abcdef";
+    std::string hex;
+    hex.reserve(raw.size() * 2);
+    for (unsigned char c : raw) {
+        hex.push_back(Hex[(c >> 4) & 0xF]);
+        hex.push_back(Hex[c & 0xF]);
+    }
+    return hex;
+}
+
+} // namespace
+
+SystemPqcStatus probeSystemPqcStatus()
+{
+    SystemPqcStatus st = {};
+    st.cngSha384 = probeCngAlg(BCRYPT_SHA384_ALGORITHM);
+    st.cngEcdsaP384 = probeCngAlg(BCRYPT_ECDSA_P384_ALGORITHM);
+    st.cngMlKem = probeCngAlg(L"ML-KEM");
+    st.cngMlDsa = probeCngAlg(L"ML-DSA");
+    return st;
+}
+
 std::string randomHexBytes(size_t numBytes)
 {
     if (numBytes == 0 || numBytes > 4096)
@@ -385,46 +465,7 @@ std::string randomHexBytes(size_t numBytes)
 
 std::string computeHmacSha256Raw(const std::string &keyBytes, const std::string &message)
 {
-    if (keyBytes.empty())
-        return {};
-
-    BCRYPT_ALG_HANDLE hAlg = nullptr;
-    if (BCryptOpenAlgorithmProvider(
-                &hAlg, BCRYPT_SHA256_ALGORITHM, nullptr, BCRYPT_ALG_HANDLE_HMAC_FLAG)
-            != 0) {
-        return {};
-    }
-
-    DWORD objLen = 0;
-    DWORD cbData = 0;
-    std::string mac;
-    if (BCryptGetProperty(hAlg, BCRYPT_OBJECT_LENGTH, reinterpret_cast<PUCHAR>(&objLen),
-                sizeof(objLen), &cbData, 0)
-            == 0) {
-        std::vector<BYTE> hashObj(objLen);
-        BCRYPT_HASH_HANDLE hHash = nullptr;
-        if (BCryptCreateHash(hAlg, &hHash, hashObj.data(), objLen,
-                    const_cast<PUCHAR>(reinterpret_cast<const UCHAR *>(keyBytes.data())),
-                    static_cast<ULONG>(keyBytes.size()), 0)
-                == 0) {
-            if (message.empty()
-                    || BCryptHashData(hHash,
-                               const_cast<PUCHAR>(reinterpret_cast<const UCHAR *>(message.data())),
-                               static_cast<ULONG>(message.size()), 0)
-                            == 0) {
-                BYTE digest[32] = {};
-                if (BCryptFinishHash(hHash, digest, sizeof(digest), 0) == 0) {
-                    mac.assign(reinterpret_cast<const char *>(digest), sizeof(digest));
-                }
-                SecureZeroMemory(digest, sizeof(digest));
-            }
-            BCryptDestroyHash(hHash);
-        }
-        SecureZeroMemory(hashObj.data(), hashObj.size());
-    }
-
-    BCryptCloseAlgorithmProvider(hAlg, 0);
-    return mac;
+    return computeCngHmacRaw(BCRYPT_SHA256_ALGORITHM, 32, keyBytes, message);
 }
 
 std::string computeHmacSha256Hex(const std::string &keyBytes, const std::string &message)
@@ -432,14 +473,22 @@ std::string computeHmacSha256Hex(const std::string &keyBytes, const std::string 
     std::string raw = computeHmacSha256Raw(keyBytes, message);
     if (raw.size() != 32)
         return {};
+    std::string hex = bytesToHexLower(raw);
+    secureZeroString(raw);
+    return hex;
+}
 
-    static constexpr char Hex[] = "0123456789abcdef";
-    std::string hex;
-    hex.reserve(64);
-    for (unsigned char c : raw) {
-        hex.push_back(Hex[(c >> 4) & 0xF]);
-        hex.push_back(Hex[c & 0xF]);
-    }
+std::string computeHmacSha384Raw(const std::string &keyBytes, const std::string &message)
+{
+    return computeCngHmacRaw(BCRYPT_SHA384_ALGORITHM, 48, keyBytes, message);
+}
+
+std::string computeHmacSha384Hex(const std::string &keyBytes, const std::string &message)
+{
+    std::string raw = computeHmacSha384Raw(keyBytes, message);
+    if (raw.size() != 48)
+        return {};
+    std::string hex = bytesToHexLower(raw);
     secureZeroString(raw);
     return hex;
 }
@@ -473,7 +522,7 @@ std::string deriveIpcSessionKey(const std::string &serverNonce, const std::strin
         return {};
     }
 
-    static const std::string DomainKey = "ZeroWall-IPC-v2-SessionKey-2026";
+    static const std::string DomainKey = "ZeroWall-IPC-v3-CNSA2-SessionKey-2026";
     std::string transcript;
     transcript.reserve(serverNonce.size() + clientNonce.size() + serverSha256.size()
             + clientSha256.size() + 48);
@@ -489,15 +538,15 @@ std::string deriveIpcSessionKey(const std::string &serverNonce, const std::strin
     transcript.push_back('|');
     transcript.append(clientSha256);
 
-    return computeHmacSha256Raw(DomainKey, transcript);
+    return computeHmacSha384Raw(DomainKey, transcript);
 }
 
 std::string computeIpcHandshakeProof(const std::string &sessionKey, const char *direction,
         const std::string &sessionId, const std::string &firstNonce,
         const std::string &secondNonce)
 {
-    if (sessionKey.size() != 32 || !direction || sessionId.empty() || firstNonce.empty()
-            || secondNonce.empty()) {
+    if (sessionKey.size() != IpcSessionKeyBytes || !direction || sessionId.empty()
+            || firstNonce.empty() || secondNonce.empty()) {
         return {};
     }
     std::string msg;
@@ -509,13 +558,13 @@ std::string computeIpcHandshakeProof(const std::string &sessionKey, const char *
     msg.append(firstNonce);
     msg.push_back('|');
     msg.append(secondNonce);
-    return computeHmacSha256Hex(sessionKey, msg);
+    return computeHmacSha384Hex(sessionKey, msg);
 }
 
 std::string computeIpcFrameMac(const std::string &sessionKey, const char *direction, uint64_t seq,
         const std::string &payloadUtf8)
 {
-    if (sessionKey.size() != 32 || !direction || seq == 0)
+    if (sessionKey.size() != IpcSessionKeyBytes || !direction || seq == 0)
         return {};
 
     std::string msg;
@@ -525,7 +574,7 @@ std::string computeIpcFrameMac(const std::string &sessionKey, const char *direct
     msg.append(std::to_string(seq));
     msg.push_back('|');
     msg.append(payloadUtf8);
-    return computeHmacSha256Hex(sessionKey, msg);
+    return computeHmacSha384Hex(sessionKey, msg);
 }
 
 } // namespace ZeroWallSecurity

@@ -102,7 +102,7 @@ TEST_F(ZeroWallApiTest, pipeRoundTrip)
     const uint32_t selfPid = static_cast<uint32_t>(GetCurrentProcessId());
     const std::string sessionKey = ZeroWallSecurity::deriveIpcSessionKey(
             serverNonce, clientNonce, selfPid, selfPid, selfSha, selfSha);
-    ASSERT_EQ(sessionKey.size(), 32u);
+    ASSERT_EQ(sessionKey.size(), ZeroWallSecurity::IpcSessionKeyBytes);
 
     const std::string cProof = ZeroWallSecurity::computeIpcHandshakeProof(
             sessionKey, "C2S_AUTH", sid, serverNonce, clientNonce);

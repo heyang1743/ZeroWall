@@ -36,6 +36,9 @@ public:
     // private/loopback/link-local/multicast IPs (anti-SSRF & anti-downgrade).
     static bool isSafeRemoteUrl(const QUrl &url, QString *reasonOut = nullptr);
 
+    // Applies modern fail-closed TLS baseline (TLS 1.2+ / prefer TLS 1.3 + strict VerifyPeer).
+    static void applyHardenedTls(QNetworkRequest &request);
+
 signals:
     void startedChanged(bool started);
     void dataReceived(int size);

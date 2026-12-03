@@ -108,6 +108,15 @@ void scoreSignature(const CodeSignInfo &sig, ProcessRiskReport &report)
 
     if (sig.isSigned && sig.isValid) {
         report.publisher = sig.publisher;
+        if (sig.isWeakOrDeprecatedAlg) {
+            report.score += 20;
+            report.reasons.append(
+                    QStringLiteral("Deprecated/weak signature algorithm (%1/%2; PP-26-4956)")
+                            .arg(sig.keyAlgorithm.isEmpty() ? QStringLiteral("unknown")
+                                                            : sig.keyAlgorithm,
+                                    sig.hashAlgorithm.isEmpty() ? QStringLiteral("unknown")
+                                                                : sig.hashAlgorithm));
+        }
         return;
     }
 

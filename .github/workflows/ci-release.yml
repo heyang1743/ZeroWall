@@ -271,6 +271,34 @@ jobs:
           $lines | Set-Content -Encoding ASCII (Join-Path $outDir 'SHA256SUMS.txt')
           Get-Content (Join-Path $outDir 'SHA256SUMS.txt')
 
+      - name: Sign SHA256SUMS.txt with Hybrid ML-DSA-65 + ECDSA-P384 (Optional Secret)
+        shell: pwsh
+        env:
+          ZEROWALL_PQC_SIGNING_KEY_B64: ${{ secrets.ZEROWALL_PQC_SIGNING_KEY_B64 }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ([string]::IsNullOrWhiteSpace($env:ZEROWALL_PQC_SIGNING_KEY_B64)) {
+            Write-Output "ZEROWALL_PQC_SIGNING_KEY_B64 not set; skipping automated PQC signing (sign offline with ZeroWall --pqc-sign)."
+            exit 0
+          }
+          $ver = $env:APP_VER
+          $outDir = "build\release-v$ver"
+          $qtBin = Split-Path (Get-Command qmake.exe).Source -Parent
+          $env:PATH = "$qtBin;$env:PATH"
+          $tmpKey = Join-Path $env:RUNNER_TEMP 'zerowall-pqc-sign.json'
+          try {
+            $raw = [Convert]::FromBase64String($env:ZEROWALL_PQC_SIGNING_KEY_B64.Trim())
+            [IO.File]::WriteAllBytes($tmpKey, $raw)
+            $sums = Join-Path $outDir 'SHA256SUMS.txt'
+            $sig  = Join-Path $outDir 'SHA256SUMS.txt.sig'
+            $p1 = Start-Process -FilePath 'build\build-win10\ui_bin\ZeroWall.exe' -ArgumentList @('--pqc-sign', $tmpKey, $sums, $sig) -Wait -PassThru
+            if ($p1.ExitCode -ne 0) { throw "PQC signing failed (exit $($p1.ExitCode))" }
+            $p2 = Start-Process -FilePath 'build\build-win10\ui_bin\ZeroWall.exe' -ArgumentList @('--pqc-verify', $sums, $sig) -Wait -PassThru
+            if ($p2.ExitCode -ne 0) { throw "PQC self-verification failed (exit $($p2.ExitCode))" }
+          } finally {
+            if (Test-Path $tmpKey) { Remove-Item -Force $tmpKey }
+          }
+
       - name: VirusTotal Multi-Engine Scan & Security Report
         shell: pwsh
         env:
@@ -372,5 +400,5 @@ jobs:
           files: |
             build/release-v${{ env.APP_VER }}/ZeroWall-${{ env.APP_VER }}-windows-x64-setup.exe
             build/release-v${{ env.APP_VER }}/ZeroWall-${{ env.APP_VER }}-windows-x64-portable.zip
-            build/release-v${{ env.APP_VER }}/SHA256SUMS.txt
+            build/release-v${{ env.APP_VER }}/SHA256SUMS.txt*
             build/release-v${{ env.APP_VER }}/VIRUSTOTAL_REPORT.md

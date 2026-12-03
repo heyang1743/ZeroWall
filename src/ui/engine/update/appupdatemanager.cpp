@@ -21,8 +21,10 @@
 #include <fortsettings.h>
 #include <common/processhardening.h>
 #include <engine/security/securitymanager.h>
+#include <engine/security/updatesignature.h>
 #include <util/dateutil.h>
 #include <util/ioc/ioccontainer.h>
+#include <util/net/netdownloader.h>
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -34,6 +36,7 @@ const QLoggingCategory LC("engine.update");
 
 constexpr qint64 MaxReleaseJsonBytes = 2 * 1024 * 1024; // 2 MB
 constexpr qint64 MaxSumsFileBytes = 256 * 1024; // 256 KB
+constexpr qint64 MaxSumsSigFileBytes = 32 * 1024; // 32 KB
 constexpr qint64 MaxUpdatePackageBytes = 150 * 1024 * 1024; // 150 MB
 
 bool isSafeUpdateFileName(const QString &fileName)
@@ -239,6 +242,7 @@ bool AppUpdateManager::parseLatestReleaseJson(const QByteArray &json, bool isPor
     QString assetUrl;
     qint64 assetSize = 0;
     QString sumsUrl;
+    QString sumsSigUrl;
 
     const QJsonArray assets = root.value(QStringLiteral("assets")).toArray();
     for (const QJsonValue &av : assets) {
@@ -248,6 +252,10 @@ bool AppUpdateManager::parseLatestReleaseJson(const QByteArray &json, bool isPor
         if (name.compare(QStringLiteral("SHA256SUMS.txt"), Qt::CaseInsensitive) == 0) {
             if (isAllowedUpdateUrl(QUrl(url))) {
                 sumsUrl = url;
+            }
+        } else if (name.compare(QStringLiteral("SHA256SUMS.txt.sig"), Qt::CaseInsensitive) == 0) {
+            if (isAllowedUpdateUrl(QUrl(url))) {
+                sumsSigUrl = url;
             }
         } else if (name.endsWith(wantedSuffix, Qt::CaseInsensitive)) {
             if (isAllowedUpdateUrl(QUrl(url))) {
@@ -268,6 +276,11 @@ bool AppUpdateManager::parseLatestReleaseJson(const QByteArray &json, bool isPor
     outStatus.downloadUrl = assetUrl;
     outStatus.bytesTotal = assetSize;
     outStatus.sumsUrl = sumsUrl;
+    outStatus.sumsSigUrl = sumsSigUrl;
+    outStatus.pqcSignatureVerified = false;
+    outStatus.signatureScheme = UpdateSignature::hasPinnedPublicKeys()
+            ? QString::fromLatin1(UpdateSignature::HybridSchemeName)
+            : QString();
     outStatus.error.clear();
     outStatus.state = hasNew ? QStringLiteral("available") : QStringLiteral("up_to_date");
     return true;
@@ -317,6 +330,7 @@ void AppUpdateManager::checkNow()
     ensureNetworkManager();
 
     QNetworkRequest req{ QUrl(QStringLiteral(APP_UPDATES_API_URL)) };
+    NetDownloader::applyHardenedTls(req);
     req.setHeader(QNetworkRequest::UserAgentHeader,
             QStringLiteral("ZeroWall/%1").arg(QLatin1String(APP_VERSION_STR)));
     req.setRawHeader("Accept", "application/vnd.github+json");
@@ -439,11 +453,19 @@ bool AppUpdateManager::startDownload(QString &errorOut)
             errorOut = QStringLiteral("Release is missing trusted SHA256SUMS.txt (fail-closed)");
             return false;
         }
+        if (UpdateSignature::hasPinnedPublicKeys()
+                && (m_status.sumsSigUrl.isEmpty()
+                        || !isAllowedUpdateUrl(QUrl(m_status.sumsSigUrl)))) {
+            errorOut = QStringLiteral(
+                    "Fail-closed: release is missing ML-DSA-65+ECDSA-P384 signature (SHA256SUMS.txt.sig)");
+            return false;
+        }
 
         m_status.state = QStringLiteral("downloading");
         m_status.progressPercent = 0;
         m_status.bytesReceived = 0;
         m_status.sha256Verified = false;
+        m_status.pqcSignatureVerified = false;
         m_status.expectedSha256.clear();
         m_status.error.clear();
         downloadUrl = m_status.downloadUrl;
@@ -455,6 +477,7 @@ bool AppUpdateManager::startDownload(QString &errorOut)
     ensureNetworkManager();
 
     QNetworkRequest sreq{ QUrl(sumsUrl) };
+    NetDownloader::applyHardenedTls(sreq);
     sreq.setHeader(QNetworkRequest::UserAgentHeader,
             QStringLiteral("ZeroWall/%1").arg(QLatin1String(APP_VERSION_STR)));
     sreq.setAttribute(QNetworkRequest::RedirectPolicyAttribute,
@@ -464,13 +487,28 @@ bool AppUpdateManager::startDownload(QString &errorOut)
     attachUpdateReplyGuards(sreply, MaxSumsFileBytes, QStringLiteral("sha256sums"));
     connect(sreply, &QNetworkReply::finished, this, [this, sreply, fileName] {
         sreply->deleteLater();
-        QString expected;
+        QByteArray sumsData;
         if (sreply->error() == QNetworkReply::NoError && isAllowedUpdateUrl(sreply->url())) {
-            const QByteArray sumsData = sreply->read(MaxSumsFileBytes + 1);
-            if (sumsData.size() <= MaxSumsFileBytes) {
-                expected = parseSha256FromSums(QString::fromUtf8(sumsData), fileName);
-            }
+            sumsData = sreply->read(MaxSumsFileBytes + 1);
         }
+        if (sumsData.isEmpty() || sumsData.size() > MaxSumsFileBytes) {
+            {
+                QMutexLocker locker(&m_mutex);
+                m_status.state = QStringLiteral("error");
+                m_status.sha256Verified = false;
+                m_status.pqcSignatureVerified = false;
+                m_status.error = QStringLiteral("Fail-closed: SHA256SUMS.txt unavailable or oversized");
+            }
+            emit statusChanged();
+            return;
+        }
+
+        if (UpdateSignature::hasPinnedPublicKeys()) {
+            fetchSignatureAndDownload(sumsData, fileName);
+            return;
+        }
+
+        const QString expected = parseSha256FromSums(QString::fromUtf8(sumsData), fileName);
         if (!isValidSha256Hex(expected)) {
             {
                 QMutexLocker locker(&m_mutex);
@@ -486,6 +524,91 @@ bool AppUpdateManager::startDownload(QString &errorOut)
         downloadBinaryAfterSums(expected);
     });
     return true;
+}
+
+void AppUpdateManager::fetchSignatureAndDownload(
+        const QByteArray &sumsData, const QString &fileName)
+{
+    QString sigUrl;
+    {
+        QMutexLocker locker(&m_mutex);
+        sigUrl = m_status.sumsSigUrl;
+    }
+    if (!isAllowedUpdateUrl(QUrl(sigUrl))) {
+        {
+            QMutexLocker locker(&m_mutex);
+            m_status.state = QStringLiteral("error");
+            m_status.pqcSignatureVerified = false;
+            m_status.error = QStringLiteral("Untrusted SHA256SUMS.txt.sig URL rejected");
+        }
+        emit statusChanged();
+        return;
+    }
+
+    QNetworkRequest sigReq{ QUrl(sigUrl) };
+    NetDownloader::applyHardenedTls(sigReq);
+    sigReq.setHeader(QNetworkRequest::UserAgentHeader,
+            QStringLiteral("ZeroWall/%1").arg(QLatin1String(APP_VERSION_STR)));
+    sigReq.setAttribute(QNetworkRequest::RedirectPolicyAttribute,
+            QNetworkRequest::NoLessSafeRedirectPolicy);
+
+    QNetworkReply *sigReply = m_nam->get(sigReq);
+    attachUpdateReplyGuards(sigReply, MaxSumsSigFileBytes, QStringLiteral("pqc-signature"));
+    connect(sigReply, &QNetworkReply::finished, this, [this, sigReply, sumsData, fileName] {
+        sigReply->deleteLater();
+        QByteArray sigData;
+        if (sigReply->error() == QNetworkReply::NoError && isAllowedUpdateUrl(sigReply->url())) {
+            sigData = sigReply->read(MaxSumsSigFileBytes + 1);
+        }
+
+        QString sigErr;
+        if (sigData.isEmpty() || sigData.size() > MaxSumsSigFileBytes
+                || !UpdateSignature::verifyPayloadWithPinnedKeys(sumsData, sigData, sigErr)) {
+            if (sigErr.isEmpty()) {
+                sigErr = QStringLiteral("Failed to download SHA256SUMS.txt.sig");
+            }
+            if (auto *sm = IoCPinned() ? IoCPinned()->resolve<SecurityManager>() : nullptr) {
+                sm->recordAudit(QStringLiteral("critical"), QStringLiteral("UPDATE"),
+                        QStringLiteral("AppUpdateManager"),
+                        QStringLiteral("Blocked release with invalid ML-DSA-65+ECDSA-P384 signature: %1")
+                                .arg(sigErr));
+            }
+            {
+                QMutexLocker locker(&m_mutex);
+                m_status.state = QStringLiteral("error");
+                m_status.pqcSignatureVerified = false;
+                m_status.error = QStringLiteral("PQC/CNSA 2.0 signature rejected: ") + sigErr;
+            }
+            emit statusChanged();
+            return;
+        }
+
+        {
+            QMutexLocker locker(&m_mutex);
+            m_status.pqcSignatureVerified = true;
+            m_status.signatureScheme = QString::fromLatin1(UpdateSignature::HybridSchemeName);
+        }
+        if (auto *sm = IoCPinned() ? IoCPinned()->resolve<SecurityManager>() : nullptr) {
+            sm->recordAudit(QStringLiteral("info"), QStringLiteral("UPDATE"),
+                    QStringLiteral("AppUpdateManager"),
+                    QStringLiteral("Verified offline hybrid ML-DSA-65 + ECDSA-P384 release signature"));
+        }
+
+        const QString expected = parseSha256FromSums(QString::fromUtf8(sumsData), fileName);
+        if (!isValidSha256Hex(expected)) {
+            {
+                QMutexLocker locker(&m_mutex);
+                m_status.state = QStringLiteral("error");
+                m_status.sha256Verified = false;
+                m_status.error = QStringLiteral(
+                        "Fail-closed: signed SHA256SUMS.txt is missing entry for %1")
+                                         .arg(fileName);
+            }
+            emit statusChanged();
+            return;
+        }
+        downloadBinaryAfterSums(expected);
+    });
 }
 
 void AppUpdateManager::downloadBinaryAfterSums(const QString &expectedSha256)
@@ -543,6 +666,7 @@ void AppUpdateManager::downloadBinaryAfterSums(const QString &expectedSha256)
     const QString destPath = baseDir + QLatin1Char('/') + safeName;
 
     QNetworkRequest req{ QUrl(url) };
+    NetDownloader::applyHardenedTls(req);
     req.setHeader(QNetworkRequest::UserAgentHeader,
             QStringLiteral("ZeroWall/%1").arg(QLatin1String(APP_VERSION_STR)));
     req.setAttribute(QNetworkRequest::RedirectPolicyAttribute,

@@ -25,6 +25,7 @@
 #include <engine/wfp/wfpbackend.h>
 #include <fortglobal.h>
 #include <util/dateutil.h>
+#include <util/net/netdownloader.h>
 #include <util/net/netformatutil.h>
 #include <util/processinfo.h>
 
@@ -615,6 +616,7 @@ void DomainFilterManager::updatePresetsNow()
     }
 
     QNetworkRequest req{ QUrl(url) };
+    NetDownloader::applyHardenedTls(req);
     req.setHeader(QNetworkRequest::UserAgentHeader,
             QStringLiteral("ZeroWall/%1").arg(QLatin1String(APP_VERSION_STR)));
     req.setAttribute(QNetworkRequest::RedirectPolicyAttribute,

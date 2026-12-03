@@ -16,10 +16,14 @@
 
 #include <common/processhardening.h>
 #include <engine/domain/domainfiltermanager.h>
+#include <engine/risk/processriskanalyzer.h>
+#include <engine/security/pqc_mldsa65.h>
 #include <engine/security/securitymanager.h>
+#include <engine/security/updatesignature.h>
 #include <engine/security/virustotalmanager.h>
 #include <engine/update/appupdatemanager.h>
 #include <rpc/zerowallapiserver.h>
+#include <util/codesignutil.h>
 #include <util/ioc/ioccontainer.h>
 #include <util/net/netdownloader.h>
 
@@ -422,7 +426,7 @@ bool performTestHandshake(QLocalSocket &sock, QByteArray &readBuf, std::string &
 
     outSessionKey = ZeroWallSecurity::deriveIpcSessionKey(
             serverNonce, clientNonce, selfPid, selfPid, selfSha, selfSha);
-    if (outSessionKey.size() != 32)
+    if (outSessionKey.size() != ZeroWallSecurity::IpcSessionKeyBytes)
         return false;
 
     const std::string proof = ZeroWallSecurity::computeIpcHandshakeProof(
@@ -468,7 +472,8 @@ bool readVerifiedResponse(QLocalSocket &sock, QByteArray &readBuf, const std::st
     const quint64 seq = quint64(env.value("seq").toDouble(0));
     const QByteArray payload = env.value("payload").toString().toUtf8();
     const std::string mac = env.value("mac").toString().toStdString();
-    if (seq <= lastServerSeq || payload.isEmpty() || mac.size() != 64)
+    if (seq <= lastServerSeq || payload.isEmpty()
+            || mac.size() != ZeroWallSecurity::IpcMacHexLen)
         return false;
     const std::string expectedMac = ZeroWallSecurity::computeIpcFrameMac(sessionKey, "S2C", seq,
             std::string(payload.constData(), size_t(payload.size())));
@@ -618,11 +623,11 @@ TEST_F(SecurityTest, configImportRequiresValidSha256AndHardenedLocalSecretV2)
     ioc.setService<SecurityManager>(sm);
     sm->setUp();
 
-    // 1. Hardened v2 local secret uses .entropy + PBKDF2-100k + AES-256-GCM (flag byte 2 or 3)
-    const QByteArray secret("ZeroWallSecretMaterial_v122");
+    // 1. Hardened v3 CNSA 2.0 local secret uses .entropy + PBKDF2-SHA384-100k + AES-256-GCM (flag byte 4 or 5)
+    const QByteArray secret("ZeroWallSecretMaterial_v124_CNSA2");
     const QByteArray cipher = SecurityManager::dpapiProtect(secret, /*localMachineScope=*/false);
     ASSERT_GT(cipher.size(), 29);
-    EXPECT_EQ(static_cast<unsigned char>(cipher.at(0)), 2u);
+    EXPECT_EQ(static_cast<unsigned char>(cipher.at(0)), 4u);
     EXPECT_EQ(SecurityManager::dpapiUnprotect(cipher), secret);
 
     // 2. config.import MUST reject backup with missing/stripped sha256
@@ -690,4 +695,96 @@ TEST_F(SecurityTest, antiSsrfStrictHttpsAndInputHygiene)
             QUrl(QStringLiteral("https://evil.example.com/domain_presets.json"))));
     EXPECT_FALSE(AppUpdateManager::isAllowedUpdateUrl(
             QUrl(QStringLiteral("https://evil@github.com/heyang1743/ZeroWall/releases"))));
+}
+
+TEST_F(SecurityTest, pqcMlDsa65HybridUpdateSigCnsa2AndCodeSignAudit)
+{
+    // 1. NIST FIPS 202 SHAKE128 & SHAKE256 Known Answer Tests (empty input)
+    uint8_t out128[16] = {};
+    uint8_t out256[16] = {};
+    ZeroWallPqc::MlDsa65::shake128(nullptr, 0, out128, sizeof(out128));
+    ZeroWallPqc::MlDsa65::shake256(nullptr, 0, out256, sizeof(out256));
+    EXPECT_EQ(QByteArray(reinterpret_cast<const char *>(out128), 16).toHex(),
+            QByteArray("7f9c2ba4e88f827d616045507605853e"));
+    EXPECT_EQ(QByteArray(reinterpret_cast<const char *>(out256), 16).toHex(),
+            QByteArray("46b9dd2b0ba88d13233b3feb743eeb24"));
+
+    // 2. NIST FIPS 204 ML-DSA-65 deterministic KeyGen / Sign / Verify + tamper rejection
+    uint8_t seed[32];
+    for (int i = 0; i < 32; ++i) {
+        seed[i] = static_cast<uint8_t>(i * 7 + 3);
+    }
+    std::vector<uint8_t> pk, sk, sig;
+    ASSERT_TRUE(ZeroWallPqc::MlDsa65::keyGenFromSeed(seed, pk, sk));
+    ASSERT_EQ(pk.size(), ZeroWallPqc::MlDsa65::PublicKeyBytes);
+    ASSERT_EQ(sk.size(), ZeroWallPqc::MlDsa65::SecretKeyBytes);
+
+    const std::string msg = "ZeroWall v1.2.4 FIPS 204 ML-DSA-65 Release Manifest";
+    const std::string ctx = "ZeroWall-Release-SHA256SUMS-v1";
+    ASSERT_TRUE(ZeroWallPqc::MlDsa65::sign(sk, reinterpret_cast<const uint8_t *>(msg.data()),
+            msg.size(), ctx, sig));
+    ASSERT_EQ(sig.size(), ZeroWallPqc::MlDsa65::SignatureBytes);
+    EXPECT_TRUE(ZeroWallPqc::MlDsa65::verify(
+            pk, reinterpret_cast<const uint8_t *>(msg.data()), msg.size(), ctx, sig));
+
+    // Wrong context MUST fail
+    EXPECT_FALSE(ZeroWallPqc::MlDsa65::verify(pk, reinterpret_cast<const uint8_t *>(msg.data()),
+            msg.size(), "WrongContext", sig));
+
+    // 1-bit message tamper MUST fail
+    std::string badMsg = msg;
+    badMsg[0] ^= 0x01;
+    EXPECT_FALSE(ZeroWallPqc::MlDsa65::verify(
+            pk, reinterpret_cast<const uint8_t *>(badMsg.data()), badMsg.size(), ctx, sig));
+
+    // 1-bit signature tamper MUST fail
+    std::vector<uint8_t> badSig = sig;
+    badSig[10] ^= 0x80;
+    EXPECT_FALSE(ZeroWallPqc::MlDsa65::verify(
+            pk, reinterpret_cast<const uint8_t *>(msg.data()), msg.size(), ctx, badSig));
+
+    // 3. Hybrid ML-DSA-65 + CNG ECDSA-P384/SHA-384 Update Signature verification
+    UpdateSignature::HybridKeyPair kp;
+    QString err;
+    ASSERT_TRUE(UpdateSignature::generateHybridKeyPair(kp, err)) << err.toStdString();
+    const QByteArray sums = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa  ZeroWall-1.2.4-windows-x64-setup.exe\n";
+    QByteArray sigJson;
+    ASSERT_TRUE(UpdateSignature::signPayloadHybrid(kp, sums, sigJson, err)) << err.toStdString();
+    EXPECT_TRUE(UpdateSignature::verifyPayloadHybrid(kp, sums, sigJson, err)) << err.toStdString();
+
+    // Tampered SHA256SUMS.txt MUST be rejected by hybrid verifier
+    QByteArray badSums = sums;
+    badSums[0] = 'b';
+    EXPECT_FALSE(UpdateSignature::verifyPayloadHybrid(kp, badSums, sigJson, err));
+
+    // 4. NSA PP-26-4956 Authenticode certificate algorithm strength audit & Risk penalty
+    CodeSignInfo p256Info;
+    p256Info.isSigned = true;
+    p256Info.isValid = true;
+    p256Info.publisher = QStringLiteral("Example Corp");
+    CodeSignUtil::classifySignatureStrength(QStringLiteral("1.2.840.10045.2.1"),
+            QStringLiteral("1.2.840.10045.3.1.7"), 256, QStringLiteral("1.2.840.10045.4.3.2"),
+            p256Info);
+    EXPECT_EQ(p256Info.keyAlgorithm, QStringLiteral("ECDSA-P256"));
+    EXPECT_TRUE(p256Info.isWeakOrDeprecatedAlg);
+    EXPECT_FALSE(p256Info.isCnsa2Aligned);
+
+    ProcessRiskContext rctx;
+    rctx.exePath = QStringLiteral("C:\\Program Files\\Example\\app.exe");
+    rctx.hasPreloadedSignInfo = true;
+    rctx.signInfo = p256Info;
+    const ProcessRiskReport rep = ProcessRiskAnalyzer::analyze(rctx);
+    EXPECT_GE(rep.score, 20);
+
+    CodeSignInfo p384Info;
+    CodeSignUtil::classifySignatureStrength(QStringLiteral("1.2.840.10045.2.1"),
+            QStringLiteral("1.3.132.0.34"), 384, QStringLiteral("1.2.840.10045.4.3.3"), p384Info);
+    EXPECT_EQ(p384Info.keyAlgorithm, QStringLiteral("ECDSA-P384"));
+    EXPECT_FALSE(p384Info.isWeakOrDeprecatedAlg);
+    EXPECT_TRUE(p384Info.isCnsa2Aligned);
+
+    // 5. OS CNG CNSA 2.0 probe (SHA-384 & ECDSA-P384 always present on Win10/11)
+    const ZeroWallSecurity::SystemPqcStatus pqcSt = ZeroWallSecurity::probeSystemPqcStatus();
+    EXPECT_TRUE(pqcSt.cngSha384);
+    EXPECT_TRUE(pqcSt.cngEcdsaP384);
 }

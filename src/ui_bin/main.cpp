@@ -1,6 +1,10 @@
 #include <QApplication>
 #include <QDir>
+#include <QFile>
+#include <QFileInfo>
 #include <QTimer>
+
+#include <cstdio>
 
 #define WIN32_LEAN_AND_MEAN
 #include <qt_windows.h>
@@ -14,6 +18,7 @@
 #include <fort_version.h>
 
 #include <control/controlmanager.h>
+#include <engine/security/updatesignature.h>
 #include <fortglobal.h>
 #include <fortmanager.h>
 #include <fortsettings.h>
@@ -56,10 +61,116 @@ inline bool processArgsParam(const char param, const char *arg2, int &rc)
     return true;
 }
 
+bool processPqcCli(int argc, char *argv[], int &rc)
+{
+    if (argc < 2)
+        return false;
+    const QString cmd = QString::fromLocal8Bit(argv[1]);
+    if (cmd == QLatin1String("--pqc-keygen")) {
+        if (argc < 4) {
+            fprintf(stderr, "Usage: ZeroWall --pqc-keygen <private-key.json> <release_pubkeys.h>\n");
+            rc = 2;
+            return true;
+        }
+        UpdateSignature::HybridKeyPair kp;
+        QString err;
+        if (!UpdateSignature::generateHybridKeyPair(kp, err)) {
+            fprintf(stderr, "Keygen failed: %s\n", err.toUtf8().constData());
+            rc = 1;
+            return true;
+        }
+        const QString privPath = QString::fromLocal8Bit(argv[2]);
+        const QString hdrPath = QString::fromLocal8Bit(argv[3]);
+        QDir().mkpath(QFileInfo(privPath).absolutePath());
+        QDir().mkpath(QFileInfo(hdrPath).absolutePath());
+        QFile pf(privPath);
+        QFile hf(hdrPath);
+        if (!pf.open(QIODevice::WriteOnly | QIODevice::Truncate)
+                || pf.write(UpdateSignature::serializePrivateKeyJson(kp)) <= 0
+                || !hf.open(QIODevice::WriteOnly | QIODevice::Truncate)
+                || hf.write(UpdateSignature::formatPublicKeyHeader(kp)) <= 0) {
+            fprintf(stderr, "Failed writing key files\n");
+            rc = 1;
+            return true;
+        }
+        printf("Generated Hybrid ML-DSA-65 + ECDSA-P384 keypair (keyId=%s)\n",
+                kp.keyId.toUtf8().constData());
+        rc = 0;
+        return true;
+    }
+
+    if (cmd == QLatin1String("--pqc-sign")) {
+        if (argc < 5) {
+            fprintf(stderr, "Usage: ZeroWall --pqc-sign <private-key.json> <input-file> <output.sig>\n");
+            rc = 2;
+            return true;
+        }
+        QFile kf(QString::fromLocal8Bit(argv[2]));
+        QFile inf(QString::fromLocal8Bit(argv[3]));
+        if (!kf.open(QIODevice::ReadOnly) || !inf.open(QIODevice::ReadOnly)) {
+            fprintf(stderr, "Cannot open key or input file\n");
+            rc = 1;
+            return true;
+        }
+        UpdateSignature::HybridKeyPair kp;
+        QString err;
+        if (!UpdateSignature::parsePrivateKeyJson(kf.readAll(), kp, err)) {
+            fprintf(stderr, "Key load failed: %s\n", err.toUtf8().constData());
+            rc = 1;
+            return true;
+        }
+        QByteArray sigJson;
+        if (!UpdateSignature::signPayloadHybrid(kp, inf.readAll(), sigJson, err)) {
+            fprintf(stderr, "Sign failed: %s\n", err.toUtf8().constData());
+            rc = 1;
+            return true;
+        }
+        QFile outf(QString::fromLocal8Bit(argv[4]));
+        if (!outf.open(QIODevice::WriteOnly | QIODevice::Truncate) || outf.write(sigJson) <= 0) {
+            fprintf(stderr, "Failed writing signature file\n");
+            rc = 1;
+            return true;
+        }
+        printf("Signed with ML-DSA-65 + ECDSA-P384 (keyId=%s)\n", kp.keyId.toUtf8().constData());
+        rc = 0;
+        return true;
+    }
+
+    if (cmd == QLatin1String("--pqc-verify")) {
+        if (argc < 4) {
+            fprintf(stderr, "Usage: ZeroWall --pqc-verify <input-file> <input.sig>\n");
+            rc = 2;
+            return true;
+        }
+        QFile inf(QString::fromLocal8Bit(argv[2]));
+        QFile sf(QString::fromLocal8Bit(argv[3]));
+        if (!inf.open(QIODevice::ReadOnly) || !sf.open(QIODevice::ReadOnly)) {
+            fprintf(stderr, "Cannot open input or signature file\n");
+            rc = 1;
+            return true;
+        }
+        QString err;
+        if (!UpdateSignature::verifyPayloadWithPinnedKeys(inf.readAll(), sf.readAll(), err)) {
+            fprintf(stderr, "Verification FAILED: %s\n", err.toUtf8().constData());
+            rc = 1;
+            return true;
+        }
+        printf("Verification OK (ML-DSA-65 + ECDSA-P384 pinned keyId=%s)\n",
+                UpdateSignature::pinnedPublicKeys().keyId.toUtf8().constData());
+        rc = 0;
+        return true;
+    }
+
+    return false;
+}
+
 bool processArgs(int argc, char *argv[], int &rc)
 {
     if (argc <= 1)
         return false;
+
+    if (processPqcCli(argc, argv, rc))
+        return true;
 
     const char *arg1 = argv[1];
     if (arg1[0] != '-')

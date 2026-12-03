@@ -84,7 +84,9 @@ SOURCES += \
     engine/network/portservicemanager.cpp \
     engine/qos/qospolicymanager.cpp \
     engine/risk/processriskanalyzer.cpp \
+    engine/security/pqc_mldsa65.cpp \
     engine/security/securitymanager.cpp \
+    engine/security/updatesignature.cpp \
     engine/security/virustotalmanager.cpp \
     engine/telemetry/etwmonitor.cpp \
     engine/telemetry/iphelpersnapshot.cpp \
@@ -492,7 +494,9 @@ HEADERS += \
     engine/network/portservicemanager.h \
     engine/qos/qospolicymanager.h \
     engine/risk/processriskanalyzer.h \
+    engine/security/pqc_mldsa65.h \
     engine/security/securitymanager.h \
+    engine/security/updatesignature.h \
     engine/security/virustotalmanager.h \
     engine/telemetry/etwmonitor.h \
     engine/telemetry/iphelpersnapshot.h \

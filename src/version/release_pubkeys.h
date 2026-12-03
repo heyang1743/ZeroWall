@@ -1,0 +1,49 @@
+#ifndef ZEROWALL_RELEASE_PUBKEYS_H
+#define ZEROWALL_RELEASE_PUBKEYS_H
+
+// Official ZeroWall Hybrid Post-Quantum Release Signing Public Keys
+// Scheme: ML-DSA-65 (NIST FIPS 204) + ECDSA-P384/SHA-384 (CNSA 2.0)
+// Key ID: 94f6ddea87395dd2
+// NEVER commit the corresponding private key to version control.
+
+#define ZEROWALL_RELEASE_KEY_ID "94f6ddea87395dd2"
+#define ZEROWALL_RELEASE_PUBKEY_MLDSA65_B64 \
+    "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" \
+    "chz9XsLN8bSkN3ocFPw="
+
+#define ZEROWALL_RELEASE_PUBKEY_ECDSA384_B64 "RUNTMzAAAACIRbELoKQ2ISIv+1pGwa1B/RggV5kXNo7Ckq5U6RtlqsC50hJux4/MGEwA3P2uUovVi7EWuR3u8+AC9g9YRzKGWVkWrWJAvW4gsZSCEViNWlq0X17S05ILLhAMdXeA/7o="
+
+#endif // ZEROWALL_RELEASE_PUBKEYS_H

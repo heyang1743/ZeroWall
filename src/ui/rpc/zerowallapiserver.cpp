@@ -45,6 +45,7 @@
 #include <engine/network/networkprofilemanager.h>
 #include <engine/network/portservicemanager.h>
 #include <engine/security/securitymanager.h>
+#include <engine/security/updatesignature.h>
 #include <engine/security/virustotalmanager.h>
 #include <engine/telemetry/iphelpersnapshot.h>
 #include <engine/update/appupdatemanager.h>
@@ -747,7 +748,8 @@ void ZeroWallApiServer::onNewConnection()
 
         QJsonObject challenge;
         challenge.insert("type", QStringLiteral("auth.challenge"));
-        challenge.insert("proto", 2);
+        challenge.insert("proto", 3);
+        challenge.insert("cipher", QStringLiteral("HMAC-SHA384"));
         challenge.insert("sessionId",
                 QString::fromLatin1(st.sessionId.data(), int(st.sessionId.size())));
         challenge.insert("serverNonce",
@@ -957,7 +959,7 @@ void ZeroWallApiServer::processHandshake(
     const std::string clientNonce = obj.value("clientNonce").toString().toStdString();
     const std::string proof = obj.value("proof").toString().toStdString();
     if (!ZeroWallSecurity::constantTimeEquals(sid, state.sessionId) || clientNonce.size() != 64
-            || proof.size() != 64) {
+            || proof.size() != ZeroWallSecurity::IpcMacHexLen) {
         rejectHandshake(QStringLiteral("Malformed IPC handshake parameters"));
         return;
     }
@@ -965,7 +967,7 @@ void ZeroWallApiServer::processHandshake(
     std::string sessionKey = ZeroWallSecurity::deriveIpcSessionKey(state.serverNonce, clientNonce,
             static_cast<uint32_t>(GetCurrentProcessId()), state.peerPid,
             m_expectedSelfSha256.toStdString(), state.peerSha256);
-    if (sessionKey.size() != 32) {
+    if (sessionKey.size() != ZeroWallSecurity::IpcSessionKeyBytes) {
         rejectHandshake(QStringLiteral("Failed to derive IPC session key"));
         return;
     }
@@ -987,7 +989,8 @@ void ZeroWallApiServer::processHandshake(
 
     QJsonObject okObj;
     okObj.insert("type", QStringLiteral("auth.ok"));
-    okObj.insert("proto", 2);
+    okObj.insert("proto", 3);
+    okObj.insert("cipher", QStringLiteral("HMAC-SHA384"));
     okObj.insert("sessionId",
             QString::fromLatin1(state.sessionId.data(), int(state.sessionId.size())));
     okObj.insert("serverProof",
@@ -1019,7 +1022,7 @@ void ZeroWallApiServer::processLine(QLocalSocket *socket, const QByteArray &line
         return;
     }
 
-    // Authenticated channel: verify strict monotonic seq (anti-replay) + HMAC-SHA256 (anti-tamper)
+    // Authenticated channel: verify strict monotonic seq (anti-replay) + HMAC-SHA384 (anti-tamper)
     const QJsonValue seqVal = obj.value("seq");
     const QJsonValue payloadVal = obj.value("payload");
     const QJsonValue macVal = obj.value("mac");
@@ -1030,7 +1033,8 @@ void ZeroWallApiServer::processLine(QLocalSocket *socket, const QByteArray &line
     const QByteArray payloadUtf8 = payloadVal.isString() ? payloadVal.toString().toUtf8() : QByteArray();
     const std::string receivedMac = macVal.isString() ? macVal.toString().toStdString() : std::string();
 
-    if (!validSeq || seq <= state.lastClientSeq || payloadUtf8.isEmpty() || receivedMac.size() != 64) {
+    if (!validSeq || seq <= state.lastClientSeq || payloadUtf8.isEmpty()
+            || receivedMac.size() != ZeroWallSecurity::IpcMacHexLen) {
         const QString actor = QStringLiteral("PID %1 (%2)").arg(state.peerPid).arg(state.peerImage);
         const QString reason = (!validSeq || seq <= state.lastClientSeq)
                 ? QStringLiteral("IPC replay/out-of-order sequence detected (seq=%1, last=%2)")
@@ -1050,7 +1054,7 @@ void ZeroWallApiServer::processLine(QLocalSocket *socket, const QByteArray &line
     if (!ZeroWallSecurity::constantTimeEquals(receivedMac, expectedMac)) {
         const QString actor = QStringLiteral("PID %1 (%2)").arg(state.peerPid).arg(state.peerImage);
         const QString reason =
-                QStringLiteral("IPC message HMAC-SHA256 mismatch (tampering detected at seq=%1)")
+                QStringLiteral("IPC message HMAC-SHA384 mismatch (tampering detected at seq=%1)")
                         .arg(seq);
         qCWarning(LC) << "IPC tamper violation:" << actor << "-" << reason;
         if (auto *sm = safeIoC<SecurityManager>()) {
@@ -1089,7 +1093,7 @@ void ZeroWallApiServer::sendSignedJson(
         QLocalSocket *socket, ClientState &state, const QJsonObject &obj)
 {
     if (!socket || socket->state() != QLocalSocket::ConnectedState || !state.authenticated
-            || state.sessionKey.size() != 32) {
+            || state.sessionKey.size() != ZeroWallSecurity::IpcSessionKeyBytes) {
         return;
     }
 
@@ -1097,7 +1101,7 @@ void ZeroWallApiServer::sendSignedJson(
     const quint64 seq = state.nextServerSeq++;
     const std::string mac = ZeroWallSecurity::computeIpcFrameMac(state.sessionKey, "S2C", seq,
             std::string(payloadUtf8.constData(), size_t(payloadUtf8.size())));
-    if (mac.size() != 64)
+    if (mac.size() != ZeroWallSecurity::IpcMacHexLen)
         return;
 
     QJsonObject env;
@@ -2789,6 +2793,8 @@ QJsonObject ZeroWallApiServer::handleUpdateStatus() const
         r.insert("releaseUrl", st.releaseUrl);
         r.insert("fileName", st.fileName);
         r.insert("sha256Verified", st.sha256Verified);
+        r.insert("pqcSignatureVerified", st.pqcSignatureVerified);
+        r.insert("signatureScheme", st.signatureScheme);
         r.insert("error", st.error);
         r.insert("intervalDays", st.intervalDays);
         r.insert("lastCheckText",
@@ -3404,6 +3410,15 @@ QJsonObject ZeroWallApiServer::handleSecurityStatus(const ClientState *client) c
         r.insert("processDaclLocked", st.processDaclLocked);
         r.insert("ipcMutualAuthActive", st.ipcMutualAuthActive);
         r.insert("ipcHmacEnvelopeActive", true);
+        r.insert("ipcCipherSuite", QStringLiteral("CNG-HMAC-SHA384-v3"));
+        r.insert("cnsa2Aligned", true);
+        const ZeroWallSecurity::SystemPqcStatus pqcSt = ZeroWallSecurity::probeSystemPqcStatus();
+        r.insert("osCngSha384Available", pqcSt.cngSha384);
+        r.insert("osCngEcdsaP384Available", pqcSt.cngEcdsaP384);
+        r.insert("osCngMlKemAvailable", pqcSt.cngMlKem);
+        r.insert("osCngMlDsaAvailable", pqcSt.cngMlDsa);
+        r.insert("updatePqcPinned", UpdateSignature::hasPinnedPublicKeys());
+        r.insert("updateSignatureScheme", QString::fromLatin1(UpdateSignature::HybridSchemeName));
         r.insert("ipcBlockedAttempts", st.ipcBlockedAttempts);
         r.insert("wfpTamperGuardActive", st.wfpTamperGuardActive);
         r.insert("wfpTamperHealCount", st.wfpTamperHealCount);

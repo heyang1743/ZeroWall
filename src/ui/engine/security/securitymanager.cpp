@@ -19,7 +19,7 @@ namespace {
 
 const QLoggingCategory LC("engine.security");
 const QString GenesisHash = QString(64, QLatin1Char('0'));
-constexpr int CurrentSealSchemaVersion = 2;
+constexpr int CurrentSealSchemaVersion = 3; // v3: CNSA 2.0 HMAC-SHA384 config integrity seal
 constexpr quint32 LocalSecretPbkdf2Iterations = 100000;
 
 QMutex g_entropyMutex;
@@ -87,17 +87,19 @@ QByteArray readLegacyMachineKeyMaterial(bool localMachineScope)
     return QCryptographicHash::hash(material, QCryptographicHash::Sha256);
 }
 
-QByteArray deriveHardenedLocalKey(bool localMachineScope, const QByteArray &entropy)
+QByteArray deriveHardenedLocalKey(bool localMachineScope, const QByteArray &entropy, bool useSha384)
 {
     if (entropy.size() != 32)
         return {};
     const QByteArray machineSeed = readLegacyMachineKeyMaterial(localMachineScope);
     QByteArray secret;
-    secret.reserve(machineSeed.size() + entropy.size() + 16);
-    secret.append("ZeroWall-v1.2.2|");
+    secret.reserve(machineSeed.size() + entropy.size() + 24);
+    secret.append(useSha384 ? "ZeroWall-v1.2.4-CNSA2|" : "ZeroWall-v1.2.2|");
     secret.append(machineSeed);
     secret.append(entropy);
-    return SecurityManager::derivePbkdf2Sha256(secret, entropy, LocalSecretPbkdf2Iterations);
+    return useSha384
+            ? SecurityManager::derivePbkdf2Sha384(secret, entropy, LocalSecretPbkdf2Iterations)
+            : SecurityManager::derivePbkdf2Sha256(secret, entropy, LocalSecretPbkdf2Iterations);
 }
 
 constexpr qint64 backoffSecondsForFailures(int failures)
@@ -205,6 +207,33 @@ QByteArray SecurityManager::derivePbkdf2Sha256(
     return derived;
 }
 
+QByteArray SecurityManager::derivePbkdf2Sha384(
+        const QByteArray &passwordUtf8, const QByteArray &salt, quint32 iterations)
+{
+    if (salt.isEmpty() || iterations == 0)
+        return {};
+
+    BCRYPT_ALG_HANDLE hAlg = nullptr;
+    if (BCryptOpenAlgorithmProvider(
+                &hAlg, BCRYPT_SHA384_ALGORITHM, nullptr, BCRYPT_ALG_HANDLE_HMAC_FLAG)
+            != 0) {
+        return {};
+    }
+
+    QByteArray derived(DerivedKeyBytes, Qt::Uninitialized);
+    const NTSTATUS st = BCryptDeriveKeyPBKDF2(hAlg,
+            const_cast<PUCHAR>(reinterpret_cast<const UCHAR *>(passwordUtf8.constData())),
+            ULONG(passwordUtf8.size()),
+            const_cast<PUCHAR>(reinterpret_cast<const UCHAR *>(salt.constData())),
+            ULONG(salt.size()), ULONGLONG(iterations), reinterpret_cast<PUCHAR>(derived.data()),
+            ULONG(derived.size()), 0);
+    BCryptCloseAlgorithmProvider(hAlg, 0);
+
+    if (st != 0)
+        return {};
+    return derived;
+}
+
 bool SecurityManager::constantTimeEquals(const QByteArray &a, const QByteArray &b)
 {
     if (a.size() != b.size() || a.isEmpty())
@@ -260,21 +289,34 @@ QByteArray SecurityManager::computeHmacSha256(const QByteArray &key, const QByte
     return mac;
 }
 
+QByteArray SecurityManager::computeHmacSha384(const QByteArray &key, const QByteArray &data)
+{
+    if (key.isEmpty())
+        return {};
+    const std::string raw = ZeroWallSecurity::computeHmacSha384Raw(
+            std::string(key.constData(), size_t(key.size())),
+            std::string(data.constData(), size_t(data.size())));
+    if (raw.size() != 48)
+        return {};
+    return QByteArray(raw.data(), int(raw.size()));
+}
+
 QByteArray SecurityManager::dpapiProtect(const QByteArray &plain, bool localMachineScope)
 {
     if (plain.isEmpty())
         return {};
 
-    // Pure CNG AES-256-GCM authenticated encryption (zero CryptUnprotectData import).
-    // Wire format v2 (hardened with ACL-protected .entropy + PBKDF2-100k):
-    //   [1B flag: 2=user, 3=machine][12B nonce][16B GCM tag][N bytes ciphertext]
-    // Wire format v1 (fallback when no profile entropy root is configured):
-    //   [1B flag: 0=user, 1=machine][12B nonce][16B GCM tag][N bytes ciphertext]
+    // Pure CNG AES-256-GCM authenticated encryption (CNSA 2.0, zero CryptUnprotectData import).
+    // Wire format v3 (CNSA 2.0: .entropy + PBKDF2-HMAC-SHA384 100k + AES-256-GCM):
+    //   [1B flag: 4=user, 5=machine][12B nonce][16B GCM tag][N bytes ciphertext]
+    // Wire format v2 (legacy PBKDF2-SHA256): flag 2=user, 3=machine
+    // Wire format v1 (fallback when no profile entropy root): flag 0=user, 1=machine
     const QByteArray entropy = loadOrCreateProfileEntropy(/*createIfMissing=*/true);
-    const bool useV2 = (entropy.size() == 32);
-    const QByteArray key = useV2 ? deriveHardenedLocalKey(localMachineScope, entropy)
-                                 : readLegacyMachineKeyMaterial(localMachineScope);
-    const char scopeByte = useV2 ? char(localMachineScope ? 3 : 2)
+    const bool useV3 = (entropy.size() == 32);
+    const QByteArray key = useV3
+            ? deriveHardenedLocalKey(localMachineScope, entropy, /*useSha384=*/true)
+            : readLegacyMachineKeyMaterial(localMachineScope);
+    const char scopeByte = useV3 ? char(localMachineScope ? 5 : 4)
                                  : char(localMachineScope ? 1 : 0);
     const QByteArray nonce = randomBytes(12);
     if (key.size() != 32 || nonce.size() != 12)
@@ -328,14 +370,15 @@ QByteArray SecurityManager::dpapiUnprotect(const QByteArray &cipher)
         return {};
 
     const unsigned char flag = static_cast<unsigned char>(cipher.at(0));
+    const bool isV3 = (flag == 4 || flag == 5);
     const bool isV2 = (flag == 2 || flag == 3);
-    const bool localMachineScope = (flag == 1 || flag == 3);
+    const bool localMachineScope = (flag == 1 || flag == 3 || flag == 5);
     const QByteArray nonce = cipher.mid(1, 12);
     const QByteArray tag = cipher.mid(13, 16);
     const QByteArray enc = cipher.mid(29);
-    const QByteArray key = isV2
-            ? deriveHardenedLocalKey(
-                      localMachineScope, loadOrCreateProfileEntropy(/*createIfMissing=*/false))
+    const QByteArray key = (isV3 || isV2)
+            ? deriveHardenedLocalKey(localMachineScope,
+                      loadOrCreateProfileEntropy(/*createIfMissing=*/false), isV3)
             : readLegacyMachineKeyMaterial(localMachineScope);
     if (key.size() != 32)
         return {};
@@ -792,14 +835,14 @@ bool SecurityManager::sealFileSet(const QStringList &filePaths, const QByteArray
         return false;
 
     const QByteArray digest = buildPolicyFilesDigest(filePaths, extraDigest);
-    const QByteArray mac = computeHmacSha256(key, digest);
-    if (mac.isEmpty())
+    const QByteArray mac = computeHmacSha384(key, digest);
+    if (mac.size() != 48)
         return false;
 
     m_savedSealHex = QString::fromLatin1(mac.toHex());
     m_sealedSchemaVersion = CurrentSealSchemaVersion;
     m_configSealValid = true;
-    m_configSealMessage = QStringLiteral("HMAC-SHA256 integrity seal verified");
+    m_configSealMessage = QStringLiteral("HMAC-SHA384 (CNSA 2.0) integrity seal verified");
     saveStateLocked();
     return true;
 }
@@ -812,32 +855,32 @@ bool SecurityManager::verifyFileSet(
         // First boot before seal exists: initialize seal cleanly
         locker.unlock();
         sealFileSet(filePaths, extraDigest);
-        outMessage = QStringLiteral("Initialized baseline HMAC-SHA256 integrity seal");
+        outMessage = QStringLiteral("Initialized baseline HMAC-SHA384 (CNSA 2.0) integrity seal");
         return true;
     }
     if (m_sealedSchemaVersion < CurrentSealSchemaVersion) {
-        // Software upgrade expanded the set of sealed config files: re-baseline cleanly
+        // Software upgrade expanded or upgraded seal algorithm (v2 SHA-256 -> v3 CNSA 2.0 SHA-384)
         locker.unlock();
         sealFileSet(filePaths, extraDigest);
-        outMessage = QStringLiteral("Migrated HMAC-SHA256 integrity seal baseline for new version");
+        outMessage = QStringLiteral("Migrated config integrity seal to CNSA 2.0 HMAC-SHA384");
         return true;
     }
 
     const QByteArray key = ensureSealKeyLocked();
     if (key.isEmpty()) {
         m_configSealValid = false;
-        m_configSealMessage = QStringLiteral("DPAPI seal key unavailable");
+        m_configSealMessage = QStringLiteral("CNG seal key unavailable");
         outMessage = m_configSealMessage;
         return false;
     }
 
     const QByteArray digest = buildPolicyFilesDigest(filePaths, extraDigest);
-    const QByteArray actualMac = computeHmacSha256(key, digest);
+    const QByteArray actualMac = computeHmacSha384(key, digest);
     const QByteArray expectedMac = QByteArray::fromHex(m_savedSealHex.toLatin1());
 
     if (constantTimeEquals(actualMac, expectedMac)) {
         m_configSealValid = true;
-        m_configSealMessage = QStringLiteral("HMAC-SHA256 integrity seal verified");
+        m_configSealMessage = QStringLiteral("HMAC-SHA384 (CNSA 2.0) integrity seal verified");
         outMessage = m_configSealMessage;
         return true;
     }

@@ -25,8 +25,43 @@ QMutex g_cacheMutex;
 QHash<QString, CachedSignEntry> g_signCache;
 inline constexpr int MaxCacheEntries = 2048;
 
-QString extractPublisherFromFile(const std::wstring &wpath)
+QString decodeOidParameter(const CRYPT_OBJID_BLOB &params)
 {
+    if (!params.pbData || params.cbData < 3)
+        return {};
+    // Simple ASN.1 OBJECT IDENTIFIER decoder (tag 0x06) for EC namedCurve parameters
+    if (params.pbData[0] != 0x06)
+        return {};
+    const DWORD len = params.pbData[1];
+    if (len == 0 || (2 + len) > params.cbData)
+        return {};
+    const BYTE *p = params.pbData + 2;
+    QStringList arcs;
+    arcs.append(QString::number(p[0] / 40));
+    arcs.append(QString::number(p[0] % 40));
+    quint64 val = 0;
+    for (DWORD i = 1; i < len; ++i) {
+        val = (val << 7) | (p[i] & 0x7F);
+        if ((p[i] & 0x80) == 0) {
+            arcs.append(QString::number(val));
+            val = 0;
+        }
+    }
+    return arcs.join(QLatin1Char('.'));
+}
+
+struct CertMeta
+{
+    QString publisher;
+    QString pubKeyOid;
+    QString curveOid;
+    int keyBits = 0;
+    QString sigAlgOid;
+};
+
+CertMeta extractCertMetaFromFile(const std::wstring &wpath)
+{
+    CertMeta meta;
     DWORD encoding = 0;
     DWORD contentType = 0;
     DWORD formatType = 0;
@@ -37,16 +72,18 @@ QString extractPublisherFromFile(const std::wstring &wpath)
                 CERT_QUERY_CONTENT_FLAG_PKCS7_SIGNED_EMBED | CERT_QUERY_CONTENT_FLAG_PKCS7_SIGNED,
                 CERT_QUERY_FORMAT_FLAG_BINARY, 0, &encoding, &contentType, &formatType, &hStore,
                 &hMsg, nullptr)) {
-        return {};
+        return meta;
     }
 
-    QString publisher;
     DWORD signerInfoSize = 0;
     if (CryptMsgGetParam(hMsg, CMSG_SIGNER_INFO_PARAM, 0, nullptr, &signerInfoSize)
             && signerInfoSize > 0) {
         QByteArray buf(int(signerInfoSize), '\0');
         auto *signerInfo = reinterpret_cast<PCMSG_SIGNER_INFO>(buf.data());
         if (CryptMsgGetParam(hMsg, CMSG_SIGNER_INFO_PARAM, 0, signerInfo, &signerInfoSize)) {
+            if (signerInfo->HashAlgorithm.pszObjId) {
+                meta.sigAlgOid = QString::fromLatin1(signerInfo->HashAlgorithm.pszObjId);
+            }
             CERT_INFO certInfo = {};
             certInfo.Issuer = signerInfo->Issuer;
             certInfo.SerialNumber = signerInfo->SerialNumber;
@@ -59,7 +96,21 @@ QString extractPublisherFromFile(const std::wstring &wpath)
                 const DWORD chars = CertGetNameStringW(
                         certCtx, CERT_NAME_SIMPLE_DISPLAY_TYPE, 0, nullptr, nameBuf, 256);
                 if (chars > 1) {
-                    publisher = QString::fromWCharArray(nameBuf, int(chars - 1)).trimmed();
+                    meta.publisher = QString::fromWCharArray(nameBuf, int(chars - 1)).trimmed();
+                }
+                if (certCtx->pCertInfo) {
+                    const auto &spki = certCtx->pCertInfo->SubjectPublicKeyInfo;
+                    if (spki.Algorithm.pszObjId) {
+                        meta.pubKeyOid = QString::fromLatin1(spki.Algorithm.pszObjId);
+                    }
+                    meta.curveOid = decodeOidParameter(spki.Algorithm.Parameters);
+                    meta.keyBits = int(CertGetPublicKeyLength(
+                            X509_ASN_ENCODING | PKCS_7_ASN_ENCODING,
+                            const_cast<PCERT_PUBLIC_KEY_INFO>(&spki)));
+                    if (certCtx->pCertInfo->SignatureAlgorithm.pszObjId) {
+                        meta.sigAlgOid =
+                                QString::fromLatin1(certCtx->pCertInfo->SignatureAlgorithm.pszObjId);
+                    }
                 }
                 CertFreeCertificateContext(certCtx);
             }
@@ -73,7 +124,7 @@ QString extractPublisherFromFile(const std::wstring &wpath)
         CryptMsgClose(hMsg);
     }
 
-    return publisher;
+    return meta;
 }
 
 bool verifyEmbeddedSignature(const std::wstring &wpath)
@@ -101,7 +152,7 @@ bool verifyEmbeddedSignature(const std::wstring &wpath)
 }
 
 bool verifyCatalogSignatureWithAlg(const std::wstring &wpath, HANDLE hFile, const wchar_t *alg,
-        QString &outPublisher)
+        CertMeta &outMeta)
 {
     GUID driverActionVerify = DRIVER_ACTION_VERIFY;
     HCATADMIN hCatAdmin = nullptr;
@@ -138,7 +189,6 @@ bool verifyCatalogSignatureWithAlg(const std::wstring &wpath, HANDLE hFile, cons
             wci.pcwszCatalogFilePath = catInfo.wszCatalogFile;
             wci.pcwszMemberFilePath = wpath.c_str();
             wci.pcwszMemberTag = wMemberTag.c_str();
-            wci.hMemberFile = hFile;
             wci.pbCalculatedFileHash = reinterpret_cast<BYTE *>(hashBuf.data());
             wci.cbCalculatedFileHash = hashSize;
             wci.hCatAdmin = hCatAdmin;
@@ -161,7 +211,7 @@ bool verifyCatalogSignatureWithAlg(const std::wstring &wpath, HANDLE hFile, cons
 
             if (status == ERROR_SUCCESS) {
                 valid = true;
-                outPublisher = extractPublisherFromFile(catInfo.wszCatalogFile);
+                outMeta = extractCertMetaFromFile(catInfo.wszCatalogFile);
                 break;
             }
         }
@@ -178,17 +228,19 @@ bool verifyCatalogSignatureWithAlg(const std::wstring &wpath, HANDLE hFile, cons
     return valid;
 }
 
-bool verifyCatalogSignature(const std::wstring &wpath, QString &outPublisher)
+bool verifyCatalogSignature(const std::wstring &wpath, CertMeta &outMeta, bool &outUsedSha1Catalog)
 {
+    outUsedSha1Catalog = false;
     HANDLE hFile = CreateFileW(wpath.c_str(), GENERIC_READ,
             FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, nullptr, OPEN_EXISTING,
             FILE_ATTRIBUTE_NORMAL, nullptr);
     if (hFile == INVALID_HANDLE_VALUE)
         return false;
 
-    bool valid = verifyCatalogSignatureWithAlg(wpath, hFile, BCRYPT_SHA256_ALGORITHM, outPublisher);
+    bool valid = verifyCatalogSignatureWithAlg(wpath, hFile, BCRYPT_SHA256_ALGORITHM, outMeta);
     if (!valid) {
-        valid = verifyCatalogSignatureWithAlg(wpath, hFile, BCRYPT_SHA1_ALGORITHM, outPublisher);
+        valid = verifyCatalogSignatureWithAlg(wpath, hFile, BCRYPT_SHA1_ALGORITHM, outMeta);
+        outUsedSha1Catalog = valid;
     }
 
     CloseHandle(hFile);
@@ -203,6 +255,101 @@ bool isMicrosoftPublisher(const QString &publisher)
 } // namespace
 
 namespace CodeSignUtil {
+
+void classifySignatureStrength(const QString &pubKeyOid, const QString &curveOid, int keyBits,
+        const QString &sigAlgOid, CodeSignInfo &outInfo)
+{
+    outInfo.keyBits = keyBits;
+    outInfo.isWeakOrDeprecatedAlg = false;
+    outInfo.isCnsa2Aligned = false;
+
+    // 1. Classify signature hash algorithm
+    bool weakHash = false;
+    bool cnsa2Hash = false;
+    if (sigAlgOid == QLatin1String("1.2.840.113549.1.1.4") // md5WithRSAEncryption
+            || sigAlgOid == QLatin1String("1.2.840.113549.2.5")) {
+        outInfo.hashAlgorithm = QStringLiteral("MD5");
+        weakHash = true;
+    } else if (sigAlgOid == QLatin1String("1.2.840.113549.1.1.5") // sha1WithRSAEncryption
+            || sigAlgOid == QLatin1String("1.2.840.10045.4.1") // ecdsa-with-SHA1
+            || sigAlgOid == QLatin1String("1.3.14.3.2.26") // sha1
+            || sigAlgOid == QLatin1String("1.3.14.3.2.29")) {
+        outInfo.hashAlgorithm = QStringLiteral("SHA-1");
+        weakHash = true;
+    } else if (sigAlgOid == QLatin1String("1.2.840.113549.1.1.11") // sha256WithRSA
+            || sigAlgOid == QLatin1String("1.2.840.10045.4.3.2") // ecdsa-with-SHA256
+            || sigAlgOid == QLatin1String("2.16.840.1.101.3.4.2.1")) {
+        outInfo.hashAlgorithm = QStringLiteral("SHA-256");
+    } else if (sigAlgOid == QLatin1String("1.2.840.113549.1.1.12") // sha384WithRSA
+            || sigAlgOid == QLatin1String("1.2.840.10045.4.3.3") // ecdsa-with-SHA384
+            || sigAlgOid == QLatin1String("2.16.840.1.101.3.4.2.2")) {
+        outInfo.hashAlgorithm = QStringLiteral("SHA-384");
+        cnsa2Hash = true;
+    } else if (sigAlgOid == QLatin1String("1.2.840.113549.1.1.13") // sha512WithRSA
+            || sigAlgOid == QLatin1String("1.2.840.10045.4.3.4") // ecdsa-with-SHA512
+            || sigAlgOid == QLatin1String("2.16.840.1.101.3.4.2.3")) {
+        outInfo.hashAlgorithm = QStringLiteral("SHA-512");
+        cnsa2Hash = true;
+    } else if (sigAlgOid == QLatin1String("2.16.840.1.101.3.4.3.17")
+            || sigAlgOid == QLatin1String("2.16.840.1.101.3.4.3.18")
+            || sigAlgOid == QLatin1String("2.16.840.1.101.3.4.3.19")) {
+        outInfo.hashAlgorithm = QStringLiteral("SHAKE256");
+        cnsa2Hash = true;
+    } else if (!sigAlgOid.isEmpty()) {
+        outInfo.hashAlgorithm = sigAlgOid;
+    }
+
+    // 2. Classify public key algorithm & curve per NSA PP-26-4956 / CNSA 2.0
+    if (pubKeyOid == QLatin1String("2.16.840.1.101.3.4.3.17")) {
+        outInfo.keyAlgorithm = QStringLiteral("ML-DSA-44");
+        outInfo.isCnsa2Aligned = true;
+    } else if (pubKeyOid == QLatin1String("2.16.840.1.101.3.4.3.18")) {
+        outInfo.keyAlgorithm = QStringLiteral("ML-DSA-65");
+        outInfo.isCnsa2Aligned = true;
+    } else if (pubKeyOid == QLatin1String("2.16.840.1.101.3.4.3.19")) {
+        outInfo.keyAlgorithm = QStringLiteral("ML-DSA-87");
+        outInfo.isCnsa2Aligned = true;
+    } else if (pubKeyOid == QLatin1String("1.3.101.112")
+            || pubKeyOid == QLatin1String("1.3.101.113")) {
+        // Ed25519 / Ed448 flagged under PP-26-4956
+        outInfo.keyAlgorithm =
+                (pubKeyOid == QLatin1String("1.3.101.112")) ? QStringLiteral("Ed25519")
+                                                            : QStringLiteral("Ed448");
+        outInfo.isWeakOrDeprecatedAlg = true;
+    } else if (pubKeyOid == QLatin1String("1.2.840.10045.2.1")) {
+        // id-ecPublicKey: inspect namedCurve OID & bit length
+        if (curveOid == QLatin1String("1.2.840.10045.3.1.7") || (keyBits > 0 && keyBits < 384)) {
+            outInfo.keyAlgorithm = (curveOid == QLatin1String("1.2.840.10045.3.1.7"))
+                    ? QStringLiteral("ECDSA-P256")
+                    : QStringLiteral("ECDSA-%1").arg(keyBits);
+            outInfo.isWeakOrDeprecatedAlg = true; // Flagged per NSA PP-26-4956!
+        } else if (curveOid == QLatin1String("1.3.132.0.34") || keyBits == 384) {
+            outInfo.keyAlgorithm = QStringLiteral("ECDSA-P384");
+            outInfo.isCnsa2Aligned = cnsa2Hash;
+        } else if (curveOid == QLatin1String("1.3.132.0.35") || keyBits >= 521) {
+            outInfo.keyAlgorithm = QStringLiteral("ECDSA-P521");
+            outInfo.isCnsa2Aligned = cnsa2Hash;
+        } else {
+            outInfo.keyAlgorithm = QStringLiteral("ECDSA");
+            outInfo.isWeakOrDeprecatedAlg = true;
+        }
+    } else if (pubKeyOid == QLatin1String("1.2.840.113549.1.1.1")) {
+        outInfo.keyAlgorithm = (keyBits > 0) ? QStringLiteral("RSA-%1").arg(keyBits)
+                                             : QStringLiteral("RSA");
+        if (keyBits > 0 && keyBits < 2048) {
+            outInfo.isWeakOrDeprecatedAlg = true;
+        } else if (keyBits >= 3072 && cnsa2Hash) {
+            outInfo.isCnsa2Aligned = true;
+        }
+    } else if (!pubKeyOid.isEmpty()) {
+        outInfo.keyAlgorithm = pubKeyOid;
+    }
+
+    if (weakHash) {
+        outInfo.isWeakOrDeprecatedAlg = true;
+        outInfo.isCnsa2Aligned = false;
+    }
+}
 
 CodeSignInfo verifyFile(const QString &filePath)
 {
@@ -226,15 +373,27 @@ CodeSignInfo verifyFile(const QString &filePath)
 
     const std::wstring wpath = QDir::toNativeSeparators(fi.absoluteFilePath()).toStdWString();
 
-    QString publisher = extractPublisherFromFile(wpath);
-    if (!publisher.isEmpty()) {
+    CertMeta meta = extractCertMetaFromFile(wpath);
+    bool usedSha1Cat = false;
+    if (!meta.publisher.isEmpty()) {
         info.isSigned = true;
-        info.publisher = publisher;
+        info.publisher = meta.publisher;
         info.isValid = verifyEmbeddedSignature(wpath);
-    } else if (verifyCatalogSignature(wpath, publisher)) {
+    } else if (verifyCatalogSignature(wpath, meta, usedSha1Cat)) {
         info.isSigned = true;
         info.isValid = true;
-        info.publisher = publisher.isEmpty() ? QStringLiteral("Microsoft Windows") : publisher;
+        info.publisher =
+                meta.publisher.isEmpty() ? QStringLiteral("Microsoft Windows") : meta.publisher;
+    }
+
+    if (info.isSigned) {
+        classifySignatureStrength(
+                meta.pubKeyOid, meta.curveOid, meta.keyBits, meta.sigAlgOid, info);
+        if (usedSha1Cat) {
+            info.hashAlgorithm = QStringLiteral("SHA-1");
+            info.isWeakOrDeprecatedAlg = true;
+            info.isCnsa2Aligned = false;
+        }
     }
 
     info.isMicrosoft = info.isValid && isMicrosoftPublisher(info.publisher);

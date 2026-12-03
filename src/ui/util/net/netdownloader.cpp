@@ -4,6 +4,9 @@
 #include <QLoggingCategory>
 #include <QNetworkAccessManager>
 #include <QNetworkProxyFactory>
+#include <QNetworkRequest>
+#include <QSslConfiguration>
+#include <QSslSocket>
 #include <QUrl>
 
 #include <fort_version.h>
@@ -108,6 +111,14 @@ bool NetDownloader::isSafeRemoteUrl(const QUrl &url, QString *reasonOut)
     return true;
 }
 
+void NetDownloader::applyHardenedTls(QNetworkRequest &request)
+{
+    QSslConfiguration sslCfg = QSslConfiguration::defaultConfiguration();
+    sslCfg.setProtocol(QSsl::TlsV1_2OrLater);
+    sslCfg.setPeerVerifyMode(QSslSocket::VerifyPeer);
+    request.setSslConfiguration(sslCfg);
+}
+
 NetDownloader::NetDownloader(QObject *parent) :
     QObject(parent), m_manager(new QNetworkAccessManager(this))
 {
@@ -162,6 +173,7 @@ void NetDownloader::start()
     m_downloadTimer.start();
 
     QNetworkRequest request(targetUrl);
+    applyHardenedTls(request);
     request.setHeader(QNetworkRequest::UserAgentHeader,
             QStringLiteral("ZeroWall/%1").arg(QLatin1String(APP_VERSION_STR)));
     request.setAttribute(QNetworkRequest::RedirectPolicyAttribute,

@@ -272,7 +272,7 @@ bool ApiClient::tryConnect(std::string &outLeftoverBuffer)
     std::string sessionKey = ZeroWallSecurity::deriveIpcSessionKey(serverNonce, clientNonce,
             static_cast<uint32_t>(serverPid), static_cast<uint32_t>(GetCurrentProcessId()),
             expectedBackendSha, selfClientSha);
-    if (sessionKey.size() != 32) {
+    if (sessionKey.size() != ZeroWallSecurity::IpcSessionKeyBytes) {
         CloseHandle(hsEvent);
         CloseHandle(h);
         return false;
@@ -403,7 +403,8 @@ void ApiClient::callAsync(
     bool writeOk = false;
     {
         std::lock_guard<std::mutex> lock(m_writeMutex);
-        if (m_pipe && m_pipe != INVALID_HANDLE_VALUE && m_sessionKey.size() == 32) {
+        if (m_pipe && m_pipe != INVALID_HANDLE_VALUE
+                && m_sessionKey.size() == ZeroWallSecurity::IpcSessionKeyBytes) {
             if (!m_authToken.empty()) {
                 req.set("authToken", m_authToken);
             }
@@ -411,7 +412,7 @@ void ApiClient::callAsync(
             const uint64_t seq = ++m_clientSeq;
             const std::string mac = ZeroWallSecurity::computeIpcFrameMac(
                     m_sessionKey, "C2S", seq, innerPayload);
-            if (mac.size() == 64) {
+            if (mac.size() == ZeroWallSecurity::IpcMacHexLen) {
                 minijson::Value env = minijson::Value::object();
                 env.set("seq", static_cast<int64_t>(seq));
                 env.set("payload", innerPayload);
@@ -446,12 +447,13 @@ bool ApiClient::handleLine(const std::string &line)
         return false;
     }
 
-    // Verify anti-replay seq & per-message HMAC-SHA256 from server
+    // Verify anti-replay seq & per-message HMAC-SHA384 (CNSA 2.0) from server
     const int64_t seqSigned = env.get("seq").asInt64(0);
     const uint64_t seq = (seqSigned > 0) ? static_cast<uint64_t>(seqSigned) : 0;
     const std::string payload = env.get("payload").asString();
     const std::string mac = env.get("mac").asString();
-    if (seq == 0 || seq <= m_lastServerSeq || payload.empty() || mac.size() != 64) {
+    if (seq == 0 || seq <= m_lastServerSeq || payload.empty()
+            || mac.size() != ZeroWallSecurity::IpcMacHexLen) {
         return false;
     }
 

@@ -26,9 +26,12 @@ struct AppUpdateStatus
     QString fileName;
     QString downloadUrl;
     QString sumsUrl;
+    QString sumsSigUrl;
     QString expectedSha256;
     QString downloadedPath;
     bool sha256Verified = false;
+    bool pqcSignatureVerified = false;
+    QString signatureScheme;
     QString error;
     int intervalDays = 1; // 0 = off, 1 = daily, 7 = weekly
     qint64 lastCheckTime = 0;
@@ -80,6 +83,7 @@ private slots:
 private:
     QString prefsFilePath() const;
     void ensureNetworkManager();
+    void fetchSignatureAndDownload(const QByteArray &sumsData, const QString &fileName);
     void downloadBinaryAfterSums(const QString &expectedSha256);
 
 private:

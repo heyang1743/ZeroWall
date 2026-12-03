@@ -73,8 +73,11 @@ public:
     static QByteArray randomBytes(int count);
     static QByteArray derivePbkdf2Sha256(
             const QByteArray &passwordUtf8, const QByteArray &salt, quint32 iterations = Pbkdf2Iterations);
+    static QByteArray derivePbkdf2Sha384(
+            const QByteArray &passwordUtf8, const QByteArray &salt, quint32 iterations = Pbkdf2Iterations);
     static bool constantTimeEquals(const QByteArray &a, const QByteArray &b);
     static QByteArray computeHmacSha256(const QByteArray &key, const QByteArray &data);
+    static QByteArray computeHmacSha384(const QByteArray &key, const QByteArray &data);
     static QByteArray dpapiProtect(const QByteArray &plain, bool localMachineScope = false);
     static QByteArray dpapiUnprotect(const QByteArray &cipher);
     static QString computeAuditEntryHash(const SecurityAuditEntry &entry);

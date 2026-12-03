@@ -28,10 +28,11 @@ Built entirely on Windows native security APIs — **Windows Filtering Platform 
 - **Smart Risk Guard & VirusTotal Integration**:
   - Offline Authenticode signature verification (embedded + Windows catalog), process lineage (`Parent → Child` + full command line), and 6-dimension behavioral risk scoring.
   - Privacy-first **VirusTotal** lookup by local file SHA-256 or remote IP (never uploads user files automatically), supporting both keyless web links and optional encrypted VT Public API Key with 24-hour local cache.
-- **Zero-Trust Self-Protection & Security Hardening**:
+- **Zero-Trust & Post-Quantum (PQC / CNSA 2.0) Security Hardening**:
   - Process exploit mitigations (`SetDefaultDllDirectories`, `SetProcessMitigationPolicy`, `/guard:cf`, `/CETCOMPAT`, `/HIGHENTROPYVA`, `/NXCOMPAT`).
-  - Mutual zero-trust & tamper-evident Named-Pipe IPC (`\\.\pipe\ZeroWallApi`) with SCM `ZeroWallSvc` PID verification, sibling binary SHA-256 verification, per-connection CNG `HMAC-SHA256` challenge-response handshake, strict monotonic anti-replay message MAC envelopes, and legacy control pipe disabled in service/headless mode.
-  - Live **WFP Tamper Guard** (`FwpmFilterSubscribeChanges0` + 15s integrity watchdog auto-heal), PBKDF2-HMAC-SHA256 (600,000 iterations) **per-connection bound Master Password Lock**, HMAC-SHA256 **Config Integrity Seal**, and SHA-256 hash-chained **Security Audit Log**.
+  - Mutual zero-trust & tamper-evident Named-Pipe IPC (`\\.\pipe\ZeroWallApi`) with SCM `ZeroWallSvc` PID verification, sibling binary SHA-256 verification, per-connection CNSA 2.0 CNG `HMAC-SHA384` challenge-response handshake, strict monotonic anti-replay MAC envelopes, and legacy control pipe disabled in service/headless mode.
+  - **PQC & CNSA 2.0 Cryptographic Baseline**: Built-in offline **NIST FIPS 204 `ML-DSA-65` + `ECDSA-P384/SHA-384`** hybrid signature verification for auto-updates (resilient against WebPKI/TLS compromise); fail-closed TLS 1.2+/1.3 + anti-SSRF on all outbound downloads; Authenticode certificate algorithm strength audit in Smart Risk Guard (flagging P-256 / Ed25519 / SHA-1 per NSA PP-26-4956).
+  - Live **WFP Tamper Guard** (`FwpmFilterSubscribeChanges0` + 15s integrity watchdog auto-heal), PBKDF2-HMAC-SHA256 (600,000 iterations) **per-connection bound Master Password Lock**, `HMAC-SHA384` **Config Integrity Seal**, and SHA-256 hash-chained **Security Audit Log**.
 - **Lossless JSON Config Backup/Restore & Fail-Closed Auto-Updater**:
   - One-click `.json` export/import with SHA-256 integrity verification and dry-run summary preview before restoring.
   - Strict HTTPS GitHub updater with Anti-Rollback, mandatory `SHA256SUMS.txt` verification, and pre-install TOCTOU file lock.
