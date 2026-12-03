@@ -22,8 +22,12 @@
 #include "app.h"
 #include "apiclient.h"
 #include "minijson.h"
+#include "trafficchart.h"
 #include "trayhost.h"
 #include <common/processhardening.h>
+
+using ZeroWallChart::ChartRenderOptions;
+using ZeroWallChart::RawTrafficSample;
 
 namespace {
 
@@ -464,144 +468,6 @@ struct PresetCategoryCache
     minijson::Array entries;
 };
 
-struct RawTrafficSample
-{
-    int64_t inSpeed = 0;
-    int64_t outSpeed = 0;
-};
-
-void blendPixel(slint::Rgba8Pixel &dst, uint8_t sr, uint8_t sg, uint8_t sb, float sa)
-{
-    if (sa <= 0.001f) {
-        return;
-    }
-    const float da = dst.a / 255.0f;
-    const float outA = sa + da * (1.0f - sa);
-    if (outA <= 0.001f) {
-        return;
-    }
-    const float inv = 1.0f / outA;
-    dst.r = static_cast<uint8_t>(std::clamp((sr * sa + dst.r * da * (1.0f - sa)) * inv, 0.0f, 255.0f));
-    dst.g = static_cast<uint8_t>(std::clamp((sg * sa + dst.g * da * (1.0f - sa)) * inv, 0.0f, 255.0f));
-    dst.b = static_cast<uint8_t>(std::clamp((sb * sa + dst.b * da * (1.0f - sa)) * inv, 0.0f, 255.0f));
-    dst.a = static_cast<uint8_t>(std::clamp(outA * 255.0f, 0.0f, 255.0f));
-}
-
-slint::Image renderTrafficCurveImage(
-        const std::deque<RawTrafficSample> &samples, int64_t peak, bool darkMode)
-{
-    constexpr int W = 640;
-    constexpr int H = 180;
-    constexpr float padTop = 8.0f;
-    constexpr float padBot = 5.0f;
-    constexpr float plotH = H - padTop - padBot;
-
-    slint::SharedPixelBuffer<slint::Rgba8Pixel> buf(W, H);
-    std::memset(buf.begin(), 0, static_cast<size_t>(W) * H * sizeof(slint::Rgba8Pixel));
-
-    const int n = static_cast<int>(samples.size());
-    if (n < 2 || peak <= 0) {
-        return slint::Image(buf);
-    }
-
-    auto drawSeries = [&](bool isIn, uint8_t r, uint8_t g, uint8_t b, float fillTopAlpha) {
-        std::vector<float> vals(static_cast<size_t>(n));
-        for (int i = 0; i < n; ++i) {
-            const int64_t spd = isIn ? samples[static_cast<size_t>(i)].inSpeed
-                                     : samples[static_cast<size_t>(i)].outSpeed;
-            vals[static_cast<size_t>(i)] = static_cast<float>(
-                    std::clamp(static_cast<double>(spd) / static_cast<double>(peak), 0.0, 1.0));
-        }
-
-        // Evaluate smooth Catmull-Rom spline with monotone segment clamping (no negative overshoot)
-        std::vector<float> curveY(static_cast<size_t>(W));
-        for (int x = 0; x < W; ++x) {
-            const float u = static_cast<float>(x) / static_cast<float>(W - 1) * static_cast<float>(n - 1);
-            const int i1 = std::clamp(static_cast<int>(std::floor(u)), 0, n - 2);
-            const int i0 = std::max(0, i1 - 1);
-            const int i2 = i1 + 1;
-            const int i3 = std::min(n - 1, i1 + 2);
-            const float t = u - static_cast<float>(i1);
-            const float t2 = t * t;
-            const float t3 = t2 * t;
-
-            const float p0 = vals[static_cast<size_t>(i0)];
-            const float p1 = vals[static_cast<size_t>(i1)];
-            const float p2 = vals[static_cast<size_t>(i2)];
-            const float p3 = vals[static_cast<size_t>(i3)];
-
-            float v = 0.5f
-                    * ((2.0f * p1) + (-p0 + p2) * t
-                            + (2.0f * p0 - 5.0f * p1 + 4.0f * p2 - p3) * t2
-                            + (-p0 + 3.0f * p1 - 3.0f * p2 + p3) * t3);
-            const float lo = std::min(p1, p2);
-            const float hi = std::max(p1, p2);
-            v = std::clamp(v, lo, hi);
-            curveY[static_cast<size_t>(x)] = padTop + (1.0f - v) * plotH;
-        }
-
-        slint::Rgba8Pixel *px = buf.begin();
-        const float bottomY = H - padBot;
-
-        // Pass 1: Smooth vertical gradient area fill
-        for (int x = 0; x < W; ++x) {
-            const float cy = curveY[static_cast<size_t>(x)];
-            const int yStart = std::max(0, static_cast<int>(std::floor(cy)));
-            const int yEnd = std::min(H - 1, static_cast<int>(std::ceil(bottomY)));
-            const float span = std::max(1.0f, bottomY - cy);
-            for (int y = yStart; y <= yEnd; ++y) {
-                const float frac = std::clamp((static_cast<float>(y) - cy) / span, 0.0f, 1.0f);
-                const float alpha = fillTopAlpha * (1.0f - frac * 0.90f);
-                blendPixel(px[y * W + x], r, g, b, alpha);
-            }
-        }
-
-        // Pass 2: Anti-aliased 2.1px smooth curve stroke
-        for (int x = 0; x < W; ++x) {
-            const float cy = curveY[static_cast<size_t>(x)];
-            const float prevY = curveY[static_cast<size_t>(std::max(0, x - 1))];
-            const float nextY = curveY[static_cast<size_t>(std::min(W - 1, x + 1))];
-            const float slope = 0.5f * (nextY - prevY);
-            const float invNorm = 1.0f / std::sqrt(1.0f + slope * slope);
-
-            const int yMin = std::max(0, static_cast<int>(std::floor(cy - 4.0f)));
-            const int yMax = std::min(H - 1, static_cast<int>(std::ceil(cy + 4.0f)));
-            for (int y = yMin; y <= yMax; ++y) {
-                const float dist = std::fabs(static_cast<float>(y) - cy) * invNorm;
-                const float cov = std::clamp(1.25f - dist, 0.0f, 1.0f);
-                if (cov > 0.0f) {
-                    blendPixel(px[y * W + x], r, g, b, cov * 0.95f);
-                }
-            }
-        }
-
-        // Pass 3: Glowing live endpoint dot at rightmost sample
-        const float ex = static_cast<float>(W - 5);
-        const float ey = curveY[static_cast<size_t>(W - 1)];
-        for (int y = std::max(0, static_cast<int>(ey - 7)); y <= std::min(H - 1, static_cast<int>(ey + 7)); ++y) {
-            for (int x = std::max(0, static_cast<int>(ex - 7)); x <= std::min(W - 1, static_cast<int>(ex + 7)); ++x) {
-                const float dx = static_cast<float>(x) - ex;
-                const float dy = static_cast<float>(y) - ey;
-                const float d = std::sqrt(dx * dx + dy * dy);
-                if (d < 6.0f) {
-                    const float halo = std::clamp((6.0f - d) / 6.0f, 0.0f, 1.0f) * 0.35f;
-                    blendPixel(px[y * W + x], r, g, b, halo);
-                }
-                if (d < 3.0f) {
-                    const float core = std::clamp(3.0f - d, 0.0f, 1.0f);
-                    blendPixel(px[y * W + x], r, g, b, core);
-                }
-            }
-        }
-    };
-
-    // Draw Upload (#a78bfa) first, Download (#0ea5e9) on top
-    drawSeries(false, 167, 139, 250, darkMode ? 0.22f : 0.17f);
-    drawSeries(true, 14, 165, 233, darkMode ? 0.30f : 0.23f);
-
-    return slint::Image(buf);
-}
-
 struct CachedActivityProc
 {
     ActivityProcItem item;
@@ -815,6 +681,8 @@ public:
 
             w->hide();
             m_window.reset();
+            m_trafficModel.reset();
+            m_chartViewportInitialized = false;
             SetProcessWorkingSetSize(GetCurrentProcess(), static_cast<SIZE_T>(-1),
                     static_cast<SIZE_T>(-1));
         }
@@ -881,12 +749,48 @@ private:
                     });
                 }
             }
+            if (m_activePage == 0) {
+                pushTrafficHistoryToWindow(/*snapScale=*/true);
+            }
             refreshAllForActivePage();
         });
 
         w->on_chart_mode_changed([this](int mode) {
             m_chartMode = (mode == 1) ? 1 : 0;
             saveUiPrefs(m_isPortable, m_darkMode, m_zh, m_reducedMotion, m_chartMode);
+            pushTrafficHistoryToWindow(/*snapScale=*/true);
+        });
+
+        w->on_chart_series_changed([this](bool showDownload, bool showUpload) {
+            if (!showDownload && !showUpload) {
+                showDownload = true;
+                showUpload = true;
+            }
+            m_chartShowDownload = showDownload;
+            m_chartShowUpload = showUpload;
+            pushTrafficHistoryToWindow(/*snapScale=*/true);
+        });
+
+        w->on_chart_viewport_resized([this](int width, int height) {
+            const int clampedW = std::clamp(width, 160, 1600);
+            const int clampedH = std::clamp(height, 80, 720);
+            if (clampedW == m_chartWidth && clampedH == m_chartHeight
+                    && m_chartViewportInitialized) {
+                return;
+            }
+            m_chartWidth = clampedW;
+            m_chartHeight = clampedH;
+            if (!m_chartViewportInitialized) {
+                m_chartViewportInitialized = true;
+                pushTrafficHistoryToWindow(/*snapScale=*/false);
+                return;
+            }
+            const int seq = ++m_chartResizeSeq;
+            slint::Timer::single_shot(std::chrono::milliseconds(35), [this, seq] {
+                if (m_chartResizeSeq == seq && m_activePage == 0) {
+                    pushTrafficHistoryToWindow(/*snapScale=*/false);
+                }
+            });
         });
 
         w->on_reduced_motion_changed([this](bool rm) {
@@ -1580,6 +1484,9 @@ private:
                 refreshDomainPresets();
                 refreshZones();
             }
+            if (m_activePage == 0) {
+                pushTrafficHistoryToWindow(/*snapScale=*/false);
+            }
             showToast(tr("界面语言已切换为简体中文", "Language switched to English"), "info");
         });
 
@@ -1587,7 +1494,9 @@ private:
             m_darkMode = dark;
             saveUiPrefs(m_isPortable, m_darkMode, m_zh, m_reducedMotion, m_chartMode);
             TrayHost::styleTopLevelWindow(m_darkMode, TrayHost::isTopLevelWindowMaximized());
-            pushTrafficHistoryToWindow();
+            if (m_activePage == 0) {
+                pushTrafficHistoryToWindow(/*snapScale=*/false);
+            }
         });
 
         w->on_refresh_domains([this]() { refreshDomains(); });
@@ -2468,7 +2377,11 @@ private:
         w->set_filter_enabled(m_filterEnabled);
         w->set_filter_mode(m_filterMode);
         w->set_alerted_apps(m_alertedApps);
-        pushTrafficHistoryToWindow();
+        w->set_chart_show_download(m_chartShowDownload);
+        w->set_chart_show_upload(m_chartShowUpload);
+        if (m_activePage == 0) {
+            pushTrafficHistoryToWindow(/*snapScale=*/true);
+        }
     }
 
     void refreshServiceState()
@@ -2515,13 +2428,18 @@ private:
 
             m_trafficRaw.pop_front();
             m_trafficRaw.push_back(RawTrafficSample { inSpd, outSpd });
+            if (m_validTrafficSamples < TrafficHistorySize) {
+                ++m_validTrafficSamples;
+            }
 
             if (auto *w = win()) {
                 w->set_in_speed_text(slint::SharedString(formatBytesRate(inSpd)));
                 w->set_out_speed_text(slint::SharedString(formatBytesRate(outSpd)));
                 w->set_active_flows(flows);
                 w->set_active_procs(procs);
-                pushTrafficHistoryToWindow();
+                if (m_activePage == 0) {
+                    pushTrafficHistoryToWindow(/*snapScale=*/false);
+                }
 
                 if (m_activePage == 2 && !m_activityPaused && (++m_activityTickCounter % 2 == 0)) {
                     refreshActivity();
@@ -2606,49 +2524,90 @@ private:
         }
     }
 
-    void pushTrafficHistoryToWindow()
+    void pushTrafficHistoryToWindow(bool snapScale = false)
     {
         auto *w = win();
-        if (!w)
+        if (!w || m_activePage != 0)
             return;
 
-        int64_t peak = 1024;
+        int64_t observedVisiblePeak = 0;
         int64_t sumIn = 0;
         int64_t sumOut = 0;
-        for (const auto &s : m_trafficRaw) {
-            peak = std::max(peak, std::max(s.inSpeed, s.outSpeed));
-            sumIn += std::max<int64_t>(0, s.inSpeed);
-            sumOut += std::max<int64_t>(0, s.outSpeed);
+        const size_t total = m_trafficRaw.size();
+        const size_t validCount = std::min(total, m_validTrafficSamples);
+        const size_t validStart = total - validCount;
+
+        for (size_t i = 0; i < total; ++i) {
+            const auto &s = m_trafficRaw[i];
+            if (m_chartShowDownload) {
+                observedVisiblePeak = std::max(observedVisiblePeak, s.inSpeed);
+            }
+            if (m_chartShowUpload) {
+                observedVisiblePeak = std::max(observedVisiblePeak, s.outSpeed);
+            }
+            if (i >= validStart) {
+                sumIn += std::max<int64_t>(0, s.inSpeed);
+                sumOut += std::max<int64_t>(0, s.outSpeed);
+            }
         }
 
-        const int64_t count = std::max<int64_t>(1, static_cast<int64_t>(m_trafficRaw.size()));
-        w->set_traffic_peak_text(slint::SharedString(formatBytesRate(peak)));
-        w->set_traffic_mid_text(slint::SharedString(formatBytesRate(peak / 2)));
-        w->set_traffic_avg_text(slint::SharedString(
-                "↓ " + formatBytesRate(sumIn / count) + " · ↑ " + formatBytesRate(sumOut / count)));
+        const int64_t targetScale = ZeroWallChart::computeNiceTrafficScale(observedVisiblePeak);
+        m_displayScaleMax = snapScale
+                ? targetScale
+                : ZeroWallChart::smoothTrafficScale(m_displayScaleMax, targetScale);
+        const int64_t scaleMax = std::max<int64_t>(1024LL, m_displayScaleMax);
+
+        const int64_t avgDenom = std::max<int64_t>(1, static_cast<int64_t>(validCount));
+        w->set_traffic_peak_text(slint::SharedString(formatBytesRate(observedVisiblePeak)));
+        w->set_traffic_scale_top_text(slint::SharedString(ZeroWallChart::formatAxisRate(scaleMax)));
+        w->set_traffic_mid_text(slint::SharedString(ZeroWallChart::formatAxisRate(scaleMax / 2)));
+        w->set_traffic_avg_text(slint::SharedString("↓ " + formatBytesRate(sumIn / avgDenom)
+                + " · ↑ " + formatBytesRate(sumOut / avgDenom)));
         w->set_session_total_text(slint::SharedString("↓ " + formatBytesTotal(m_sessionInBytes)
                 + " · ↑ " + formatBytesTotal(m_sessionOutBytes)));
-        w->set_traffic_curve_image(renderTrafficCurveImage(m_trafficRaw, peak, m_darkMode));
 
-        std::vector<TrafficSample> samples;
-        samples.reserve(m_trafficRaw.size());
-        const size_t total = m_trafficRaw.size();
+        ChartRenderOptions opt;
+        opt.logicalWidth = m_chartWidth;
+        opt.logicalHeight = m_chartHeight;
+        opt.scaleFactor = std::clamp(std::max(2.0f, w->window().scale_factor()), 2.0f, 2.5f);
+        opt.chartMode = m_chartMode;
+        opt.darkMode = m_darkMode;
+        opt.showDownload = m_chartShowDownload;
+        opt.showUpload = m_chartShowUpload;
+        opt.connected = m_connected;
+        opt.scaleMax = scaleMax;
+        w->set_traffic_curve_image(ZeroWallChart::renderTrafficChartImage(m_trafficRaw, opt));
+
+        const bool createModel = (!m_trafficModel || m_trafficModel->row_count() != total);
+        std::vector<TrafficSample> initialSamples;
+        if (createModel) {
+            initialSamples.reserve(total);
+        }
+
         for (size_t i = 0; i < total; ++i) {
             const auto &s = m_trafficRaw[i];
             TrafficSample ts;
-            ts.in_ratio = static_cast<float>(std::min(1.0, static_cast<double>(s.inSpeed) / peak));
-            ts.out_ratio =
-                    static_cast<float>(std::min(1.0, static_cast<double>(s.outSpeed) / peak));
+            ts.in_ratio = static_cast<float>(
+                    std::clamp(static_cast<double>(s.inSpeed) / static_cast<double>(scaleMax), 0.0, 1.0));
+            ts.out_ratio = static_cast<float>(
+                    std::clamp(static_cast<double>(s.outSpeed) / static_cast<double>(scaleMax), 0.0, 1.0));
             ts.in_text = slint::SharedString(formatBytesRate(s.inSpeed));
             ts.out_text = slint::SharedString(formatBytesRate(s.outSpeed));
             const size_t secsAgo = (total > 1) ? (total - 1 - i) : 0;
             ts.age_text = slint::SharedString(
                     secsAgo == 0 ? (m_zh ? "现在" : "Now") : ("-" + std::to_string(secsAgo) + "s"));
-            samples.push_back(std::move(ts));
+            if (createModel) {
+                initialSamples.push_back(std::move(ts));
+            } else {
+                m_trafficModel->set_row_data(i, ts);
+            }
         }
 
-        w->set_traffic_history(
-                std::make_shared<slint::VectorModel<TrafficSample>>(std::move(samples)));
+        if (createModel) {
+            m_trafficModel = std::make_shared<slint::VectorModel<TrafficSample>>(
+                    std::move(initialSamples));
+            w->set_traffic_history(m_trafficModel);
+        }
     }
 
     void applyStatus(const minijson::Value &r)
@@ -3906,6 +3865,14 @@ private:
     bool m_activityPaused = false;
     bool m_dnsStreamPaused = false;
     int m_chartMode = 0;
+    bool m_chartShowDownload = true;
+    bool m_chartShowUpload = true;
+    bool m_chartViewportInitialized = false;
+    int m_chartWidth = 520;
+    int m_chartHeight = 160;
+    int m_chartResizeSeq = 0;
+    int64_t m_displayScaleMax = 1024;
+    size_t m_validTrafficSamples = 0;
     int m_filterMode = 3;
     int m_alertedApps = 0;
     int m_blockTraffic = 0;
@@ -3935,6 +3902,7 @@ private:
     std::string m_scanSearch;
 
     std::deque<RawTrafficSample> m_trafficRaw;
+    std::shared_ptr<slint::VectorModel<TrafficSample>> m_trafficModel;
     std::vector<AppItem> m_appsCache;
     std::vector<CachedActivityProc> m_activityCache;
     std::vector<ConnectionLogItem> m_connectionsCache;

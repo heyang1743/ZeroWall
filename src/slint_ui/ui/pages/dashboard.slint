@@ -165,7 +165,8 @@ export component DashboardPage inherits VerticalLayout {
 
     in property <string> in-speed-text: "0 B/s";
     in property <string> out-speed-text: "0 B/s";
-    in property <string> traffic-peak-text: "1 KB/s";
+    in property <string> traffic-peak-text: "0 B/s";
+    in property <string> traffic-scale-top-text: "1 KB/s";
     in property <string> traffic-mid-text: "512 B/s";
     in property <string> traffic-avg-text: "↓ 0 B/s · ↑ 0 B/s";
     in property <string> session-total-text: "↓ 0 B · ↑ 0 B";
@@ -173,13 +174,17 @@ export component DashboardPage inherits VerticalLayout {
     in property <int> active-procs: 0;
     in property <[TrafficSample]> traffic-history: [];
     in property <image> traffic-curve-image;
-    in-out property <int> chart-mode: 0; // 0 = Smooth Area Curve, 1 = Classic Bars
+    in-out property <int> chart-mode: 0; // 0 = Smooth Area Curve, 1 = Precision Bars
+    in-out property <bool> chart-show-download: true;
+    in-out property <bool> chart-show-upload: true;
 
     callback set-filter-enabled(bool);
     callback set-filter-mode(int);
     callback pause-filter(int);
     callback toggle-lockdown(bool);
     callback chart-mode-changed(int);
+    callback chart-series-changed(bool, bool);
+    callback chart-viewport-resized(int, int);
     callback open-website-diagnostics();
     callback clean-nrpt();
     callback open-whitelist-dialog();
@@ -498,13 +503,15 @@ export component DashboardPage inherits VerticalLayout {
                 padding: Theme.card-pad;
                 spacing: 10px;
 
-                // Row A: Title + Legend + Curve/Bars Toggle
+                // Row A: Title + Interactive Legend + Curve/Bars Toggle
                 HorizontalLayout {
                     alignment: space-between;
                     spacing: 8px;
 
                     Text {
-                        text: I18n.zh ? "实时网络吞吐曲线（60 秒）" : "Live Throughput (Last 60s)";
+                        text: root.chart-mode == 0
+                            ? (I18n.zh ? "实时网络吞吐曲线（60 秒）" : "Live Throughput Curve (60s)")
+                            : (I18n.zh ? "实时网络吞吐柱状图（60 秒）" : "Live Throughput Bars (60s)");
                         color: Theme.text-primary;
                         font-size: Theme.text-h3;
                         font-weight: 700;
@@ -514,18 +521,93 @@ export component DashboardPage inherits VerticalLayout {
                     }
 
                     HorizontalLayout {
-                        spacing: 10px;
+                        spacing: 6px;
                         alignment: end;
 
-                        HorizontalLayout {
-                            spacing: 5px;
-                            Rectangle { width: 8px; height: 8px; y: 14px; border-radius: 4px; background: Theme.accent; }
-                            Text { text: I18n.label-download; color: Theme.text-secondary; font-size: Theme.text-caption; vertical-alignment: center; }
+                        // Clickable Download series legend pill
+                        Rectangle {
+                            height: 26px;
+                            y: (parent.height - self.height) / 2;
+                            border-radius: 6px;
+                            background: dl-leg-ta.has-hover ? Theme.bg-elevated : transparent;
+                            opacity: root.chart-show-download ? 1.0 : 0.42;
+                            animate opacity, background { duration: Theme.anim-fast; }
+
+                            dl-leg-ta := TouchArea {
+                                mouse-cursor: pointer;
+                                clicked => {
+                                    if (root.chart-show-download && !root.chart-show-upload) {
+                                        root.chart-show-download = true;
+                                        root.chart-show-upload = true;
+                                    } else {
+                                        root.chart-show-download = !root.chart-show-download;
+                                    }
+                                    root.chart-series-changed(root.chart-show-download, root.chart-show-upload);
+                                }
+                            }
+
+                            HorizontalLayout {
+                                padding-left: 6px;
+                                padding-right: 6px;
+                                spacing: 5px;
+                                Rectangle {
+                                    width: 8px;
+                                    height: 8px;
+                                    y: (parent.height - self.height) / 2;
+                                    border-radius: 4px;
+                                    background: Theme.accent;
+                                }
+                                Text {
+                                    text: I18n.label-download;
+                                    color: Theme.text-secondary;
+                                    font-size: Theme.text-caption;
+                                    font-weight: root.chart-show-download ? 600 : 400;
+                                    vertical-alignment: center;
+                                }
+                            }
                         }
-                        HorizontalLayout {
-                            spacing: 5px;
-                            Rectangle { width: 8px; height: 8px; y: 14px; border-radius: 4px; background: Theme.upload-color; }
-                            Text { text: I18n.label-upload; color: Theme.text-secondary; font-size: Theme.text-caption; vertical-alignment: center; }
+
+                        // Clickable Upload series legend pill
+                        Rectangle {
+                            height: 26px;
+                            y: (parent.height - self.height) / 2;
+                            border-radius: 6px;
+                            background: ul-leg-ta.has-hover ? Theme.bg-elevated : transparent;
+                            opacity: root.chart-show-upload ? 1.0 : 0.42;
+                            animate opacity, background { duration: Theme.anim-fast; }
+
+                            ul-leg-ta := TouchArea {
+                                mouse-cursor: pointer;
+                                clicked => {
+                                    if (root.chart-show-upload && !root.chart-show-download) {
+                                        root.chart-show-download = true;
+                                        root.chart-show-upload = true;
+                                    } else {
+                                        root.chart-show-upload = !root.chart-show-upload;
+                                    }
+                                    root.chart-series-changed(root.chart-show-download, root.chart-show-upload);
+                                }
+                            }
+
+                            HorizontalLayout {
+                                padding-left: 6px;
+                                padding-right: 6px;
+                                spacing: 5px;
+                                Rectangle {
+                                    width: 8px;
+                                    height: 8px;
+                                    y: (parent.height - self.height) / 2;
+                                    border-radius: 4px;
+                                    background: Theme.upload-color;
+                                }
+                                Text {
+                                    text: I18n.label-upload;
+                                    color: Theme.text-secondary;
+                                    font-size: Theme.text-caption;
+                                    font-weight: root.chart-show-upload ? 600 : 400;
+                                    vertical-alignment: center;
+                                }
+                            }
                         }
 
                         SegmentedBar {
@@ -549,7 +631,7 @@ export component DashboardPage inherits VerticalLayout {
                     }
                 }
 
-                // Row B: Telemetry Summary Pills (clean dedicated row, zero cramping)
+                // Row B: Telemetry Summary Pills (real observed peak, valid-sample avg, session total)
                 HorizontalLayout {
                     spacing: 6px;
                     alignment: start;
@@ -570,7 +652,7 @@ export component DashboardPage inherits VerticalLayout {
                     }
                 }
 
-                // Row C: Chart Canvas
+                // Row C: Unified Coordinate Chart Canvas (Dedicated Left Y-Axis + High-DPI Plot Area + Bottom X-Axis)
                 chart-box := Rectangle {
                     vertical-stretch: 1;
                     border-radius: 10px;
@@ -579,173 +661,326 @@ export component DashboardPage inherits VerticalLayout {
                     border-color: Theme.border-subtle;
                     clip: true;
 
-                    property <int> sample-count: max(1, root.traffic-history.length);
-                    property <float> hover-ratio: chart-ta.has-hover ? clamp((chart-ta.mouse-x - 10px) / max(1px, self.width - 20px), 0.0, 1.0) : -1.0;
-                    property <int> hover-idx: chart-ta.has-hover ? clamp(round(hover-ratio * (sample-count - 1)), 0, sample-count - 1) : -1;
+                    property <length> axis-left-w: 58px;
+                    property <length> plot-top: 8px;
+                    property <length> plot-right: 10px;
+                    property <length> axis-bot-h: 22px;
+                    // Shared plot inset constants (identical to ZeroWallChart::PlotPad* in trafficchart.h)
+                    property <length> pad-l: 4px;
+                    property <length> pad-r: 6px;
+                    property <length> pad-t: 6px;
+                    property <length> pad-b: 4px;
 
-                    // Subtle 25% / 50% / 75% reference gridlines
+                    property <length> plot-w: max(120px, self.width - axis-left-w - plot-right);
+                    property <length> plot-h: max(60px, self.height - plot-top - axis-bot-h);
+                    property <length> inner-w: max(1px, plot-w - pad-l - pad-r);
+                    property <length> inner-h: max(1px, plot-h - pad-t - pad-b);
+
+                    // Left Dedicated Y-Axis Column (never overlapped by curves, bars, or tooltip)
                     Rectangle {
-                        x: 10px;
-                        y: (parent.height - 22px) * 0.25 + 6px;
-                        width: parent.width - 20px;
-                        height: 1px;
-                        background: Theme.border;
-                        opacity: 0.4;
-                    }
-                    Rectangle {
-                        x: 10px;
-                        y: (parent.height - 22px) * 0.50 + 6px;
-                        width: parent.width - 20px;
-                        height: 1px;
-                        background: Theme.border;
-                        opacity: 0.55;
-                    }
-                    Rectangle {
-                        x: 10px;
-                        y: (parent.height - 22px) * 0.75 + 6px;
-                        width: parent.width - 20px;
-                        height: 1px;
-                        background: Theme.border;
-                        opacity: 0.4;
-                    }
+                        x: 0px;
+                        y: chart-box.plot-top;
+                        width: chart-box.axis-left-w - 6px;
+                        height: chart-box.plot-h;
 
-                    // Mode 0: Anti-aliased Smooth Bezier Area Curve Image
-                    if root.chart-mode == 0 : Image {
-                        x: 10px;
-                        y: 6px;
-                        width: parent.width - 20px;
-                        height: parent.height - 26px;
-                        source: root.traffic-curve-image;
-                        image-fit: fill;
-                    }
-
-                    // Mode 1: Classic Dual-Bar Graph
-                    if root.chart-mode == 1 : HorizontalLayout {
-                        padding-left: 10px;
-                        padding-right: 10px;
-                        padding-top: 12px;
-                        padding-bottom: 22px;
-                        spacing: 2px;
-                        alignment: end;
-
-                        for sample in root.traffic-history : Rectangle {
-                            horizontal-stretch: 1;
-
-                            Rectangle {
-                                x: 0px;
-                                width: parent.width * 0.52;
-                                height: max(2px, parent.height * sample.in-ratio);
-                                y: parent.height - self.height;
-                                border-radius: 2px;
-                                background: Theme.accent;
-                            }
-                            Rectangle {
-                                x: parent.width * 0.54;
-                                width: parent.width * 0.46;
-                                height: max(2px, parent.height * sample.out-ratio);
-                                y: parent.height - self.height;
-                                border-radius: 2px;
-                                background: Theme.upload-color;
-                            }
+                        Text {
+                            x: 0px;
+                            width: parent.width;
+                            y: chart-box.pad-t - self.height / 2;
+                            text: root.traffic-scale-top-text;
+                            horizontal-alignment: right;
+                            color: Theme.text-muted;
+                            font-family: Theme.font-mono;
+                            font-size: Theme.text-micro;
+                        }
+                        Text {
+                            x: 0px;
+                            width: parent.width;
+                            y: chart-box.pad-t + chart-box.inner-h * 0.50 - self.height / 2;
+                            text: root.traffic-mid-text;
+                            horizontal-alignment: right;
+                            color: Theme.text-muted;
+                            font-family: Theme.font-mono;
+                            font-size: Theme.text-micro;
+                        }
+                        Text {
+                            x: 0px;
+                            width: parent.width;
+                            y: chart-box.pad-t + chart-box.inner-h - self.height / 2;
+                            text: "0";
+                            horizontal-alignment: right;
+                            color: Theme.text-muted;
+                            font-family: Theme.font-mono;
+                            font-size: Theme.text-micro;
                         }
                     }
 
-                    // Y-axis Labels
-                    Text {
-                        x: 12px;
-                        y: 5px;
-                        text: root.traffic-peak-text;
-                        color: Theme.text-muted;
-                        font-family: Theme.font-mono;
-                        font-size: Theme.text-micro;
-                    }
-                    Text {
-                        x: 12px;
-                        y: (parent.height - 22px) * 0.50 - 6px;
-                        text: root.traffic-mid-text;
-                        color: Theme.text-muted;
-                        font-family: Theme.font-mono;
-                        font-size: Theme.text-micro;
-                    }
+                    // Right Plot Area (1:1 aspect-matched High-DPI Image + exact-aligned gridlines & snapped hover)
+                    plot-area := Rectangle {
+                        x: chart-box.axis-left-w;
+                        y: chart-box.plot-top;
+                        width: chart-box.plot-w;
+                        height: chart-box.plot-h;
 
-                    // X-axis Time Labels
-                    Text {
-                        x: 12px;
-                        y: parent.height - 17px;
-                        text: "-60s";
-                        color: Theme.text-muted;
-                        font-family: Theme.font-mono;
-                        font-size: Theme.text-micro;
-                    }
-                    Text {
-                        x: (parent.width - self.width) / 2;
-                        y: parent.height - 17px;
-                        text: "-30s";
-                        color: Theme.text-muted;
-                        font-family: Theme.font-mono;
-                        font-size: Theme.text-micro;
-                    }
-                    Text {
-                        x: parent.width - self.width - 12px;
-                        y: parent.height - 17px;
-                        text: I18n.zh ? "现在" : "Now";
-                        color: Theme.text-muted;
-                        font-size: Theme.text-micro;
-                    }
+                        changed width => {
+                            root.chart-viewport-resized(round(self.width / 1px), round(self.height / 1px));
+                        }
+                        changed height => {
+                            root.chart-viewport-resized(round(self.width / 1px), round(self.height / 1px));
+                        }
 
-                    // Hover Crosshair Vertical Line + Floating Tooltip
-                    if chart-ta.has-hover && chart-box.hover-idx >= 0 && chart-box.hover-idx < root.traffic-history.length : Rectangle {
-                        x: 10px + (parent.width - 20px) * chart-box.hover-ratio;
-                        y: 6px;
-                        width: 1px;
-                        height: parent.height - 26px;
-                        background: Theme.accent;
-                        opacity: 0.75;
-                    }
+                        property <int> sample-count: max(1, root.traffic-history.length);
+                        property <float> raw-ratio: plot-ta.has-hover
+                            ? clamp((plot-ta.mouse-x - chart-box.pad-l) / chart-box.inner-w, 0.0, 1.0)
+                            : -1.0;
+                        property <int> hover-idx: !plot-ta.has-hover ? -1
+                            : root.chart-mode == 1
+                                ? clamp(floor(raw-ratio * sample-count), 0, sample-count - 1)
+                                : clamp(round(raw-ratio * (sample-count - 1)), 0, sample-count - 1);
+                        property <length> slot-w: chart-box.inner-w / sample-count;
+                        property <length> snap-x: hover-idx < 0 ? 0px
+                            : root.chart-mode == 1
+                                ? (chart-box.pad-l + (hover-idx + 0.5) * slot-w)
+                                : (chart-box.pad-l + chart-box.inner-w * (hover-idx / max(1, sample-count - 1)));
+                        property <bool> hover-valid: plot-ta.has-hover && hover-idx >= 0 && hover-idx < root.traffic-history.length;
 
-                    if chart-ta.has-hover && chart-box.hover-idx >= 0 && chart-box.hover-idx < root.traffic-history.length : Rectangle {
-                        property <length> raw-x: 10px + (parent.width - 20px) * chart-box.hover-ratio + 10px;
-                        x: raw-x + self.width > parent.width - 10px ? max(10px, raw-x - self.width - 20px) : raw-x;
-                        y: 8px;
-                        height: 28px;
-                        border-radius: 7px;
-                        background: Theme.bg-surface;
-                        border-width: 1px;
-                        border-color: Theme.border-strong;
+                        // Horizontal Reference Gridlines (100% / 75% / 50% / 25% / 0% baseline — exact math match with C++)
+                        Rectangle {
+                            x: chart-box.pad-l;
+                            y: chart-box.pad-t;
+                            width: chart-box.inner-w;
+                            height: 1px;
+                            background: Theme.border;
+                            opacity: 0.35;
+                        }
+                        Rectangle {
+                            x: chart-box.pad-l;
+                            y: chart-box.pad-t + chart-box.inner-h * 0.25;
+                            width: chart-box.inner-w;
+                            height: 1px;
+                            background: Theme.border;
+                            opacity: 0.25;
+                        }
+                        Rectangle {
+                            x: chart-box.pad-l;
+                            y: chart-box.pad-t + chart-box.inner-h * 0.50;
+                            width: chart-box.inner-w;
+                            height: 1px;
+                            background: Theme.border;
+                            opacity: 0.52;
+                        }
+                        Rectangle {
+                            x: chart-box.pad-l;
+                            y: chart-box.pad-t + chart-box.inner-h * 0.75;
+                            width: chart-box.inner-w;
+                            height: 1px;
+                            background: Theme.border;
+                            opacity: 0.25;
+                        }
+                        Rectangle {
+                            x: chart-box.pad-l;
+                            y: chart-box.pad-t + chart-box.inner-h;
+                            width: chart-box.inner-w;
+                            height: 1px;
+                            background: Theme.border-strong;
+                            opacity: 0.65;
+                        }
 
-                        HorizontalLayout {
-                            padding-left: 10px;
-                            padding-right: 10px;
-                            spacing: 8px;
-                            Text {
-                                text: root.traffic-history[chart-box.hover-idx].age-text;
-                                color: Theme.text-muted;
-                                font-family: Theme.font-mono;
-                                font-size: Theme.text-micro;
-                                font-weight: 600;
-                                vertical-alignment: center;
+                        // Subtle Vertical Time Reference Lines (-45s, -30s, -15s)
+                        Rectangle {
+                            x: chart-box.pad-l + chart-box.inner-w * 0.25;
+                            y: chart-box.pad-t;
+                            width: 1px;
+                            height: chart-box.inner-h;
+                            background: Theme.border;
+                            opacity: 0.22;
+                        }
+                        Rectangle {
+                            x: chart-box.pad-l + chart-box.inner-w * 0.50;
+                            y: chart-box.pad-t;
+                            width: 1px;
+                            height: chart-box.inner-h;
+                            background: Theme.border;
+                            opacity: 0.28;
+                        }
+                        Rectangle {
+                            x: chart-box.pad-l + chart-box.inner-w * 0.75;
+                            y: chart-box.pad-t;
+                            width: 1px;
+                            height: chart-box.inner-h;
+                            background: Theme.border;
+                            opacity: 0.22;
+                        }
+
+                        // Bar Mode Hover Column Highlight Band (behind rendered bars)
+                        if root.chart-mode == 1 && plot-area.hover-valid : Rectangle {
+                            x: chart-box.pad-l + plot-area.hover-idx * plot-area.slot-w;
+                            y: chart-box.pad-t;
+                            width: plot-area.slot-w;
+                            height: chart-box.inner-h;
+                            border-radius: 3px;
+                            background: Theme.accent;
+                            opacity: 0.14;
+                        }
+
+                        // Unified High-DPI Anti-Aliased Chart Canvas (Smooth Curve OR Precision Bars)
+                        Image {
+                            x: 0px;
+                            y: 0px;
+                            width: parent.width;
+                            height: parent.height;
+                            source: root.traffic-curve-image;
+                            image-fit: fill;
+                            image-rendering: smooth;
+                        }
+
+                        // Snapped Hover Crosshair Line
+                        if plot-area.hover-valid : Rectangle {
+                            x: plot-area.snap-x;
+                            y: chart-box.pad-t;
+                            width: 1px;
+                            height: chart-box.inner-h;
+                            background: Theme.text-muted;
+                            opacity: 0.65;
+                        }
+
+                        // Snapped Hover Marker Dots on Curve (Upload beneath Download)
+                        if root.chart-mode == 0 && plot-area.hover-valid && root.chart-show-upload : Rectangle {
+                            x: plot-area.snap-x - 4px;
+                            y: chart-box.pad-t + (1.0 - root.traffic-history[plot-area.hover-idx].out-ratio) * chart-box.inner-h - 4px;
+                            width: 8px;
+                            height: 8px;
+                            border-radius: 4px;
+                            background: Theme.upload-color;
+                            border-width: 1.5px;
+                            border-color: Theme.bg-surface;
+                        }
+                        if root.chart-mode == 0 && plot-area.hover-valid && root.chart-show-download : Rectangle {
+                            x: plot-area.snap-x - 4px;
+                            y: chart-box.pad-t + (1.0 - root.traffic-history[plot-area.hover-idx].in-ratio) * chart-box.inner-h - 4px;
+                            width: 8px;
+                            height: 8px;
+                            border-radius: 4px;
+                            background: Theme.accent;
+                            border-width: 1.5px;
+                            border-color: Theme.bg-surface;
+                        }
+
+                        // Smart Non-Occluding Floating Tooltip (bounded inside plot-area, never touches Y-axis)
+                        if plot-area.hover-valid : Rectangle {
+                            property <length> prefer-right: plot-area.snap-x + 10px;
+                            x: prefer-right + self.width > parent.width - 4px
+                                ? max(4px, plot-area.snap-x - self.width - 10px)
+                                : prefer-right;
+                            y: 4px;
+                            height: 26px;
+                            border-radius: 7px;
+                            background: Theme.bg-surface;
+                            border-width: 1px;
+                            border-color: Theme.border-strong;
+
+                            HorizontalLayout {
+                                padding-left: 9px;
+                                padding-right: 9px;
+                                spacing: 8px;
+                                Text {
+                                    text: root.traffic-history[plot-area.hover-idx].age-text;
+                                    color: Theme.text-muted;
+                                    font-family: Theme.font-mono;
+                                    font-size: Theme.text-micro;
+                                    font-weight: 600;
+                                    vertical-alignment: center;
+                                }
+                                if root.chart-show-download : HorizontalLayout {
+                                    spacing: 4px;
+                                    Rectangle {
+                                        width: 6px;
+                                        height: 6px;
+                                        y: (parent.height - self.height) / 2;
+                                        border-radius: 3px;
+                                        background: Theme.accent;
+                                    }
+                                    Text {
+                                        text: root.traffic-history[plot-area.hover-idx].in-text;
+                                        color: Theme.accent;
+                                        font-family: Theme.font-mono;
+                                        font-size: Theme.text-caption;
+                                        font-weight: 700;
+                                        vertical-alignment: center;
+                                    }
+                                }
+                                if root.chart-show-upload : HorizontalLayout {
+                                    spacing: 4px;
+                                    Rectangle {
+                                        width: 6px;
+                                        height: 6px;
+                                        y: (parent.height - self.height) / 2;
+                                        border-radius: 3px;
+                                        background: Theme.upload-color;
+                                    }
+                                    Text {
+                                        text: root.traffic-history[plot-area.hover-idx].out-text;
+                                        color: Theme.upload-color;
+                                        font-family: Theme.font-mono;
+                                        font-size: Theme.text-caption;
+                                        font-weight: 700;
+                                        vertical-alignment: center;
+                                    }
+                                }
                             }
-                            Text {
-                                text: "↓ " + root.traffic-history[chart-box.hover-idx].in-text;
-                                color: Theme.accent;
-                                font-family: Theme.font-mono;
-                                font-size: Theme.text-caption;
-                                font-weight: 700;
-                                vertical-alignment: center;
-                            }
-                            Text {
-                                text: "↑ " + root.traffic-history[chart-box.hover-idx].out-text;
-                                color: Theme.upload-color;
-                                font-family: Theme.font-mono;
-                                font-size: Theme.text-caption;
-                                font-weight: 700;
-                                vertical-alignment: center;
-                            }
+                        }
+
+                        plot-ta := TouchArea {
+                            mouse-cursor: crosshair;
                         }
                     }
 
-                    chart-ta := TouchArea {
-                        mouse-cursor: crosshair;
+                    // Bottom X-Axis Time Labels aligned to plot-area inner bounds
+                    Rectangle {
+                        x: chart-box.axis-left-w + chart-box.pad-l;
+                        y: chart-box.height - chart-box.axis-bot-h + 3px;
+                        width: chart-box.inner-w;
+                        height: 15px;
+
+                        Text {
+                            x: 0px;
+                            y: 0px;
+                            text: "-60s";
+                            color: Theme.text-muted;
+                            font-family: Theme.font-mono;
+                            font-size: Theme.text-micro;
+                        }
+                        Text {
+                            x: parent.width * 0.25 - self.width / 2;
+                            y: 0px;
+                            text: "-45s";
+                            color: Theme.text-muted;
+                            font-family: Theme.font-mono;
+                            font-size: Theme.text-micro;
+                        }
+                        Text {
+                            x: parent.width * 0.50 - self.width / 2;
+                            y: 0px;
+                            text: "-30s";
+                            color: Theme.text-muted;
+                            font-family: Theme.font-mono;
+                            font-size: Theme.text-micro;
+                        }
+                        Text {
+                            x: parent.width * 0.75 - self.width / 2;
+                            y: 0px;
+                            text: "-15s";
+                            color: Theme.text-muted;
+                            font-family: Theme.font-mono;
+                            font-size: Theme.text-micro;
+                        }
+                        Text {
+                            x: parent.width - self.width;
+                            y: 0px;
+                            text: I18n.zh ? "现在" : "Now";
+                            color: Theme.text-muted;
+                            font-size: Theme.text-micro;
+                        }
                     }
                 }
             }

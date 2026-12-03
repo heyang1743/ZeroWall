@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(ZeroWallUI VERSION 1.2.4 LANGUAGES CXX)
+project(ZeroWallUI VERSION 1.2.5 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -11,6 +11,8 @@ add_executable(ZeroWallUI WIN32
     src/apiclient.cpp
     src/apiclient.h
     src/minijson.h
+    src/trafficchart.cpp
+    src/trafficchart.h
     src/trayhost.cpp
     src/trayhost.h
     ../common/processhardening.cpp
