@@ -43,6 +43,7 @@ class VirusTotalManager : public QObject, public IocService
 
 public:
     static constexpr qint64 CacheTtlSeconds = 24 * 60 * 60;
+    static constexpr int MaxCacheEntries = 500;
 
     explicit VirusTotalManager(const QString &profilePath = QString(), QObject *parent = nullptr);
     CLASS_DELETE_COPY_MOVE(VirusTotalManager)
@@ -50,6 +51,8 @@ public:
     void setUp() override;
     void tearDown() override;
 
+    static bool isValidApiKeyFormat(const QString &apiKey);
+    static bool isQueryablePublicIp(const QString &ip);
     static QString webReportUrlForFile(const QString &sha256);
     static QString webReportUrlForIp(const QString &ip);
     static QString computeFileSha256(const QString &filePath);

@@ -15,11 +15,13 @@
 #include <googletest.h>
 
 #include <common/processhardening.h>
+#include <engine/domain/domainfiltermanager.h>
 #include <engine/security/securitymanager.h>
 #include <engine/security/virustotalmanager.h>
 #include <engine/update/appupdatemanager.h>
 #include <rpc/zerowallapiserver.h>
 #include <util/ioc/ioccontainer.h>
+#include <util/net/netdownloader.h>
 
 class SecurityTest : public Test
 {
@@ -633,4 +635,59 @@ TEST_F(SecurityTest, configImportRequiresValidSha256AndHardenedLocalSecretV2)
     const QJsonObject resp = srv.dispatchRequest(importReq);
     EXPECT_FALSE(resp.value("ok").toBool(true));
     EXPECT_TRUE(resp.value("error").toString().contains(QStringLiteral("SHA-256")));
+}
+
+TEST_F(SecurityTest, antiSsrfStrictHttpsAndInputHygiene)
+{
+    // 1. NetDownloader anti-SSRF & strict HTTPS
+    EXPECT_TRUE(NetDownloader::isSafeRemoteUrl(
+            QUrl(QStringLiteral("https://www.spamhaus.org/drop/drop.txt"))));
+    EXPECT_FALSE(NetDownloader::isSafeRemoteUrl(
+            QUrl(QStringLiteral("http://www.spamhaus.org/drop/drop.txt"))));
+    EXPECT_FALSE(NetDownloader::isSafeRemoteUrl(
+            QUrl(QStringLiteral("file:///C:/Windows/win.ini"))));
+    EXPECT_FALSE(NetDownloader::isSafeRemoteUrl(
+            QUrl(QStringLiteral("https://user:pass@github.com/file"))));
+    EXPECT_FALSE(NetDownloader::isSafeRemoteUrl(
+            QUrl(QStringLiteral("https://localhost/admin"))));
+    EXPECT_FALSE(NetDownloader::isSafeRemoteUrl(
+            QUrl(QStringLiteral("https://127.0.0.1/secret"))));
+    EXPECT_FALSE(NetDownloader::isSafeRemoteUrl(
+            QUrl(QStringLiteral("https://169.254.169.254/latest/meta-data/"))));
+    EXPECT_FALSE(NetDownloader::isSafeRemoteUrl(
+            QUrl(QStringLiteral("https://10.0.0.1/internal"))));
+    EXPECT_FALSE(NetDownloader::isSafeRemoteUrl(
+            QUrl(QStringLiteral("https://192.168.1.1/router"))));
+    EXPECT_FALSE(NetDownloader::isSafeRemoteUrl(
+            QUrl(QStringLiteral("https://[::1]/loopback"))));
+    EXPECT_FALSE(NetDownloader::isSafeRemoteUrl(
+            QUrl(QStringLiteral("https://[fe80::1]/linklocal"))));
+
+    // 2. VirusTotal API key charset (anti-CRLF injection) & public IP validation
+    EXPECT_TRUE(VirusTotalManager::isValidApiKeyFormat(QString()));
+    EXPECT_TRUE(VirusTotalManager::isValidApiKeyFormat(
+            QStringLiteral("abcdef1234567890abcdef1234567890")));
+    EXPECT_FALSE(VirusTotalManager::isValidApiKeyFormat(QStringLiteral("short")));
+    EXPECT_FALSE(VirusTotalManager::isValidApiKeyFormat(
+            QStringLiteral("validkey12345678\r\nX-Injected: evil")));
+    EXPECT_FALSE(VirusTotalManager::isValidApiKeyFormat(
+            QStringLiteral("valid key with spaces 123456")));
+
+    EXPECT_TRUE(VirusTotalManager::isQueryablePublicIp(QStringLiteral("1.1.1.1")));
+    EXPECT_TRUE(VirusTotalManager::isQueryablePublicIp(QStringLiteral("2606:4700:4700::1111")));
+    EXPECT_FALSE(VirusTotalManager::isQueryablePublicIp(QStringLiteral("127.0.0.1")));
+    EXPECT_FALSE(VirusTotalManager::isQueryablePublicIp(QStringLiteral("192.168.1.10")));
+    EXPECT_FALSE(VirusTotalManager::isQueryablePublicIp(QStringLiteral("169.254.169.254")));
+    EXPECT_FALSE(VirusTotalManager::isQueryablePublicIp(QStringLiteral("::1")));
+    EXPECT_FALSE(VirusTotalManager::isQueryablePublicIp(QStringLiteral("../../users/me")));
+
+    // 3. Domain presets & updater URL allowlist + userinfo rejection
+    EXPECT_TRUE(DomainFilterManager::isAllowedPresetsUrl(
+            QUrl(DomainFilterManager::defaultPresetsUpdateUrl())));
+    EXPECT_FALSE(DomainFilterManager::isAllowedPresetsUrl(
+            QUrl(QStringLiteral("http://raw.githubusercontent.com/heyang1743/ZeroWall/main/x.json"))));
+    EXPECT_FALSE(DomainFilterManager::isAllowedPresetsUrl(
+            QUrl(QStringLiteral("https://evil.example.com/domain_presets.json"))));
+    EXPECT_FALSE(AppUpdateManager::isAllowedUpdateUrl(
+            QUrl(QStringLiteral("https://evil@github.com/heyang1743/ZeroWall/releases"))));
 }

@@ -4,6 +4,7 @@
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
+#include <QHostAddress>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -23,6 +24,48 @@
 namespace {
 
 const QLoggingCategory LC("engine.virustotal");
+constexpr qint64 MaxVtResponseBytes = 4 * 1024 * 1024; // 4 MB
+
+bool isPublicRoutableAddress(const QHostAddress &addr)
+{
+    if (addr.isNull() || addr.isLoopback() || addr.isLinkLocal() || addr.isMulticast()
+            || addr.isBroadcast()) {
+        return false;
+    }
+    bool okV4 = false;
+    const quint32 ip4 = addr.toIPv4Address(&okV4);
+    if (okV4) {
+        const quint8 a = quint8((ip4 >> 24) & 0xFF);
+        const quint8 b = quint8((ip4 >> 16) & 0xFF);
+        if (a == 0 || a == 10 || a == 127 || a >= 224)
+            return false;
+        if (a == 100 && (b >= 64 && b <= 127))
+            return false;
+        if (a == 169 && b == 254)
+            return false;
+        if (a == 172 && (b >= 16 && b <= 31))
+            return false;
+        if (a == 192 && b == 168)
+            return false;
+        return true;
+    }
+    if (addr.protocol() == QAbstractSocket::IPv6Protocol) {
+        const Q_IPV6ADDR v6 = addr.toIPv6Address();
+        bool allZero = true;
+        for (int i = 0; i < 16; ++i) {
+            if (v6[i] != 0) {
+                allZero = false;
+                break;
+            }
+        }
+        if (allZero || (v6[0] & 0xFE) == 0xFC || (v6[0] == 0xFE && (v6[1] & 0xC0) == 0x80)
+                || v6[0] == 0xFF) {
+            return false;
+        }
+        return true;
+    }
+    return false;
+}
 
 QString classifyStatus(int malicious, int suspicious)
 {
@@ -89,6 +132,27 @@ void VirusTotalManager::tearDown()
 {
     QMutexLocker locker(&m_mutex);
     saveCacheLocked();
+}
+
+bool VirusTotalManager::isValidApiKeyFormat(const QString &apiKey)
+{
+    const QString s = apiKey.trimmed();
+    if (s.isEmpty())
+        return true; // Empty clears saved key
+    if (s.size() < 16 || s.size() > 128)
+        return false;
+    for (QChar ch : s) {
+        const ushort u = ch.unicode();
+        if (u <= 0x20 || u >= 0x7F)
+            return false;
+    }
+    return true;
+}
+
+bool VirusTotalManager::isQueryablePublicIp(const QString &ip)
+{
+    QHostAddress addr;
+    return addr.setAddress(ip.trimmed()) && isPublicRoutableAddress(addr);
 }
 
 QString VirusTotalManager::webReportUrlForFile(const QString &sha256)
@@ -319,9 +383,13 @@ QString VirusTotalManager::maskedApiKey() const
 
 bool VirusTotalManager::setApiKey(const QString &apiKey)
 {
+    const QString trimmed = apiKey.trimmed();
+    if (!isValidApiKeyFormat(trimmed)) {
+        return false;
+    }
     {
         QMutexLocker locker(&m_mutex);
-        m_apiKey = apiKey.trimmed();
+        m_apiKey = trimmed;
         saveConfigLocked();
     }
     emit configChanged();
@@ -392,9 +460,9 @@ VirusTotalReport VirusTotalManager::lookupIp(const QString &ip)
     rep.target = ip.trimmed();
     rep.webUrl = webReportUrlForIp(rep.target);
 
-    if (rep.target.isEmpty()) {
+    if (rep.target.isEmpty() || !isQueryablePublicIp(rep.target)) {
         rep.status = QStringLiteral("error");
-        rep.error = QStringLiteral("IP address is empty");
+        rep.error = QStringLiteral("Invalid or non-public IP address");
         return rep;
     }
 
@@ -449,18 +517,31 @@ void VirusTotalManager::fetchRemoteReport(
             QStringLiteral("ZeroWall/%1").arg(QLatin1String(APP_VERSION_STR)));
     req.setRawHeader("Accept", "application/json");
     req.setRawHeader("x-apikey", key.toUtf8());
+    // Never auto-follow redirects on API requests carrying x-apikey header
     req.setAttribute(QNetworkRequest::RedirectPolicyAttribute,
-            QNetworkRequest::NoLessSafeRedirectPolicy);
+            QNetworkRequest::ManualRedirectPolicy);
 
     QNetworkReply *reply = m_nam->get(req);
+    connect(reply, &QNetworkReply::downloadProgress, reply,
+            [reply](qint64 received, qint64 total) {
+                if (received > MaxVtResponseBytes || (total > 0 && total > MaxVtResponseBytes)) {
+                    reply->abort();
+                }
+            });
     connect(reply, &QNetworkReply::finished, this, [this, reply, cacheKey, baseReport] {
         reply->deleteLater();
         VirusTotalReport rep = baseReport;
         const int httpStatus =
                 reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
-        const QByteArray body = reply->readAll();
+        const QByteArray body = reply->read(MaxVtResponseBytes + 1);
 
-        if (httpStatus == 404) {
+        if (body.size() > MaxVtResponseBytes) {
+            rep.status = QStringLiteral("error");
+            rep.error = QStringLiteral("VirusTotal API response exceeded size limit");
+        } else if (httpStatus >= 300 && httpStatus < 400) {
+            rep.status = QStringLiteral("error");
+            rep.error = QStringLiteral("Blocked unexpected HTTP redirect from VirusTotal endpoint");
+        } else if (httpStatus == 404) {
             rep.status = QStringLiteral("not_found");
             rep.cachedAt = DateUtil::getUnixTime();
         } else if (httpStatus == 401 || httpStatus == 403) {
@@ -487,6 +568,19 @@ void VirusTotalManager::fetchRemoteReport(
 
         if (rep.cachedAt > 0) {
             QMutexLocker locker(&m_mutex);
+            while (m_cache.size() >= MaxCacheEntries) {
+                QString oldestKey;
+                qint64 oldestTs = LLONG_MAX;
+                for (auto it = m_cache.constBegin(); it != m_cache.constEnd(); ++it) {
+                    if (it.value().cachedAt < oldestTs) {
+                        oldestTs = it.value().cachedAt;
+                        oldestKey = it.key();
+                    }
+                }
+                if (oldestKey.isEmpty())
+                    break;
+                m_cache.remove(oldestKey);
+            }
             m_cache.insert(cacheKey, rep);
             saveCacheLocked();
         }

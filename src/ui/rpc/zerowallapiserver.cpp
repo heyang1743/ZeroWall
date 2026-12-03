@@ -1321,7 +1321,7 @@ QJsonObject ZeroWallApiServer::dispatchMethod(const QString &method, const QJson
     if (method == QLatin1String("update.download"))
         return handleUpdateDownload(errorOut);
     if (method == QLatin1String("update.install"))
-        return handleUpdateInstall(errorOut);
+        return handleUpdateInstall(params, errorOut);
     if (method == QLatin1String("update.setInterval"))
         return handleUpdateSetInterval(params, errorOut);
     if (method == QLatin1String("diagnostics.checkWebsite"))
@@ -1898,18 +1898,28 @@ QJsonObject ZeroWallApiServer::handleWhitelistImport(const QJsonObject &params, 
         return {};
     }
 
+    constexpr int MaxWhitelistImportEntries = 500;
     const QJsonArray arr = params.value("entries").toArray();
+    if (arr.size() > MaxWhitelistImportEntries) {
+        errorOut = QStringLiteral("Whitelist import exceeds maximum limit of 500 entries");
+        return {};
+    }
+
     QVector<WhitelistEntry> entries;
     entries.reserve(arr.size());
     for (const QJsonValue &v : arr) {
         const QJsonObject o = v.toObject();
         WhitelistEntry e;
-        e.name = o.value("name").toString();
+        e.name = o.value("name").toString().left(256);
         e.path = o.value("path").toString().trimmed();
         e.isWildcard = o.value("isWildcard").toBool(false);
-        if (!e.path.isEmpty()) {
-            entries.append(e);
+        if (e.path.isEmpty())
+            continue;
+        QString pathErr;
+        if (!SecurityManager::isSafeFilePath(e.path, pathErr)) {
+            continue;
         }
+        entries.append(e);
     }
 
     const int imported = WhitelistManager::importEntries(cam, entries);
@@ -2817,17 +2827,28 @@ QJsonObject ZeroWallApiServer::handleUpdateDownload(QString &errorOut)
     return handleUpdateStatus();
 }
 
-QJsonObject ZeroWallApiServer::handleUpdateInstall(QString &errorOut)
+QJsonObject ZeroWallApiServer::handleUpdateInstall(const QJsonObject &params, QString &errorOut)
 {
     auto *um = safeIoC<AppUpdateManager>();
     if (!um) {
         errorOut = QStringLiteral("AppUpdateManager unavailable");
         return {};
     }
-    if (!um->installDownloaded(errorOut)) {
+
+    const QString clientStagingDir = params.value("clientStagingDir").toString().trimmed();
+    QString launchPath;
+    QString expectedSha256;
+    bool isPortable = false;
+    if (!um->prepareVerifiedInstall(
+                clientStagingDir, launchPath, expectedSha256, isPortable, errorOut)) {
         return {};
     }
+
     QJsonObject r = handleUpdateStatus();
+    r.insert("launchInClient", true);
+    r.insert("installerPath", launchPath);
+    r.insert("expectedSha256", expectedSha256);
+    r.insert("isPortable", isPortable);
     r.insert("launched", true);
     return r;
 }
@@ -3312,7 +3333,8 @@ QJsonObject ZeroWallApiServer::handleSettingsSet(const QJsonObject &params, QStr
     }
 
     if (params.contains("autoRunMode")) {
-        StartupUtil::setAutoRunMode(params.value("autoRunMode").toInt(0));
+        const int mode = qBound(0, params.value("autoRunMode").toInt(0), 2);
+        StartupUtil::setAutoRunMode(mode);
     }
 
     if (needSave && !cm->saveConf(c, ini)) {
@@ -3569,12 +3591,15 @@ QJsonObject ZeroWallApiServer::handleVtSetApiKey(const QJsonObject &params, QStr
         return {};
     }
     const QString apiKey = params.value("apiKey").toString().trimmed();
-    vtm->setApiKey(apiKey);
+    if (!vtm->setApiKey(apiKey)) {
+        errorOut = QStringLiteral("Invalid VirusTotal API key format");
+        return {};
+    }
     if (auto *sm = safeIoC<SecurityManager>()) {
         sm->recordAudit(QStringLiteral("info"), QStringLiteral("VIRUSTOTAL"),
                 QStringLiteral("ZeroWallUI"),
                 apiKey.isEmpty() ? QStringLiteral("VirusTotal API key cleared")
-                                 : QStringLiteral("VirusTotal API key saved (DPAPI encrypted)"));
+                                 : QStringLiteral("VirusTotal API key saved (CNG encrypted)"));
     }
     return handleVtStatus();
 }
@@ -4071,6 +4096,17 @@ QJsonObject ZeroWallApiServer::handleConfigImport(const QJsonObject &params, QSt
             errorOut = QStringLiteral("Backup SHA-256 integrity mismatch (file modified)");
             return {};
         }
+    }
+
+    // Enforce strict item-count caps to prevent oversized backup DoS
+    constexpr int MaxBackupApps = 5000;
+    constexpr int MaxBackupDomains = 2000;
+    constexpr int MaxBackupAllowIps = 2000;
+    if (payload.value("apps").toArray().size() > MaxBackupApps
+            || payload.value("domainRules").toArray().size() > MaxBackupDomains
+            || payload.value("allowIps").toArray().size() > MaxBackupAllowIps) {
+        errorOut = QStringLiteral("Backup exceeds maximum allowed rule count limits");
+        return {};
     }
 
     const bool dryRun = params.value("dryRun").toBool(false);

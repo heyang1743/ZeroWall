@@ -17,6 +17,7 @@
 #include <util/ioc/iocservice.h>
 
 class QNetworkAccessManager;
+class QUrl;
 
 struct DomainRule
 {
@@ -89,6 +90,7 @@ public:
     static QString normalizeDomain(const QString &input);
     static bool domainMatchesRule(const QString &queryDomain, const QString &ruleDomain);
     static QString defaultPresetsUpdateUrl();
+    static bool isAllowedPresetsUrl(const QUrl &url);
 
     bool load();
     bool save() const;

@@ -1,10 +1,12 @@
 #include "taskzonedownloader.h"
 
 #include <QCryptographicHash>
+#include <QFileInfo>
 #include <QLoggingCategory>
 #include <QThread>
 #include <QUrl>
 
+#include <engine/security/securitymanager.h>
 #include <util/conf/confbuffer.h>
 #include <util/fileutil.h>
 #include <util/net/hostrange.h>
@@ -151,10 +153,27 @@ void TaskZoneDownloader::loadLocalFile()
     QByteArray data;
     bool success = false;
 
-    const auto fileModTime = FileUtil::fileModTime(url());
+    const QUrl parsed = QUrl::fromUserInput(url());
+    const QString localPath = parsed.isLocalFile() ? parsed.toLocalFile() : url();
+    QString pathErr;
+    if (!SecurityManager::isSafeFilePath(localPath, pathErr)) {
+        qCWarning(LC) << "Blocked unsafe local zone file path:" << url() << "-" << pathErr;
+        downloadFinished(data, false);
+        return;
+    }
+
+    constexpr qint64 MaxLocalZoneFileBytes = 16 * 1024 * 1024;
+    const QFileInfo fi(localPath);
+    if (!fi.exists() || !fi.isFile() || fi.size() > MaxLocalZoneFileBytes) {
+        qCWarning(LC) << "Rejected local zone file (missing or >16MB):" << localPath;
+        downloadFinished(data, false);
+        return;
+    }
+
+    const auto fileModTime = FileUtil::fileModTime(localPath);
 
     if (sourceModTime() != fileModTime || !hasCache()) {
-        data = FileUtil::readFileData(url());
+        data = FileUtil::readFileData(localPath);
         setSourceModTime(fileModTime);
         success = true;
     }

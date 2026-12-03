@@ -135,7 +135,7 @@ private:
     QJsonObject handleUpdateStatus() const;
     QJsonObject handleUpdateCheck();
     QJsonObject handleUpdateDownload(QString &errorOut);
-    QJsonObject handleUpdateInstall(QString &errorOut);
+    QJsonObject handleUpdateInstall(const QJsonObject &params, QString &errorOut);
     QJsonObject handleUpdateSetInterval(const QJsonObject &params, QString &errorOut);
 
     QJsonObject handleDiagnosticsCheckWebsite(const QJsonObject &params, QString &errorOut) const;

@@ -67,6 +67,8 @@ public:
 
     void checkNow();
     bool startDownload(QString &errorOut);
+    bool prepareVerifiedInstall(const QString &clientStagingDir, QString &outLaunchPath,
+            QString &outExpectedSha256, bool &outIsPortable, QString &errorOut);
     bool installDownloaded(QString &errorOut);
 
 signals:

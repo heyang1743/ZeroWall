@@ -336,8 +336,18 @@ std::wstring browseSaveCsv(bool zh)
 
 std::string csvEscape(const std::string &field)
 {
+    // Defeat Excel / WPS CSV Formula Injection (DDE / formula execution) by prefixing a
+    // leading single quote when the first non-empty character is a spreadsheet formula trigger.
+    std::string safe = field;
+    if (!safe.empty()) {
+        const char first = safe.front();
+        if (first == '=' || first == '+' || first == '-' || first == '@' || first == '\t'
+                || first == '\r') {
+            safe.insert(safe.begin(), '\'');
+        }
+    }
     std::string out = "\"";
-    for (char c : field) {
+    for (char c : safe) {
         if (c == '"') {
             out += "\"\"";
         } else if (c == '\r' || c == '\n') {
@@ -408,8 +418,14 @@ std::wstring browseOpenJsonBackup(bool zh)
 
 void openExternalHttpsUrl(const std::string &url)
 {
-    if (url.rfind("https://", 0) != 0) {
+    if (url.rfind("https://", 0) != 0 || url.size() <= 8 || url.size() > 2048) {
         return;
+    }
+    // Reject control chars, whitespace, quotes, and shell metacharacters
+    for (unsigned char c : url) {
+        if (c <= 0x20 || c >= 0x7F || c == '"' || c == '\'' || c == '`' || c == '<' || c == '>') {
+            return;
+        }
     }
     const std::wstring wurl = utf8ToWide(url);
     ShellExecuteW(nullptr, L"open", wurl.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
@@ -1825,20 +1841,74 @@ private:
         });
 
         w->on_install_app_update([this]() {
-            m_api.callAsync("update.install", minijson::Value::object(),
+            // Provide a user-session staging directory so ZeroWallSvc (Session 0 SYSTEM) never
+            // launches interactive GUIs in Session 0; ZeroWallUI verifies SHA-256 and runs UAC.
+            std::wstring stagingDir;
+            wchar_t localApp[MAX_PATH] = {};
+            if (GetEnvironmentVariableW(L"LOCALAPPDATA", localApp, MAX_PATH) > 0) {
+                std::wstring base = std::wstring(localApp) + L"\\ZeroWall";
+                CreateDirectoryW(base.c_str(), nullptr);
+                stagingDir = base + L"\\UpdateStaging";
+                CreateDirectoryW(stagingDir.c_str(), nullptr);
+            }
+            minijson::Value params = minijson::Value::object();
+            if (!stagingDir.empty()) {
+                params.set("clientStagingDir", wideToUtf8(stagingDir));
+            }
+
+            m_api.callAsync("update.install", params,
                     [this](bool ok, const minijson::Value &res, const std::string &err) {
                         slint::invoke_from_event_loop([this, ok, res, err] {
-                            if (ok) {
-                                applyUpdateStatus(res);
-                                showToast(m_isPortable
-                                        ? tr("已打开更新压缩包所在文件夹（便携版直接覆盖程序文件，不会删除 Data 配置）",
-                                                  "Opened downloaded ZIP folder (replace binaries only; Data/ config is preserved)")
-                                        : tr("已启动更新安装程序（覆盖升级会自动保留您的规则与预设）",
-                                                  "Installer launched (upgrade preserves all your rules & presets)"));
-                            } else {
+                            if (!ok) {
                                 showToast(tr("安装启动失败: ", "Failed to launch installer: ")
                                         + err);
+                                return;
                             }
+                            applyUpdateStatus(res);
+
+                            if (res.get("launchInClient").asBool(false)) {
+                                const std::string pathUtf8 = res.get("installerPath").asString();
+                                const std::string expectedSha =
+                                        sanitizeHexToken(res.get("expectedSha256").asString());
+                                const bool isPort = res.get("isPortable").asBool(m_isPortable);
+                                const std::wstring wpath = utf8ToWide(pathUtf8);
+
+                                // Client-side TOCTOU re-verification immediately before launch
+                                const std::string actualSha =
+                                        ZeroWallSecurity::computeFileSha256Hex(wpath);
+                                if (expectedSha.size() != 64
+                                        || !ZeroWallSecurity::constantTimeEquals(
+                                                actualSha, expectedSha)) {
+                                    DeleteFileW(wpath.c_str());
+                                    showToast(tr("更新包二次 SHA-256 校验失败，已拦截启动！",
+                                            "Pre-launch SHA-256 verification failed; blocked!"));
+                                    return;
+                                }
+
+                                if (isPort) {
+                                    const std::wstring arg = L"/select,\"" + wpath + L"\"";
+                                    ShellExecuteW(nullptr, L"open", L"explorer.exe", arg.c_str(),
+                                            nullptr, SW_SHOWNORMAL);
+                                } else {
+                                    SHELLEXECUTEINFOW sei = {};
+                                    sei.cbSize = sizeof(sei);
+                                    sei.lpVerb = L"runas";
+                                    sei.lpFile = wpath.c_str();
+                                    sei.lpParameters = L"/LAUNCH";
+                                    sei.nShow = SW_SHOWNORMAL;
+                                    if (!ShellExecuteExW(&sei)) {
+                                        showToast(tr("启动安装程序失败（已取消 UAC 或系统拒绝）",
+                                                "Failed to launch installer (UAC cancelled or error)"));
+                                        return;
+                                    }
+                                }
+                            }
+
+                            showToast(m_isPortable
+                                    ? tr("已打开更新压缩包所在文件夹（便携版直接覆盖程序文件，不会删除 Data 配置）",
+                                              "Opened downloaded ZIP folder (replace binaries only; Data/ config is preserved)")
+                                    : tr("已启动更新安装程序（覆盖升级会自动保留您的规则与预设）",
+                                              "Installer launched (upgrade preserves all your rules & presets)"));
                         });
                     });
         });

@@ -73,6 +73,17 @@ QString DomainFilterManager::defaultPresetsUpdateUrl()
             "https://raw.githubusercontent.com/heyang1743/ZeroWall/main/src/ui/conf/domain/domain_presets.json");
 }
 
+bool DomainFilterManager::isAllowedPresetsUrl(const QUrl &url)
+{
+    if (!url.isValid() || url.scheme().compare(QLatin1String("https"), Qt::CaseInsensitive) != 0)
+        return false;
+    if (!url.userInfo().isEmpty())
+        return false;
+    const QString host = url.host().toLower();
+    return host == QLatin1String("raw.githubusercontent.com")
+            || host == QLatin1String("github.com");
+}
+
 void DomainFilterManager::setUp()
 {
     load();
@@ -182,8 +193,13 @@ bool DomainFilterManager::parsePresetsCatalogJson(const QByteArray &jsonData, in
     }
 
     QVector<DomainPresetCategory> cats;
-    cats.reserve(arr.size());
+    constexpr int MaxPresetCategories = 64;
+    constexpr int MaxTotalPresetDomains = 5000;
+    int totalDomains = 0;
+    cats.reserve(qMin(int(arr.size()), MaxPresetCategories));
     for (const QJsonValue &v : arr) {
+        if (cats.size() >= MaxPresetCategories || totalDomains >= MaxTotalPresetDomains)
+            break;
         const QJsonObject o = v.toObject();
         DomainPresetCategory c;
         c.id = o.value(QStringLiteral("id")).toString().trimmed();
@@ -195,10 +211,13 @@ bool DomainFilterManager::parsePresetsCatalogJson(const QByteArray &jsonData, in
 
         QSet<QString> seen;
         for (const QJsonValue &dv : o.value(QStringLiteral("domains")).toArray()) {
+            if (totalDomains >= MaxTotalPresetDomains)
+                break;
             const QString norm = normalizeDomain(dv.toString());
             if (!norm.isEmpty() && !seen.contains(norm)) {
                 seen.insert(norm);
                 c.domains.append(norm);
+                ++totalDomains;
             }
         }
         if (!c.id.isEmpty() && !c.domains.isEmpty()) {
@@ -574,14 +593,20 @@ bool DomainFilterManager::mergePresetsJson(
 
 void DomainFilterManager::updatePresetsNow()
 {
+    constexpr qint64 MaxPresetsJsonBytes = 2 * 1024 * 1024; // 2 MB
     QString url;
     {
         QMutexLocker locker(&m_mutex);
         if (m_presetStatus.updating)
             return;
+        url = m_presetUpdateUrl;
+        if (!isAllowedPresetsUrl(QUrl(url))) {
+            m_presetStatus.lastError = QStringLiteral("Untrusted presets update URL rejected");
+            emit presetsUpdated();
+            return;
+        }
         m_presetStatus.updating = true;
         m_presetStatus.lastError.clear();
-        url = m_presetUpdateUrl;
     }
 
     if (!m_nam) {
@@ -596,11 +621,28 @@ void DomainFilterManager::updatePresetsNow()
             QNetworkRequest::NoLessSafeRedirectPolicy);
 
     QNetworkReply *reply = m_nam->get(req);
+    connect(reply, &QNetworkReply::redirected, reply, [reply](const QUrl &redirUrl) {
+        if (!isAllowedPresetsUrl(redirUrl)) {
+            qCWarning(LC) << "Blocked untrusted presets redirect:" << redirUrl;
+            reply->abort();
+        }
+    });
+    connect(reply, &QNetworkReply::downloadProgress, reply,
+            [reply](qint64 received, qint64 total) {
+                if (received > MaxPresetsJsonBytes || (total > 0 && total > MaxPresetsJsonBytes)) {
+                    reply->abort();
+                }
+            });
     connect(reply, &QNetworkReply::finished, this, [this, reply] {
         reply->deleteLater();
-        const QByteArray body = reply->readAll();
-        const bool netOk = (reply->error() == QNetworkReply::NoError && !body.isEmpty());
-        QString errMsg = reply->errorString();
+        const bool urlAllowed = isAllowedPresetsUrl(reply->url());
+        const QByteArray body = urlAllowed ? reply->read(MaxPresetsJsonBytes + 1) : QByteArray();
+        const bool netOk = (urlAllowed && reply->error() == QNetworkReply::NoError && !body.isEmpty()
+                && body.size() <= MaxPresetsJsonBytes);
+        QString errMsg = !urlAllowed
+                ? QStringLiteral("Untrusted redirect blocked")
+                : (body.size() > MaxPresetsJsonBytes ? QStringLiteral("Presets JSON too large")
+                                                     : reply->errorString());
 
         if (netOk) {
             int added = 0;

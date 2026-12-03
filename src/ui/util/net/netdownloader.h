@@ -32,6 +32,10 @@ public:
 
     QByteArray takeBuffer();
 
+    // Validates remote download URL: requires HTTPS, rejects userinfo, localhost, and
+    // private/loopback/link-local/multicast IPs (anti-SSRF & anti-downgrade).
+    static bool isSafeRemoteUrl(const QUrl &url, QString *reasonOut = nullptr);
+
 signals:
     void startedChanged(bool started);
     void dataReceived(int size);

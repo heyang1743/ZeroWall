@@ -13,6 +13,7 @@
 #include <QNetworkReply>
 #include <QNetworkRequest>
 #include <QProcess>
+#include <QRegularExpression>
 #include <QUrl>
 #include <QVersionNumber>
 
@@ -30,6 +31,40 @@
 namespace {
 
 const QLoggingCategory LC("engine.update");
+
+constexpr qint64 MaxReleaseJsonBytes = 2 * 1024 * 1024; // 2 MB
+constexpr qint64 MaxSumsFileBytes = 256 * 1024; // 256 KB
+constexpr qint64 MaxUpdatePackageBytes = 150 * 1024 * 1024; // 150 MB
+
+bool isSafeUpdateFileName(const QString &fileName)
+{
+    static const QRegularExpression re(QStringLiteral("^ZeroWall-[0-9A-Za-z._-]+\\.(exe|zip)$"));
+    return !fileName.isEmpty() && fileName.size() <= 128 && re.match(fileName).hasMatch();
+}
+
+void attachUpdateReplyGuards(QNetworkReply *reply, qint64 maxBytes, const QString &stageLabel)
+{
+    QObject::connect(reply, &QNetworkReply::redirected, reply, [reply, stageLabel](const QUrl &url) {
+        if (!AppUpdateManager::isAllowedUpdateUrl(url)) {
+            qCWarning(LC) << "Blocked untrusted update redirect during" << stageLabel << ":" << url;
+            if (auto *sm = IoCPinned() ? IoCPinned()->resolve<SecurityManager>() : nullptr) {
+                sm->recordAudit(QStringLiteral("critical"), QStringLiteral("UPDATE"),
+                        QStringLiteral("AppUpdateManager"),
+                        QStringLiteral("Blocked untrusted redirect during %1 to %2")
+                                .arg(stageLabel, url.host()));
+            }
+            reply->abort();
+        }
+    });
+    QObject::connect(reply, &QNetworkReply::downloadProgress, reply,
+            [reply, maxBytes, stageLabel](qint64 received, qint64 total) {
+                if (received > maxBytes || (total > 0 && total > maxBytes)) {
+                    qCWarning(LC) << "Aborted oversized update response during" << stageLabel
+                                  << "bytes:" << received << "/" << total;
+                    reply->abort();
+                }
+            });
+}
 
 QString stripTagPrefix(const QString &tag)
 {
@@ -78,6 +113,8 @@ QString AppUpdateManager::currentArchTag()
 bool AppUpdateManager::isAllowedUpdateUrl(const QUrl &url)
 {
     if (!url.isValid() || url.scheme().compare(QLatin1String("https"), Qt::CaseInsensitive) != 0)
+        return false;
+    if (!url.userInfo().isEmpty())
         return false;
 
     const QString host = url.host().toLower();
@@ -287,11 +324,17 @@ void AppUpdateManager::checkNow()
             QNetworkRequest::NoLessSafeRedirectPolicy);
 
     QNetworkReply *reply = m_nam->get(req);
+    attachUpdateReplyGuards(reply, MaxReleaseJsonBytes, QStringLiteral("release-check"));
     connect(reply, &QNetworkReply::finished, this, [this, reply] {
         reply->deleteLater();
-        const QByteArray body = reply->readAll();
-        const bool ok = (reply->error() == QNetworkReply::NoError && !body.isEmpty());
-        const QString netErr = reply->errorString();
+        const bool urlSafe = isAllowedUpdateUrl(reply->url());
+        const QByteArray body = urlSafe ? reply->read(MaxReleaseJsonBytes + 1) : QByteArray();
+        const bool ok = (urlSafe && reply->error() == QNetworkReply::NoError && !body.isEmpty()
+                && body.size() <= MaxReleaseJsonBytes);
+        const QString netErr = !urlSafe
+                ? QStringLiteral("Untrusted redirect URL blocked")
+                : (body.size() > MaxReleaseJsonBytes ? QStringLiteral("Release metadata too large")
+                                                     : reply->errorString());
 
         {
             QMutexLocker locker(&m_mutex);
@@ -418,11 +461,15 @@ bool AppUpdateManager::startDownload(QString &errorOut)
             QNetworkRequest::NoLessSafeRedirectPolicy);
 
     QNetworkReply *sreply = m_nam->get(sreq);
+    attachUpdateReplyGuards(sreply, MaxSumsFileBytes, QStringLiteral("sha256sums"));
     connect(sreply, &QNetworkReply::finished, this, [this, sreply, fileName] {
         sreply->deleteLater();
         QString expected;
-        if (sreply->error() == QNetworkReply::NoError) {
-            expected = parseSha256FromSums(QString::fromUtf8(sreply->readAll()), fileName);
+        if (sreply->error() == QNetworkReply::NoError && isAllowedUpdateUrl(sreply->url())) {
+            const QByteArray sumsData = sreply->read(MaxSumsFileBytes + 1);
+            if (sumsData.size() <= MaxSumsFileBytes) {
+                expected = parseSha256FromSums(QString::fromUtf8(sumsData), fileName);
+            }
         }
         if (!isValidSha256Hex(expected)) {
             {
@@ -473,6 +520,17 @@ void AppUpdateManager::downloadBinaryAfterSums(const QString &expectedSha256)
         return;
     }
 
+    const QString safeName = QFileInfo(fileName).fileName();
+    if (!isSafeUpdateFileName(safeName)) {
+        {
+            QMutexLocker locker(&m_mutex);
+            m_status.state = QStringLiteral("error");
+            m_status.error = QStringLiteral("Unsafe update asset filename rejected");
+        }
+        emit statusChanged();
+        return;
+    }
+
     // Installed mode stages into ACL-hardened %ProgramData%\ZeroWall\updates to block TOCTOU
     QString baseDir;
     if (!portable && !m_profilePath.isEmpty()) {
@@ -482,7 +540,7 @@ void AppUpdateManager::downloadBinaryAfterSums(const QString &expectedSha256)
                                         : (QDir::cleanPath(m_updateDir) + QStringLiteral("/update"));
     }
     QDir().mkpath(baseDir);
-    const QString destPath = baseDir + QLatin1Char('/') + QFileInfo(fileName).fileName();
+    const QString destPath = baseDir + QLatin1Char('/') + safeName;
 
     QNetworkRequest req{ QUrl(url) };
     req.setHeader(QNetworkRequest::UserAgentHeader,
@@ -491,6 +549,7 @@ void AppUpdateManager::downloadBinaryAfterSums(const QString &expectedSha256)
             QNetworkRequest::NoLessSafeRedirectPolicy);
 
     QNetworkReply *reply = m_nam->get(req);
+    attachUpdateReplyGuards(reply, MaxUpdatePackageBytes, QStringLiteral("package-download"));
     connect(reply, &QNetworkReply::downloadProgress, this,
             [this](qint64 received, qint64 total) {
                 QMutexLocker locker(&m_mutex);
@@ -503,15 +562,24 @@ void AppUpdateManager::downloadBinaryAfterSums(const QString &expectedSha256)
 
     connect(reply, &QNetworkReply::finished, this, [this, reply, destPath, expectedSha256] {
         reply->deleteLater();
-        if (reply->error() != QNetworkReply::NoError) {
+        if (reply->error() != QNetworkReply::NoError || !isAllowedUpdateUrl(reply->url())) {
             QMutexLocker locker(&m_mutex);
             m_status.state = QStringLiteral("error");
-            m_status.error = reply->errorString();
+            m_status.error = !isAllowedUpdateUrl(reply->url())
+                    ? QStringLiteral("Untrusted update redirect blocked")
+                    : reply->errorString();
             emit statusChanged();
             return;
         }
 
-        const QByteArray payload = reply->readAll();
+        const QByteArray payload = reply->read(MaxUpdatePackageBytes + 1);
+        if (payload.isEmpty() || payload.size() > MaxUpdatePackageBytes) {
+            QMutexLocker locker(&m_mutex);
+            m_status.state = QStringLiteral("error");
+            m_status.error = QStringLiteral("Update package size out of allowed bounds");
+            emit statusChanged();
+            return;
+        }
         const QString actualSha256 = QString::fromLatin1(
                 QCryptographicHash::hash(payload, QCryptographicHash::Sha256).toHex())
                                              .toLower();
@@ -564,7 +632,8 @@ void AppUpdateManager::downloadBinaryAfterSums(const QString &expectedSha256)
     });
 }
 
-bool AppUpdateManager::installDownloaded(QString &errorOut)
+bool AppUpdateManager::prepareVerifiedInstall(const QString &clientStagingDir,
+        QString &outLaunchPath, QString &outExpectedSha256, bool &outIsPortable, QString &errorOut)
 {
     QString path;
     QString expectedSha256;
@@ -576,7 +645,7 @@ bool AppUpdateManager::installDownloaded(QString &errorOut)
         portable = m_status.isPortable;
     }
 
-    // TOCTOU elimination: re-verify SHA-256 on disk immediately prior to elevated launch
+    // TOCTOU elimination: re-verify SHA-256 on disk under read-only share lock
     if (!verifyFileBeforeInstall(path, expectedSha256, errorOut)) {
         if (auto *sm = IoCPinned() ? IoCPinned()->resolve<SecurityManager>() : nullptr) {
             sm->recordAudit(QStringLiteral("critical"), QStringLiteral("UPDATE"),
@@ -585,16 +654,69 @@ bool AppUpdateManager::installDownloaded(QString &errorOut)
         return false;
     }
 
-    if (portable) {
-        // Portable mode: reveal the verified zip in Explorer so the user can extract over binaries
-        // while keeping Data/ untouched (never registers a Windows Service).
-        return QProcess::startDetached(
-                QStringLiteral("explorer.exe"), { QStringLiteral("/select,") + path });
+    const QString safeName = QFileInfo(path).fileName();
+    if (!isSafeUpdateFileName(safeName)) {
+        errorOut = QStringLiteral("Unsafe update filename rejected");
+        return false;
     }
 
-    // Installed mode: launch Inno Setup upgrade installer (automatically preserves all rules,
-    // presets, and configs in %ProgramData%\ZeroWall and %LocalAppData%\ZeroWall).
-    const std::wstring wpath = path.toStdWString();
+    outIsPortable = portable;
+    outExpectedSha256 = expectedSha256.toLower();
+
+    // When running in Session 0 as NT AUTHORITY\SYSTEM, %ProgramData%\ZeroWall\updates is
+    // ACL-locked to SYSTEM+Admins so non-elevated ZeroWallUI.exe cannot read it directly.
+    // Stage a verified copy into the caller's interactive session staging directory so
+    // ZeroWallUI.exe can re-verify SHA-256 and launch the UAC installer visibly in user session.
+    if (!portable && ZeroWallSecurity::isCurrentProcessSystem() && !clientStagingDir.isEmpty()) {
+        QString stageErr;
+        if (!SecurityManager::isSafeFilePath(clientStagingDir, stageErr)) {
+            errorOut = QStringLiteral("Invalid client staging directory: ") + stageErr;
+            return false;
+        }
+        QDir().mkpath(clientStagingDir);
+        const QString stagedPath = QDir::toNativeSeparators(
+                QDir::cleanPath(clientStagingDir) + QLatin1Char('/') + safeName);
+        if (QFile::exists(stagedPath)) {
+            QFile::remove(stagedPath);
+        }
+        if (!QFile::copy(path, stagedPath)) {
+            errorOut = QStringLiteral("Failed to stage verified installer for user session");
+            return false;
+        }
+        if (!verifyFileBeforeInstall(stagedPath, expectedSha256, errorOut)) {
+            QFile::remove(stagedPath);
+            return false;
+        }
+        outLaunchPath = stagedPath;
+    } else {
+        outLaunchPath = QDir::toNativeSeparators(path);
+    }
+
+    return true;
+}
+
+bool AppUpdateManager::installDownloaded(QString &errorOut)
+{
+    QString launchPath;
+    QString expectedSha;
+    bool portable = false;
+    if (!prepareVerifiedInstall(QString(), launchPath, expectedSha, portable, errorOut)) {
+        return false;
+    }
+
+    // Never launch an interactive GUI installer from Session 0 SYSTEM directly
+    if (ZeroWallSecurity::isCurrentProcessSystem()) {
+        errorOut = QStringLiteral(
+                "Update installer must be launched from the interactive user session (ZeroWallUI)");
+        return false;
+    }
+
+    if (portable) {
+        return QProcess::startDetached(
+                QStringLiteral("explorer.exe"), { QStringLiteral("/select,") + launchPath });
+    }
+
+    const std::wstring wpath = launchPath.toStdWString();
     const HINSTANCE res = ShellExecuteW(
             nullptr, L"runas", wpath.c_str(), L"/LAUNCH", nullptr, SW_SHOWNORMAL);
     if (reinterpret_cast<intptr_t>(res) <= 32) {
