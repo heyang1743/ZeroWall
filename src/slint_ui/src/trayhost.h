@@ -18,6 +18,7 @@ public:
         std::function<void(int mode)> onSetFilterMode;
         std::function<void()> onPause15Min;
         std::function<void(bool lockAll)> onToggleLockdown;
+        std::function<void(const std::string &profile)> onSetNetworkProfile;
         std::function<void()> onQuit;
     };
 
@@ -31,7 +32,7 @@ public:
     void stop();
 
     void updateStatus(bool connected, bool filterEnabled, int filterMode, int alertCount,
-            int blockTraffic = 0);
+            int blockTraffic = 0, int networkProfile = 0);
     void setChinese(bool zh);
     void showBalloon(const std::wstring &title, const std::wstring &text);
 
@@ -66,6 +67,7 @@ private:
     std::atomic<int> m_filterMode { 3 };
     std::atomic<int> m_alertCount { 0 };
     std::atomic<int> m_blockTraffic { 0 };
+    std::atomic<int> m_networkProfile { 0 }; // 0=home, 1=work, 2=public
 
     void *m_hwnd = nullptr; // HWND
     void *m_icon = nullptr; // HICON

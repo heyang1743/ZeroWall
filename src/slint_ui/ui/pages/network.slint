@@ -100,6 +100,8 @@ export component NetworkPage inherits VerticalLayout {
     callback upsert-port-rule(string, string, string, string, string);
     callback delete-port-rule(string);
     callback quick-block-listening-port(string, int, string);
+    callback lookup-vt-file(string);
+    callback inspect-app-path(string);
 
     spacing: Theme.space-md;
     padding-left: Theme.page-pad-x;
@@ -903,8 +905,8 @@ export component NetworkPage inherits VerticalLayout {
                             vertical-alignment: center;
                         }
                         Text {
-                            width: 100px;
-                            text: I18n.zh ? "快捷操作" : "ACTION";
+                            width: 196px;
+                            text: I18n.zh ? "快捷操作" : "ACTIONS";
                             color: Theme.text-muted;
                             font-size: Theme.text-caption;
                             font-weight: 700;
@@ -914,11 +916,11 @@ export component NetworkPage inherits VerticalLayout {
                     }
 
                     for lp[idx] in root.listening-ports : Rectangle {
-                        height: 46px;
+                        height: 50px;
                         HorizontalLayout {
                             padding-left: 16px;
                             padding-right: 16px;
-                            spacing: 12px;
+                            spacing: 10px;
 
                             Rectangle {
                                 width: 60px;
@@ -932,7 +934,7 @@ export component NetworkPage inherits VerticalLayout {
                             }
 
                             Text {
-                                width: 180px;
+                                width: 170px;
                                 text: lp.local-address + ":" + lp.local-port;
                                 color: Theme.text-primary;
                                 font-family: Theme.font-mono;
@@ -944,14 +946,30 @@ export component NetworkPage inherits VerticalLayout {
 
                             VerticalLayout {
                                 alignment: center;
-                                spacing: 1px;
+                                spacing: 2px;
                                 horizontal-stretch: 1;
-                                Text {
-                                    text: lp.process-name + " (PID " + lp.pid + ")";
-                                    color: Theme.text-primary;
-                                    font-size: Theme.text-body;
-                                    font-weight: 600;
-                                    overflow: elide;
+                                HorizontalLayout {
+                                    spacing: 6px;
+                                    alignment: start;
+                                    Text {
+                                        text: lp.process-name + " (PID " + lp.pid + ")";
+                                        color: Theme.text-primary;
+                                        font-size: Theme.text-body;
+                                        font-weight: 600;
+                                        overflow: elide;
+                                        vertical-alignment: center;
+                                    }
+                                    if lp.matched-action != "" : PillBadge {
+                                        text: lp.matched-action == "block"
+                                            ? (I18n.zh ? "WFP 已阻止" : "Blocked")
+                                            : lp.matched-action == "lan_only"
+                                            ? (I18n.zh ? "仅局域网" : "LAN Only")
+                                            : (I18n.zh ? "已放行" : "Allowed");
+                                        fg: lp.matched-action == "block" ? Theme.danger
+                                            : lp.matched-action == "lan_only" ? Theme.warning : Theme.success;
+                                        bg: lp.matched-action == "block" ? Theme.danger-soft
+                                            : lp.matched-action == "lan_only" ? Theme.warning-soft : Theme.success-soft;
+                                    }
                                 }
                                 if lp.exe-path != "" : Text {
                                     text: lp.exe-path;
@@ -961,17 +979,40 @@ export component NetworkPage inherits VerticalLayout {
                                 }
                             }
 
-                            Rectangle {
-                                width: 100px;
-                                height: 26px;
-                                y: (parent.height - self.height) / 2;
-                                SoftButton {
-                                    x: parent.width - self.width;
-                                    compact: true;
-                                    danger: true;
-                                    text: I18n.zh ? "阻止端口" : "Block Port";
-                                    clicked => {
-                                        root.quick-block-listening-port(lp.proto, lp.local-port, lp.process-name);
+                            HorizontalLayout {
+                                spacing: 5px;
+                                alignment: end;
+                                if lp.exe-path != "" && lp.exe-path != "System" : Rectangle {
+                                    height: 26px;
+                                    y: (parent.height - self.height) / 2;
+                                    SoftButton {
+                                        compact: true;
+                                        text: "VT";
+                                        clicked => { root.lookup-vt-file(lp.exe-path); }
+                                    }
+                                }
+                                if lp.exe-path != "" && lp.exe-path != "System" : Rectangle {
+                                    height: 26px;
+                                    y: (parent.height - self.height) / 2;
+                                    SoftButton {
+                                        compact: true;
+                                        text: I18n.zh ? "程序" : "App";
+                                        clicked => { root.inspect-app-path(lp.exe-path); }
+                                    }
+                                }
+                                Rectangle {
+                                    height: 26px;
+                                    y: (parent.height - self.height) / 2;
+                                    SoftButton {
+                                        compact: true;
+                                        danger: lp.matched-action != "block";
+                                        enabled: lp.matched-action != "block";
+                                        text: lp.matched-action == "block"
+                                            ? (I18n.zh ? "已阻止" : "Blocked")
+                                            : (I18n.zh ? "阻止端口" : "Block");
+                                        clicked => {
+                                            root.quick-block-listening-port(lp.proto, lp.local-port, lp.process-name);
+                                        }
                                     }
                                 }
                             }

@@ -1,4 +1,4 @@
-import { ListView } from "std-widgets.slint";
+import { ListView, LineEdit } from "std-widgets.slint";
 import { Theme, Card, PillBadge, SoftButton, FilterChip, SegmentedBar, SegmentedTab, SearchBox, TableHeaderBar } from "../theme.slint";
 import { I18n } from "../i18n.slint";
 import { ConnectionLogItem, StatTopAppItem } from "../types.slint";
@@ -14,10 +14,13 @@ export component HistoryPage inherits VerticalLayout {
     in property <string> grand-total-text: "0 B";
 
     in-out property <bool> noise-ignore-enabled: true;
+    in-out property <string> noise-ports-spec: "137-139, 1900, 5353, 5355";
+    in-out property <bool> show-noise-editor: false;
     in property <int> skipped-noise-count: 0;
 
     callback refresh-connections(string, string);
     callback toggle-noise-filter(bool);
+    callback save-noise-ports(string);
     callback request-clear-connections();
     callback export-connections-csv();
     callback block-app-path(string);
@@ -192,6 +195,60 @@ export component HistoryPage inherits VerticalLayout {
                     clicked => {
                         root.noise-ignore-enabled = !root.noise-ignore-enabled;
                         root.toggle-noise-filter(root.noise-ignore-enabled);
+                    }
+                }
+            }
+            Rectangle {
+                height: 28px;
+                y: (parent.height - self.height) / 2;
+                SoftButton {
+                    compact: true;
+                    ghost: !root.show-noise-editor;
+                    text: I18n.zh ? "噪音端口" : "Noise Ports";
+                    clicked => { root.show-noise-editor = !root.show-noise-editor; }
+                }
+            }
+        }
+
+        if root.show-noise-editor : Card {
+            vertical-stretch: 0;
+            HorizontalLayout {
+                padding-left: 14px;
+                padding-right: 14px;
+                padding-top: 10px;
+                padding-bottom: 10px;
+                spacing: 8px;
+                Text {
+                    text: I18n.zh ? "忽略端口列表:" : "Ignored Ports:";
+                    color: Theme.text-secondary;
+                    font-size: Theme.text-caption;
+                    font-weight: 600;
+                    vertical-alignment: center;
+                }
+                LineEdit {
+                    horizontal-stretch: 1;
+                    placeholder-text: "137-139, 1900, 5353, 5355";
+                    text <=> root.noise-ports-spec;
+                    accepted => {
+                        root.save-noise-ports(root.noise-ports-spec);
+                        root.show-noise-editor = false;
+                    }
+                }
+                SoftButton {
+                    compact: true;
+                    text: I18n.zh ? "恢复默认" : "Reset";
+                    clicked => {
+                        root.noise-ports-spec = "137-139, 1900, 5353, 5355";
+                        root.save-noise-ports(root.noise-ports-spec);
+                    }
+                }
+                SoftButton {
+                    compact: true;
+                    primary: true;
+                    text: I18n.zh ? "保存并应用" : "Apply";
+                    clicked => {
+                        root.save-noise-ports(root.noise-ports-spec);
+                        root.show-noise-editor = false;
                     }
                 }
             }

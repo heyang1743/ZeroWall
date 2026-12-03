@@ -23,6 +23,9 @@ constexpr UINT CMD_MODE_ALLOW_ALL = 1010;
 constexpr UINT CMD_MODE_BLOCK_ALL = 1011;
 constexpr UINT CMD_MODE_ASK = 1012;
 constexpr UINT CMD_MODE_AUTO_LEARN = 1013;
+constexpr UINT CMD_NET_HOME = 1020;
+constexpr UINT CMD_NET_WORK = 1021;
+constexpr UINT CMD_NET_PUBLIC = 1022;
 constexpr UINT CMD_QUIT = 1099;
 
 HICON loadCrispIcon(int cx, int cy)
@@ -101,14 +104,15 @@ void TrayHost::stop()
     }
 }
 
-void TrayHost::updateStatus(
-        bool connected, bool filterEnabled, int filterMode, int alertCount, int blockTraffic)
+void TrayHost::updateStatus(bool connected, bool filterEnabled, int filterMode, int alertCount,
+        int blockTraffic, int networkProfile)
 {
     m_connected.store(connected);
     m_filterEnabled.store(filterEnabled);
     m_filterMode.store(filterMode);
     m_alertCount.store(alertCount);
     m_blockTraffic.store(blockTraffic);
+    m_networkProfile.store(networkProfile);
 
     if (m_hwnd) {
         PostMessageW(static_cast<HWND>(m_hwnd), WM_TRAY_UPDATE_TIP, 0, 0);
@@ -498,6 +502,15 @@ void TrayHost::showContextMenu()
             zh ? L"模式：自动学习放行" : L"Mode: Auto-Learn");
 
     AppendMenuW(menu, MF_SEPARATOR, 0, nullptr);
+    const int netProf = m_networkProfile.load();
+    AppendMenuW(menu, MF_STRING | (netProf == 0 ? MF_CHECKED : 0), CMD_NET_HOME,
+            zh ? L"网络情景：家庭信任" : L"Network Profile: Home (Trusted)");
+    AppendMenuW(menu, MF_STRING | (netProf == 1 ? MF_CHECKED : 0), CMD_NET_WORK,
+            zh ? L"网络情景：工作专用" : L"Network Profile: Work (Private)");
+    AppendMenuW(menu, MF_STRING | (netProf == 2 ? MF_CHECKED : 0), CMD_NET_PUBLIC,
+            zh ? L"网络情景：公共强化" : L"Network Profile: Public (Hardened)");
+
+    AppendMenuW(menu, MF_SEPARATOR, 0, nullptr);
     AppendMenuW(menu, MF_STRING, CMD_QUIT, zh ? L"退出 ZeroWall 界面" : L"Quit ZeroWall UI");
 
     SetMenuDefaultItem(menu, CMD_OPEN, FALSE);
@@ -550,6 +563,21 @@ void TrayHost::showContextMenu()
     case CMD_MODE_AUTO_LEARN:
         if (m_callbacks.onSetFilterMode) {
             m_callbacks.onSetFilterMode(0);
+        }
+        break;
+    case CMD_NET_HOME:
+        if (m_callbacks.onSetNetworkProfile) {
+            m_callbacks.onSetNetworkProfile("home");
+        }
+        break;
+    case CMD_NET_WORK:
+        if (m_callbacks.onSetNetworkProfile) {
+            m_callbacks.onSetNetworkProfile("work");
+        }
+        break;
+    case CMD_NET_PUBLIC:
+        if (m_callbacks.onSetNetworkProfile) {
+            m_callbacks.onSetNetworkProfile("public");
         }
         break;
     case CMD_QUIT:

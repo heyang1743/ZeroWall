@@ -3574,8 +3574,33 @@ QJsonObject ZeroWallApiServer::handlePortsListening() const
 {
     QJsonObject r;
     QJsonArray arr;
+    QVector<WfpPortServiceRule> activeRules;
+    if (auto *psm = safeIoC<PortServiceManager>()) {
+        activeRules = psm->compiledActiveRules();
+    }
+
     const auto list = IpHelperSnapshot::enumerateListeningPorts();
     for (const auto &item : list) {
+        QString matchedAction;
+        QString matchedName;
+        const quint8 protoBit = (item.ipProto == 6) ? 0x1 : 0x2;
+        for (const auto &rule : activeRules) {
+            if (!rule.inbound || (rule.protoMask & protoBit) == 0)
+                continue;
+            bool portHit = false;
+            for (const auto &pr : rule.ports) {
+                if (item.localPort >= pr.from && item.localPort <= pr.to) {
+                    portHit = true;
+                    break;
+                }
+            }
+            if (portHit) {
+                matchedAction = rule.action;
+                matchedName = rule.name;
+                break;
+            }
+        }
+
         QJsonObject o;
         o.insert("proto", item.ipProto == 6 ? QStringLiteral("TCP") : QStringLiteral("UDP"));
         o.insert("isIPv6", item.isIPv6);
@@ -3584,6 +3609,8 @@ QJsonObject ZeroWallApiServer::handlePortsListening() const
         o.insert("pid", qint64(item.pid));
         o.insert("processName", item.processName);
         o.insert("exePath", item.exePath);
+        o.insert("matchedAction", matchedAction);
+        o.insert("matchedRuleName", matchedName);
         arr.append(o);
     }
     r.insert("items", arr);
@@ -3618,13 +3645,46 @@ QJsonObject ZeroWallApiServer::handleConfigExport() const
     payload.insert("allowIps", handleNetGuardAllowList().value("items").toArray());
 
     QJsonArray appsArr;
-    const QJsonObject appsObj = handleAppsList(QJsonObject {});
-    for (const QJsonValue &v : appsObj.value("apps").toArray()) {
+    QJsonObject listParams;
+    listParams.insert("limit", 5000);
+    listParams.insert("withSignatures", false);
+    const QJsonObject appsObj = handleAppsList(listParams);
+    auto *cam = safeIoC<ConfAppManager>();
+    for (const QJsonValue &v : appsObj.value("items").toArray()) {
         const QJsonObject a = v.toObject();
+        const qint64 appId = qint64(a.value("appId").toDouble(0));
         QJsonObject slim;
+        if (cam && appId > 0) {
+            const App app = cam->appById(appId);
+            if (app.isValid()) {
+                QString actStr = QStringLiteral("allow");
+                if (app.killProcess)
+                    actStr = QStringLiteral("kill");
+                else if (app.ask)
+                    actStr = QStringLiteral("ask");
+                else if (app.blocked)
+                    actStr = QStringLiteral("block");
+
+                slim.insert("path", app.appOriginPath);
+                slim.insert("name", app.appName);
+                slim.insert("action", actStr);
+                slim.insert("lanOnly", app.lanOnly);
+                slim.insert("blockInbound", app.blockInbound);
+                slim.insert("blockOutbound", app.blockOutbound);
+                slim.insert("notes", app.notes);
+                slim.insert("filtersText", app.filtersText);
+                const quint32 kbps = app.outLimitEnabled
+                        ? resolveSpeedLimitKbps(app.speedLimits.out_limit_id)
+                        : 0;
+                slim.insert("outLimitKBps", qint64(kbps / 8));
+                appsArr.append(slim);
+                continue;
+            }
+        }
         slim.insert("path", a.value("path").toString());
         slim.insert("name", a.value("name").toString());
-        slim.insert("action", a.value("action").toString());
+        slim.insert("action", a.value("blocked").toBool() ? QStringLiteral("block")
+                                                          : QStringLiteral("allow"));
         slim.insert("lanOnly", a.value("lanOnly").toBool());
         slim.insert("blockInbound", a.value("blockInbound").toBool());
         slim.insert("blockOutbound", a.value("blockOutbound").toBool());
@@ -3709,6 +3769,29 @@ QJsonObject ZeroWallApiServer::handleConfigImport(const QJsonObject &params, QSt
         }
     }
 
+    const bool dryRun = params.value("dryRun").toBool(false);
+    if (dryRun) {
+        int activePorts = 0;
+        const QJsonArray portRules =
+                payload.value("portServices").toObject().value("rules").toArray();
+        for (const QJsonValue &v : portRules) {
+            if (v.toObject().value("enabled").toBool(false))
+                ++activePorts;
+        }
+        QJsonObject preview;
+        preview.insert("dryRun", true);
+        preview.insert("valid", true);
+        preview.insert("appVersion", backup.value("appVersion").toString());
+        preview.insert("exportedAt", backup.value("exportedAt").toString());
+        preview.insert("appsCount", payload.value("apps").toArray().size());
+        preview.insert("domainsCount", payload.value("domainRules").toArray().size());
+        preview.insert("allowIpsCount", payload.value("allowIps").toArray().size());
+        preview.insert("activePortRulesCount", activePorts);
+        preview.insert("trustedSubnetsCount",
+                payload.value("networkProfiles").toObject().value("trustedSubnets").toArray().size());
+        return preview;
+    }
+
     int importedApps = 0;
     int importedDomains = 0;
     int importedAllowIps = 0;
@@ -3738,7 +3821,7 @@ QJsonObject ZeroWallApiServer::handleConfigImport(const QJsonObject &params, QSt
         }
     }
 
-    // 3. Program rules (strict path validation)
+    // 3. Program rules (strict path validation + full granular attribute restoration)
     if (auto *cam = safeIoC<ConfAppManager>()) {
         for (const QJsonValue &v : payload.value("apps").toArray()) {
             const QJsonObject a = v.toObject();
@@ -3751,9 +3834,43 @@ QJsonObject ZeroWallApiServer::handleConfigImport(const QJsonObject &params, QSt
             if (!parseAppAction(a.value("action").toString(QStringLiteral("allow")), act))
                 act = App::ActionAllow;
 
-            if (cam->addOrUpdateAppPath(path, act)) {
-                ++importedApps;
+            if (!cam->addOrUpdateAppPath(path, act))
+                continue;
+
+            QString normPath;
+            const qint64 appId = cam->appIdByPath(path, normPath);
+            if (appId > 0) {
+                App app = cam->appById(appId);
+                if (app.isValid()) {
+                    const QString name = a.value("name").toString().trimmed();
+                    if (!name.isEmpty())
+                        app.appName = name;
+                    app.setAction(act);
+                    if (a.contains("lanOnly"))
+                        app.lanOnly = a.value("lanOnly").toBool();
+                    if (a.contains("blockInbound"))
+                        app.blockInbound = a.value("blockInbound").toBool();
+                    if (a.contains("blockOutbound"))
+                        app.blockOutbound = a.value("blockOutbound").toBool();
+                    if (a.contains("notes"))
+                        app.notes = a.value("notes").toString();
+                    if (a.contains("filtersText"))
+                        app.filtersText = a.value("filtersText").toString();
+                    if (a.contains("outLimitKBps")) {
+                        const int kbPerSec = qMax(0, a.value("outLimitKBps").toInt(0));
+                        if (kbPerSec == 0) {
+                            app.speedLimits.out_limit_id = 0;
+                            app.outLimitEnabled = false;
+                        } else {
+                            app.speedLimits.out_limit_id =
+                                    ensureOutboundSpeedLimitId(quint32(kbPerSec) * 8u);
+                            app.outLimitEnabled = true;
+                        }
+                    }
+                    cam->addOrUpdateApp(app, /*onlyUpdate=*/true);
+                }
             }
+            ++importedApps;
         }
     }
 

@@ -259,6 +259,22 @@ TEST_F(NetworkPortTest, configBackupExportImportAndTamperRejection)
     const QJsonObject badResp = api.dispatchRequest(badImpReq);
     EXPECT_FALSE(badResp.value("ok").toBool());
 
+    // 2b. Dry-run preview validates SHA-256 and reports counts without mutating state
+    QJsonObject dryReq;
+    dryReq.insert("id", 20);
+    dryReq.insert("method", "config.import");
+    QJsonObject dryParams;
+    dryParams.insert("backup", backup);
+    dryParams.insert("dryRun", true);
+    dryReq.insert("params", dryParams);
+    const QJsonObject dryResp = api.dispatchRequest(dryReq);
+    ASSERT_TRUE(dryResp.value("ok").toBool());
+    const QJsonObject dryRes = dryResp.value("result").toObject();
+    EXPECT_TRUE(dryRes.value("dryRun").toBool());
+    EXPECT_TRUE(dryRes.value("valid").toBool());
+    EXPECT_EQ(dryRes.value("activePortRulesCount").toInt(), 1);
+    EXPECT_EQ(dryRes.value("trustedSubnetsCount").toInt(), 1);
+
     // 3. Mutate state, then restore valid backup
     ASSERT_TRUE(psm->toggleRule(QStringLiteral("rdp"), false, QStringLiteral("allow"), err));
     EXPECT_TRUE(psm->compiledActiveRules().isEmpty());

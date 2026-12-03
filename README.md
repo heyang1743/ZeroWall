@@ -4,39 +4,61 @@
 
 **ZeroWall** is a pure user-mode, zero-kernel-driver smart firewall for **Windows 10 (1809+) and Windows 11 (x64 / ARM64)**.
 
-Built entirely on Windows native security APIs — **Windows Filtering Platform (WFP)**, **ETW**, **Policy-based QoS**, **Authenticode**, and optional **Windows Defender Firewall (`INetFwPolicy2`)** — ZeroWall eliminates custom kernel driver BSOD risks while remaining 100% compatible with **HVCI (Memory Integrity)** and **Secure Boot**.
+Built entirely on Windows native security APIs — **Windows Filtering Platform (WFP)**, **ETW**, **Policy-based QoS**, **Authenticode**, **CNG**, and optional **Windows Defender Firewall (`INetFwPolicy2`)** — ZeroWall eliminates custom kernel driver BSOD risks while remaining 100% compatible with **HVCI (Memory Integrity)** and **Secure Boot**.
 
-> Download the latest Installer or Portable build from **[Releases](https://github.com/heyang1743/ZeroWall/releases/latest)**.
+> Download the latest Installer (`setup.exe`) or zero-service Portable (`portable.zip`) build from **[Releases](https://github.com/heyang1743/ZeroWall/releases/latest)** — every GitHub Release ships with `SHA256SUMS.txt`, `VIRUSTOTAL_REPORT.md`, and **GitHub Build Provenance Attestation**.
 
 ---
 
 ## Key Features
 
 - **Zero Custom Kernel Drivers**: No `.sys` files, no kernel callouts, no test-signing workarounds, zero BSOD risk.
-- **Pure User-Mode WFP Engine (Default ON)**: Compiles application, service (`svchost.exe`), IP/CIDR, port, protocol, zone, and time-period rules into deterministic 64-bit weighted WFP static filters (`Fwpm*`).
+- **Pure User-Mode WFP Engine (Default ON)**: Compiles application, service (`svchost.exe`), IP/CIDR, port, protocol, zone, domain, network-profile, and time-period rules into deterministic 64-bit weighted WFP static filters (`Fwpm*`).
 - **Optional Windows Defender Firewall Sync (Default OFF)**: Manual opt-in synchronization with `wf.msc` (`INetFwPolicy2`), strictly isolated under the `"ZeroWall"` rule group and automatically cleaned up when disabled or uninstalled.
-- **Smart Risk Guard (6-Dimension Behavioral Risk Engine)**:
-  - Silently trusts validly CA-signed commercial software (offline Authenticode embedded + Windows catalog verification, zero alert fatigue).
-  - Automatically scores and flags genuinely suspicious executables (tampered signatures, Windows system process spoofing outside `C:\Windows`, unsigned binaries in `Temp`/`Downloads`/`Public`, external LOLBins such as `mshta.exe`/`certutil.exe`/`wscript.exe`, high-risk C2 ports, and threat-intelligence hits).
-- **Built-in Whitelist Presets & Local Machine Importer**:
-  - Pre-configured categories for Windows Core Networking, Windows Update, Web Browsers, Communication/Office, Developer Tools, and Media/Gaming.
-  - One-click scan & import from existing Windows Defender Firewall allow rules, active network processes, and installed applications (never overwrites user Block rules).
-- **Built-in Threat Intelligence Zone Feeds**:
-  - Supports Abuse.ch Feodo Tracker (Botnet C2), Spamhaus DROP, Tor Exit Nodes, HaGeZi Threat Intelligence & Multi PRO, FireHOL, WindowsSpyBlocker, OISD, and StevenBlack Hosts.
-- **Zero-Driver Telemetry & Traffic Graphs**: Real-time per-process and per-flow monitoring via ETW (`Microsoft-Windows-Kernel-Network` / `Kernel-Process`), WFP NetEvents, and IP Helper snapshots.
-- **Outbound Speed Limiting**: Built-in Policy-based QoS (`MSFT_NetQosPolicySettingData`) upload throttling per application.
-- **Ultra-Lightweight Native Slint C++ UI (`ZeroWallUI.exe`)**:
-  - Modern dark/light Fluent desktop interface compiled natively to C++20 (zero WebView2 / Chromium / Electron bloat).
-  - Decoupled from the `ZeroWallSvc` backend via a local Named-Pipe JSON-RPC bridge (`\\.\pipe\ZeroWallApi`).
-  - Crisp full-bleed High-DPI Win32 system tray icon; closing the window releases the UI framebuffer so tray-only RAM drops to single-digit megabytes.
-- **Automatic Service Recovery**: UI client detects if `ZeroWallSvc` is stopped and automatically prompts UAC to start it.
+- **Adaptive Network Profiles (Home / Work / Public)**:
+  - Auto-detects active Ethernet / Wi-Fi / VPN adapters, gateways, and subnets.
+  - Switch profiles from the main UI or directly from the system tray; Public networks automatically enforce **Stealth Mode** and block unsolicited external inbound connections via WFP (restoring previous settings when returning to Home/Work).
+  - Supports custom **Trusted LAN Subnets (CIDR)**.
+- **Ports & System Services Control + Live Listening Ports**:
+  - Curated 3-state controls (**Allow / LAN Only / Block**) for high-risk Windows services (SMB `445/137-139`, RDP `3389`, WinRM `5985-5986`, SSH `22`, SSDP/UPnP `1900/2869`, mDNS/LLMNR `5353/5355`, HTTP/HTTPS `80/443`, MSSQL/MySQL/Redis `1433/3306/6379`) plus custom TCP/UDP port ranges.
+  - Real-time **Listening Ports** view with owning PID/process, active WFP rule badges, VirusTotal process lookup, and one-click port blocking.
+- **Zero-NRPT Passive ETW Domain Filtering & Threat Intelligence**:
+  - Passive domain rules (Block / Protect / Audit-Only) powered by `Microsoft-Windows-DNS-Client` ETW without altering system DNS or NRPT.
+  - Built-in offline website presets with incremental updates (never overwrites user rules), risk-graded threat intelligence feeds (Spamhaus DROP, Abuse.ch Feodo, FireHOL, etc.), global IP exceptions, and one-click **"Why can't I open this site?"** diagnostics.
+- **Smart Risk Guard & VirusTotal Integration**:
+  - Offline Authenticode signature verification (embedded + Windows catalog), process lineage (`Parent → Child` + full command line), and 6-dimension behavioral risk scoring.
+  - Privacy-first **VirusTotal** lookup by local file SHA-256 or remote IP (never uploads user files automatically), supporting both keyless web links and optional encrypted VT Public API Key with 24-hour local cache.
+- **Zero-Trust Self-Protection & Security Hardening**:
+  - Process exploit mitigations (`SetDefaultDllDirectories`, `SetProcessMitigationPolicy`, `/guard:cf`, `/CETCOMPAT`, `/HIGHENTROPYVA`, `/NXCOMPAT`).
+  - Mutual zero-trust Named-Pipe IPC (`\\.\pipe\ZeroWallApi`) with SCM `ZeroWallSvc` PID verification, sibling binary SHA-256 verification, and per-client rate limiting.
+  - Live **WFP Tamper Guard** (`FwpmFilterSubscribeChanges0` + 15s integrity watchdog auto-heal), PBKDF2-HMAC-SHA256 (600,000 iterations) **Master Password Lock**, HMAC-SHA256 **Config Integrity Seal**, and SHA-256 hash-chained **Security Audit Log**.
+- **Lossless JSON Config Backup/Restore & Fail-Closed Auto-Updater**:
+  - One-click `.json` export/import with SHA-256 integrity verification and dry-run summary preview before restoring.
+  - Strict HTTPS GitHub updater with Anti-Rollback, mandatory `SHA256SUMS.txt` verification, and pre-install TOCTOU file lock.
+- **Ultra-Lightweight Native Slint C++20 UI (`ZeroWallUI.exe`)**:
+  - Bilingual (**English / 简体中文**), Dark & Light themes, frameless Golden-Ratio layout, Reduced Motion toggle, 60s anti-aliased traffic curves, CSV export, broadcast noise-port filtering, and native High-DPI Win32 tray with **Pause 15 min**, **Emergency Lockdown**, and **Network Profile** quick switches.
+  - Zero WebView2 / Chromium / Electron dependencies (~9 MB private RAM open, ~3 MB tray-only).
 
 ---
 
 ## System Requirements
 
 - **OS**: Windows 10 (version 1809+) or Windows 11 (x64 / ARM64)
-- **Privileges**: Administrator privileges (or installed `ZeroWallSvc` Windows Service) to manage WFP, ETW, and QoS policies
+- **Privileges**: Administrator privileges (or installed `ZeroWallSvc` Windows Service — recommended so daily UI use requires zero UAC elevation)
+
+---
+
+## Quick Start
+
+### Option 1: Installer (Recommended)
+1. Download `ZeroWall-*-windows-x64-setup.exe` from **[Releases](https://github.com/heyang1743/ZeroWall/releases/latest)**.
+2. Run the setup wizard (English / 简体中文), which installs and starts `ZeroWallSvc`.
+3. Launch **ZeroWall** from the Start Menu or system tray.
+
+### Option 2: Zero-Service Portable Mode
+1. Download and extract `ZeroWall-*-windows-x64-portable.zip`.
+2. Run **`ZeroWallUI.exe`** and click **Start Portable Engine (UAC)**.
+3. **Zero Windows Services and zero startup entries are registered.** All settings and rules live in `.\Data\`; exiting the tray cleans up WFP/ETW/QoS state cleanly.
 
 ---
 
@@ -45,42 +67,40 @@ Built entirely on Windows native security APIs — **Windows Filtering Platform 
 ### Prerequisites
 - Visual Studio 2022 (Desktop C++ workload / Build Tools)
 - Qt 6.8+ (`msvc2022_64`, `qtbase` with `Core`, `Gui`, `Widgets`, `Network`)
-- Optional for unit tests: GoogleTest checkout (`GOOGLETEST_DIR` environment variable)
+- CMake 3.21+ and [Slint C++ MSVC AMD64 SDK](https://github.com/slint-ui/slint/releases) (e.g. `v1.19.1`)
+- Optional for 7 GoogleTest suites: GoogleTest checkout (`GOOGLETEST_DIR` environment variable)
 
-### Build Steps (x64)
+### 1. Build Backend (`ZeroWall.exe`) & 7 GoogleTest Suites
 ```bat
 call "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars64.bat"
-mkdir build\build-win10
-cd build\build-win10
+mkdir build\build-win10 && cd build\build-win10
 C:\Qt\6.8.3\msvc2022_64\bin\qmake.exe -r -o Makefile ..\..\src\ZeroWall.pro -spec win32-msvc "CONFIG-=qml_debug" "CONFIG+=tests"
 jom
 ```
 
-Deploy Qt runtime DLLs for standalone testing:
+Deploy Qt runtime DLLs:
 ```bat
 mkdir ..\dist-zerowall
 copy ui_bin\ZeroWall.exe ..\dist-zerowall\
-C:\Qt\6.8.3\msvc2022_64\bin\windeployqt.exe --release --no-translations ..\dist-zerowall\ZeroWall.exe
+C:\Qt\6.8.3\msvc2022_64\bin\windeployqt.exe --release --no-translations --no-opengl-sw ..\dist-zerowall\ZeroWall.exe
 ```
 
-### Build Steps — Slint C++ UI (`ZeroWallUI.exe`)
-Download the [Slint C++ MSVC AMD64 SDK](https://github.com/slint-ui/slint/releases) (e.g. `v1.19.1`) into `build\slint-sdk`, then run:
+### 2. Build Native Slint C++20 UI (`ZeroWallUI.exe`)
 ```bat
 call "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars64.bat"
 cmake -S src\slint_ui -B build\build-slint-ui -G "Visual Studio 17 2022" -A x64 -DCMAKE_PREFIX_PATH=<path-to-slint-sdk>
 cmake --build build\build-slint-ui --config Release --parallel
 ```
-Output: `build\build-slint-ui\Release\ZeroWallUI.exe` + `slint_cpp.dll` (place alongside `ZeroWall.exe`).
+Place `build\build-slint-ui\Release\ZeroWallUI.exe` and `slint_cpp.dll` alongside `ZeroWall.exe`.
 
 ---
+
+## Security & Responsible Disclosure
+
+See [SECURITY.md](SECURITY.md) for our threat model, PE mitigation guarantees, and vulnerability reporting process.
 
 ## License & Upstream Attribution
 
 **ZeroWall** is licensed under the **GNU General Public License v3.0 (GPLv3)** — see [LICENSE](LICENSE) for full terms.
 
-ZeroWall is an independent, user-mode architectural fork based on **[Fort Firewall](https://github.com/tnodir/fort)** by **Nodir Temirkhodjaev** (licensed under GPLv3). Major architectural changes made in ZeroWall (2026) include:
-- Complete removal of the custom kernel WFP driver (`fortfw.sys`), driver loader, IOCTL transport, and Windows 7 targets;
-- New pure user-mode WFP rule compiler, optional Windows Defender Firewall backend, ETW/WFP/IPHelper telemetry layer, and Policy-based QoS rate limiter;
-- New Smart Risk Guard behavioral scoring engine, offline Authenticode verification, whitelist presets/local importer, and additional threat-intelligence zone feeds.
-
-UI action icons include assets from the FatCow / Silk icon collections retained from upstream.
+ZeroWall is an independent, user-mode architectural fork based on **[Fort Firewall](https://github.com/tnodir/fort)** by **Nodir Temirkhodjaev** (GPLv3). Major architectural changes in ZeroWall include complete removal of custom kernel drivers (`fortfw.sys`), pure user-mode WFP compilation, ETW/WFP/IPHelper telemetry, Policy-based QoS, Smart Risk Guard, passive ETW domain filtering, adaptive network profiles & port service controls, enterprise self-protection & VirusTotal reporting, and a native Slint C++20 UI.

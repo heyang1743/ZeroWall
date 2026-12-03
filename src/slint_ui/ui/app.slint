@@ -77,7 +77,7 @@ export component AppWindow inherits Window {
     in-out property <int> active-page: 0;
     in-out property <bool> sidebar-collapsed: false;
     in-out property <int> settings-active-tab: 0;
-    in property <string> app-version: "1.2.0";
+    in property <string> app-version: "1.2.1";
     in property <bool> connected: false;
     in property <bool> is-portable: false;
     in property <bool> is-headless: false;
@@ -138,7 +138,9 @@ export component AppWindow inherits Window {
     in-out property <string> stats-period: "today";
     in property <string> stats-grand-total: "0 B";
     in-out property <bool> history-noise-ignore: true;
+    in-out property <string> history-noise-ports-spec: "137-139, 1900, 5353, 5355";
     in property <int> history-skipped-noise: 0;
+    in property <int> active-port-rules-count: 0;
 
     // Network Profiles & Ports / System Services
     in-out property <int> network-active-tab: 0;
@@ -373,6 +375,9 @@ export component AppWindow inherits Window {
     callback lookup-vt-file(string);
     callback lookup-vt-ip(string);
     callback toggle-noise-filter(bool);
+    callback save-noise-ports(string);
+    callback inspect-app-path(string);
+    callback confirm-import-backup();
     callback refresh-network();
     callback set-network-profile(string, string);
     callback set-network-policy(bool, bool, bool);
@@ -754,6 +759,52 @@ export component AppWindow inherits Window {
                                             : root.filter-enabled ? Theme.success-soft : Theme.warning-soft;
                                     }
                                 }
+
+                                if root.connected : Rectangle {
+                                    y: (parent.height - 22px) / 2;
+                                    height: 22px;
+                                    width: np-badge.preferred-width;
+                                    np-badge := PillBadge {
+                                        text: root.net-active-profile == "public"
+                                            ? (I18n.zh ? "公共网络 · 强化" : "Public · Hardened")
+                                            : root.net-active-profile == "work"
+                                            ? (I18n.zh ? "工作网络" : "Work Network")
+                                            : (I18n.zh ? "家庭信任" : "Home Network");
+                                        fg: root.net-active-profile == "public" ? Theme.warning
+                                            : root.net-active-profile == "work" ? Theme.accent : Theme.success;
+                                        bg: root.net-active-profile == "public" ? Theme.warning-soft
+                                            : root.net-active-profile == "work" ? Theme.accent-soft : Theme.success-soft;
+                                    }
+                                    TouchArea {
+                                        mouse-cursor: pointer;
+                                        clicked => {
+                                            root.network-active-tab = 0;
+                                            root.active-page = 5;
+                                            root.page-selected(5);
+                                        }
+                                    }
+                                }
+
+                                if root.connected && root.active-port-rules-count > 0 : Rectangle {
+                                    y: (parent.height - 22px) / 2;
+                                    height: 22px;
+                                    width: pr-badge.preferred-width;
+                                    pr-badge := PillBadge {
+                                        text: I18n.zh
+                                            ? ("端口管控 " + root.active-port-rules-count)
+                                            : ("Ports " + root.active-port-rules-count);
+                                        fg: Theme.accent;
+                                        bg: Theme.accent-soft;
+                                    }
+                                    TouchArea {
+                                        mouse-cursor: pointer;
+                                        clicked => {
+                                            root.network-active-tab = 1;
+                                            root.active-page = 5;
+                                            root.page-selected(5);
+                                        }
+                                    }
+                                }
                             }
                         }
 
@@ -1004,10 +1055,12 @@ export component AppWindow inherits Window {
                         stats-period <=> root.stats-period;
                         grand-total-text: root.stats-grand-total;
                         noise-ignore-enabled <=> root.history-noise-ignore;
+                        noise-ports-spec <=> root.history-noise-ports-spec;
                         skipped-noise-count: root.history-skipped-noise;
 
                         refresh-connections(s, f) => { root.refresh-connections(s, f); }
                         toggle-noise-filter(en) => { root.toggle-noise-filter(en); }
+                        save-noise-ports(sp) => { root.save-noise-ports(sp); }
                         request-clear-connections => {
                             root.confirm-action = "clear-connections";
                             root.confirm-title = I18n.zh ? "清空连接历史日志" : "Clear Connection History";
@@ -1123,6 +1176,8 @@ export component AppWindow inherits Window {
                         upsert-port-rule(n, sp, pr, dr, act) => { root.upsert-port-rule(n, sp, pr, dr, act); }
                         delete-port-rule(id) => { root.delete-port-rule(id); }
                         quick-block-listening-port(pr, pt, proc) => { root.quick-block-listening-port(pr, pt, proc); }
+                        lookup-vt-file(p) => { root.lookup-vt-file(p); }
+                        inspect-app-path(p) => { root.inspect-app-path(p); }
                     }
 
                     if root.active-page == 6 : SettingsPage {
@@ -1378,6 +1433,8 @@ export component AppWindow inherits Window {
                 root.toggle-lockdown(true);
             } else if (root.confirm-action == "disable-all-zones") {
                 root.disable-all-zones();
+            } else if (root.confirm-action == "import-config-backup") {
+                root.confirm-import-backup();
             }
         }
     }

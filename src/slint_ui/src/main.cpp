@@ -688,6 +688,32 @@ public:
                         });
                     });
         };
+        cbs.onSetNetworkProfile = [this](const std::string &profile) {
+            minijson::Value p = minijson::Value::object();
+            p.set("profile", profile);
+            m_api.callAsync("network.setProfile", p,
+                    [this, profile](bool ok, const minijson::Value &res, const std::string &err) {
+                        slint::invoke_from_event_loop([this, ok, profile, res, err] {
+                            if (ok) {
+                                applyNetworkStatus(res);
+                                refreshStatus();
+                                showToast(profile == "public"
+                                                ? tr("已切换为「公共网络」强化防护",
+                                                          "Switched to Public hardened profile")
+                                                : profile == "work"
+                                                ? tr("已切换为「工作专用网络」",
+                                                          "Switched to Work private profile")
+                                                : tr("已切换为「家庭信任网络」",
+                                                          "Switched to Home trusted profile"),
+                                        profile == "public" ? "warning" : "success");
+                            } else {
+                                showToast(tr("切换网络情景失败: ", "Failed to switch profile: ")
+                                                + err,
+                                        "danger");
+                            }
+                        });
+                    });
+        };
         cbs.onQuit = [this] {
             slint::invoke_from_event_loop([this] {
                 if (m_quitting) {
@@ -2315,6 +2341,47 @@ private:
 
         w->on_export_config_backup([this]() { exportConfigBackup(); });
         w->on_import_config_backup([this]() { importConfigBackup(); });
+        w->on_confirm_import_backup([this]() { executeConfirmedBackupImport(); });
+
+        w->on_save_noise_ports([this](slint::SharedString spec) {
+            minijson::Value p = minijson::Value::object();
+            p.set("enabled", true);
+            p.set("portsSpec", std::string(spec));
+            m_api.callAsync("ports.setNoiseFilter", p,
+                    [this](bool ok, const minijson::Value &res, const std::string &err) {
+                        slint::invoke_from_event_loop([this, ok, res, err] {
+                            if (ok) {
+                                if (auto *cur = win()) {
+                                    cur->set_history_noise_ignore(
+                                            res.get("noiseIgnoreEnabled").asBool(true));
+                                    cur->set_history_noise_ports_spec(slint::SharedString(
+                                            res.get("noisePortsSpec").asString()));
+                                }
+                                refreshConnections();
+                                showToast(tr("已更新日志降噪端口列表",
+                                                  "Updated ignored noise ports"),
+                                        "success");
+                            } else {
+                                showToast(tr("端口格式无效: ", "Invalid ports: ") + err, "danger");
+                            }
+                        });
+                    });
+        });
+
+        w->on_inspect_app_path([this](slint::SharedString exePath) {
+            std::string p(exePath);
+            const size_t slash = p.find_last_of("\\/");
+            const std::string needle = (slash != std::string::npos) ? p.substr(slash + 1) : p;
+            m_appSearch = needle;
+            m_appFilter = "all";
+            m_activePage = 1;
+            if (auto *cur = win()) {
+                cur->set_app_search_text(slint::SharedString(needle));
+                cur->set_app_filter(slint::SharedString("all"));
+                cur->set_active_page(1);
+            }
+            refreshApps();
+        });
     }
 
     void syncWindowWithCachedState()
@@ -2521,8 +2588,10 @@ private:
         m_alertedApps = r.get("alertedApps").asInt(0);
         m_blockTraffic = r.get("blockTraffic").asInt(0);
         m_isHeadless = r.get("isHeadless").asBool(false);
-        m_tray.updateStatus(
-                m_connected, m_filterEnabled, m_filterMode, m_alertedApps, m_blockTraffic);
+        const std::string netProf = r.get("networkProfile").asString("home");
+        m_networkProfileInt = (netProf == "public") ? 2 : (netProf == "work") ? 1 : 0;
+        m_tray.updateStatus(m_connected, m_filterEnabled, m_filterMode, m_alertedApps,
+                m_blockTraffic, m_networkProfileInt);
 
         auto *w = win();
         if (!w)
@@ -2531,6 +2600,12 @@ private:
         const std::string ver = r.get("version").asString();
         if (!ver.empty()) {
             w->set_app_version(slint::SharedString(ver));
+        }
+        w->set_net_active_profile(slint::SharedString(netProf));
+        w->set_active_port_rules_count(r.get("activePortRulesCount").asInt(0));
+        const std::string noiseSpec = r.get("noisePortsSpec").asString();
+        if (!noiseSpec.empty()) {
+            w->set_history_noise_ports_spec(slint::SharedString(noiseSpec));
         }
         w->set_is_headless(m_isHeadless);
         w->set_filter_enabled(m_filterEnabled);
@@ -2844,6 +2919,10 @@ private:
                             m_connectionsCache.push_back(std::move(c));
                         }
                         w->set_history_noise_ignore(res.get("noiseIgnoreEnabled").asBool(true));
+                        const std::string nspec = res.get("noisePortsSpec").asString();
+                        if (!nspec.empty()) {
+                            w->set_history_noise_ports_spec(slint::SharedString(nspec));
+                        }
                         w->set_history_skipped_noise(res.get("skippedNoiseCount").asInt(0));
                         w->set_history_connections(
                                 std::make_shared<slint::VectorModel<ConnectionLogItem>>(
@@ -2864,11 +2943,16 @@ private:
 
     void applyNetworkStatus(const minijson::Value &r)
     {
+        const std::string prof = r.get("activeProfile").asString("home");
+        m_networkProfileInt = (prof == "public") ? 2 : (prof == "work") ? 1 : 0;
+        m_tray.updateStatus(m_connected, m_filterEnabled, m_filterMode, m_alertedApps,
+                m_blockTraffic, m_networkProfileInt);
+
         auto *w = win();
         if (!w)
             return;
 
-        w->set_net_active_profile(slint::SharedString(r.get("activeProfile").asString("home")));
+        w->set_net_active_profile(slint::SharedString(prof));
         w->set_net_active_key(slint::SharedString(r.get("activeNetworkKey").asString()));
         w->set_net_primary_name(slint::SharedString(r.get("primaryName").asString()));
         w->set_net_primary_desc(slint::SharedString(r.get("primaryDescription").asString()));
@@ -2977,6 +3061,10 @@ private:
                             item.process_name =
                                     slint::SharedString(v.get("processName").asString());
                             item.exe_path = slint::SharedString(v.get("exePath").asString());
+                            item.matched_action =
+                                    slint::SharedString(v.get("matchedAction").asString());
+                            item.matched_rule_name =
+                                    slint::SharedString(v.get("matchedRuleName").asString());
 
                             if (!filterLower.empty()) {
                                 const std::string hay = std::string(item.proto) + " "
@@ -3048,6 +3136,64 @@ private:
 
         minijson::Value p = minijson::Value::object();
         p.set("jsonText", content);
+        p.set("dryRun", true);
+        m_api.callAsync("config.import", p,
+                [this, content](bool ok, const minijson::Value &res, const std::string &err) {
+                    slint::invoke_from_event_loop([this, ok, content, res, err] {
+                        if (!ok) {
+                            showToast(tr("备份文件校验失败: ", "Invalid backup file: ") + err,
+                                    "danger");
+                            return;
+                        }
+                        m_pendingBackupJson = content;
+                        const std::string ver = res.get("appVersion").asString("?");
+                        const std::string exported = res.get("exportedAt").asString();
+                        const int apps = res.get("appsCount").asInt(0);
+                        const int doms = res.get("domainsCount").asInt(0);
+                        const int ips = res.get("allowIpsCount").asInt(0);
+                        const int ports = res.get("activePortRulesCount").asInt(0);
+                        const int subs = res.get("trustedSubnetsCount").asInt(0);
+
+                        if (auto *w = win()) {
+                            w->set_confirm_action(slint::SharedString("import-config-backup"));
+                            w->set_confirm_title(slint::SharedString(
+                                    tr("确认导入 ZeroWall 配置备份", "Confirm Backup Restore")));
+                            const std::string msg = m_zh
+                                    ? ("SHA-256 完整性校验已通过（来源版本 v" + ver
+                                            + (exported.empty() ? "" : (" · " + exported))
+                                            + "）。\n包含：程序规则 " + std::to_string(apps)
+                                            + " 条、域名规则 " + std::to_string(doms)
+                                            + " 条、IP 例外 " + std::to_string(ips)
+                                            + " 条、启用端口策略 " + std::to_string(ports)
+                                            + " 条、信任子网 " + std::to_string(subs)
+                                            + " 条。\n确认恢复并覆盖对应配置？")
+                                    : ("SHA-256 verified (ZeroWall v" + ver
+                                            + (exported.empty() ? "" : (" · " + exported))
+                                            + ").\nContains: " + std::to_string(apps) + " apps, "
+                                            + std::to_string(doms) + " domains, "
+                                            + std::to_string(ips) + " allow IPs, "
+                                            + std::to_string(ports) + " active port rules, "
+                                            + std::to_string(subs)
+                                            + " trusted subnets.\nProceed with restore?");
+                            w->set_confirm_message(slint::SharedString(msg));
+                            w->set_confirm_label(slint::SharedString(
+                                    tr("立即恢复", "Restore Now")));
+                            w->set_confirm_danger(false);
+                            w->set_show_confirm(true);
+                        }
+                    });
+                });
+    }
+
+    void executeConfirmedBackupImport()
+    {
+        if (m_pendingBackupJson.empty())
+            return;
+        const std::string content = std::move(m_pendingBackupJson);
+        m_pendingBackupJson.clear();
+
+        minijson::Value p = minijson::Value::object();
+        p.set("jsonText", content);
         m_api.callAsync("config.import", p,
                 [this](bool ok, const minijson::Value &res, const std::string &err) {
                     slint::invoke_from_event_loop([this, ok, res, err] {
@@ -3055,9 +3201,10 @@ private:
                             const int apps = res.get("importedApps").asInt(0);
                             const int doms = res.get("importedDomains").asInt(0);
                             refreshAllForActivePage();
+                            refreshStatus();
                             showToast(m_zh
-                                            ? ("备份已恢复（程序 " + std::to_string(apps) + " 条，域名 "
-                                                    + std::to_string(doms) + " 条）")
+                                            ? ("备份已无损恢复（程序 " + std::to_string(apps)
+                                                    + " 条，域名 " + std::to_string(doms) + " 条）")
                                             : ("Backup restored (" + std::to_string(apps)
                                                     + " apps, " + std::to_string(doms)
                                                     + " domains)"),
@@ -3692,6 +3839,8 @@ private:
     int m_filterMode = 3;
     int m_alertedApps = 0;
     int m_blockTraffic = 0;
+    int m_networkProfileInt = 0;
+    std::string m_pendingBackupJson;
     int m_activePage = 0;
     int m_activityTickCounter = 0;
     int m_toastSeq = 0;
