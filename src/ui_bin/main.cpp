@@ -169,9 +169,6 @@ bool processArgs(int argc, char *argv[], int &rc)
     if (argc <= 1)
         return false;
 
-    if (processPqcCli(argc, argv, rc))
-        return true;
-
     const char *arg1 = argv[1];
     if (arg1[0] != '-')
         return false;
@@ -209,6 +206,14 @@ int main(int argc, char *argv[])
 {
     // Apply Microsoft SDL / Exploit Guard process mitigations before loading any plugins or Qt
     ZeroWallSecurity::applyProcessHardening(/*isServiceOrHeadless=*/true);
+
+    // Handle pure-crypto PQC CLI commands before FortSettings::setupGlobal() changes CWD
+    // and without requiring QApplication / GUI platform plugins (works on headless CI runners).
+    {
+        int rc = 0;
+        if (processPqcCli(argc, argv, rc))
+            return rc;
+    }
 
     // Process global settings required before QApplication costruction
     FortSettings settings;

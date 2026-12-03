@@ -282,21 +282,38 @@ jobs:
             exit 0
           }
           $ver = $env:APP_VER
-          $outDir = "build\release-v$ver"
-          $qtBin = Split-Path (Get-Command qmake.exe).Source -Parent
-          $env:PATH = "$qtBin;$env:PATH"
+          $root = (Get-Location).Path
+          $outDir = Join-Path $root "build\release-v$ver"
+          $zwExe  = Join-Path $root 'build\dist-zerowall\ZeroWall.exe'
           $tmpKey = Join-Path $env:RUNNER_TEMP 'zerowall-pqc-sign.json'
+          $outLog = Join-Path $env:RUNNER_TEMP 'zerowall-pqc-stdout.log'
+          $errLog = Join-Path $env:RUNNER_TEMP 'zerowall-pqc-stderr.log'
           try {
-            $raw = [Convert]::FromBase64String($env:ZEROWALL_PQC_SIGNING_KEY_B64.Trim())
+            $trimmed = $env:ZEROWALL_PQC_SIGNING_KEY_B64.Trim()
+            if ($trimmed.StartsWith('{')) {
+              $raw = [Text.Encoding]::UTF8.GetBytes($trimmed)
+            } else {
+              $raw = [Convert]::FromBase64String(($trimmed -replace '\s+', ''))
+            }
+            if ($raw.Length -ge 3 -and $raw[0] -eq 0xEF -and $raw[1] -eq 0xBB -and $raw[2] -eq 0xBF) {
+              $raw = $raw[3..($raw.Length - 1)]
+            }
             [IO.File]::WriteAllBytes($tmpKey, $raw)
             $sums = Join-Path $outDir 'SHA256SUMS.txt'
             $sig  = Join-Path $outDir 'SHA256SUMS.txt.sig'
-            $p1 = Start-Process -FilePath 'build\build-win10\ui_bin\ZeroWall.exe' -ArgumentList @('--pqc-sign', $tmpKey, $sums, $sig) -Wait -PassThru
+            $p1 = Start-Process -FilePath $zwExe -ArgumentList @('--pqc-sign', $tmpKey, $sums, $sig) -RedirectStandardOutput $outLog -RedirectStandardError $errLog -Wait -PassThru
+            if (Test-Path $outLog) { Get-Content $outLog | Write-Output }
+            if (Test-Path $errLog) { Get-Content $errLog | Write-Output }
             if ($p1.ExitCode -ne 0) { throw "PQC signing failed (exit $($p1.ExitCode))" }
-            $p2 = Start-Process -FilePath 'build\build-win10\ui_bin\ZeroWall.exe' -ArgumentList @('--pqc-verify', $sums, $sig) -Wait -PassThru
+            $p2 = Start-Process -FilePath $zwExe -ArgumentList @('--pqc-verify', $sums, $sig) -RedirectStandardOutput $outLog -RedirectStandardError $errLog -Wait -PassThru
+            if (Test-Path $outLog) { Get-Content $outLog | Write-Output }
+            if (Test-Path $errLog) { Get-Content $errLog | Write-Output }
             if ($p2.ExitCode -ne 0) { throw "PQC self-verification failed (exit $($p2.ExitCode))" }
+            Write-Output "Hybrid ML-DSA-65 + ECDSA-P384 signature created and verified: $sig"
           } finally {
-            if (Test-Path $tmpKey) { Remove-Item -Force $tmpKey }
+            foreach ($f in @($tmpKey, $outLog, $errLog)) {
+              if (Test-Path $f) { Remove-Item -Force $f }
+            }
           }
 
       - name: VirusTotal Multi-Engine Scan & Security Report
