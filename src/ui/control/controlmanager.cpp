@@ -8,11 +8,14 @@
 
 #include <fort_version.h>
 
+#include <common/processhardening.h>
 #include <conf/inioptions.h>
+#include <engine/security/securitymanager.h>
 #include <fortglobal.h>
 #include <fortsettings.h>
 #include <rpc/rpcmanager.h>
 #include <util/consoleoutput.h>
+#include <util/ioc/ioccontainer.h>
 #include <util/osutil.h>
 #include <util/variantutil.h>
 
@@ -47,6 +50,12 @@ ControlManager::~ControlManager()
 
 void ControlManager::setUp()
 {
+    // ZeroWall uses ZeroWallApiServer (zero-trust mutual auth + HMAC-SHA256) for all IPC.
+    // Never expose the legacy ControlManager pipe in Service or Headless mode.
+    if (settings()->isService() || settings()->isHeadless()) {
+        return;
+    }
+
     // Process control commands from clients
     listen();
 }
@@ -68,19 +77,23 @@ ControlWorker *ControlManager::newServiceClient(QObject *parent) const
 
 bool ControlManager::listen()
 {
+    const bool isService = settings()->isService();
+    if (isService || settings()->isHeadless()) {
+        qCInfo(LC) << "Legacy ControlManager pipe disabled in service/headless mode";
+        return false;
+    }
+
     if (m_server) {
         return m_server->isListening();
     }
 
-    const bool isService = settings()->isService();
-
     m_server = new QLocalServer(this);
     m_server->setMaxPendingConnections(maxClientsCount);
 
-    m_server->setSocketOptions(
-            isService ? QLocalServer::WorldAccessOption : QLocalServer::NoOptions);
+    // Restrict legacy pipe strictly to the current user (never WorldAccessOption).
+    m_server->setSocketOptions(QLocalServer::UserAccessOption);
 
-    if (!m_server->listen(getServerName(isService))) {
+    if (!m_server->listen(getServerName(/*isService=*/false))) {
         qCWarning(LC) << "Server listen error:" << m_server->errorString();
         return false;
     }
@@ -218,10 +231,34 @@ bool ControlManager::connectToAnyServer(ControlWorker &w)
 void ControlManager::onNewConnection()
 {
     const bool hasPassword = settings()->hasPassword();
+    auto *secMgr = IoCPinned() ? IoCPinned()->resolve<SecurityManager>() : nullptr;
+    const std::string selfSha =
+            ZeroWallSecurity::computeFileSha256Hex(ZeroWallSecurity::currentExecutablePath());
 
     while (QLocalSocket *socket = m_server->nextPendingConnection()) {
         if (m_clients.size() > maxClientsCount) {
             qCWarning(LC) << "Client dropped: Count limit";
+            delete socket;
+            continue;
+        }
+
+        // Defense-in-depth: enforce zero-trust peer binary SHA-256 verification and respect
+        // SecurityManager master password lock on the legacy pipe as well.
+        HANDLE pipeHandle = reinterpret_cast<HANDLE>(socket->socketDescriptor());
+        ZeroWallSecurity::PeerProcessInfo peerInfo = {};
+        const bool peerOk = ZeroWallSecurity::verifyNamedPipePeerProcess(pipeHandle,
+                /*isServerSide=*/true, /*strictSameDir=*/true, /*requireSystemServer=*/false,
+                selfSha, peerInfo);
+        if (!peerOk || (secMgr && secMgr->isLocked())) {
+            const QString reason = !peerOk
+                    ? QString::fromStdString(peerInfo.rejectReason)
+                    : QStringLiteral("Master password lock is active");
+            qCWarning(LC) << "Rejected legacy control pipe client:" << reason;
+            if (secMgr) {
+                secMgr->noteIpcBlockedAttempt(
+                        QStringLiteral("LegacyPipe PID %1").arg(peerInfo.pid), reason);
+            }
+            socket->abort();
             delete socket;
             continue;
         }

@@ -68,7 +68,8 @@ public:
     void setUp() override;
     void tearDown() override;
 
-    // --- Pure cryptographic primitives (Windows CNG + DPAPI) ---
+    // --- Pure cryptographic primitives (Windows CNG) ---
+    static void setProfileEntropyRoot(const QString &profilePath);
     static QByteArray randomBytes(int count);
     static QByteArray derivePbkdf2Sha256(
             const QByteArray &passwordUtf8, const QByteArray &salt, quint32 iterations = Pbkdf2Iterations);
@@ -85,8 +86,8 @@ public:
     bool isPasswordEnabled() const;
     bool isLocked() const;
     bool isSessionTokenValid(const QString &token) const;
-    bool setMasterPassword(
-            const QString &currentPassword, const QString &newPassword, QString &errorOut);
+    bool setMasterPassword(const QString &currentPassword, const QString &newPassword,
+            QString &errorOut, QString *outSessionToken = nullptr);
     bool unlock(const QString &password, QString &outSessionToken, QString &errorOut);
     void lockNow();
     bool setLockTimeoutMinutes(int minutes);

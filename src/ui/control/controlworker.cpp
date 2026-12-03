@@ -52,26 +52,55 @@ bool parseArgsData(const QByteArray &buffer, QVariantList &args, bool compressed
     if (buffer.isEmpty())
         return true;
 
-    const QByteArray data = compressed ? qUncompress(buffer) : buffer;
+    constexpr quint32 maxUncompressedBytes = 256 * 1024;
+    QByteArray data;
+    if (compressed) {
+        if (buffer.size() < 4) {
+            qCWarning(LC) << "Truncated compressed args buffer";
+            return false;
+        }
+        const auto *b = reinterpret_cast<const uchar *>(buffer.constData());
+        const quint32 expectedLen = (quint32(b[0]) << 24) | (quint32(b[1]) << 16)
+                | (quint32(b[2]) << 8) | quint32(b[3]);
+        if (expectedLen == 0 || expectedLen > maxUncompressedBytes) {
+            qCWarning(LC) << "Rejected oversized compressed args:" << expectedLen;
+            return false;
+        }
+        data = qUncompress(buffer);
+        if (data.isEmpty() || quint32(data.size()) > maxUncompressedBytes) {
+            qCWarning(LC) << "Decompression failed or exceeded cap";
+            return false;
+        }
+    } else {
+        if (quint32(buffer.size()) > maxUncompressedBytes) {
+            qCWarning(LC) << "Rejected oversized uncompressed args:" << buffer.size();
+            return false;
+        }
+        data = buffer;
+    }
 
     QDataStream stream(data);
 
-    qint8 argsCount;
+    qint8 argsCount = 0;
     stream >> argsCount;
 
-    if (argsCount > commandMaxArgs) {
+    if (argsCount < 0 || argsCount > commandMaxArgs) {
         qCWarning(LC) << "Bad parse args count:" << argsCount;
         return false;
     }
 
     while (--argsCount >= 0) {
+        if (stream.status() != QDataStream::Ok || stream.atEnd()) {
+            qCWarning(LC) << "Truncated args stream";
+            return false;
+        }
         QVariant arg;
         stream >> arg;
 
         args.append(arg);
     }
 
-    return true;
+    return stream.status() == QDataStream::Ok;
 }
 
 }

@@ -10,6 +10,7 @@
 
 #include <googletest.h>
 
+#include <common/processhardening.h>
 #include <rpc/zerowallapiserver.h>
 
 class ZeroWallApiTest : public Test
@@ -64,28 +65,87 @@ TEST_F(ZeroWallApiTest, pipeRoundTrip)
     client.connectToServer(pipeName);
     ASSERT_TRUE(client.waitForConnected(2000));
 
-    client.write("{\"id\":99,\"method\":\"ping\"}\n");
+    QByteArray readBuf;
+    auto readLine = [&](QByteArray &outLine) -> bool {
+        QEventLoop loop;
+        QTimer timeout;
+        timeout.setSingleShot(true);
+        QObject::connect(&timeout, &QTimer::timeout, &loop, &QEventLoop::quit);
+        QObject::connect(&client, &QLocalSocket::readyRead, &loop, &QEventLoop::quit);
+        QObject::connect(&client, &QLocalSocket::disconnected, &loop, &QEventLoop::quit);
+        timeout.start(3000);
+        while (timeout.isActive()) {
+            readBuf.append(client.readAll());
+            const int nl = readBuf.indexOf('\n');
+            if (nl >= 0) {
+                outLine = readBuf.left(nl).trimmed();
+                readBuf.remove(0, nl + 1);
+                return true;
+            }
+            if (client.state() != QLocalSocket::ConnectedState)
+                return false;
+            loop.exec();
+        }
+        return false;
+    };
+
+    // 1. Complete mutual CNG HMAC-SHA256 handshake
+    QByteArray line;
+    ASSERT_TRUE(readLine(line));
+    const QJsonObject ch = QJsonDocument::fromJson(line).object();
+    ASSERT_EQ(ch.value("type").toString(), QStringLiteral("auth.challenge"));
+    const std::string sid = ch.value("sessionId").toString().toStdString();
+    const std::string serverNonce = ch.value("serverNonce").toString().toStdString();
+    const std::string clientNonce = ZeroWallSecurity::randomHexBytes(32);
+    const std::string selfSha =
+            ZeroWallSecurity::computeFileSha256Hex(ZeroWallSecurity::currentExecutablePath());
+    const uint32_t selfPid = static_cast<uint32_t>(GetCurrentProcessId());
+    const std::string sessionKey = ZeroWallSecurity::deriveIpcSessionKey(
+            serverNonce, clientNonce, selfPid, selfPid, selfSha, selfSha);
+    ASSERT_EQ(sessionKey.size(), 32u);
+
+    const std::string cProof = ZeroWallSecurity::computeIpcHandshakeProof(
+            sessionKey, "C2S_AUTH", sid, serverNonce, clientNonce);
+    const std::string expectedSProof = ZeroWallSecurity::computeIpcHandshakeProof(
+            sessionKey, "S2C_AUTH", sid, clientNonce, serverNonce);
+
+    QJsonObject hs;
+    hs.insert("type", QStringLiteral("auth.handshake"));
+    hs.insert("sessionId", QString::fromStdString(sid));
+    hs.insert("clientNonce", QString::fromStdString(clientNonce));
+    hs.insert("proof", QString::fromStdString(cProof));
+    client.write(QJsonDocument(hs).toJson(QJsonDocument::Compact) + "\n");
     client.flush();
 
-    QByteArray reply;
-    QEventLoop loop;
-    QTimer timeout;
-    timeout.setSingleShot(true);
-    QObject::connect(&timeout, &QTimer::timeout, &loop, &QEventLoop::quit);
-    QObject::connect(&client, &QLocalSocket::readyRead, &loop, [&] {
-        reply.append(client.readAll());
-        if (reply.contains('\n')) {
-            loop.quit();
-        }
-    });
-    timeout.start(3000);
-    if (!reply.contains('\n')) {
-        loop.exec();
-    }
+    ASSERT_TRUE(readLine(line));
+    const QJsonObject okObj = QJsonDocument::fromJson(line).object();
+    ASSERT_EQ(okObj.value("type").toString(), QStringLiteral("auth.ok"));
+    ASSERT_TRUE(ZeroWallSecurity::constantTimeEquals(
+            okObj.value("serverProof").toString().toStdString(), expectedSProof));
 
+    // 2. Send signed seq=1 ping request and verify signed S2C response MAC
+    const QByteArray innerReq = "{\"id\":99,\"method\":\"ping\"}";
+    const std::string reqMac = ZeroWallSecurity::computeIpcFrameMac(sessionKey, "C2S", 1,
+            std::string(innerReq.constData(), size_t(innerReq.size())));
+    QJsonObject env;
+    env.insert("seq", 1);
+    env.insert("payload", QString::fromUtf8(innerReq));
+    env.insert("mac", QString::fromStdString(reqMac));
+    client.write(QJsonDocument(env).toJson(QJsonDocument::Compact) + "\n");
+    client.flush();
+
+    ASSERT_TRUE(readLine(line));
     ASSERT_EQ(server.clientCount(), 1);
-    ASSERT_TRUE(reply.contains('\n'));
-    const QJsonObject resp = QJsonDocument::fromJson(reply.trimmed()).object();
+    const QJsonObject respEnv = QJsonDocument::fromJson(line).object();
+    const quint64 respSeq = quint64(respEnv.value("seq").toDouble(0));
+    const QByteArray respPayload = respEnv.value("payload").toString().toUtf8();
+    const std::string respMac = respEnv.value("mac").toString().toStdString();
+    ASSERT_EQ(respSeq, 1u);
+    ASSERT_TRUE(ZeroWallSecurity::constantTimeEquals(respMac,
+            ZeroWallSecurity::computeIpcFrameMac(sessionKey, "S2C", respSeq,
+                    std::string(respPayload.constData(), size_t(respPayload.size())))));
+
+    const QJsonObject resp = QJsonDocument::fromJson(respPayload).object();
     ASSERT_TRUE(resp.value("ok").toBool());
     ASSERT_EQ(resp.value("id").toInt(), 99);
     ASSERT_TRUE(resp.value("result").toObject().value("pong").toBool());

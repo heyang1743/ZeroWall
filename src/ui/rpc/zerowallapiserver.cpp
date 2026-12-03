@@ -623,11 +623,34 @@ bool ZeroWallApiServer::listen(const QString &serverName)
     return true;
 }
 
+void ZeroWallApiServer::wipeClientState(ClientState &state)
+{
+    ZeroWallSecurity::secureZeroString(state.sessionKey);
+    ZeroWallSecurity::secureZeroString(state.serverNonce);
+    ZeroWallSecurity::secureZeroString(state.sessionId);
+    state.unlockedSessionToken.fill(QLatin1Char('\0'));
+    state.unlockedSessionToken.clear();
+    state.authenticated = false;
+}
+
+void ZeroWallApiServer::clearAllClientUnlockTokens(QLocalSocket *exceptSocket)
+{
+    for (auto it = m_clients.begin(); it != m_clients.end(); ++it) {
+        if (it.key() == exceptSocket)
+            continue;
+        it.value().unlockedSessionToken.fill(QLatin1Char('\0'));
+        it.value().unlockedSessionToken.clear();
+    }
+}
+
 void ZeroWallApiServer::close()
 {
     m_trafficTimer.stop();
     m_watchdogTimer.stop();
 
+    for (auto it = m_clients.begin(); it != m_clients.end(); ++it) {
+        wipeClientState(it.value());
+    }
     const auto sockets = m_clients.keys();
     m_clients.clear();
     for (QLocalSocket *s : sockets) {
@@ -666,7 +689,15 @@ void ZeroWallApiServer::onNewConnection()
                 /*isServerSide=*/true, /*strictSameDir=*/m_strictPeerAuth,
                 /*requireSystemServer=*/false, /*expectedSha256=*/{}, peerInfo);
 
+        std::string peerHex;
         bool hashOk = peerOk;
+        if (hashOk) {
+            peerHex = ZeroWallSecurity::computeFileSha256Hex(peerInfo.imagePath);
+            if (peerHex.size() != 64) {
+                hashOk = false;
+                peerInfo.rejectReason = "Failed to compute client executable SHA-256";
+            }
+        }
         if (hashOk && m_strictPeerAuth) {
             if (m_expectedUiSha256.isEmpty()) {
                 const std::wstring selfDir = ZeroWallSecurity::currentExecutableDir();
@@ -676,7 +707,6 @@ void ZeroWallApiServer::onNewConnection()
                     m_expectedUiSha256 = QString::fromLatin1(uiHex.data(), int(uiHex.size()));
                 }
             }
-            const std::string peerHex = ZeroWallSecurity::computeFileSha256Hex(peerInfo.imagePath);
             const QString peerSha = QString::fromLatin1(peerHex.data(), int(peerHex.size()));
             const bool matchesUi = !m_expectedUiSha256.isEmpty() && peerSha == m_expectedUiSha256;
             const bool matchesSelf =
@@ -705,12 +735,46 @@ void ZeroWallApiServer::onNewConnection()
         ClientState st;
         st.peerPid = peerInfo.pid;
         st.peerImage = QString::fromStdWString(peerInfo.imagePath);
+        st.peerSha256 = peerHex;
         st.lastRefillMs = QDateTime::currentMSecsSinceEpoch();
+        st.sessionId = ZeroWallSecurity::randomHexBytes(16);
+        st.serverNonce = ZeroWallSecurity::randomHexBytes(32);
+        if (st.sessionId.size() != 32 || st.serverNonce.size() != 64) {
+            socket->abort();
+            socket->deleteLater();
+            continue;
+        }
+
+        QJsonObject challenge;
+        challenge.insert("type", QStringLiteral("auth.challenge"));
+        challenge.insert("proto", 2);
+        challenge.insert("sessionId",
+                QString::fromLatin1(st.sessionId.data(), int(st.sessionId.size())));
+        challenge.insert("serverNonce",
+                QString::fromLatin1(st.serverNonce.data(), int(st.serverNonce.size())));
+
         m_clients.insert(socket, std::move(st));
 
         connect(socket, &QLocalSocket::readyRead, this, &ZeroWallApiServer::onClientReadyRead);
         connect(socket, &QLocalSocket::disconnected, this,
                 &ZeroWallApiServer::onClientDisconnected);
+
+        sendRawJson(socket, challenge);
+
+        // Require cryptographic handshake completion within 5 seconds
+        QTimer::singleShot(5000, this, [this, socket]() {
+            auto it = m_clients.find(socket);
+            if (it == m_clients.end() || it.value().authenticated)
+                return;
+            const QString actor = QStringLiteral("PID %1 (%2)")
+                                          .arg(it.value().peerPid)
+                                          .arg(it.value().peerImage);
+            qCWarning(LC) << "IPC handshake timeout:" << actor;
+            if (auto *sm = safeIoC<SecurityManager>()) {
+                sm->noteIpcBlockedAttempt(actor, QStringLiteral("IPC handshake timed out"));
+            }
+            socket->abort();
+        });
 
         if (!m_trafficTimer.isActive()) {
             m_trafficTimer.start();
@@ -746,10 +810,13 @@ bool ZeroWallApiServer::methodRequiresUnlock(const QString &method)
         QStringLiteral("apps.setAction"),
         QStringLiteral("apps.addPath"),
         QStringLiteral("apps.delete"),
+        QStringLiteral("apps.clearAlerts"),
         QStringLiteral("whitelist.import"),
+        QStringLiteral("connections.clear"),
         QStringLiteral("zones.subscribe"),
         QStringLiteral("zones.toggle"),
         QStringLiteral("zones.delete"),
+        QStringLiteral("zones.updateAll"),
         QStringLiteral("zones.disableAll"),
         QStringLiteral("netguard.addAllowIp"),
         QStringLiteral("netguard.removeAllowIp"),
@@ -758,10 +825,17 @@ bool ZeroWallApiServer::methodRequiresUnlock(const QString &method)
         QStringLiteral("domains.delete"),
         QStringLiteral("domains.applyPreset"),
         QStringLiteral("domains.removePreset"),
+        QStringLiteral("domains.setPresetInterval"),
+        QStringLiteral("domains.updatePresets"),
+        QStringLiteral("update.download"),
+        QStringLiteral("update.install"),
+        QStringLiteral("update.setInterval"),
+        QStringLiteral("diagnostics.cleanNrpt"),
         QStringLiteral("settings.set"),
         QStringLiteral("security.setTamperProtection"),
         QStringLiteral("security.setLockTimeout"),
         QStringLiteral("security.reseal"),
+        QStringLiteral("vt.setApiKey"),
         QStringLiteral("network.setProfile"),
         QStringLiteral("network.setPolicy"),
         QStringLiteral("network.addTrustedSubnet"),
@@ -800,7 +874,11 @@ void ZeroWallApiServer::onClientReadyRead()
 
     if (state.buffer.size() > MaxLineBytes) {
         state.buffer.clear();
-        sendJson(socket, makeError(QJsonValue(), QStringLiteral("Request too large")));
+        if (state.authenticated) {
+            sendSignedJson(socket, state, makeError(QJsonValue(), QStringLiteral("Request too large")));
+        } else {
+            socket->abort();
+        }
         return;
     }
 
@@ -810,10 +888,19 @@ void ZeroWallApiServer::onClientReadyRead()
         state.buffer.remove(0, nlPos + 1);
         if (!line.isEmpty()) {
             if (!consumeRateToken(state)) {
-                sendJson(socket, makeError(QJsonValue(), QStringLiteral("Rate limit exceeded")));
+                if (state.authenticated) {
+                    sendSignedJson(socket, state,
+                            makeError(QJsonValue(), QStringLiteral("Rate limit exceeded")));
+                } else {
+                    socket->abort();
+                    return;
+                }
                 continue;
             }
             processLine(socket, line);
+            if (!m_clients.contains(socket) || socket->state() != QLocalSocket::ConnectedState) {
+                return;
+            }
         }
     }
 }
@@ -824,7 +911,20 @@ void ZeroWallApiServer::onClientDisconnected()
     if (!socket)
         return;
 
-    m_clients.remove(socket);
+    auto it = m_clients.find(socket);
+    if (it != m_clients.end()) {
+        // If this socket owned the active master-password unlock session, re-lock immediately
+        if (!it.value().unlockedSessionToken.isEmpty()) {
+            if (auto *sm = safeIoC<SecurityManager>()) {
+                if (sm->isPasswordEnabled()
+                        && sm->isSessionTokenValid(it.value().unlockedSessionToken)) {
+                    sm->lockNow();
+                }
+            }
+        }
+        wipeClientState(it.value());
+        m_clients.erase(it);
+    }
     socket->deleteLater();
 
     if (m_clients.isEmpty()) {
@@ -832,20 +932,149 @@ void ZeroWallApiServer::onClientDisconnected()
     }
 }
 
-void ZeroWallApiServer::processLine(QLocalSocket *socket, const QByteArray &line)
+void ZeroWallApiServer::processHandshake(
+        QLocalSocket *socket, ClientState &state, const QJsonObject &obj)
 {
-    QJsonParseError parseErr;
-    const QJsonDocument doc = QJsonDocument::fromJson(line, &parseErr);
-    if (parseErr.error != QJsonParseError::NoError || !doc.isObject()) {
-        sendJson(socket, makeError(QJsonValue(), QStringLiteral("Invalid JSON request")));
+    const auto rejectHandshake = [&](const QString &reason) {
+        const QString actor = QStringLiteral("PID %1 (%2)").arg(state.peerPid).arg(state.peerImage);
+        qCWarning(LC) << "Rejected IPC handshake:" << actor << "-" << reason;
+        if (auto *sm = safeIoC<SecurityManager>()) {
+            sm->noteIpcBlockedAttempt(actor, reason);
+        }
+        QJsonObject fail;
+        fail.insert("type", QStringLiteral("auth.fail"));
+        fail.insert("error", reason);
+        sendRawJson(socket, fail);
+        socket->abort();
+    };
+
+    if (obj.value("type").toString() != QLatin1String("auth.handshake")) {
+        rejectHandshake(QStringLiteral("Unauthenticated IPC message before handshake"));
         return;
     }
 
-    const QJsonObject resp = dispatchRequest(doc.object());
-    sendJson(socket, resp);
+    const std::string sid = obj.value("sessionId").toString().toStdString();
+    const std::string clientNonce = obj.value("clientNonce").toString().toStdString();
+    const std::string proof = obj.value("proof").toString().toStdString();
+    if (!ZeroWallSecurity::constantTimeEquals(sid, state.sessionId) || clientNonce.size() != 64
+            || proof.size() != 64) {
+        rejectHandshake(QStringLiteral("Malformed IPC handshake parameters"));
+        return;
+    }
+
+    std::string sessionKey = ZeroWallSecurity::deriveIpcSessionKey(state.serverNonce, clientNonce,
+            static_cast<uint32_t>(GetCurrentProcessId()), state.peerPid,
+            m_expectedSelfSha256.toStdString(), state.peerSha256);
+    if (sessionKey.size() != 32) {
+        rejectHandshake(QStringLiteral("Failed to derive IPC session key"));
+        return;
+    }
+
+    const std::string expectedProof = ZeroWallSecurity::computeIpcHandshakeProof(
+            sessionKey, "C2S_AUTH", state.sessionId, state.serverNonce, clientNonce);
+    if (!ZeroWallSecurity::constantTimeEquals(proof, expectedProof)) {
+        ZeroWallSecurity::secureZeroString(sessionKey);
+        rejectHandshake(QStringLiteral("IPC handshake HMAC proof mismatch (possible spoofing)"));
+        return;
+    }
+
+    const std::string serverProof = ZeroWallSecurity::computeIpcHandshakeProof(
+            sessionKey, "S2C_AUTH", state.sessionId, clientNonce, state.serverNonce);
+    state.sessionKey = std::move(sessionKey);
+    state.authenticated = true;
+    state.lastClientSeq = 0;
+    state.nextServerSeq = 1;
+
+    QJsonObject okObj;
+    okObj.insert("type", QStringLiteral("auth.ok"));
+    okObj.insert("proto", 2);
+    okObj.insert("sessionId",
+            QString::fromLatin1(state.sessionId.data(), int(state.sessionId.size())));
+    okObj.insert("serverProof",
+            QString::fromLatin1(serverProof.data(), int(serverProof.size())));
+    sendRawJson(socket, okObj);
 }
 
-void ZeroWallApiServer::sendJson(QLocalSocket *socket, const QJsonObject &obj)
+void ZeroWallApiServer::processLine(QLocalSocket *socket, const QByteArray &line)
+{
+    auto it = m_clients.find(socket);
+    if (it == m_clients.end())
+        return;
+    ClientState &state = it.value();
+
+    QJsonParseError parseErr;
+    const QJsonDocument doc = QJsonDocument::fromJson(line, &parseErr);
+    if (parseErr.error != QJsonParseError::NoError || !doc.isObject()) {
+        if (!state.authenticated) {
+            socket->abort();
+            return;
+        }
+        sendSignedJson(socket, state, makeError(QJsonValue(), QStringLiteral("Invalid JSON request")));
+        return;
+    }
+
+    const QJsonObject obj = doc.object();
+    if (!state.authenticated) {
+        processHandshake(socket, state, obj);
+        return;
+    }
+
+    // Authenticated channel: verify strict monotonic seq (anti-replay) + HMAC-SHA256 (anti-tamper)
+    const QJsonValue seqVal = obj.value("seq");
+    const QJsonValue payloadVal = obj.value("payload");
+    const QJsonValue macVal = obj.value("mac");
+    const double seqDouble = seqVal.toDouble(-1.0);
+    const bool validSeq = seqVal.isDouble() && seqDouble >= 1.0 && seqDouble <= 9007199254740991.0
+            && double(quint64(seqDouble)) == seqDouble;
+    const quint64 seq = validSeq ? quint64(seqDouble) : 0;
+    const QByteArray payloadUtf8 = payloadVal.isString() ? payloadVal.toString().toUtf8() : QByteArray();
+    const std::string receivedMac = macVal.isString() ? macVal.toString().toStdString() : std::string();
+
+    if (!validSeq || seq <= state.lastClientSeq || payloadUtf8.isEmpty() || receivedMac.size() != 64) {
+        const QString actor = QStringLiteral("PID %1 (%2)").arg(state.peerPid).arg(state.peerImage);
+        const QString reason = (!validSeq || seq <= state.lastClientSeq)
+                ? QStringLiteral("IPC replay/out-of-order sequence detected (seq=%1, last=%2)")
+                          .arg(seq)
+                          .arg(state.lastClientSeq)
+                : QStringLiteral("Unsigned or malformed IPC envelope rejected");
+        qCWarning(LC) << "IPC integrity violation:" << actor << "-" << reason;
+        if (auto *sm = safeIoC<SecurityManager>()) {
+            sm->noteIpcBlockedAttempt(actor, reason);
+        }
+        socket->abort();
+        return;
+    }
+
+    const std::string expectedMac = ZeroWallSecurity::computeIpcFrameMac(state.sessionKey, "C2S",
+            seq, std::string(payloadUtf8.constData(), size_t(payloadUtf8.size())));
+    if (!ZeroWallSecurity::constantTimeEquals(receivedMac, expectedMac)) {
+        const QString actor = QStringLiteral("PID %1 (%2)").arg(state.peerPid).arg(state.peerImage);
+        const QString reason =
+                QStringLiteral("IPC message HMAC-SHA256 mismatch (tampering detected at seq=%1)")
+                        .arg(seq);
+        qCWarning(LC) << "IPC tamper violation:" << actor << "-" << reason;
+        if (auto *sm = safeIoC<SecurityManager>()) {
+            sm->noteIpcBlockedAttempt(actor, reason);
+        }
+        socket->abort();
+        return;
+    }
+
+    state.lastClientSeq = seq;
+
+    QJsonParseError innerErr;
+    const QJsonDocument innerDoc = QJsonDocument::fromJson(payloadUtf8, &innerErr);
+    if (innerErr.error != QJsonParseError::NoError || !innerDoc.isObject()) {
+        sendSignedJson(
+                socket, state, makeError(QJsonValue(), QStringLiteral("Invalid inner JSON request")));
+        return;
+    }
+
+    const QJsonObject resp = dispatchRequestInternal(innerDoc.object(), &state);
+    sendSignedJson(socket, state, resp);
+}
+
+void ZeroWallApiServer::sendRawJson(QLocalSocket *socket, const QJsonObject &obj)
 {
     if (!socket || socket->state() != QLocalSocket::ConnectedState)
         return;
@@ -854,6 +1083,28 @@ void ZeroWallApiServer::sendJson(QLocalSocket *socket, const QJsonObject &obj)
     payload.append('\n');
     socket->write(payload);
     socket->flush();
+}
+
+void ZeroWallApiServer::sendSignedJson(
+        QLocalSocket *socket, ClientState &state, const QJsonObject &obj)
+{
+    if (!socket || socket->state() != QLocalSocket::ConnectedState || !state.authenticated
+            || state.sessionKey.size() != 32) {
+        return;
+    }
+
+    const QByteArray payloadUtf8 = QJsonDocument(obj).toJson(QJsonDocument::Compact);
+    const quint64 seq = state.nextServerSeq++;
+    const std::string mac = ZeroWallSecurity::computeIpcFrameMac(state.sessionKey, "S2C", seq,
+            std::string(payloadUtf8.constData(), size_t(payloadUtf8.size())));
+    if (mac.size() != 64)
+        return;
+
+    QJsonObject env;
+    env.insert("seq", double(seq));
+    env.insert("payload", QString::fromUtf8(payloadUtf8));
+    env.insert("mac", QString::fromLatin1(mac.data(), int(mac.size())));
+    sendRawJson(socket, env);
 }
 
 void ZeroWallApiServer::broadcastEvent(const QString &eventName, const QJsonObject &data)
@@ -867,7 +1118,10 @@ void ZeroWallApiServer::broadcastEvent(const QString &eventName, const QJsonObje
 
     const auto sockets = m_clients.keys();
     for (QLocalSocket *socket : sockets) {
-        sendJson(socket, msg);
+        auto it = m_clients.find(socket);
+        if (it != m_clients.end() && it.value().authenticated) {
+            sendSignedJson(socket, it.value(), msg);
+        }
     }
 }
 
@@ -928,6 +1182,12 @@ void ZeroWallApiServer::onAppAlerted(bool alerted)
 
 QJsonObject ZeroWallApiServer::dispatchRequest(const QJsonObject &request)
 {
+    return dispatchRequestInternal(request, nullptr);
+}
+
+QJsonObject ZeroWallApiServer::dispatchRequestInternal(
+        const QJsonObject &request, ClientState *client)
+{
     const QJsonValue id = request.value("id");
     const QString method = request.value("method").toString().trimmed();
     if (method.isEmpty()) {
@@ -935,23 +1195,41 @@ QJsonObject ZeroWallApiServer::dispatchRequest(const QJsonObject &request)
     }
 
     const QJsonObject params = request.value("params").toObject();
+    const QString authToken = request.value("authToken").toString();
     QString errorOut;
-    const QJsonObject result = dispatchMethod(method, params, errorOut);
+    const QJsonObject result = dispatchMethod(method, params, authToken, client, errorOut);
     if (!errorOut.isEmpty()) {
         return makeError(id, errorOut);
     }
     return makeOk(id, result);
 }
 
-QJsonObject ZeroWallApiServer::dispatchMethod(
-        const QString &method, const QJsonObject &params, QString &errorOut)
+QJsonObject ZeroWallApiServer::dispatchMethod(const QString &method, const QJsonObject &params,
+        const QString &authToken, ClientState *client, QString &errorOut)
 {
     if (methodRequiresUnlock(method)) {
         if (auto *sm = safeIoC<SecurityManager>()) {
-            if (sm->isLocked()) {
-                errorOut = QStringLiteral(
-                        "Security lock active: please unlock with master password first");
-                return {};
+            if (sm->isPasswordEnabled()) {
+                if (sm->isLocked()) {
+                    errorOut = QStringLiteral(
+                            "Security lock active: please unlock with master password first");
+                    return {};
+                }
+                if (client) {
+                    const bool boundValid = !client->unlockedSessionToken.isEmpty()
+                            && sm->isSessionTokenValid(client->unlockedSessionToken)
+                            && SecurityManager::constantTimeEquals(
+                                    authToken.toUtf8(), client->unlockedSessionToken.toUtf8());
+                    if (!boundValid) {
+                        errorOut = QStringLiteral(
+                                "Security lock active: session token missing or not bound to this connection");
+                        return {};
+                    }
+                } else if (!sm->isSessionTokenValid(authToken)) {
+                    errorOut = QStringLiteral(
+                            "Security lock active: valid session token required");
+                    return {};
+                }
             }
         }
     }
@@ -1057,13 +1335,13 @@ QJsonObject ZeroWallApiServer::dispatchMethod(
     if (method == QLatin1String("backend.shutdown"))
         return handleBackendShutdown(errorOut);
     if (method == QLatin1String("security.status"))
-        return handleSecurityStatus();
+        return handleSecurityStatus(client);
     if (method == QLatin1String("security.setTamperProtection"))
         return handleSecuritySetTamperProtection(params, errorOut);
     if (method == QLatin1String("security.setPassword"))
-        return handleSecuritySetPassword(params, errorOut);
+        return handleSecuritySetPassword(params, client, errorOut);
     if (method == QLatin1String("security.unlock"))
-        return handleSecurityUnlock(params, errorOut);
+        return handleSecurityUnlock(params, client, errorOut);
     if (method == QLatin1String("security.lock"))
         return handleSecurityLock();
     if (method == QLatin1String("security.setLockTimeout"))
@@ -3085,11 +3363,16 @@ QJsonObject vtReportToJson(const VirusTotalReport &rep)
 
 } // namespace
 
-QJsonObject ZeroWallApiServer::handleSecurityStatus() const
+QJsonObject ZeroWallApiServer::handleSecurityStatus(const ClientState *client) const
 {
     QJsonObject r;
     if (auto *sm = safeIoC<SecurityManager>()) {
         const SecurityHealthStatus st = sm->healthStatus();
+        const bool clientUnlocked = !st.passwordEnabled
+                || (st.unlocked
+                        && (!client
+                                || (!client->unlockedSessionToken.isEmpty()
+                                        && sm->isSessionTokenValid(client->unlockedSessionToken))));
         r.insert("processHardened", st.processHardened);
         r.insert("dllSearchHardened", st.dllSearchHardened);
         r.insert("strictHandleCheck", st.strictHandleCheck);
@@ -3098,12 +3381,13 @@ QJsonObject ZeroWallApiServer::handleSecurityStatus() const
         r.insert("redirectionTrust", st.redirectionTrust);
         r.insert("processDaclLocked", st.processDaclLocked);
         r.insert("ipcMutualAuthActive", st.ipcMutualAuthActive);
+        r.insert("ipcHmacEnvelopeActive", true);
         r.insert("ipcBlockedAttempts", st.ipcBlockedAttempts);
         r.insert("wfpTamperGuardActive", st.wfpTamperGuardActive);
         r.insert("wfpTamperHealCount", st.wfpTamperHealCount);
         r.insert("tamperProtectionEnabled", st.tamperProtectionEnabled);
         r.insert("passwordEnabled", st.passwordEnabled);
-        r.insert("unlocked", st.unlocked);
+        r.insert("unlocked", clientUnlocked);
         r.insert("lockTimeoutMinutes", st.lockTimeoutMinutes);
         r.insert("lockoutRemainingSec", double(st.lockoutRemainingSec));
         r.insert("configSealValid", st.configSealValid);
@@ -3143,7 +3427,7 @@ QJsonObject ZeroWallApiServer::handleSecuritySetTamperProtection(
 }
 
 QJsonObject ZeroWallApiServer::handleSecuritySetPassword(
-        const QJsonObject &params, QString &errorOut)
+        const QJsonObject &params, ClientState *client, QString &errorOut)
 {
     auto *sm = safeIoC<SecurityManager>();
     if (!sm) {
@@ -3153,13 +3437,23 @@ QJsonObject ZeroWallApiServer::handleSecuritySetPassword(
 
     const QString currentPassword = params.value("currentPassword").toString();
     const QString newPassword = params.value("newPassword").toString();
-    if (!sm->setMasterPassword(currentPassword, newPassword, errorOut)) {
+    QString newToken;
+    if (!sm->setMasterPassword(currentPassword, newPassword, errorOut, &newToken)) {
         return {};
     }
-    return handleSecurityStatus();
+
+    clearAllClientUnlockTokens(nullptr);
+    if (client) {
+        client->unlockedSessionToken = newToken;
+    }
+
+    QJsonObject r = handleSecurityStatus(client);
+    r.insert("sessionToken", newToken);
+    return r;
 }
 
-QJsonObject ZeroWallApiServer::handleSecurityUnlock(const QJsonObject &params, QString &errorOut)
+QJsonObject ZeroWallApiServer::handleSecurityUnlock(
+        const QJsonObject &params, ClientState *client, QString &errorOut)
 {
     auto *sm = safeIoC<SecurityManager>();
     if (!sm) {
@@ -3172,13 +3466,19 @@ QJsonObject ZeroWallApiServer::handleSecurityUnlock(const QJsonObject &params, Q
         return {};
     }
 
-    QJsonObject r = handleSecurityStatus();
+    clearAllClientUnlockTokens(nullptr);
+    if (client) {
+        client->unlockedSessionToken = token;
+    }
+
+    QJsonObject r = handleSecurityStatus(client);
     r.insert("sessionToken", token);
     return r;
 }
 
 QJsonObject ZeroWallApiServer::handleSecurityLock()
 {
+    clearAllClientUnlockTokens(nullptr);
     if (auto *sm = safeIoC<SecurityManager>()) {
         sm->lockNow();
     }
@@ -3759,7 +4059,11 @@ QJsonObject ZeroWallApiServer::handleConfigImport(const QJsonObject &params, QSt
 
     const QJsonObject payload = backup.value("payload").toObject();
     const QString expectedHash = backup.value("sha256").toString().trimmed().toLower();
-    if (!expectedHash.isEmpty()) {
+    if (expectedHash.size() != 64) {
+        errorOut = QStringLiteral("Missing or invalid backup SHA-256 integrity digest");
+        return {};
+    }
+    {
         const QByteArray canonical = QJsonDocument(payload).toJson(QJsonDocument::Compact);
         const QString actualHash = QString::fromLatin1(
                 QCryptographicHash::hash(canonical, QCryptographicHash::Sha256).toHex());

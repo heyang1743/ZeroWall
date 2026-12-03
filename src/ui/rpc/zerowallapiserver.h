@@ -6,6 +6,8 @@
 #include <QObject>
 #include <QTimer>
 
+#include <string>
+
 #include <util/classhelpers.h>
 #include <util/ioc/iocservice.h>
 
@@ -59,16 +61,32 @@ private:
         qint64 lastRefillMs = 0;
         quint32 peerPid = 0;
         QString peerImage;
+        std::string peerSha256;
+
+        bool authenticated = false;
+        std::string sessionId;
+        std::string serverNonce;
+        std::string sessionKey;
+        quint64 lastClientSeq = 0;
+        quint64 nextServerSeq = 1;
+
+        QString unlockedSessionToken;
     };
 
     bool consumeRateToken(ClientState &state);
     static bool methodRequiresUnlock(const QString &method);
 
     void setupBackendSignals();
-    void sendJson(QLocalSocket *socket, const QJsonObject &obj);
+    void sendRawJson(QLocalSocket *socket, const QJsonObject &obj);
+    void sendSignedJson(QLocalSocket *socket, ClientState &state, const QJsonObject &obj);
+    void wipeClientState(ClientState &state);
+    void clearAllClientUnlockTokens(QLocalSocket *exceptSocket = nullptr);
     void processLine(QLocalSocket *socket, const QByteArray &line);
+    void processHandshake(QLocalSocket *socket, ClientState &state, const QJsonObject &obj);
 
-    QJsonObject dispatchMethod(const QString &method, const QJsonObject &params, QString &errorOut);
+    QJsonObject dispatchRequestInternal(const QJsonObject &request, ClientState *client);
+    QJsonObject dispatchMethod(const QString &method, const QJsonObject &params,
+            const QString &authToken, ClientState *client, QString &errorOut);
 
     QJsonObject handleStatusGet() const;
     QJsonObject handleFilterSetEnabled(const QJsonObject &params, QString &errorOut);
@@ -128,10 +146,12 @@ private:
     QJsonObject handleBackendShutdown(QString &errorOut);
 
     // Security, tamper protection & audit trail
-    QJsonObject handleSecurityStatus() const;
+    QJsonObject handleSecurityStatus(const ClientState *client = nullptr) const;
     QJsonObject handleSecuritySetTamperProtection(const QJsonObject &params, QString &errorOut);
-    QJsonObject handleSecuritySetPassword(const QJsonObject &params, QString &errorOut);
-    QJsonObject handleSecurityUnlock(const QJsonObject &params, QString &errorOut);
+    QJsonObject handleSecuritySetPassword(
+            const QJsonObject &params, ClientState *client, QString &errorOut);
+    QJsonObject handleSecurityUnlock(
+            const QJsonObject &params, ClientState *client, QString &errorOut);
     QJsonObject handleSecurityLock();
     QJsonObject handleSecuritySetLockTimeout(const QJsonObject &params, QString &errorOut);
     QJsonObject handleSecurityAuditList(const QJsonObject &params) const;

@@ -48,11 +48,19 @@ public:
     static bool requestUninstallService();
 
 private:
+    struct PendingCall
+    {
+        std::string method;
+        ResponseCallback cb;
+    };
+
     void ioThreadMain();
-    bool tryConnect();
+    bool tryConnect(std::string &outLeftoverBuffer);
+    bool readLineWithTimeout(void *handle, void *eventHandle, std::string &buffer,
+            std::string &outLine, uint32_t timeoutMs);
     void closePipe();
-    bool writeRaw(const std::string &line);
-    void handleLine(const std::string &line);
+    bool writeRawLocked(const std::string &line);
+    bool handleLine(const std::string &line);
     void failAllPending(const std::string &reason);
     void notifyConnection(bool connected);
 
@@ -62,9 +70,13 @@ private:
 
     void *m_pipe = nullptr; // HANDLE
     std::mutex m_writeMutex;
+    std::string m_sessionKey; // 32 raw bytes, wiped on disconnect
+    std::string m_authToken; // Per-connection master-password session token, wiped on disconnect
+    uint64_t m_clientSeq = 0; // Guarded by m_writeMutex (strict wire ordering)
+    uint64_t m_lastServerSeq = 0; // Accessed only on IO reader thread
 
     std::mutex m_pendingMutex;
-    std::map<int64_t, ResponseCallback> m_pending;
+    std::map<int64_t, PendingCall> m_pending;
 
     std::mutex m_cbMutex;
     EventCallback m_eventCb;

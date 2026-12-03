@@ -78,6 +78,9 @@ VirusTotalManager::VirusTotalManager(const QString &profilePath, QObject *parent
 
 void VirusTotalManager::setUp()
 {
+    if (!m_profilePath.isEmpty()) {
+        SecurityManager::setProfileEntropyRoot(m_profilePath);
+    }
     loadConfig();
     loadCache();
 }

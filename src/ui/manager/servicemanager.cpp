@@ -12,7 +12,9 @@
 #include <conf/confmanager.h>
 #include <conf/firewallconf.h>
 #include <control/controlmanager.h>
+#include <engine/security/securitymanager.h>
 #include <fortglobal.h>
+#include <util/ioc/ioccontainer.h>
 #include <util/osutil.h>
 #include <util/service/service_types.h>
 #include <util/startuputil.h>
@@ -59,6 +61,15 @@ quint32 processControlShutdownState(
         ServiceManager *serviceManager, quint32 code, quint32 /*eventType*/)
 {
     const bool restarting = (code == ServiceControlStopRestarting);
+    if (auto *sm = IoCPinned() ? IoCPinned()->resolve<SecurityManager>() : nullptr) {
+        const QString reason = restarting
+                ? QStringLiteral("Service stop requested (restarting)")
+                : (code == ServiceControlStopUninstall
+                                  ? QStringLiteral("Service stop requested (uninstall/CLI)")
+                                  : QStringLiteral("Service shutdown requested (SCM code %1)").arg(code));
+        sm->recordAudit(QStringLiteral("warn"), QStringLiteral("TAMPER_MODE"),
+                QStringLiteral("WindowsSCM"), reason);
+    }
     if (restarting || code == ServiceControlStopUninstall) {
         // Re-enable service controls so official upgrade/uninstall completes cleanly
         serviceManager->setTamperLocked(false);

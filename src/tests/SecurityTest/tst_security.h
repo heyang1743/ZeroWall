@@ -4,6 +4,7 @@
 #include <QDir>
 #include <QEventLoop>
 #include <QFile>
+#include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QLocalSocket>
@@ -357,4 +358,279 @@ TEST_F(SecurityTest, zeroTrustPipeRejectsUnauthorizedPeerBinary)
     EXPECT_EQ(server.clientCount(), 0);
     EXPECT_GE(sm->healthStatus().ipcBlockedAttempts, 1);
     server.close();
+}
+
+namespace {
+
+bool waitForLine(QLocalSocket &sock, QByteArray &buf, QByteArray &outLine, int timeoutMs = 2000)
+{
+    QEventLoop loop;
+    QTimer timer;
+    timer.setSingleShot(true);
+    QObject::connect(&timer, &QTimer::timeout, &loop, &QEventLoop::quit);
+    QObject::connect(&sock, &QLocalSocket::readyRead, &loop, &QEventLoop::quit);
+    QObject::connect(&sock, &QLocalSocket::disconnected, &loop, &QEventLoop::quit);
+    timer.start(timeoutMs);
+
+    while (timer.isActive()) {
+        buf.append(sock.readAll());
+        const int nl = buf.indexOf('\n');
+        if (nl >= 0) {
+            outLine = buf.left(nl).trimmed();
+            buf.remove(0, nl + 1);
+            return true;
+        }
+        if (sock.state() != QLocalSocket::ConnectedState) {
+            return false;
+        }
+        loop.exec();
+    }
+    return false;
+}
+
+bool waitForDisconnect(QLocalSocket &sock, int timeoutMs = 1500)
+{
+    if (sock.state() != QLocalSocket::ConnectedState)
+        return true;
+    QEventLoop loop;
+    QTimer timer;
+    timer.setSingleShot(true);
+    QObject::connect(&timer, &QTimer::timeout, &loop, &QEventLoop::quit);
+    QObject::connect(&sock, &QLocalSocket::disconnected, &loop, &QEventLoop::quit);
+    timer.start(timeoutMs);
+    loop.exec();
+    return sock.state() != QLocalSocket::ConnectedState;
+}
+
+bool performTestHandshake(QLocalSocket &sock, QByteArray &readBuf, std::string &outSessionKey)
+{
+    QByteArray line;
+    if (!waitForLine(sock, readBuf, line))
+        return false;
+    const QJsonObject ch = QJsonDocument::fromJson(line).object();
+    if (ch.value("type").toString() != QLatin1String("auth.challenge"))
+        return false;
+
+    const std::string sid = ch.value("sessionId").toString().toStdString();
+    const std::string serverNonce = ch.value("serverNonce").toString().toStdString();
+    const std::string clientNonce = ZeroWallSecurity::randomHexBytes(32);
+    const std::string selfSha =
+            ZeroWallSecurity::computeFileSha256Hex(ZeroWallSecurity::currentExecutablePath());
+    const uint32_t selfPid = static_cast<uint32_t>(GetCurrentProcessId());
+
+    outSessionKey = ZeroWallSecurity::deriveIpcSessionKey(
+            serverNonce, clientNonce, selfPid, selfPid, selfSha, selfSha);
+    if (outSessionKey.size() != 32)
+        return false;
+
+    const std::string proof = ZeroWallSecurity::computeIpcHandshakeProof(
+            outSessionKey, "C2S_AUTH", sid, serverNonce, clientNonce);
+    const std::string expectedServerProof = ZeroWallSecurity::computeIpcHandshakeProof(
+            outSessionKey, "S2C_AUTH", sid, clientNonce, serverNonce);
+
+    QJsonObject hs;
+    hs.insert("type", QStringLiteral("auth.handshake"));
+    hs.insert("sessionId", QString::fromStdString(sid));
+    hs.insert("clientNonce", QString::fromStdString(clientNonce));
+    hs.insert("proof", QString::fromStdString(proof));
+    sock.write(QJsonDocument(hs).toJson(QJsonDocument::Compact) + "\n");
+    sock.flush();
+
+    if (!waitForLine(sock, readBuf, line))
+        return false;
+    const QJsonObject okObj = QJsonDocument::fromJson(line).object();
+    return okObj.value("type").toString() == QLatin1String("auth.ok")
+            && ZeroWallSecurity::constantTimeEquals(
+                    okObj.value("serverProof").toString().toStdString(), expectedServerProof);
+}
+
+QByteArray buildSignedEnvelope(const std::string &sessionKey, quint64 seq, const QJsonObject &inner)
+{
+    const QByteArray payload = QJsonDocument(inner).toJson(QJsonDocument::Compact);
+    const std::string mac = ZeroWallSecurity::computeIpcFrameMac(sessionKey, "C2S", seq,
+            std::string(payload.constData(), size_t(payload.size())));
+    QJsonObject env;
+    env.insert("seq", double(seq));
+    env.insert("payload", QString::fromUtf8(payload));
+    env.insert("mac", QString::fromLatin1(mac.data(), int(mac.size())));
+    return QJsonDocument(env).toJson(QJsonDocument::Compact) + "\n";
+}
+
+bool readVerifiedResponse(QLocalSocket &sock, QByteArray &readBuf, const std::string &sessionKey,
+        quint64 &lastServerSeq, QJsonObject &outInner)
+{
+    QByteArray line;
+    if (!waitForLine(sock, readBuf, line))
+        return false;
+    const QJsonObject env = QJsonDocument::fromJson(line).object();
+    const quint64 seq = quint64(env.value("seq").toDouble(0));
+    const QByteArray payload = env.value("payload").toString().toUtf8();
+    const std::string mac = env.value("mac").toString().toStdString();
+    if (seq <= lastServerSeq || payload.isEmpty() || mac.size() != 64)
+        return false;
+    const std::string expectedMac = ZeroWallSecurity::computeIpcFrameMac(sessionKey, "S2C", seq,
+            std::string(payload.constData(), size_t(payload.size())));
+    if (!ZeroWallSecurity::constantTimeEquals(mac, expectedMac))
+        return false;
+    lastServerSeq = seq;
+    outInner = QJsonDocument::fromJson(payload).object();
+    return true;
+}
+
+} // namespace
+
+TEST_F(SecurityTest, ipcHmacHandshakeAntiTamperAntiReplayAndSessionBinding)
+{
+    QTemporaryDir tmpDir;
+    ASSERT_TRUE(tmpDir.isValid());
+
+    IocContainer ioc;
+    ioc.pinToThread();
+    auto *sm = new SecurityManager(tmpDir.path());
+    ioc.setService<SecurityManager>(sm);
+    sm->setUp();
+
+    QString err;
+    ASSERT_TRUE(sm->setMasterPassword(QString(), QStringLiteral("AdminLock#99"), err));
+    sm->lockNow();
+
+    ZeroWallApiServer server;
+    server.setStrictPeerAuth(false);
+    const QString pipeName = QStringLiteral("ZeroWallIpcHmacRedTeamTestPipe");
+    ASSERT_TRUE(server.listen(pipeName));
+
+    // A. Unauthenticated RPC before handshake MUST be rejected & aborted immediately
+    {
+        QLocalSocket unauth;
+        QByteArray buf;
+        unauth.connectToServer(pipeName);
+        ASSERT_TRUE(unauth.waitForConnected(1000));
+        QByteArray challenge;
+        ASSERT_TRUE(waitForLine(unauth, buf, challenge));
+        unauth.write("{\"id\":1,\"method\":\"ping\"}\n");
+        unauth.flush();
+        EXPECT_TRUE(waitForDisconnect(unauth));
+        EXPECT_GE(sm->healthStatus().ipcBlockedAttempts, 1);
+    }
+
+    // B. Two legitimate clients complete mutual cryptographic handshake
+    QLocalSocket clientA;
+    QByteArray bufA;
+    std::string keyA;
+    quint64 srvSeqA = 0;
+    clientA.connectToServer(pipeName);
+    ASSERT_TRUE(clientA.waitForConnected(1000));
+    ASSERT_TRUE(performTestHandshake(clientA, bufA, keyA));
+
+    QLocalSocket clientB;
+    QByteArray bufB;
+    std::string keyB;
+    quint64 srvSeqB = 0;
+    clientB.connectToServer(pipeName);
+    ASSERT_TRUE(clientB.waitForConnected(1000));
+    ASSERT_TRUE(performTestHandshake(clientB, bufB, keyB));
+
+    // Verified ping on clientA
+    QJsonObject pingReq{ { "id", 1 }, { "method", QStringLiteral("ping") } };
+    clientA.write(buildSignedEnvelope(keyA, 1, pingReq));
+    clientA.flush();
+    QJsonObject resp;
+    ASSERT_TRUE(readVerifiedResponse(clientA, bufA, keyA, srvSeqA, resp));
+    EXPECT_TRUE(resp.value("ok").toBool(false));
+    EXPECT_TRUE(resp.value("result").toObject().value("pong").toBool(false));
+
+    // Newly protected methods MUST be blocked while locked (e.g. vt.setApiKey, update.install, diagnostics.cleanNrpt)
+    for (const QString &m : { QStringLiteral("vt.setApiKey"), QStringLiteral("update.install"),
+                 QStringLiteral("diagnostics.cleanNrpt"), QStringLiteral("connections.clear"),
+                 QStringLiteral("apps.clearAlerts") }) {
+        QJsonObject lockedReq{ { "id", 99 }, { "method", m } };
+        const QJsonObject lockedResp = server.dispatchRequest(lockedReq);
+        EXPECT_FALSE(lockedResp.value("ok").toBool(true)) << m.toStdString();
+        EXPECT_TRUE(lockedResp.value("error").toString().contains(QStringLiteral("unlock")))
+                << m.toStdString();
+    }
+
+    // C. clientA unlocks with master password; sessionToken is bound strictly to clientA
+    QJsonObject unlockReq{ { "id", 2 }, { "method", QStringLiteral("security.unlock") },
+        { "params", QJsonObject{ { "password", QStringLiteral("AdminLock#99") } } } };
+    const QByteArray unlockWire = buildSignedEnvelope(keyA, 2, unlockReq);
+    clientA.write(unlockWire);
+    clientA.flush();
+    ASSERT_TRUE(readVerifiedResponse(clientA, bufA, keyA, srvSeqA, resp));
+    ASSERT_TRUE(resp.value("ok").toBool(false));
+    const QString tokenA = resp.value("result").toObject().value("sessionToken").toString();
+    ASSERT_FALSE(tokenA.isEmpty());
+
+    // clientB MUST NOT be able to execute protected methods even if it somehow steals tokenA!
+    QJsonObject crossConnReq{ { "id", 10 }, { "method", QStringLiteral("connections.clear") },
+        { "authToken", tokenA } };
+    clientB.write(buildSignedEnvelope(keyB, 1, crossConnReq));
+    clientB.flush();
+    ASSERT_TRUE(readVerifiedResponse(clientB, bufB, keyB, srvSeqB, resp));
+    EXPECT_FALSE(resp.value("ok").toBool(true));
+    EXPECT_TRUE(resp.value("error").toString().contains(QStringLiteral("not bound")));
+
+    // clientA with its own bound token succeeds on connections.clear
+    QJsonObject validAuthReq{ { "id", 3 }, { "method", QStringLiteral("connections.clear") },
+        { "authToken", tokenA } };
+    clientA.write(buildSignedEnvelope(keyA, 3, validAuthReq));
+    clientA.flush();
+    ASSERT_TRUE(readVerifiedResponse(clientA, bufA, keyA, srvSeqA, resp));
+    EXPECT_TRUE(resp.value("ok").toBool(false));
+
+    // D. Anti-Replay attack: replaying unlockWire (seq=2 <= lastClientSeq=3) MUST abort clientA
+    const int blockedBeforeReplay = sm->healthStatus().ipcBlockedAttempts;
+    clientA.write(unlockWire);
+    clientA.flush();
+    EXPECT_TRUE(waitForDisconnect(clientA));
+    EXPECT_GT(sm->healthStatus().ipcBlockedAttempts, blockedBeforeReplay);
+
+    // E. Anti-Tamper attack: flipping 1 byte of signed payload on clientB MUST abort clientB
+    const int blockedBeforeTamper = sm->healthStatus().ipcBlockedAttempts;
+    QJsonObject legitInner{ { "id", 11 }, { "method", QStringLiteral("ping") } };
+    const QByteArray legitPayload = QJsonDocument(legitInner).toJson(QJsonDocument::Compact);
+    const std::string legitMac = ZeroWallSecurity::computeIpcFrameMac(keyB, "C2S", 2,
+            std::string(legitPayload.constData(), size_t(legitPayload.size())));
+    QByteArray tamperedPayload = legitPayload;
+    tamperedPayload.replace("ping", "pong");
+    QJsonObject tamperedEnv;
+    tamperedEnv.insert("seq", 2);
+    tamperedEnv.insert("payload", QString::fromUtf8(tamperedPayload));
+    tamperedEnv.insert("mac", QString::fromLatin1(legitMac.data(), int(legitMac.size())));
+    clientB.write(QJsonDocument(tamperedEnv).toJson(QJsonDocument::Compact) + "\n");
+    clientB.flush();
+    EXPECT_TRUE(waitForDisconnect(clientB));
+    EXPECT_GT(sm->healthStatus().ipcBlockedAttempts, blockedBeforeTamper);
+
+    server.close();
+}
+
+TEST_F(SecurityTest, configImportRequiresValidSha256AndHardenedLocalSecretV2)
+{
+    QTemporaryDir tmpDir;
+    ASSERT_TRUE(tmpDir.isValid());
+
+    IocContainer ioc;
+    ioc.pinToThread();
+    auto *sm = new SecurityManager(tmpDir.path());
+    ioc.setService<SecurityManager>(sm);
+    sm->setUp();
+
+    // 1. Hardened v2 local secret uses .entropy + PBKDF2-100k + AES-256-GCM (flag byte 2 or 3)
+    const QByteArray secret("ZeroWallSecretMaterial_v122");
+    const QByteArray cipher = SecurityManager::dpapiProtect(secret, /*localMachineScope=*/false);
+    ASSERT_GT(cipher.size(), 29);
+    EXPECT_EQ(static_cast<unsigned char>(cipher.at(0)), 2u);
+    EXPECT_EQ(SecurityManager::dpapiUnprotect(cipher), secret);
+
+    // 2. config.import MUST reject backup with missing/stripped sha256
+    ZeroWallApiServer srv;
+    QJsonObject strippedBackup;
+    strippedBackup.insert("schemaVersion", 1);
+    strippedBackup.insert("payload", QJsonObject{ { "apps", QJsonArray() } });
+    QJsonObject importReq{ { "id", 1 }, { "method", QStringLiteral("config.import") },
+        { "params", QJsonObject{ { "backup", strippedBackup }, { "dryRun", true } } } };
+    const QJsonObject resp = srv.dispatchRequest(importReq);
+    EXPECT_FALSE(resp.value("ok").toBool(true));
+    EXPECT_TRUE(resp.value("error").toString().contains(QStringLiteral("SHA-256")));
 }

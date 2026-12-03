@@ -29,8 +29,8 @@
   - 隐私优先的 **VirusTotal** 查验：仅按本地文件 SHA-256 或远端 IP 查询（绝不自动上传用户文件），支持免 Key 网页直达及可选加密保存免费 API Key（带 24 小时本地缓存）。
 - **零信任自身防篡改加固**：
   - 启用进程防注入与漏洞缓解（`SetDefaultDllDirectories`、`SetProcessMitigationPolicy`、`/guard:cf`、`/CETCOMPAT`、`/HIGHENTROPYVA`、`/NXCOMPAT`）。
-  - 双向零信任命名管道 IPC（`\\.\pipe\ZeroWallApi`）：SCM 权威核验 `ZeroWallSvc` 进程 PID、同目录二进制 SHA-256 校验与单连接限流。
-  - 支持 **WFP 规则实时防篡改自愈**（`FwpmFilterSubscribeChanges0` + 15 秒自检）、PBKDF2-HMAC-SHA256（60 万次迭代）**主密码锁**、HMAC-SHA256 **配置防离线篡改封签**与 SHA-256 哈希链 **安全审计日志**。
+  - 双向零信任与防篡改命名管道 IPC（`\\.\pipe\ZeroWallApi`）：SCM 权威核验 `ZeroWallSvc` 进程 PID、同目录二进制 SHA-256 校验、每连接 CNG `HMAC-SHA256` 双向挑战-响应握手与严格单调递增序号防重放信封；服务与无头模式下彻底禁用历史遗留控制管道。
+  - 支持 **WFP 规则实时防篡改自愈**（`FwpmFilterSubscribeChanges0` + 15 秒自检）、PBKDF2-HMAC-SHA256（60 万次迭代）**单连接绑定主密码锁**、HMAC-SHA256 **配置防离线篡改封签**与 SHA-256 哈希链 **安全审计日志**。
 - **无损配置备份恢复 & 强校验自动更新**：
   - 支持一键导出 / 导入 `.json` 配置备份（带 SHA-256 校验与导入前预览确认弹窗），完整无损还原程序细粒度规则、域名、端口与网络情景策略。
   - 内置 Fail-Closed 自动更新：强制 GitHub HTTPS 白名单、防版本降级、强制 `SHA256SUMS.txt` 校验与安装前文件锁复核。

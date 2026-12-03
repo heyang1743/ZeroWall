@@ -85,6 +85,10 @@ Source: "data\inst.tmp"; DestDir: "{app}"; Flags: ignoreversion deleteafterinsta
 ; TODO: COMPAT: Remove the following line after v4.1.0 (via v4.0.0)
 Name: "{app}"; Flags: uninsalwaysuninstall
 Name: "{app}\Data"; Flags: uninsneveruninstall; Permissions: users-modify; Tasks: portable
+; Lock ProgramData config, secrets (.entropy, seal.key, vt_config.json, security.json) & staging dir
+; strictly to Administrators and SYSTEM at install time (zero runtime ACL API calls)
+Name: "{commonappdata}\{#APP_NAME}"; Flags: uninsneveruninstall; Permissions: admins-full system-full; Tasks: not portable
+Name: "{commonappdata}\{#APP_NAME}\updates"; Flags: uninsneveruninstall; Permissions: admins-full system-full; Tasks: not portable
 
 [Icons]
 ; Start menu shortcut

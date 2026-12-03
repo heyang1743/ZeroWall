@@ -20,8 +20,47 @@ namespace {
 const QLoggingCategory LC("engine.security");
 const QString GenesisHash = QString(64, QLatin1Char('0'));
 constexpr int CurrentSealSchemaVersion = 2;
+constexpr quint32 LocalSecretPbkdf2Iterations = 100000;
 
-QByteArray readMachineKeyMaterial(bool localMachineScope)
+QMutex g_entropyMutex;
+QString g_entropyRootPath;
+QByteArray g_cachedProfileEntropy;
+
+QByteArray loadOrCreateProfileEntropy(bool createIfMissing)
+{
+    QMutexLocker locker(&g_entropyMutex);
+    if (!g_cachedProfileEntropy.isEmpty())
+        return g_cachedProfileEntropy;
+    if (g_entropyRootPath.isEmpty())
+        return {};
+
+    const QString path = QDir::cleanPath(g_entropyRootPath) + QStringLiteral("/.entropy");
+    QFile f(path);
+    if (f.exists() && f.open(QIODevice::ReadOnly)) {
+        const QByteArray raw = f.readAll();
+        if (raw.size() == 32) {
+            g_cachedProfileEntropy = raw;
+            return g_cachedProfileEntropy;
+        }
+    }
+
+    if (!createIfMissing)
+        return {};
+
+    const QByteArray fresh = SecurityManager::randomBytes(32);
+    if (fresh.size() != 32)
+        return {};
+
+    QDir().mkpath(QFileInfo(path).absolutePath());
+    if (f.open(QIODevice::WriteOnly | QIODevice::Truncate) && f.write(fresh) == fresh.size()) {
+        f.flush();
+        g_cachedProfileEntropy = fresh;
+        return g_cachedProfileEntropy;
+    }
+    return {};
+}
+
+QByteArray readLegacyMachineKeyMaterial(bool localMachineScope)
 {
     QByteArray material = "ZeroWall-v1.1.7-LocalSecret-Key|";
     HKEY hKey = nullptr;
@@ -48,6 +87,19 @@ QByteArray readMachineKeyMaterial(bool localMachineScope)
     return QCryptographicHash::hash(material, QCryptographicHash::Sha256);
 }
 
+QByteArray deriveHardenedLocalKey(bool localMachineScope, const QByteArray &entropy)
+{
+    if (entropy.size() != 32)
+        return {};
+    const QByteArray machineSeed = readLegacyMachineKeyMaterial(localMachineScope);
+    QByteArray secret;
+    secret.reserve(machineSeed.size() + entropy.size() + 16);
+    secret.append("ZeroWall-v1.2.2|");
+    secret.append(machineSeed);
+    secret.append(entropy);
+    return SecurityManager::derivePbkdf2Sha256(secret, entropy, LocalSecretPbkdf2Iterations);
+}
+
 constexpr qint64 backoffSecondsForFailures(int failures)
 {
     if (failures < 3)
@@ -68,10 +120,22 @@ SecurityManager::SecurityManager(const QString &profilePath, QObject *parent) :
 {
 }
 
+void SecurityManager::setProfileEntropyRoot(const QString &profilePath)
+{
+    QMutexLocker locker(&g_entropyMutex);
+    const QString cleaned = profilePath.isEmpty() ? QString() : QDir::cleanPath(profilePath);
+    if (g_entropyRootPath != cleaned) {
+        g_entropyRootPath = cleaned;
+        g_cachedProfileEntropy.clear();
+    }
+}
+
 void SecurityManager::setUp()
 {
     if (!m_profilePath.isEmpty()) {
         QDir().mkpath(m_profilePath);
+        setProfileEntropyRoot(m_profilePath);
+        loadOrCreateProfileEntropy(/*createIfMissing=*/true);
     }
 
     loadState();
@@ -201,9 +265,17 @@ QByteArray SecurityManager::dpapiProtect(const QByteArray &plain, bool localMach
     if (plain.isEmpty())
         return {};
 
-    // Pure CNG AES-256-GCM machine-bound authenticated encryption (zero CryptUnprotectData import)
-    // Wire format: [1B scopeFlag][12B nonce][16B GCM tag][N bytes ciphertext]
-    const QByteArray key = readMachineKeyMaterial(localMachineScope);
+    // Pure CNG AES-256-GCM authenticated encryption (zero CryptUnprotectData import).
+    // Wire format v2 (hardened with ACL-protected .entropy + PBKDF2-100k):
+    //   [1B flag: 2=user, 3=machine][12B nonce][16B GCM tag][N bytes ciphertext]
+    // Wire format v1 (fallback when no profile entropy root is configured):
+    //   [1B flag: 0=user, 1=machine][12B nonce][16B GCM tag][N bytes ciphertext]
+    const QByteArray entropy = loadOrCreateProfileEntropy(/*createIfMissing=*/true);
+    const bool useV2 = (entropy.size() == 32);
+    const QByteArray key = useV2 ? deriveHardenedLocalKey(localMachineScope, entropy)
+                                 : readLegacyMachineKeyMaterial(localMachineScope);
+    const char scopeByte = useV2 ? char(localMachineScope ? 3 : 2)
+                                 : char(localMachineScope ? 1 : 0);
     const QByteArray nonce = randomBytes(12);
     if (key.size() != 32 || nonce.size() != 12)
         return {};
@@ -238,7 +310,7 @@ QByteArray SecurityManager::dpapiProtect(const QByteArray &plain, bool localMach
                         reinterpret_cast<PUCHAR>(cipher.data()), ULONG(cipher.size()), &cbResult, 0)
                     == 0) {
                 out.reserve(1 + 12 + 16 + int(cbResult));
-                out.append(char(localMachineScope ? 1 : 0));
+                out.append(scopeByte);
                 out.append(nonce);
                 out.append(tag);
                 out.append(cipher.constData(), int(cbResult));
@@ -255,11 +327,16 @@ QByteArray SecurityManager::dpapiUnprotect(const QByteArray &cipher)
     if (cipher.size() <= 1 + 12 + 16)
         return {};
 
-    const bool localMachineScope = (cipher.at(0) != 0);
+    const unsigned char flag = static_cast<unsigned char>(cipher.at(0));
+    const bool isV2 = (flag == 2 || flag == 3);
+    const bool localMachineScope = (flag == 1 || flag == 3);
     const QByteArray nonce = cipher.mid(1, 12);
     const QByteArray tag = cipher.mid(13, 16);
     const QByteArray enc = cipher.mid(29);
-    const QByteArray key = readMachineKeyMaterial(localMachineScope);
+    const QByteArray key = isV2
+            ? deriveHardenedLocalKey(
+                      localMachineScope, loadOrCreateProfileEntropy(/*createIfMissing=*/false))
+            : readLegacyMachineKeyMaterial(localMachineScope);
     if (key.size() != 32)
         return {};
 
@@ -471,9 +548,12 @@ bool SecurityManager::isSessionTokenValid(const QString &token) const
     return constantTimeEquals(token.toUtf8(), m_activeSessionToken.toUtf8());
 }
 
-bool SecurityManager::setMasterPassword(
-        const QString &currentPassword, const QString &newPassword, QString &errorOut)
+bool SecurityManager::setMasterPassword(const QString &currentPassword, const QString &newPassword,
+        QString &errorOut, QString *outSessionToken)
 {
+    if (outSessionToken) {
+        outSessionToken->clear();
+    }
     {
         QMutexLocker locker(&m_mutex);
         const qint64 now = DateUtil::getUnixTime();
@@ -526,6 +606,9 @@ bool SecurityManager::setMasterPassword(
             // Keep current caller unlocked for one session window after setting password
             m_activeSessionToken = QString::fromLatin1(randomBytes(32).toHex());
             m_sessionExpiresEpoch = now + qint64(m_lockTimeoutMinutes) * 60LL;
+            if (outSessionToken) {
+                *outSessionToken = m_activeSessionToken;
+            }
             saveStateLocked();
         }
     }
