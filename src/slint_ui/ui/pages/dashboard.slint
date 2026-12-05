@@ -831,10 +831,9 @@ export component DashboardPage inherits VerticalLayout {
                             if root.chart-mode == 0 && root.chart-show-upload && root.traffic-ul-area-path != "" : Path {
                                 x: 0px;
                                 y: 0px;
-                                width: parent.width;
-                                height: parent.height;
                                 viewbox-width: 1000;
                                 viewbox-height: 400;
+                                fit: fill;
                                 commands: root.traffic-ul-area-path;
                                 fill: Theme.dark-mode
                                     ? @linear-gradient(180deg, #a78bfa40 0%, #a78bfa05 100%)
@@ -843,10 +842,9 @@ export component DashboardPage inherits VerticalLayout {
                             if root.chart-mode == 0 && root.chart-show-download && root.traffic-dl-area-path != "" : Path {
                                 x: 0px;
                                 y: 0px;
-                                width: parent.width;
-                                height: parent.height;
                                 viewbox-width: 1000;
                                 viewbox-height: 400;
+                                fit: fill;
                                 commands: root.traffic-dl-area-path;
                                 fill: Theme.dark-mode
                                     ? @linear-gradient(180deg, #0ea5e952 0%, #0ea5e905 100%)
@@ -855,10 +853,9 @@ export component DashboardPage inherits VerticalLayout {
                             if root.chart-mode == 0 && root.chart-show-upload && root.traffic-ul-stroke-path != "" : Path {
                                 x: 0px;
                                 y: 0px;
-                                width: parent.width;
-                                height: parent.height;
                                 viewbox-width: 1000;
                                 viewbox-height: 400;
+                                fit: fill;
                                 commands: root.traffic-ul-stroke-path;
                                 stroke: Theme.upload-color;
                                 stroke-width: 1.9px;
@@ -868,10 +865,9 @@ export component DashboardPage inherits VerticalLayout {
                             if root.chart-mode == 0 && root.chart-show-download && root.traffic-dl-stroke-path != "" : Path {
                                 x: 0px;
                                 y: 0px;
-                                width: parent.width;
-                                height: parent.height;
                                 viewbox-width: 1000;
                                 viewbox-height: 400;
+                                fit: fill;
                                 commands: root.traffic-dl-stroke-path;
                                 stroke: Theme.accent;
                                 stroke-width: 2.1px;
@@ -1025,9 +1021,10 @@ export component DashboardPage inherits VerticalLayout {
                             border-color: Theme.bg-surface;
                         }
 
-                        // Smart Non-Occluding Floating Tooltip (bounded inside plot-area, never touches Y-axis)
+                        // Smart Non-Occluding Floating Tooltip (compact content-fit width, never touches Y-axis)
                         if plot-area.hover-valid : Rectangle {
                             property <length> prefer-right: plot-area.snap-x + 10px;
+                            width: tooltip-row.preferred-width;
                             x: prefer-right + self.width > parent.width - 4px
                                 ? max(4px, plot-area.snap-x - self.width - 10px)
                                 : prefer-right;
@@ -1038,7 +1035,7 @@ export component DashboardPage inherits VerticalLayout {
                             border-width: 1px;
                             border-color: Theme.border-strong;
 
-                            HorizontalLayout {
+                            tooltip-row := HorizontalLayout {
                                 padding-left: 9px;
                                 padding-right: 9px;
                                 spacing: 8px;
