@@ -5,15 +5,16 @@
 #include <string>
 #include <vector>
 
-#include <slint.h>
-
 namespace ZeroWallChart {
 
-// Shared logical-pixel plot inset constants (must stay identical to dashboard.slint)
-inline constexpr float PlotPadLeft = 4.0f;
-inline constexpr float PlotPadRight = 6.0f;
-inline constexpr float PlotPadTop = 6.0f;
-inline constexpr float PlotPadBottom = 4.0f;
+// Shared logical SVG viewbox dimensions for GPU-vector Slint Path rendering.
+// Slint maps [0..ChartViewBoxW] x [0..ChartViewBoxH] cleanly to the plot inner area
+// while stroking at exact screen-DPI-aware logical pixel width (zero bitmap mosaic).
+inline constexpr float ChartViewBoxW = 1000.0f;
+inline constexpr float ChartViewBoxH = 400.0f;
+
+// 30 two-second buckets covering the full 60-second history window for bold, readable bars.
+inline constexpr size_t BarBucketCount = 30;
 
 struct RawTrafficSample
 {
@@ -21,17 +22,22 @@ struct RawTrafficSample
     int64_t outSpeed = 0;
 };
 
-struct ChartRenderOptions
+struct SeriesPaths
 {
-    int logicalWidth = 520;
-    int logicalHeight = 160;
-    float scaleFactor = 2.0f;
-    int chartMode = 0; // 0 = Smooth Area Curve, 1 = Precision Bars
-    bool darkMode = true;
-    bool showDownload = true;
-    bool showUpload = true;
-    bool connected = false;
-    int64_t scaleMax = 1024;
+    std::string strokePath;
+    std::string areaPath;
+    float lastRatio = 0.0f;
+    bool hasNonZero = false;
+};
+
+struct BarBucket
+{
+    int64_t inSpeed = 0;
+    int64_t outSpeed = 0;
+    float inRatio = 0.0f;
+    float outRatio = 0.0f;
+    int startSecAgo = 0;
+    int endSecAgo = 0;
 };
 
 // Compute a clean binary-unit Y-axis upper bound (with ~15% headroom, min 1 KB/s)
@@ -45,15 +51,16 @@ int64_t smoothTrafficScale(int64_t currentScale, int64_t targetNiceScale);
 // Format Y-axis tick values concisely (drops redundant ".0" like "10 KB/s", keeps "2.5 MB/s").
 std::string formatAxisRate(int64_t bytesPerSec);
 
-// Fritsch-Carlson monotone cubic Hermite spline evaluation over uniformly spaced values.
-// Strictly preserves monotonicity on every interval (no negative undershoot or false peaks)
-// while keeping C1 continuity (no hard clamp kinks).
-void evaluateMonotoneHermite(
-        const std::vector<float> &vals, int numOutSamples, std::vector<float> &outValues);
+// Compute Fritsch-Carlson monotone Hermite tangents m[k] for uniformly spaced y[0..n-1].
+// Strictly guarantees every Bezier control point stays inside [min(y_k, y_{k+1}), max(y_k, y_{k+1})].
+void computeMonotoneTangents(const std::vector<float> &y, std::vector<float> &outTangents);
 
-// Unified high-DPI anti-aliased renderer for both Smooth Area Curve (mode 0)
-// and Precision Top-Rounded Bars (mode 1) sharing identical coordinate mapping.
-slint::Image renderTrafficChartImage(
-        const std::deque<RawTrafficSample> &samples, const ChartRenderOptions &opt);
+// Build exact SVG cubic Bezier stroke & closed area-fill commands from raw traffic samples.
+SeriesPaths buildMonotoneCurvePaths(const std::deque<RawTrafficSample> &samples, bool isDownload,
+        int64_t scaleMax, float viewW = ChartViewBoxW, float viewH = ChartViewBoxH);
+
+// Aggregate 60 one-second samples into 30 two-second peak buckets for crisp, bold dual/single bars.
+std::vector<BarBucket> buildBarBuckets(const std::deque<RawTrafficSample> &samples,
+        int64_t scaleMax, size_t bucketCount = BarBucketCount);
 
 } // namespace ZeroWallChart

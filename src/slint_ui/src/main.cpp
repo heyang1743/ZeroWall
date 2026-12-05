@@ -26,7 +26,6 @@
 #include "trayhost.h"
 #include <common/processhardening.h>
 
-using ZeroWallChart::ChartRenderOptions;
 using ZeroWallChart::RawTrafficSample;
 
 namespace {
@@ -682,7 +681,7 @@ public:
             w->hide();
             m_window.reset();
             m_trafficModel.reset();
-            m_chartViewportInitialized = false;
+            m_trafficBarsModel.reset();
             SetProcessWorkingSetSize(GetCurrentProcess(), static_cast<SIZE_T>(-1),
                     static_cast<SIZE_T>(-1));
         }
@@ -769,28 +768,6 @@ private:
             m_chartShowDownload = showDownload;
             m_chartShowUpload = showUpload;
             pushTrafficHistoryToWindow(/*snapScale=*/true);
-        });
-
-        w->on_chart_viewport_resized([this](int width, int height) {
-            const int clampedW = std::clamp(width, 160, 1600);
-            const int clampedH = std::clamp(height, 80, 720);
-            if (clampedW == m_chartWidth && clampedH == m_chartHeight
-                    && m_chartViewportInitialized) {
-                return;
-            }
-            m_chartWidth = clampedW;
-            m_chartHeight = clampedH;
-            if (!m_chartViewportInitialized) {
-                m_chartViewportInitialized = true;
-                pushTrafficHistoryToWindow(/*snapScale=*/false);
-                return;
-            }
-            const int seq = ++m_chartResizeSeq;
-            slint::Timer::single_shot(std::chrono::milliseconds(35), [this, seq] {
-                if (m_chartResizeSeq == seq && m_activePage == 0) {
-                    pushTrafficHistoryToWindow(/*snapScale=*/false);
-                }
-            });
         });
 
         w->on_reduced_motion_changed([this](bool rm) {
@@ -2566,47 +2543,95 @@ private:
         w->set_session_total_text(slint::SharedString("↓ " + formatBytesTotal(m_sessionInBytes)
                 + " · ↑ " + formatBytesTotal(m_sessionOutBytes)));
 
-        ChartRenderOptions opt;
-        opt.logicalWidth = m_chartWidth;
-        opt.logicalHeight = m_chartHeight;
-        opt.scaleFactor = std::clamp(std::max(2.0f, w->window().scale_factor()), 2.0f, 2.5f);
-        opt.chartMode = m_chartMode;
-        opt.darkMode = m_darkMode;
-        opt.showDownload = m_chartShowDownload;
-        opt.showUpload = m_chartShowUpload;
-        opt.connected = m_connected;
-        opt.scaleMax = scaleMax;
-        w->set_traffic_curve_image(ZeroWallChart::renderTrafficChartImage(m_trafficRaw, opt));
+        // Mode 0: Native GPU-Vector Cubic Bezier SVG Paths (Zero bitmap, zero mosaic at any DPI)
+        if (m_chartMode == 0) {
+            const auto dlPaths = ZeroWallChart::buildMonotoneCurvePaths(
+                    m_trafficRaw, /*isDownload=*/true, scaleMax);
+            const auto ulPaths = ZeroWallChart::buildMonotoneCurvePaths(
+                    m_trafficRaw, /*isDownload=*/false, scaleMax);
 
-        const bool createModel = (!m_trafficModel || m_trafficModel->row_count() != total);
-        std::vector<TrafficSample> initialSamples;
-        if (createModel) {
-            initialSamples.reserve(total);
-        }
+            w->set_traffic_dl_stroke_path(slint::SharedString(dlPaths.strokePath));
+            w->set_traffic_dl_area_path(slint::SharedString(dlPaths.areaPath));
+            w->set_traffic_dl_last_ratio(dlPaths.lastRatio);
+            w->set_traffic_ul_stroke_path(slint::SharedString(ulPaths.strokePath));
+            w->set_traffic_ul_area_path(slint::SharedString(ulPaths.areaPath));
+            w->set_traffic_ul_last_ratio(ulPaths.lastRatio);
 
-        for (size_t i = 0; i < total; ++i) {
-            const auto &s = m_trafficRaw[i];
-            TrafficSample ts;
-            ts.in_ratio = static_cast<float>(
-                    std::clamp(static_cast<double>(s.inSpeed) / static_cast<double>(scaleMax), 0.0, 1.0));
-            ts.out_ratio = static_cast<float>(
-                    std::clamp(static_cast<double>(s.outSpeed) / static_cast<double>(scaleMax), 0.0, 1.0));
-            ts.in_text = slint::SharedString(formatBytesRate(s.inSpeed));
-            ts.out_text = slint::SharedString(formatBytesRate(s.outSpeed));
-            const size_t secsAgo = (total > 1) ? (total - 1 - i) : 0;
-            ts.age_text = slint::SharedString(
-                    secsAgo == 0 ? (m_zh ? "现在" : "Now") : ("-" + std::to_string(secsAgo) + "s"));
+            const bool createModel = (!m_trafficModel || m_trafficModel->row_count() != total);
+            std::vector<TrafficSample> initialSamples;
             if (createModel) {
-                initialSamples.push_back(std::move(ts));
-            } else {
-                m_trafficModel->set_row_data(i, ts);
+                initialSamples.reserve(total);
+            }
+
+            for (size_t i = 0; i < total; ++i) {
+                const auto &s = m_trafficRaw[i];
+                TrafficSample ts;
+                ts.in_ratio = static_cast<float>(std::clamp(
+                        static_cast<double>(s.inSpeed) / static_cast<double>(scaleMax), 0.0, 1.0));
+                ts.out_ratio = static_cast<float>(std::clamp(
+                        static_cast<double>(s.outSpeed) / static_cast<double>(scaleMax), 0.0, 1.0));
+                ts.has_in = (s.inSpeed > 0);
+                ts.has_out = (s.outSpeed > 0);
+                ts.in_text = slint::SharedString(formatBytesRate(s.inSpeed));
+                ts.out_text = slint::SharedString(formatBytesRate(s.outSpeed));
+                const size_t secsAgo = (total > 1) ? (total - 1 - i) : 0;
+                ts.age_text = slint::SharedString(secsAgo == 0
+                                ? (m_zh ? "现在" : "Now")
+                                : ("-" + std::to_string(secsAgo) + "s"));
+                if (createModel) {
+                    initialSamples.push_back(std::move(ts));
+                } else {
+                    m_trafficModel->set_row_data(i, ts);
+                }
+            }
+
+            if (createModel) {
+                m_trafficModel = std::make_shared<slint::VectorModel<TrafficSample>>(
+                        std::move(initialSamples));
+                w->set_traffic_history(m_trafficModel);
             }
         }
 
-        if (createModel) {
-            m_trafficModel = std::make_shared<slint::VectorModel<TrafficSample>>(
-                    std::move(initialSamples));
-            w->set_traffic_history(m_trafficModel);
+        // Mode 1: 30-Bucket Explicit-X Top-Rounded Vector Bars (always updated when in Bar Mode or first init)
+        if (m_chartMode == 1 || !m_trafficBarsModel) {
+            const auto buckets = ZeroWallChart::buildBarBuckets(
+                    m_trafficRaw, scaleMax, ZeroWallChart::BarBucketCount);
+            const size_t bCount = buckets.size();
+            const bool createBars =
+                    (!m_trafficBarsModel || m_trafficBarsModel->row_count() != bCount);
+            std::vector<TrafficSample> initialBars;
+            if (createBars) {
+                initialBars.reserve(bCount);
+            }
+
+            for (size_t i = 0; i < bCount; ++i) {
+                const auto &b = buckets[i];
+                TrafficSample ts;
+                ts.in_ratio = b.inRatio;
+                ts.out_ratio = b.outRatio;
+                ts.has_in = (b.inSpeed > 0);
+                ts.has_out = (b.outSpeed > 0);
+                ts.in_text = slint::SharedString(formatBytesRate(b.inSpeed));
+                ts.out_text = slint::SharedString(formatBytesRate(b.outSpeed));
+                if (b.endSecAgo == 0) {
+                    ts.age_text = slint::SharedString(m_zh ? "现在" : "Now");
+                } else {
+                    ts.age_text = slint::SharedString(
+                            "-" + std::to_string(b.startSecAgo) + "~-" + std::to_string(b.endSecAgo)
+                            + "s");
+                }
+                if (createBars) {
+                    initialBars.push_back(std::move(ts));
+                } else {
+                    m_trafficBarsModel->set_row_data(i, ts);
+                }
+            }
+
+            if (createBars) {
+                m_trafficBarsModel = std::make_shared<slint::VectorModel<TrafficSample>>(
+                        std::move(initialBars));
+                w->set_traffic_bars(m_trafficBarsModel);
+            }
         }
     }
 
@@ -3867,10 +3892,6 @@ private:
     int m_chartMode = 0;
     bool m_chartShowDownload = true;
     bool m_chartShowUpload = true;
-    bool m_chartViewportInitialized = false;
-    int m_chartWidth = 520;
-    int m_chartHeight = 160;
-    int m_chartResizeSeq = 0;
     int64_t m_displayScaleMax = 1024;
     size_t m_validTrafficSamples = 0;
     int m_filterMode = 3;
@@ -3903,6 +3924,7 @@ private:
 
     std::deque<RawTrafficSample> m_trafficRaw;
     std::shared_ptr<slint::VectorModel<TrafficSample>> m_trafficModel;
+    std::shared_ptr<slint::VectorModel<TrafficSample>> m_trafficBarsModel;
     std::vector<AppItem> m_appsCache;
     std::vector<CachedActivityProc> m_activityCache;
     std::vector<ConnectionLogItem> m_connectionsCache;

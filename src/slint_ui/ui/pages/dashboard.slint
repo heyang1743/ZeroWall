@@ -173,8 +173,14 @@ export component DashboardPage inherits VerticalLayout {
     in property <int> active-flows: 0;
     in property <int> active-procs: 0;
     in property <[TrafficSample]> traffic-history: [];
-    in property <image> traffic-curve-image;
-    in-out property <int> chart-mode: 0; // 0 = Smooth Area Curve, 1 = Precision Bars
+    in property <[TrafficSample]> traffic-bars: [];
+    in property <string> traffic-dl-stroke-path: "";
+    in property <string> traffic-dl-area-path: "";
+    in property <string> traffic-ul-stroke-path: "";
+    in property <string> traffic-ul-area-path: "";
+    in property <float> traffic-dl-last-ratio: 0.0;
+    in property <float> traffic-ul-last-ratio: 0.0;
+    in-out property <int> chart-mode: 0; // 0 = Smooth Vector Curve, 1 = Precision Vector Bars
     in-out property <bool> chart-show-download: true;
     in-out property <bool> chart-show-upload: true;
 
@@ -184,7 +190,6 @@ export component DashboardPage inherits VerticalLayout {
     callback toggle-lockdown(bool);
     callback chart-mode-changed(int);
     callback chart-series-changed(bool, bool);
-    callback chart-viewport-resized(int, int);
     callback open-website-diagnostics();
     callback clean-nrpt();
     callback open-whitelist-dialog();
@@ -715,123 +720,277 @@ export component DashboardPage inherits VerticalLayout {
                         }
                     }
 
-                    // Right Plot Area (1:1 aspect-matched High-DPI Image + exact-aligned gridlines & snapped hover)
+                    // Right Plot Area (100% Native GPU Vector Curve Path + Explicit-X 30-Bin Gradient Bars)
                     plot-area := Rectangle {
                         x: chart-box.axis-left-w;
                         y: chart-box.plot-top;
                         width: chart-box.plot-w;
                         height: chart-box.plot-h;
 
-                        changed width => {
-                            root.chart-viewport-resized(round(self.width / 1px), round(self.height / 1px));
-                        }
-                        changed height => {
-                            root.chart-viewport-resized(round(self.width / 1px), round(self.height / 1px));
-                        }
-
-                        property <int> sample-count: max(1, root.traffic-history.length);
+                        property <int> curve-count: max(1, root.traffic-history.length);
+                        property <int> bar-count: max(1, root.traffic-bars.length);
+                        property <int> active-count: root.chart-mode == 1 ? bar-count : curve-count;
                         property <float> raw-ratio: plot-ta.has-hover
                             ? clamp((plot-ta.mouse-x - chart-box.pad-l) / chart-box.inner-w, 0.0, 1.0)
                             : -1.0;
                         property <int> hover-idx: !plot-ta.has-hover ? -1
                             : root.chart-mode == 1
-                                ? clamp(floor(raw-ratio * sample-count), 0, sample-count - 1)
-                                : clamp(round(raw-ratio * (sample-count - 1)), 0, sample-count - 1);
-                        property <length> slot-w: chart-box.inner-w / sample-count;
+                                ? clamp(floor(raw-ratio * bar-count), 0, bar-count - 1)
+                                : clamp(round(raw-ratio * (curve-count - 1)), 0, curve-count - 1);
+                        property <length> slot-w: chart-box.inner-w / bar-count;
                         property <length> snap-x: hover-idx < 0 ? 0px
                             : root.chart-mode == 1
                                 ? (chart-box.pad-l + (hover-idx + 0.5) * slot-w)
-                                : (chart-box.pad-l + chart-box.inner-w * (hover-idx / max(1, sample-count - 1)));
-                        property <bool> hover-valid: plot-ta.has-hover && hover-idx >= 0 && hover-idx < root.traffic-history.length;
+                                : (chart-box.pad-l + chart-box.inner-w * (hover-idx / max(1, curve-count - 1)));
+                        property <bool> hover-valid: plot-ta.has-hover && hover-idx >= 0
+                            && (root.chart-mode == 1
+                                ? hover-idx < root.traffic-bars.length
+                                : hover-idx < root.traffic-history.length);
+                        property <TrafficSample> hovered-sample: hover-valid
+                            ? (root.chart-mode == 1
+                                ? root.traffic-bars[hover-idx]
+                                : root.traffic-history[hover-idx])
+                            : { in-ratio: 0.0, out-ratio: 0.0, has-in: false, has-out: false, in-text: "0 B/s", out-text: "0 B/s", age-text: "" };
 
-                        // Horizontal Reference Gridlines (100% / 75% / 50% / 25% / 0% baseline — exact math match with C++)
-                        Rectangle {
+                        // Inner Plot Box: exact [0..inner-w] x [0..inner-h] coordinate space shared by gridlines, Path, bars & hover
+                        inner-plot := Rectangle {
                             x: chart-box.pad-l;
                             y: chart-box.pad-t;
                             width: chart-box.inner-w;
-                            height: 1px;
-                            background: Theme.border;
-                            opacity: 0.35;
-                        }
-                        Rectangle {
-                            x: chart-box.pad-l;
-                            y: chart-box.pad-t + chart-box.inner-h * 0.25;
-                            width: chart-box.inner-w;
-                            height: 1px;
-                            background: Theme.border;
-                            opacity: 0.25;
-                        }
-                        Rectangle {
-                            x: chart-box.pad-l;
-                            y: chart-box.pad-t + chart-box.inner-h * 0.50;
-                            width: chart-box.inner-w;
-                            height: 1px;
-                            background: Theme.border;
-                            opacity: 0.52;
-                        }
-                        Rectangle {
-                            x: chart-box.pad-l;
-                            y: chart-box.pad-t + chart-box.inner-h * 0.75;
-                            width: chart-box.inner-w;
-                            height: 1px;
-                            background: Theme.border;
-                            opacity: 0.25;
-                        }
-                        Rectangle {
-                            x: chart-box.pad-l;
-                            y: chart-box.pad-t + chart-box.inner-h;
-                            width: chart-box.inner-w;
-                            height: 1px;
-                            background: Theme.border-strong;
-                            opacity: 0.65;
-                        }
+                            height: chart-box.inner-h;
 
-                        // Subtle Vertical Time Reference Lines (-45s, -30s, -15s)
-                        Rectangle {
-                            x: chart-box.pad-l + chart-box.inner-w * 0.25;
-                            y: chart-box.pad-t;
-                            width: 1px;
-                            height: chart-box.inner-h;
-                            background: Theme.border;
-                            opacity: 0.22;
-                        }
-                        Rectangle {
-                            x: chart-box.pad-l + chart-box.inner-w * 0.50;
-                            y: chart-box.pad-t;
-                            width: 1px;
-                            height: chart-box.inner-h;
-                            background: Theme.border;
-                            opacity: 0.28;
-                        }
-                        Rectangle {
-                            x: chart-box.pad-l + chart-box.inner-w * 0.75;
-                            y: chart-box.pad-t;
-                            width: 1px;
-                            height: chart-box.inner-h;
-                            background: Theme.border;
-                            opacity: 0.22;
-                        }
+                            // Horizontal Reference Gridlines (100% / 75% / 50% / 25% / 0% baseline)
+                            Rectangle {
+                                x: 0px;
+                                y: 0px;
+                                width: parent.width;
+                                height: 1px;
+                                background: Theme.border;
+                                opacity: 0.35;
+                            }
+                            Rectangle {
+                                x: 0px;
+                                y: parent.height * 0.25;
+                                width: parent.width;
+                                height: 1px;
+                                background: Theme.border;
+                                opacity: 0.25;
+                            }
+                            Rectangle {
+                                x: 0px;
+                                y: parent.height * 0.50;
+                                width: parent.width;
+                                height: 1px;
+                                background: Theme.border;
+                                opacity: 0.52;
+                            }
+                            Rectangle {
+                                x: 0px;
+                                y: parent.height * 0.75;
+                                width: parent.width;
+                                height: 1px;
+                                background: Theme.border;
+                                opacity: 0.25;
+                            }
+                            Rectangle {
+                                x: 0px;
+                                y: parent.height;
+                                width: parent.width;
+                                height: 1px;
+                                background: Theme.border-strong;
+                                opacity: 0.65;
+                            }
 
-                        // Bar Mode Hover Column Highlight Band (behind rendered bars)
-                        if root.chart-mode == 1 && plot-area.hover-valid : Rectangle {
-                            x: chart-box.pad-l + plot-area.hover-idx * plot-area.slot-w;
-                            y: chart-box.pad-t;
-                            width: plot-area.slot-w;
-                            height: chart-box.inner-h;
-                            border-radius: 3px;
-                            background: Theme.accent;
-                            opacity: 0.14;
-                        }
+                            // Subtle Vertical Time Reference Lines (-45s, -30s, -15s)
+                            Rectangle {
+                                x: parent.width * 0.25;
+                                y: 0px;
+                                width: 1px;
+                                height: parent.height;
+                                background: Theme.border;
+                                opacity: 0.22;
+                            }
+                            Rectangle {
+                                x: parent.width * 0.50;
+                                y: 0px;
+                                width: 1px;
+                                height: parent.height;
+                                background: Theme.border;
+                                opacity: 0.28;
+                            }
+                            Rectangle {
+                                x: parent.width * 0.75;
+                                y: 0px;
+                                width: 1px;
+                                height: parent.height;
+                                background: Theme.border;
+                                opacity: 0.22;
+                            }
 
-                        // Unified High-DPI Anti-Aliased Chart Canvas (Smooth Curve OR Precision Bars)
-                        Image {
-                            x: 0px;
-                            y: 0px;
-                            width: parent.width;
-                            height: parent.height;
-                            source: root.traffic-curve-image;
-                            image-fit: fill;
-                            image-rendering: smooth;
+                            // Mode 0: Native GPU-Vector Cubic Bezier Area + Crisp Anti-Aliased Stroke (Zero Mosaic at Any DPI)
+                            if root.chart-mode == 0 && root.chart-show-upload && root.traffic-ul-area-path != "" : Path {
+                                x: 0px;
+                                y: 0px;
+                                width: parent.width;
+                                height: parent.height;
+                                viewbox-width: 1000;
+                                viewbox-height: 400;
+                                commands: root.traffic-ul-area-path;
+                                fill: Theme.dark-mode
+                                    ? @linear-gradient(180deg, #a78bfa40 0%, #a78bfa05 100%)
+                                    : @linear-gradient(180deg, #7c3aed2b 0%, #7c3aed03 100%);
+                            }
+                            if root.chart-mode == 0 && root.chart-show-download && root.traffic-dl-area-path != "" : Path {
+                                x: 0px;
+                                y: 0px;
+                                width: parent.width;
+                                height: parent.height;
+                                viewbox-width: 1000;
+                                viewbox-height: 400;
+                                commands: root.traffic-dl-area-path;
+                                fill: Theme.dark-mode
+                                    ? @linear-gradient(180deg, #0ea5e952 0%, #0ea5e905 100%)
+                                    : @linear-gradient(180deg, #0284c735 0%, #0284c703 100%);
+                            }
+                            if root.chart-mode == 0 && root.chart-show-upload && root.traffic-ul-stroke-path != "" : Path {
+                                x: 0px;
+                                y: 0px;
+                                width: parent.width;
+                                height: parent.height;
+                                viewbox-width: 1000;
+                                viewbox-height: 400;
+                                commands: root.traffic-ul-stroke-path;
+                                stroke: Theme.upload-color;
+                                stroke-width: 1.9px;
+                                stroke-line-cap: round;
+                                stroke-line-join: round;
+                            }
+                            if root.chart-mode == 0 && root.chart-show-download && root.traffic-dl-stroke-path != "" : Path {
+                                x: 0px;
+                                y: 0px;
+                                width: parent.width;
+                                height: parent.height;
+                                viewbox-width: 1000;
+                                viewbox-height: 400;
+                                commands: root.traffic-dl-stroke-path;
+                                stroke: Theme.accent;
+                                stroke-width: 2.1px;
+                                stroke-line-cap: round;
+                                stroke-line-join: round;
+                            }
+
+                            // Mode 0: True Vector Live Endpoint Glow Dots (Always Circular at Any Aspect Ratio)
+                            if root.chart-mode == 0 && root.connected && root.chart-show-upload : Rectangle {
+                                x: parent.width - 6px;
+                                y: (1.0 - root.traffic-ul-last-ratio) * parent.height - 6px;
+                                width: 12px;
+                                height: 12px;
+                                border-radius: 6px;
+                                background: Theme.upload-color;
+                                opacity: Theme.dark-mode ? 0.30 : 0.22;
+                            }
+                            if root.chart-mode == 0 && root.connected && root.chart-show-upload : Rectangle {
+                                x: parent.width - 3.5px;
+                                y: (1.0 - root.traffic-ul-last-ratio) * parent.height - 3.5px;
+                                width: 7px;
+                                height: 7px;
+                                border-radius: 3.5px;
+                                background: Theme.upload-color;
+                                border-width: 1.5px;
+                                border-color: Theme.bg-canvas;
+                            }
+                            if root.chart-mode == 0 && root.connected && root.chart-show-download : Rectangle {
+                                x: parent.width - 6px;
+                                y: (1.0 - root.traffic-dl-last-ratio) * parent.height - 6px;
+                                width: 12px;
+                                height: 12px;
+                                border-radius: 6px;
+                                background: Theme.accent;
+                                opacity: Theme.dark-mode ? 0.34 : 0.24;
+                            }
+                            if root.chart-mode == 0 && root.connected && root.chart-show-download : Rectangle {
+                                x: parent.width - 3.5px;
+                                y: (1.0 - root.traffic-dl-last-ratio) * parent.height - 3.5px;
+                                width: 7px;
+                                height: 7px;
+                                border-radius: 3.5px;
+                                background: Theme.accent;
+                                border-width: 1.5px;
+                                border-color: Theme.bg-canvas;
+                            }
+
+                            // Mode 1: Bar Hover Column Highlight Band
+                            if root.chart-mode == 1 && plot-area.hover-valid : Rectangle {
+                                x: plot-area.hover-idx * plot-area.slot-w;
+                                y: 0px;
+                                width: plot-area.slot-w;
+                                height: parent.height;
+                                border-radius: 4px;
+                                background: Theme.accent;
+                                opacity: 0.13;
+                            }
+
+                            // Mode 1: 30-Bucket Explicit-X Top-Rounded Gradient Bars (Always Visible, Zero Collapse)
+                            if root.chart-mode == 1 : Rectangle {
+                                x: 0px;
+                                y: 0px;
+                                width: parent.width;
+                                height: parent.height;
+
+                                property <bool> dual-bars: root.chart-show-download && root.chart-show-upload;
+
+                                for bar[idx] in root.traffic-bars : Rectangle {
+                                    x: idx * plot-area.slot-w;
+                                    y: 0px;
+                                    width: plot-area.slot-w;
+                                    height: parent.height;
+
+                                    property <bool> is-hovered: plot-area.hover-valid && plot-area.hover-idx == idx;
+                                    property <length> grp-pad: max(1.5px, self.width * 0.14);
+                                    property <length> mid-gap: max(1px, self.width * 0.08);
+                                    property <length> bar-w: dual-bars
+                                        ? max(2.5px, (self.width - grp-pad * 2 - mid-gap) / 2)
+                                        : max(4px, self.width - grp-pad * 2);
+
+                                    opacity: plot-area.hover-valid ? (is-hovered ? 1.0 : 0.62) : 1.0;
+
+                                    // Download bar (or crisp 2px idle rail tick at 0 B/s)
+                                    if root.chart-show-download : Rectangle {
+                                        x: grp-pad;
+                                        width: bar-w;
+                                        height: bar.has-in
+                                            ? clamp(max(4px, parent.height * bar.in-ratio), 4px, parent.height)
+                                            : 2px;
+                                        y: parent.height - self.height;
+                                        border-top-left-radius: bar.has-in ? min(3px, self.width * 0.45) : 1px;
+                                        border-top-right-radius: bar.has-in ? min(3px, self.width * 0.45) : 1px;
+                                        background: bar.has-in
+                                            ? (Theme.dark-mode
+                                                ? @linear-gradient(180deg, #38bdf8 0%, #0ea5e9 55%, #0284c7cc 100%)
+                                                : @linear-gradient(180deg, #0ea5e9 0%, #0284c7 65%, #0369a1cc 100%))
+                                            : Theme.border-strong;
+                                        opacity: bar.has-in ? 1.0 : 0.34;
+                                    }
+
+                                    // Upload bar (or crisp 2px idle rail tick at 0 B/s)
+                                    if root.chart-show-upload : Rectangle {
+                                        x: dual-bars ? (grp-pad + bar-w + mid-gap) : grp-pad;
+                                        width: bar-w;
+                                        height: bar.has-out
+                                            ? clamp(max(4px, parent.height * bar.out-ratio), 4px, parent.height)
+                                            : 2px;
+                                        y: parent.height - self.height;
+                                        border-top-left-radius: bar.has-out ? min(3px, self.width * 0.45) : 1px;
+                                        border-top-right-radius: bar.has-out ? min(3px, self.width * 0.45) : 1px;
+                                        background: bar.has-out
+                                            ? (Theme.dark-mode
+                                                ? @linear-gradient(180deg, #c4b5fd 0%, #a78bfa 55%, #7c3aedcc 100%)
+                                                : @linear-gradient(180deg, #8b5cf6 0%, #7c3aed 65%, #6d28d9cc 100%))
+                                            : Theme.border-strong;
+                                        opacity: bar.has-out ? 1.0 : 0.34;
+                                    }
+                                }
+                            }
                         }
 
                         // Snapped Hover Crosshair Line
@@ -847,7 +1006,7 @@ export component DashboardPage inherits VerticalLayout {
                         // Snapped Hover Marker Dots on Curve (Upload beneath Download)
                         if root.chart-mode == 0 && plot-area.hover-valid && root.chart-show-upload : Rectangle {
                             x: plot-area.snap-x - 4px;
-                            y: chart-box.pad-t + (1.0 - root.traffic-history[plot-area.hover-idx].out-ratio) * chart-box.inner-h - 4px;
+                            y: chart-box.pad-t + (1.0 - plot-area.hovered-sample.out-ratio) * chart-box.inner-h - 4px;
                             width: 8px;
                             height: 8px;
                             border-radius: 4px;
@@ -857,7 +1016,7 @@ export component DashboardPage inherits VerticalLayout {
                         }
                         if root.chart-mode == 0 && plot-area.hover-valid && root.chart-show-download : Rectangle {
                             x: plot-area.snap-x - 4px;
-                            y: chart-box.pad-t + (1.0 - root.traffic-history[plot-area.hover-idx].in-ratio) * chart-box.inner-h - 4px;
+                            y: chart-box.pad-t + (1.0 - plot-area.hovered-sample.in-ratio) * chart-box.inner-h - 4px;
                             width: 8px;
                             height: 8px;
                             border-radius: 4px;
@@ -884,7 +1043,7 @@ export component DashboardPage inherits VerticalLayout {
                                 padding-right: 9px;
                                 spacing: 8px;
                                 Text {
-                                    text: root.traffic-history[plot-area.hover-idx].age-text;
+                                    text: plot-area.hovered-sample.age-text;
                                     color: Theme.text-muted;
                                     font-family: Theme.font-mono;
                                     font-size: Theme.text-micro;
@@ -901,7 +1060,7 @@ export component DashboardPage inherits VerticalLayout {
                                         background: Theme.accent;
                                     }
                                     Text {
-                                        text: root.traffic-history[plot-area.hover-idx].in-text;
+                                        text: plot-area.hovered-sample.in-text;
                                         color: Theme.accent;
                                         font-family: Theme.font-mono;
                                         font-size: Theme.text-caption;
@@ -919,7 +1078,7 @@ export component DashboardPage inherits VerticalLayout {
                                         background: Theme.upload-color;
                                     }
                                     Text {
-                                        text: root.traffic-history[plot-area.hover-idx].out-text;
+                                        text: plot-area.hovered-sample.out-text;
                                         color: Theme.upload-color;
                                         font-family: Theme.font-mono;
                                         font-size: Theme.text-caption;

@@ -118,7 +118,13 @@ export component AppWindow inherits Window {
     in property <int> active-flows: 0;
     in property <int> active-procs: 0;
     in property <[TrafficSample]> traffic-history: [];
-    in property <image> traffic-curve-image;
+    in property <[TrafficSample]> traffic-bars: [];
+    in property <string> traffic-dl-stroke-path: "";
+    in property <string> traffic-dl-area-path: "";
+    in property <string> traffic-ul-stroke-path: "";
+    in property <string> traffic-ul-area-path: "";
+    in property <float> traffic-dl-last-ratio: 0.0;
+    in property <float> traffic-ul-last-ratio: 0.0;
     in-out property <int> chart-mode: 0;
     in-out property <bool> chart-show-download: true;
     in-out property <bool> chart-show-upload: true;
@@ -298,7 +304,6 @@ export component AppWindow inherits Window {
     callback open-data-folder();
     callback chart-mode-changed(int);
     callback chart-series-changed(bool, bool);
-    callback chart-viewport-resized(int, int);
     callback reduced-motion-changed(bool);
     callback set-filter-enabled(bool);
     callback set-filter-mode(int);
@@ -956,7 +961,13 @@ export component AppWindow inherits Window {
                         active-flows: root.active-flows;
                         active-procs: root.active-procs;
                         traffic-history: root.traffic-history;
-                        traffic-curve-image: root.traffic-curve-image;
+                        traffic-bars: root.traffic-bars;
+                        traffic-dl-stroke-path: root.traffic-dl-stroke-path;
+                        traffic-dl-area-path: root.traffic-dl-area-path;
+                        traffic-ul-stroke-path: root.traffic-ul-stroke-path;
+                        traffic-ul-area-path: root.traffic-ul-area-path;
+                        traffic-dl-last-ratio: root.traffic-dl-last-ratio;
+                        traffic-ul-last-ratio: root.traffic-ul-last-ratio;
                         chart-mode <=> root.chart-mode;
                         chart-show-download <=> root.chart-show-download;
                         chart-show-upload <=> root.chart-show-upload;
@@ -966,7 +977,6 @@ export component AppWindow inherits Window {
                         pause-filter(m) => { root.pause-filter(m); }
                         chart-mode-changed(m) => { root.chart-mode-changed(m); }
                         chart-series-changed(dl, ul) => { root.chart-series-changed(dl, ul); }
-                        chart-viewport-resized(w, h) => { root.chart-viewport-resized(w, h); }
                         toggle-lockdown(lock) => {
                             if (lock) {
                                 root.confirm-action = "lockdown";
