@@ -85,6 +85,68 @@ std::string formatBytesTotal(int64_t bytes)
     return buf;
 }
 
+std::string sanitizeSingleLineText(const std::string &raw, size_t maxBytes = 1024)
+{
+    if (raw.empty()) {
+        return {};
+    }
+    std::string out;
+    out.reserve(std::min(raw.size(), maxBytes + 4));
+    bool prevSpace = true; // trims leading whitespace automatically
+    bool truncated = false;
+    for (size_t i = 0; i < raw.size(); ++i) {
+        const unsigned char ch = static_cast<unsigned char>(raw[i]);
+        if (ch < 0x20 || ch == 0x7F) {
+            if (!prevSpace) {
+                if (out.size() >= maxBytes) {
+                    truncated = true;
+                    break;
+                }
+                out.push_back(' ');
+                prevSpace = true;
+            }
+            continue;
+        }
+        if (ch == ' ') {
+            if (!prevSpace) {
+                if (out.size() >= maxBytes) {
+                    truncated = true;
+                    break;
+                }
+                out.push_back(' ');
+                prevSpace = true;
+            }
+            continue;
+        }
+        // Check UTF-8 sequence length so we never split a multi-byte character
+        size_t seqLen = 1;
+        if ((ch & 0xE0) == 0xC0) {
+            seqLen = 2;
+        } else if ((ch & 0xF0) == 0xE0) {
+            seqLen = 3;
+        } else if ((ch & 0xF8) == 0xF0) {
+            seqLen = 4;
+        }
+        if (i + seqLen > raw.size()) {
+            seqLen = raw.size() - i;
+        }
+        if (out.size() + seqLen > maxBytes) {
+            truncated = true;
+            break;
+        }
+        out.append(raw, i, seqLen);
+        i += seqLen - 1;
+        prevSpace = false;
+    }
+    while (!out.empty() && out.back() == ' ') {
+        out.pop_back();
+    }
+    if (truncated) {
+        out.append("...");
+    }
+    return out;
+}
+
 std::wstring utf8ToWide(const std::string &s)
 {
     if (s.empty()) {
@@ -2784,7 +2846,8 @@ private:
                             item.app_id = v.get("appId").asInt(0);
                             item.name = slint::SharedString(v.get("name").asString());
                             item.path = slint::SharedString(v.get("originPath").asString());
-                            item.notes = slint::SharedString(v.get("notes").asString());
+                            item.notes = slint::SharedString(
+                                    sanitizeSingleLineText(v.get("notes").asString(), 512));
                             item.blocked = v.get("blocked").asBool(false);
                             item.alerted = v.get("alerted").asBool(false);
                             item.is_wildcard = v.get("isWildcard").asBool(false);
@@ -2864,7 +2927,8 @@ private:
                             p.name = slint::SharedString(v.get("name").asString());
                             p.path = slint::SharedString(v.get("path").asString());
                             p.parent_name = slint::SharedString(v.get("parentName").asString());
-                            p.cmdline = slint::SharedString(v.get("cmdline").asString());
+                            p.cmdline = slint::SharedString(
+                                    sanitizeSingleLineText(v.get("cmdline").asString(), 1024));
                             cp.inSpeed = v.get("inSpeed").asInt64(0);
                             cp.outSpeed = v.get("outSpeed").asInt64(0);
                             cp.totalBytes =
@@ -2969,7 +3033,8 @@ private:
                             c.remote_endpoint = slint::SharedString(
                                     host + ":" + std::to_string(rport));
                             c.remote_ip = slint::SharedString(ip);
-                            c.reason = slint::SharedString(v.get("reason").asString());
+                            c.reason = slint::SharedString(
+                                    sanitizeSingleLineText(v.get("reason").asString(), 512));
                             m_connectionsCache.push_back(std::move(c));
                         }
                         w->set_history_noise_ignore(res.get("noiseIgnoreEnabled").asBool(true));

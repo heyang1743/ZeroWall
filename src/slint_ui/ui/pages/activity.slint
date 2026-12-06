@@ -247,6 +247,7 @@ export component ActivityPage inherits VerticalLayout {
                 for p in root.procs : Rectangle {
                     height: p.cmdline != "" ? 76px : 62px;
                     background: ta.has-hover ? Theme.bg-elevated : transparent;
+                    clip: true;
                     ta := TouchArea {}
 
                     Rectangle {
@@ -261,54 +262,62 @@ export component ActivityPage inherits VerticalLayout {
                         padding-left: 16px;
                         padding-right: 16px;
                         spacing: 12px;
-                        alignment: space-between;
 
-                        VerticalLayout {
-                            spacing: 3px;
-                            alignment: center;
+                        Rectangle {
                             horizontal-stretch: 1;
+                            clip: true;
 
-                            HorizontalLayout {
-                                spacing: 6px;
-                                alignment: start;
+                            VerticalLayout {
+                                spacing: 3px;
+                                alignment: center;
+
+                                HorizontalLayout {
+                                    spacing: 6px;
+                                    alignment: start;
+                                    Text {
+                                        text: p.name != "" ? p.name : ("PID " + p.pid);
+                                        color: Theme.text-primary;
+                                        font-size: Theme.text-h3;
+                                        font-weight: 600;
+                                        vertical-alignment: center;
+                                        wrap: no-wrap;
+                                        overflow: elide;
+                                    }
+                                    PillBadge {
+                                        text: "PID " + p.pid;
+                                        fg: Theme.text-secondary;
+                                        bg: Theme.bg-elevated;
+                                    }
+                                    if p.parent-name != "" : PillBadge {
+                                        text: p.parent-name + " →";
+                                        fg: Theme.warning;
+                                        bg: Theme.warning-soft;
+                                    }
+                                    PillBadge {
+                                        text: p.flow-count + (I18n.zh ? " 流" : " flows");
+                                        fg: Theme.accent;
+                                        bg: Theme.accent-soft;
+                                    }
+                                }
+
                                 Text {
-                                    text: p.name != "" ? p.name : ("PID " + p.pid);
-                                    color: Theme.text-primary;
-                                    font-size: Theme.text-h3;
-                                    font-weight: 600;
-                                    vertical-alignment: center;
+                                    text: p.top-remote != "" ? (p.top-remote + "  ·  " + p.path) : p.path;
+                                    color: Theme.text-muted;
+                                    font-size: Theme.text-caption;
+                                    wrap: no-wrap;
                                     overflow: elide;
                                 }
-                                PillBadge {
-                                    text: "PID " + p.pid;
-                                    fg: Theme.text-secondary;
-                                    bg: Theme.bg-elevated;
-                                }
-                                if p.parent-name != "" : PillBadge {
-                                    text: p.parent-name + " →";
-                                    fg: Theme.warning;
-                                    bg: Theme.warning-soft;
-                                }
-                                PillBadge {
-                                    text: p.flow-count + (I18n.zh ? " 流" : " flows");
-                                    fg: Theme.accent;
-                                    bg: Theme.accent-soft;
-                                }
-                            }
 
-                            Text {
-                                text: p.top-remote != "" ? (p.top-remote + "  ·  " + p.path) : p.path;
-                                color: Theme.text-muted;
-                                font-size: Theme.text-caption;
-                                overflow: elide;
-                            }
-
-                            if p.cmdline != "" : Text {
-                                text: (I18n.zh ? "命令行: " : "Cmd: ") + p.cmdline;
-                                color: Theme.text-secondary;
-                                font-family: Theme.font-mono;
-                                font-size: Theme.text-micro;
-                                overflow: elide;
+                                if p.cmdline != "" : Text {
+                                    height: 15px;
+                                    text: (I18n.zh ? "命令行: " : "Cmd: ") + p.cmdline;
+                                    color: Theme.text-secondary;
+                                    font-family: Theme.font-mono;
+                                    font-size: Theme.text-micro;
+                                    vertical-alignment: center;
+                                    wrap: no-wrap;
+                                    overflow: elide;
+                                }
                             }
                         }
 

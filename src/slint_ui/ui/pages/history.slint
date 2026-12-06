@@ -303,6 +303,7 @@ export component HistoryPage inherits VerticalLayout {
                     for c in root.connections : Rectangle {
                         height: 62px;
                         background: ta.has-hover ? Theme.bg-elevated : transparent;
+                        clip: true;
                         ta := TouchArea {}
 
                         Rectangle {
@@ -533,6 +534,7 @@ export component HistoryPage inherits VerticalLayout {
                     vertical-stretch: 1;
                     for item in root.top-apps : Rectangle {
                         height: 68px;
+                        clip: true;
 
                         Rectangle {
                             x: 16px;

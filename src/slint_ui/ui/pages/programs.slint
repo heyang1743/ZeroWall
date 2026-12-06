@@ -255,6 +255,7 @@ export component ProgramsPage inherits VerticalLayout {
                 for app in root.apps : Rectangle {
                     height: app.notes != "" ? 72px : 60px;
                     background: row-ta.has-hover ? Theme.bg-elevated : transparent;
+                    clip: true;
 
                     row-ta := TouchArea {
                         double-clicked => { root.edit-app(app.app-id); }
