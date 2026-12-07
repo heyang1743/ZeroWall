@@ -14,6 +14,8 @@
 #include <conf/app.h>
 #include <conf/confappmanager.h>
 #include <engine/telemetry/iphelpersnapshot.h>
+#include <platform/icodesignverifier.h>
+#include <platform/platformfactory.h>
 #include <util/codesignutil.h>
 #include <util/fileutil.h>
 
@@ -115,7 +117,7 @@ void fillSignatureMetadata(WhitelistEntry &entry)
     if (FileUtil::isSvcHostService(entry.path, svc))
         return;
 
-    const CodeSignInfo sig = CodeSignUtil::verifyFile(entry.path);
+    const CodeSignInfo sig = PlatformFactory::codeSignVerifier()->verifyFile(entry.path);
     entry.isSigned = sig.isSigned;
     entry.isSignatureValid = sig.isValid;
     entry.publisher = sig.publisher;
@@ -425,7 +427,8 @@ bool WhitelistManager::isAutoTrustedBySignature(
     if ((!trustMicrosoft && !trustKnownPublishers) || exePath.isEmpty())
         return false;
 
-    const CodeSignInfo sig = CodeSignUtil::verifyFile(exePath);
+    auto *verifier = PlatformFactory::codeSignVerifier();
+    const CodeSignInfo sig = verifier->verifyFile(exePath);
     if (outPublisher) {
         *outPublisher = sig.publisher;
     }
@@ -437,7 +440,7 @@ bool WhitelistManager::isAutoTrustedBySignature(
         return true;
 
     if (trustKnownPublishers) {
-        return CodeSignUtil::isTrustedPublisher(sig.publisher, loadTrustedPublishers());
+        return verifier->isTrustedPublisher(sig.publisher, loadTrustedPublishers());
     }
 
     return false;

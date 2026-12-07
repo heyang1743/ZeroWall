@@ -2,11 +2,11 @@
 #define FORT_VERSION_H
 
 #define APP_VERSION_MAJOR	1
-#define APP_VERSION_MINOR	2
-#define APP_VERSION_PATCH	6
-#define APP_VERSION_STR		"1.2.6"
+#define APP_VERSION_MINOR	3
+#define APP_VERSION_PATCH	0
+#define APP_VERSION_STR		"1.3.0"
 #define APP_VERSION_BUILD_STR	""
-#define APP_VERSION		0x010206
+#define APP_VERSION		0x010300
 
 #define APP_NAME		"ZeroWall"
 #define APP_BASE		"ZeroWall"

@@ -49,7 +49,9 @@
 #include <engine/security/virustotalmanager.h>
 #include <engine/telemetry/iphelpersnapshot.h>
 #include <engine/update/appupdatemanager.h>
-#include <engine/wfp/wfpbackend.h>
+#include <platform/icodesignverifier.h>
+#include <platform/ifirewallengine.h>
+#include <platform/platformfactory.h>
 #include <engine/wfp/wfprulecompiler.h>
 #include <engine/whitelist/whitelistmanager.h>
 #include <fortglobal.h>
@@ -367,7 +369,7 @@ QJsonObject appRowToJson(const SqliteStmt &stmt, bool withSignature)
     o.insert("hasTimer", endTime > 0);
 
     if (withSignature && !isWildcard && !originPath.isEmpty()) {
-        const CodeSignInfo sig = CodeSignUtil::verifyFile(originPath);
+        const CodeSignInfo sig = PlatformFactory::codeSignVerifier()->verifyFile(originPath);
         o.insert("isSigned", sig.isSigned);
         o.insert("isSignatureValid", sig.isValid);
         o.insert("publisher", sig.publisher);
@@ -859,8 +861,8 @@ void ZeroWallApiServer::onWatchdogTick()
         return;
 
     if (auto *dm = safeIoC<DriverManager>()) {
-        if (WfpBackend *wfp = dm->wfpBackend()) {
-            wfp->verifyIntegrityAndHeal();
+        if (IFirewallEngine *fw = dm->firewallEngine()) {
+            fw->verifyIntegrityAndHeal();
         }
     }
 }
@@ -1433,6 +1435,18 @@ QJsonObject ZeroWallApiServer::handleStatusGet() const
 
     r.insert("wfpActive", dm ? dm->isDeviceOpened() : false);
 
+    const PlatformCapabilities caps = PlatformFactory::capabilities();
+    QJsonObject plat;
+    plat.insert("os", caps.osName);
+    plat.insert("firewallEngine", caps.firewallEngineName);
+    plat.insert("telemetryBackend", caps.telemetryBackendName);
+    plat.insert("codeSignBackend", caps.codeSignBackendName);
+    plat.insert("ipcTransport", caps.ipcTransportName);
+    plat.insert("serviceHost", caps.serviceHostName);
+    plat.insert("supportsSecondaryFirewall", caps.supportsSecondaryFirewall);
+    plat.insert("supportsQos", caps.supportsQos);
+    r.insert("platform", plat);
+
     int pausedMinsLeft = 0;
     if (m_pauseEndEpoch > 0) {
         const qint64 rem = m_pauseEndEpoch - DateUtil::getUnixTime();
@@ -1671,7 +1685,7 @@ QJsonObject ZeroWallApiServer::handleAppsGet(const QJsonObject &params, QString 
     r.insert("timerMinutesLeft", timerMinsLeft);
 
     if (!app.isWildcard && !app.appOriginPath.isEmpty()) {
-        const CodeSignInfo sig = CodeSignUtil::verifyFile(app.appOriginPath);
+        const CodeSignInfo sig = PlatformFactory::codeSignVerifier()->verifyFile(app.appOriginPath);
         r.insert("isSigned", sig.isSigned);
         r.insert("isSignatureValid", sig.isValid);
         r.insert("publisher", sig.publisher);

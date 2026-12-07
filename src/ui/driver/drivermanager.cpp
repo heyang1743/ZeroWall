@@ -5,10 +5,9 @@
 #include <driver/drivercommon.h>
 #include <engine/network/networkprofilemanager.h>
 #include <engine/network/portservicemanager.h>
-#include <engine/qos/qospolicymanager.h>
-#include <engine/telemetry/telemetrymanager.h>
-#include <engine/wfp/wfpbackend.h>
-#include <engine/winfw/winfwbackend.h>
+#include <platform/ifirewallengine.h>
+#include <platform/itelemetryprovider.h>
+#include <platform/platformfactory.h>
 #include <util/dateutil.h>
 #include <util/fileutil.h>
 #include <util/ioc/ioccontainer.h>
@@ -24,17 +23,31 @@ inline constexpr int PurgeIntervalMs = 30 * 1000;
 }
 
 DriverManager::DriverManager(QObject *parent, bool useEngine) :
+    DriverManager(PlatformFactory::createFirewallEngine(),
+            PlatformFactory::createSecondaryFirewallSync(),
+            PlatformFactory::createQosPolicyEngine(), nullptr, parent)
+{
+    m_useEngine = useEngine;
+    if (useEngine && m_firewallEngine) {
+        m_telemetry = PlatformFactory::createTelemetryProvider(m_firewallEngine.get(), this);
+    }
+}
+
+DriverManager::DriverManager(std::unique_ptr<IFirewallEngine> firewallEngine,
+        std::unique_ptr<ISecondaryFirewallSync> secondaryFirewall,
+        std::unique_ptr<IQosPolicyEngine> qosEngine,
+        std::unique_ptr<ITelemetryProvider> telemetryProvider, QObject *parent) :
     QObject(parent),
-    m_useEngine(useEngine),
-    m_wfpBackend(std::make_unique<WfpBackend>()),
-    m_winFwBackend(std::make_unique<WinFwBackend>()),
-    m_qosManager(std::make_unique<QosPolicyManager>()),
-    m_telemetry(useEngine ? std::make_unique<TelemetryManager>(m_wfpBackend.get()) : nullptr)
+    m_useEngine(firewallEngine != nullptr),
+    m_firewallEngine(std::move(firewallEngine)),
+    m_secondaryFirewall(std::move(secondaryFirewall)),
+    m_qosEngine(std::move(qosEngine)),
+    m_telemetry(std::move(telemetryProvider))
 {
     m_purgeTimer.setInterval(PurgeIntervalMs);
     connect(&m_purgeTimer, &QTimer::timeout, this, [this] {
-        if (m_isOpened && m_wfpBackend) {
-            m_wfpBackend->purgeExpired();
+        if (m_isOpened && m_firewallEngine) {
+            m_firewallEngine->purgeExpired();
         }
     });
 }
@@ -67,7 +80,7 @@ void DriverManager::setOpened(bool opened)
 
 void DriverManager::updateBackendError(bool ok)
 {
-    setErrorCode(ok ? 0 : m_wfpBackend->errorCode());
+    setErrorCode((ok || !m_firewallEngine) ? 0 : m_firewallEngine->errorCode());
 }
 
 bool DriverManager::isDeviceError() const
@@ -96,7 +109,7 @@ void DriverManager::setUp()
 
 bool DriverManager::syncNetworkPolicies()
 {
-    if (!m_wfpBackend)
+    if (!m_firewallEngine)
         return false;
 
     QVector<WfpPortServiceRule> portRules;
@@ -114,7 +127,7 @@ bool DriverManager::syncNetworkPolicies()
         }
     }
 
-    return m_wfpBackend->updateNetworkPolicies(
+    return m_firewallEngine->updateNetworkPolicies(
             portRules, trustedLan4, trustedLan6, publicBlockInbound);
 }
 
@@ -125,13 +138,13 @@ void DriverManager::tearDown()
 
 bool DriverManager::openDevice()
 {
-    if (!m_useEngine)
+    if (!m_useEngine || !m_firewallEngine)
         return false;
 
     if (m_isOpened)
         return true;
 
-    const bool ok = m_wfpBackend->open();
+    const bool ok = m_firewallEngine->open();
     updateBackendError(ok);
     setOpened(ok);
 
@@ -141,7 +154,7 @@ bool DriverManager::openDevice()
             m_telemetry->start();
         }
         m_purgeTimer.start();
-        qCInfo(LC) << "User-mode WFP engine opened successfully";
+        qCInfo(LC) << "Firewall engine opened successfully:" << m_firewallEngine->name();
     }
 
     return ok;
@@ -153,17 +166,19 @@ bool DriverManager::closeDevice()
     if (m_telemetry) {
         m_telemetry->stop();
     }
-    if (m_qosManager) {
-        m_qosManager->clearAllPolicies();
+    if (m_qosEngine) {
+        m_qosEngine->clearAllPolicies();
     }
-    if (m_winFwBackend) {
-        m_winFwBackend->close();
+    if (m_secondaryFirewall) {
+        m_secondaryFirewall->close();
     }
 
     if (!m_isOpened)
         return true;
 
-    m_wfpBackend->close();
+    if (m_firewallEngine) {
+        m_firewallEngine->close();
+    }
     setErrorCode(0);
     setOpened(false);
     return true;
@@ -177,29 +192,29 @@ bool DriverManager::validate(QByteArray &buf)
 
 bool DriverManager::writeServices(QByteArray &buf)
 {
-    if (!isDeviceOpened())
+    if (!isDeviceOpened() || !m_firewallEngine)
         return true;
 
-    const bool ok = m_wfpBackend->updateServices(buf);
+    const bool ok = m_firewallEngine->updateServices(buf);
     updateBackendError(ok);
     return ok;
 }
 
 bool DriverManager::writeConf(QByteArray &buf, bool onlyFlags)
 {
-    if (!isDeviceOpened())
+    if (!isDeviceOpened() || !m_firewallEngine)
         return true;
 
-    const bool ok = m_wfpBackend->updateConf(buf, onlyFlags);
+    const bool ok = m_firewallEngine->updateConf(buf, onlyFlags);
     updateBackendError(ok);
 
     if (ok) {
-        const QByteArray &liveConf = m_wfpBackend->confBuffer();
-        if (m_qosManager) {
-            m_qosManager->updateConf(liveConf);
+        const QByteArray &liveConf = m_firewallEngine->confBuffer();
+        if (m_qosEngine) {
+            m_qosEngine->updateConf(liveConf);
         }
-        if (m_winFwBackend) {
-            m_winFwBackend->updateConf(liveConf);
+        if (m_secondaryFirewall) {
+            m_secondaryFirewall->updateConf(liveConf);
         }
         if (!onlyFlags && m_telemetry) {
             m_telemetry->refreshRunningDynamicApps();
@@ -211,50 +226,50 @@ bool DriverManager::writeConf(QByteArray &buf, bool onlyFlags)
 
 bool DriverManager::writeApp(QByteArray &buf, bool remove)
 {
-    if (!isDeviceOpened())
+    if (!isDeviceOpened() || !m_firewallEngine)
         return true;
 
-    const bool ok = m_wfpBackend->updateApp(buf, remove);
+    const bool ok = m_firewallEngine->updateApp(buf, remove);
     updateBackendError(ok);
     return ok;
 }
 
 bool DriverManager::writeZones(QByteArray &buf, bool onlyFlags)
 {
-    if (!isDeviceOpened())
+    if (!isDeviceOpened() || !m_firewallEngine)
         return true;
 
-    const bool ok = m_wfpBackend->updateZones(buf, onlyFlags);
+    const bool ok = m_firewallEngine->updateZones(buf, onlyFlags);
     updateBackendError(ok);
     return ok;
 }
 
 bool DriverManager::writeHostIps(QByteArray &buf)
 {
-    if (!isDeviceOpened())
+    if (!isDeviceOpened() || !m_firewallEngine)
         return true;
 
-    const bool ok = m_wfpBackend->updateHostIps(buf);
+    const bool ok = m_firewallEngine->updateHostIps(buf);
     updateBackendError(ok);
     return ok;
 }
 
 bool DriverManager::writeRules(QByteArray &buf, bool onlyFlags)
 {
-    if (!isDeviceOpened())
+    if (!isDeviceOpened() || !m_firewallEngine)
         return true;
 
-    const bool ok = m_wfpBackend->updateRules(buf, onlyFlags);
+    const bool ok = m_firewallEngine->updateRules(buf, onlyFlags);
     updateBackendError(ok);
     return ok;
 }
 
 bool DriverManager::writeGroups(QByteArray &buf, bool onlyFlags)
 {
-    if (!isDeviceOpened())
+    if (!isDeviceOpened() || !m_firewallEngine)
         return true;
 
-    const bool ok = m_wfpBackend->updateGroups(buf, onlyFlags);
+    const bool ok = m_firewallEngine->updateGroups(buf, onlyFlags);
     updateBackendError(ok);
     return ok;
 }
@@ -264,46 +279,46 @@ bool DriverManager::writeSpeedLimits(QByteArray &buf, bool onlyFlags)
     if (!isDeviceOpened())
         return true;
 
-    if (m_qosManager) {
-        m_qosManager->updateSpeedLimits(buf, onlyFlags);
+    if (m_qosEngine) {
+        m_qosEngine->updateSpeedLimits(buf, onlyFlags);
     }
     return true;
 }
 
 bool DriverManager::writePeriods(QByteArray &buf)
 {
-    if (!isDeviceOpened())
+    if (!isDeviceOpened() || !m_firewallEngine)
         return true;
 
-    const bool ok = m_wfpBackend->updatePeriods(buf);
+    const bool ok = m_firewallEngine->updatePeriods(buf);
     updateBackendError(ok);
     return ok;
 }
 
 bool DriverManager::blockPendingFlows(const QVector<quint64> &flowIds)
 {
-    if (!isDeviceOpened())
+    if (!isDeviceOpened() || !m_firewallEngine)
         return true;
 
     if (m_telemetry) {
         m_telemetry->discardPendingFlowTemplates(flowIds);
     }
 
-    const bool ok = m_wfpBackend->removeTempAllowsForFlowIds(flowIds);
+    const bool ok = m_firewallEngine->removeTempAllowsForFlowIds(flowIds);
     updateBackendError(ok);
     return ok;
 }
 
 bool DriverManager::allowPendingFlows(const QVector<quint64> &flowIds)
 {
-    if (!isDeviceOpened())
+    if (!isDeviceOpened() || !m_firewallEngine)
         return true;
 
     bool allOk = true;
     for (const quint64 flowId : flowIds) {
         WfpTempAllow allow;
         if (m_telemetry && m_telemetry->takePendingFlowTemplate(flowId, allow)) {
-            if (!m_wfpBackend->addTempAllow(allow)) {
+            if (!m_firewallEngine->addTempAllow(allow)) {
                 allOk = false;
             }
         }
@@ -315,10 +330,10 @@ bool DriverManager::allowPendingFlows(const QVector<quint64> &flowIds)
 
 bool DriverManager::allowPendingFlow(const WfpTempAllow &allow)
 {
-    if (!isDeviceOpened())
+    if (!isDeviceOpened() || !m_firewallEngine)
         return true;
 
-    const bool ok = m_wfpBackend->addTempAllow(allow);
+    const bool ok = m_firewallEngine->addTempAllow(allow);
     updateBackendError(ok);
     return ok;
 }
@@ -326,17 +341,17 @@ bool DriverManager::allowPendingFlow(const WfpTempAllow &allow)
 bool DriverManager::reauthPendingFlows(const QVector<quint64> &flowIds)
 {
     Q_UNUSED(flowIds);
-    if (!isDeviceOpened())
+    if (!isDeviceOpened() || !m_firewallEngine)
         return true;
 
-    const bool ok = m_wfpBackend->syncAll();
+    const bool ok = m_firewallEngine->syncAll();
     updateBackendError(ok);
     return ok;
 }
 
 bool DriverManager::allowProcess(quint32 processId, quint32 seconds)
 {
-    if (!isDeviceOpened())
+    if (!isDeviceOpened() || !m_firewallEngine)
         return true;
 
     ProcessInfo pi(processId);
@@ -350,24 +365,24 @@ bool DriverManager::allowProcess(quint32 processId, quint32 seconds)
     allow.appPath = exePath;
     allow.expireAt = (seconds > 0) ? (DateUtil::getUnixTime() + qint64(seconds)) : 0;
 
-    const bool ok = m_wfpBackend->addTempAllow(allow);
+    const bool ok = m_firewallEngine->addTempAllow(allow);
     updateBackendError(ok);
     return ok;
 }
 
 bool DriverManager::setWinFirewallEnabled(bool enabled)
 {
-    if (!m_winFwBackend)
+    if (!m_secondaryFirewall)
         return false;
 
     if (enabled) {
-        if (m_wfpBackend) {
-            m_winFwBackend->updateConf(m_wfpBackend->confBuffer());
+        if (m_firewallEngine) {
+            m_secondaryFirewall->updateConf(m_firewallEngine->confBuffer());
         }
-        return m_winFwBackend->open();
+        return m_secondaryFirewall->open();
     }
 
-    m_winFwBackend->close();
+    m_secondaryFirewall->close();
     return true;
 }
 

@@ -11,19 +11,27 @@ Guidance for coding agents working on **ZeroWall**.
   - **Engine B (Default OFF, opt-in)**: Windows Defender Firewall (`INetFwPolicy2`) sync under rule group `"ZeroWall"` (`src/ui/engine/winfw/`).
   - **Telemetry & QoS**: ETW + WFP NetEvent + IP Helper (`src/ui/engine/telemetry/`), Policy-based QoS (`src/ui/engine/qos/`).
   - **Smart Protection**: Smart Risk Guard (`src/ui/engine/risk/`), Offline Authenticode verifier (`src/ui/util/codesignutil.*`), Whitelist presets & local scanner (`src/ui/engine/whitelist/`).
+  - **Platform Abstraction Layer (`src/ui/platform/`, `src/common/platform/`, `src/slint_ui/src/platform/`)**: Cross-platform PAL interfaces (`IFirewallEngine`, `ISecondaryFirewallSync`, `IQosPolicyEngine`, `ITelemetryProvider`, `ICodeSignVerifier`, `ZeroWallCrypto`, `IIpcClient`, `ITrayHost`, `PlatformFactory`) decoupling core firewall logic from Windows implementations.
   - **Local API**: Named-Pipe JSON-RPC server `\\.\pipe\ZeroWallApi` (`src/ui/rpc/zerowallapiserver.*`).
 - **Desktop Frontend (`src/slint_ui/`)**: Native Slint C++20 UI (`ZeroWallUI.exe`, CMake + MSVC 2022) with zero Qt/WebView2 dependency and native Win32 DPI-aware system tray host (`src/slint_ui/src/trayhost.*`).
 
 ## Build & Test
 
-### Backend + 6 GoogleTest Suites (`ZeroWall.exe`)
+### Unified Cross-Platform CMake (Backend + Slint UI + 8 GoogleTest Suites)
+```bat
+cmake -S . -B build\build-cmake -G "Visual Studio 17 2022" -A x64 -DCMAKE_PREFIX_PATH="C:\Qt\6.8.3\msvc2022_64;D:\fort\build\slint-sdk"
+cmake --build build\build-cmake --config Release --parallel
+ctest --test-dir build\build-cmake -C Release --output-on-failure
+```
+
+### Legacy qmake Backend + 8 GoogleTest Suites (`ZeroWall.exe`)
 ```bat
 call "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars64.bat"
 mkdir build\build-win10 && cd build\build-win10
 qmake.exe -r -o Makefile ..\..\src\ZeroWall.pro -spec win32-msvc "CONFIG-=qml_debug" "CONFIG+=tests"
 jom
 ```
-Run `ActivityTest`, `ConfTest`, `DnsTest`, `LogBufferTest`, `StatTest`, and `UtilTest` from their respective build subdirectories (requires `GOOGLETEST_DIR`).
+Run `ActivityTest`, `ConfTest`, `DnsTest`, `LogBufferTest`, `PalTest`, `SecurityTest`, `StatTest`, and `UtilTest` from their respective build subdirectories (requires `GOOGLETEST_DIR`).
 
 ### Slint C++ Frontend (`ZeroWallUI.exe`)
 ```bat

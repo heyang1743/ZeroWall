@@ -11,10 +11,10 @@
 #include <util/classhelpers.h>
 #include <util/ioc/iocservice.h>
 
-class QosPolicyManager;
-class TelemetryManager;
-class WfpBackend;
-class WinFwBackend;
+class IFirewallEngine;
+class IQosPolicyEngine;
+class ISecondaryFirewallSync;
+class ITelemetryProvider;
 struct WfpTempAllow;
 
 class DriverManager : public QObject, public IocService
@@ -23,10 +23,18 @@ class DriverManager : public QObject, public IocService
 
 public:
     explicit DriverManager(QObject *parent = nullptr, bool useEngine = true);
+    DriverManager(std::unique_ptr<IFirewallEngine> firewallEngine,
+            std::unique_ptr<ISecondaryFirewallSync> secondaryFirewall,
+            std::unique_ptr<IQosPolicyEngine> qosEngine,
+            std::unique_ptr<ITelemetryProvider> telemetryProvider, QObject *parent = nullptr);
     ~DriverManager() override;
     CLASS_DELETE_COPY_MOVE(DriverManager)
 
-    WfpBackend *wfpBackend() const { return m_wfpBackend.get(); }
+    IFirewallEngine *firewallEngine() const { return m_firewallEngine.get(); }
+    IFirewallEngine *wfpBackend() const { return m_firewallEngine.get(); }
+    ISecondaryFirewallSync *secondaryFirewall() const { return m_secondaryFirewall.get(); }
+    IQosPolicyEngine *qosEngine() const { return m_qosEngine.get(); }
+    ITelemetryProvider *telemetryProvider() const { return m_telemetry.get(); }
 
     quint32 errorCode() const { return m_errorCode; }
     QString errorMessage() const;
@@ -81,10 +89,10 @@ private:
 
     quint32 m_errorCode = 0;
 
-    std::unique_ptr<WfpBackend> m_wfpBackend;
-    std::unique_ptr<WinFwBackend> m_winFwBackend;
-    std::unique_ptr<QosPolicyManager> m_qosManager;
-    std::unique_ptr<TelemetryManager> m_telemetry;
+    std::unique_ptr<IFirewallEngine> m_firewallEngine;
+    std::unique_ptr<ISecondaryFirewallSync> m_secondaryFirewall;
+    std::unique_ptr<IQosPolicyEngine> m_qosEngine;
+    std::unique_ptr<ITelemetryProvider> m_telemetry;
     QTimer m_purgeTimer;
 };
 

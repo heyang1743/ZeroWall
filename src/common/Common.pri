@@ -9,6 +9,11 @@ SOURCES += \
     $$PWD/fort_wildmatch.c \
     $$PWD/processhardening.cpp
 
+win32 {
+    SOURCES += \
+        $$PWD/platform/cryptoprovider_win.cpp
+}
+
 HEADERS += \
     $$PWD/common.h \
     $$PWD/common_types.h \
@@ -20,4 +25,5 @@ HEADERS += \
     $$PWD/fortguid.h \
     $$PWD/fortlog.h \
     $$PWD/fort_wildmatch.h \
+    $$PWD/platform/icryptoprovider.h \
     $$PWD/processhardening.h

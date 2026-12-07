@@ -5,36 +5,31 @@
 #include <string>
 #include <thread>
 
+#include "platform/itrayhost.h"
+
 // Native Win32 system tray host (Shell_NotifyIconW) running on its own ultra-lightweight
 // hidden message window thread. Loads the full-bleed ZeroWall.ico at exact system tray DPI
 // so the tray icon is crisp and full-sized on 100%-250% displays.
-class TrayHost
+class TrayHost : public ITrayHost
 {
 public:
-    struct Callbacks
-    {
-        std::function<void()> onShowWindow;
-        std::function<void(bool enabled)> onToggleFilter;
-        std::function<void(int mode)> onSetFilterMode;
-        std::function<void()> onPause15Min;
-        std::function<void(bool lockAll)> onToggleLockdown;
-        std::function<void(const std::string &profile)> onSetNetworkProfile;
-        std::function<void()> onQuit;
-    };
+    using Callbacks = ITrayHost::Callbacks;
 
     TrayHost();
-    ~TrayHost();
+    ~TrayHost() override;
 
     TrayHost(const TrayHost &) = delete;
     TrayHost &operator=(const TrayHost &) = delete;
 
-    void start(Callbacks callbacks);
-    void stop();
+    const char *backendName() const override { return "Win32 Shell_NotifyIconW"; }
+
+    void start(Callbacks callbacks) override;
+    void stop() override;
 
     void updateStatus(bool connected, bool filterEnabled, int filterMode, int alertCount,
-            int blockTraffic = 0, int networkProfile = 0);
-    void setChinese(bool zh);
-    void showBalloon(const std::wstring &title, const std::wstring &text);
+            int blockTraffic = 0, int networkProfile = 0) override;
+    void setChinese(bool zh) override;
+    void showBalloon(const std::wstring &title, const std::wstring &text) override;
 
     // Utility to apply Win11 Dark/Light titlebar, rounded corners & icon to any visible ZeroWall top-level HWND.
     static void styleTopLevelWindow(bool darkMode, bool maximized = false);

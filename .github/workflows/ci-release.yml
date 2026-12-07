@@ -155,13 +155,13 @@ jobs:
             Pop-Location
           }
 
-      - name: Run All 7 GoogleTest Suites (incl. SecurityTest)
+      - name: Run All 8 GoogleTest Suites (incl. PalTest & SecurityTest)
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
           $qtBin = Split-Path (Get-Command qmake.exe).Source -Parent
           $env:PATH = "$qtBin;$env:PATH"
-          $suites = @('UtilTest', 'ConfTest', 'DnsTest', 'StatTest', 'ActivityTest', 'LogBufferTest', 'SecurityTest')
+          $suites = @('UtilTest', 'ConfTest', 'DnsTest', 'StatTest', 'ActivityTest', 'LogBufferTest', 'PalTest', 'SecurityTest')
           foreach ($s in $suites) {
             Write-Output "=== Running $s ==="
             $dir = "build\build-win10\tests\$s"

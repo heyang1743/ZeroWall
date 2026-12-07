@@ -100,6 +100,8 @@ SOURCES += \
     engine/wfp/wfpsession.cpp \
     engine/whitelist/whitelistmanager.cpp \
     engine/winfw/winfwbackend.cpp \
+    platform/windows/wincodesignverifier.cpp \
+    platform/windows/winplatformfactory.cpp \
     form/basecontroller.cpp \
     form/conn/appalertconnswindow.cpp \
     form/conn/appalertpendingconnswindow.cpp \
@@ -512,6 +514,11 @@ HEADERS += \
     engine/wfp/wfpweights.h \
     engine/whitelist/whitelistmanager.h \
     engine/winfw/winfwbackend.h \
+    platform/icodesignverifier.h \
+    platform/ifirewallengine.h \
+    platform/itelemetryprovider.h \
+    platform/platformfactory.h \
+    platform/windows/wincodesignverifier.h \
     form/basecontroller.h \
     form/conn/appalertconnswindow.h \
     form/conn/appalertpendingconnswindow.h \

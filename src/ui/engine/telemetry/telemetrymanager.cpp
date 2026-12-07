@@ -7,7 +7,7 @@
 #include <conf/confmanager.h>
 #include <conf/firewallconf.h>
 #include <driver/drivercommon.h>
-#include <engine/wfp/wfpbackend.h>
+#include <platform/ifirewallengine.h>
 #include <engine/whitelist/whitelistmanager.h>
 #include <fortglobal.h>
 #include <log/logentryapp.h>
@@ -37,8 +37,8 @@ inline constexpr int FlushPeriodMs = 500; // Matches FORT_LOG_TIMER_PERIOD
 
 } // namespace
 
-TelemetryManager::TelemetryManager(WfpBackend *wfpBackend, QObject *parent) :
-    QObject(parent), m_wfpBackend(wfpBackend)
+TelemetryManager::TelemetryManager(IFirewallEngine *firewallEngine, QObject *parent) :
+    QObject(parent), m_wfpBackend(firewallEngine)
 {
     m_flushTimer.setInterval(FlushPeriodMs);
 
@@ -63,8 +63,8 @@ bool TelemetryManager::start()
 
     m_running = true;
 
-    if (m_wfpBackend && m_wfpBackend->engineHandle()) {
-        if (!m_wfpEvents.start(m_wfpBackend->engineHandle())) {
+    if (m_wfpBackend && m_wfpBackend->nativeEngineHandle()) {
+        if (!m_wfpEvents.start(m_wfpBackend->nativeEngineHandle())) {
             qCWarning(LC) << "WFP NetEvent subscription unavailable (requires elevated privileges)";
         }
     }

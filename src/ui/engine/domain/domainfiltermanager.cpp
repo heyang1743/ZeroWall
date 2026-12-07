@@ -22,7 +22,7 @@
 
 #include <dns/dnsclientmanager.h>
 #include <driver/drivermanager.h>
-#include <engine/wfp/wfpbackend.h>
+#include <platform/ifirewallengine.h>
 #include <fortglobal.h>
 #include <util/dateutil.h>
 #include <util/net/netdownloader.h>
@@ -1043,8 +1043,8 @@ void DomainFilterManager::computeEffectiveWfpIps(QVector<WfpIp4Range> &allow4,
 void DomainFilterManager::syncToWfp()
 {
     auto *dm = safeIoC<DriverManager>();
-    WfpBackend *wfp = dm ? dm->wfpBackend() : nullptr;
-    if (!wfp)
+    IFirewallEngine *fw = dm ? dm->firewallEngine() : nullptr;
+    if (!fw)
         return;
 
     QVector<WfpIp4Range> allow4;
@@ -1053,7 +1053,7 @@ void DomainFilterManager::syncToWfp()
     QVector<WfpIp6Range> block6;
     computeEffectiveWfpIps(allow4, allow6, block4, block6);
 
-    wfp->updateDomainIps(allow4, allow6, block4, block6);
+    fw->updateDomainIps(allow4, allow6, block4, block6);
 }
 
 void DomainFilterManager::onDnsAnswerObserved(quint32 pid, const QString &name,

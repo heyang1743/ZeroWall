@@ -7,6 +7,8 @@
 #include <QString>
 #include <QVector>
 
+#include <platform/ifirewallengine.h>
+
 struct QosPolicySpec
 {
     quint8 limitId = 0;
@@ -18,24 +20,26 @@ struct QosPolicySpec
     bool operator==(const QosPolicySpec &o) const = default;
 };
 
-class QosPolicyManager
+class QosPolicyManager : public IQosPolicyEngine
 {
 public:
     static constexpr const char *PolicyNamePrefix = "ZeroWall_";
 
     QosPolicyManager() = default;
-    ~QosPolicyManager();
+    ~QosPolicyManager() override;
 
     QosPolicyManager(const QosPolicyManager &) = delete;
     QosPolicyManager &operator=(const QosPolicyManager &) = delete;
 
-    bool updateConf(const QByteArray &confBuf);
-    bool updateSpeedLimits(const QByteArray &buf, bool onlyFlags);
+    QString backendName() const override { return QStringLiteral("Windows Policy-based QoS (WMI)"); }
 
-    bool syncPolicies();
-    void clearAllPolicies();
+    bool updateConf(const QByteArray &confBuf) override;
+    bool updateSpeedLimits(const QByteArray &buf, bool onlyFlags) override;
 
-    int activePolicyCount() const;
+    bool syncPolicies() override;
+    void clearAllPolicies() override;
+
+    int activePolicyCount() const override;
 
     // Pure testable mapper: computes active outbound QoS policies from binary conf buffers
     static QVector<QosPolicySpec> computeDesiredPolicies(

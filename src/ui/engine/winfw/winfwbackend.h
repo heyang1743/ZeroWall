@@ -7,7 +7,7 @@
 #include <QString>
 #include <QVector>
 
-#include <engine/ifirewallbackend.h>
+#include <platform/ifirewallengine.h>
 
 struct WinFwRuleSpec
 {
@@ -20,7 +20,7 @@ struct WinFwRuleSpec
     bool operator==(const WinFwRuleSpec &o) const = default;
 };
 
-class WinFwBackend : public IFirewallBackend
+class WinFwBackend : public ISecondaryFirewallSync
 {
 public:
     static constexpr const char *RuleGroupName = "ZeroWall";
@@ -38,7 +38,7 @@ public:
     void close() override;
     bool syncAll() override;
 
-    bool updateConf(const QByteArray &confBuf);
+    bool updateConf(const QByteArray &confBuf) override;
 
     // Removes all rules in wf.msc belonging strictly to Grouping == "ZeroWall"
     static bool clearAllFortRules();

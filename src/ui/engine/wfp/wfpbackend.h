@@ -9,13 +9,13 @@
 
 #include <common/fortconf.h>
 #include <driver/drivercommon.h>
-#include <engine/ifirewallbackend.h>
+#include <platform/ifirewallengine.h>
 
 #include "hostiptable.h"
 #include "wfprulecompiler.h"
 #include "wfpsession.h"
 
-class WfpBackend : public IFirewallBackend
+class WfpBackend : public IFirewallEngine
 {
 public:
     WfpBackend() = default;
@@ -25,52 +25,53 @@ public:
 
     bool isOpen() const override { return m_session.isOpen(); }
     quint32 errorCode() const override { return m_session.lastError(); }
-    bool isTamperGuardActive() const { return m_session.isTamperGuardActive(); }
+    bool isTamperGuardActive() const override { return m_session.isTamperGuardActive(); }
 
     void *engineHandle() const { return m_session.engineHandle(); }
+    void *nativeEngineHandle() const override { return m_session.engineHandle(); }
 
     bool open() override;
     void close() override;
     bool syncAll() override;
-    int verifyIntegrityAndHeal();
+    int verifyIntegrityAndHeal() override;
 
-    bool updateConf(const QByteArray &buf, bool onlyFlags);
-    bool updateApp(const QByteArray &buf, bool remove);
-    bool updateZones(const QByteArray &buf, bool onlyFlags);
-    bool updateHostIps(const QByteArray &buf);
-    bool updateRules(const QByteArray &buf, bool onlyFlags);
-    bool updateGroups(const QByteArray &buf, bool onlyFlags);
-    bool updatePeriods(const QByteArray &buf);
-    bool updateServices(const QByteArray &buf);
+    bool updateConf(const QByteArray &buf, bool onlyFlags) override;
+    bool updateApp(const QByteArray &buf, bool remove) override;
+    bool updateZones(const QByteArray &buf, bool onlyFlags) override;
+    bool updateHostIps(const QByteArray &buf) override;
+    bool updateRules(const QByteArray &buf, bool onlyFlags) override;
+    bool updateGroups(const QByteArray &buf, bool onlyFlags) override;
+    bool updatePeriods(const QByteArray &buf) override;
+    bool updateServices(const QByteArray &buf) override;
 
-    bool addTempAllow(const WfpTempAllow &allow);
-    bool removeTempAllowsForProcess(quint32 processId);
-    bool removeTempAllowsForFlowIds(const QVector<quint64> &flowIds);
+    bool addTempAllow(const WfpTempAllow &allow) override;
+    bool removeTempAllowsForProcess(quint32 processId) override;
+    bool removeTempAllowsForFlowIds(const QVector<quint64> &flowIds) override;
 
-    bool addDynamicApp(const WfpDynamicApp &dynApp);
-    bool removeDynamicAppsForProcess(quint32 processId);
+    bool addDynamicApp(const WfpDynamicApp &dynApp) override;
+    bool removeDynamicAppsForProcess(quint32 processId) override;
 
     bool updateDomainIps(const QVector<WfpIp4Range> &allow4, const QVector<WfpIp6Range> &allow6,
-            const QVector<WfpIp4Range> &block4, const QVector<WfpIp6Range> &block6);
+            const QVector<WfpIp4Range> &block4, const QVector<WfpIp6Range> &block6) override;
 
     bool updateNetworkPolicies(const QVector<WfpPortServiceRule> &portRules,
             const QVector<WfpIp4Range> &trustedLan4, const QVector<WfpIp6Range> &trustedLan6,
-            bool publicBlockInbound);
+            bool publicBlockInbound) override;
 
-    void purgeExpired();
+    void purgeExpired() override;
 
-    bool findMetaByFilterId(quint64 filterId, WfpFilterMeta &outMeta) const;
+    bool findMetaByFilterId(quint64 filterId, WfpFilterMeta &outMeta) const override;
 
     // Evaluates a connection against the live compiled buffers using the shared C evaluator
     DriverCommon::ConnFilterResult evaluateConn(
-            PFORT_CONF_META_CONN conn, const QString &appPath) const;
+            PFORT_CONF_META_CONN conn, const QString &appPath) const override;
 
-    bool findAppForPath(const QString &appPath, FORT_CONF_APP_FIND_RESULT &outApp) const;
+    bool findAppForPath(const QString &appPath, FORT_CONF_APP_FIND_RESULT &outApp) const override;
 
-    const QByteArray &confBuffer() const { return m_confBuf; }
-    const QByteArray &zonesBuffer() const { return m_zonesBuf; }
-    const QByteArray &rulesBuffer() const { return m_rulesBuf; }
-    const QByteArray &groupsBuffer() const { return m_groupsBuf; }
+    const QByteArray &confBuffer() const override { return m_confBuf; }
+    const QByteArray &zonesBuffer() const override { return m_zonesBuf; }
+    const QByteArray &rulesBuffer() const override { return m_rulesBuf; }
+    const QByteArray &groupsBuffer() const override { return m_groupsBuf; }
 
 private:
     bool syncAllLocked();

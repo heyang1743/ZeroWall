@@ -10,32 +10,36 @@
 #include <thread>
 
 #include "minijson.h"
+#include "platform/iipctransport.h"
 
 // Pure Win32 Named-Pipe JSON-RPC client connecting to \\.\pipe\ZeroWallApi.
 // Zero Qt dependency; keeps UI memory overhead minimal.
-class ApiClient
+class ApiClient : public IIpcClient
 {
 public:
-    using ResponseCallback = std::function<void(bool ok, const minijson::Value &result, const std::string &error)>;
-    using EventCallback = std::function<void(const std::string &eventName, const minijson::Value &data)>;
-    using ConnectionCallback = std::function<void(bool connected)>;
+    using ResponseCallback = IIpcClient::ResponseCallback;
+    using EventCallback = IIpcClient::EventCallback;
+    using ConnectionCallback = IIpcClient::ConnectionCallback;
 
     ApiClient();
-    ~ApiClient();
+    ~ApiClient() override;
 
     ApiClient(const ApiClient &) = delete;
     ApiClient &operator=(const ApiClient &) = delete;
 
-    void setEventCallback(EventCallback cb);
-    void setConnectionCallback(ConnectionCallback cb);
+    const char *transportName() const override { return "Windows Named Pipe (HMAC-SHA384)"; }
 
-    void start();
-    void stop();
+    void setEventCallback(EventCallback cb) override;
+    void setConnectionCallback(ConnectionCallback cb) override;
 
-    bool isConnected() const { return m_connected.load(); }
+    void start() override;
+    void stop() override;
+
+    bool isConnected() const override { return m_connected.load(); }
 
     // Asynchronous JSON-RPC call (safe from UI thread; callback runs on reader/worker thread).
-    void callAsync(const std::string &method, const minijson::Value &params, ResponseCallback cb);
+    void callAsync(const std::string &method, const minijson::Value &params,
+            ResponseCallback cb) override;
 
     // Portable & Windows Service lifecycle helpers.
     static bool isPortableMode();

@@ -3,6 +3,8 @@
 #include <QFileInfo>
 #include <QSet>
 
+#include <platform/icodesignverifier.h>
+#include <platform/platformfactory.h>
 #include <util/fileutil.h>
 
 namespace {
@@ -252,8 +254,9 @@ ProcessRiskReport ProcessRiskAnalyzer::analyze(const ProcessRiskContext &ctx)
         return report;
     }
 
-    const CodeSignInfo sig =
-            ctx.hasPreloadedSignInfo ? ctx.signInfo : CodeSignUtil::verifyFile(ctx.exePath);
+    const CodeSignInfo sig = ctx.hasPreloadedSignInfo
+            ? ctx.signInfo
+            : PlatformFactory::codeSignVerifier()->verifyFile(ctx.exePath);
 
     scoreSignature(sig, report);
 
