@@ -4,6 +4,7 @@
 
 #include <common/platform/icryptoprovider.h>
 #include <driver/drivermanager.h>
+#include <engine/network/networkprofilemanager.h>
 #include <engine/risk/processriskanalyzer.h>
 #include <platform/icodesignverifier.h>
 #include <platform/ifirewallengine.h>
@@ -331,4 +332,38 @@ TEST(PalTest, portableCryptoProviderFacade)
     std::string secret = "top-secret-key";
     ZeroWallCrypto::secureZeroString(secret);
     ASSERT_TRUE(secret.empty());
+}
+
+TEST(PalTest, networkProfileSwitchNoDeadlock)
+{
+    NetworkProfileManager npm;
+    QStringList observedProfiles;
+
+    // Re-enter activeProfile() / effectiveBlockInbound() synchronously on every signal
+    // (mirrors ZeroWallApiServer::onStatusChanged -> handleStatusGet).
+    QObject::connect(&npm, &NetworkProfileManager::networkStateChanged, &npm, [&] {
+        observedProfiles.append(npm.activeProfile());
+        (void) npm.effectiveBlockInbound();
+        (void) npm.effectiveAutoStealth();
+    });
+    QObject::connect(&npm, &NetworkProfileManager::policyChanged, &npm, [&] {
+        (void) npm.activeProfile();
+    });
+
+    QString err;
+    ASSERT_TRUE(npm.setProfileForNetwork(QString(), QStringLiteral("work"), QString(), &err));
+    ASSERT_EQ(npm.activeProfile(), QStringLiteral("work"));
+    ASSERT_FALSE(npm.effectiveBlockInbound());
+
+    ASSERT_TRUE(npm.setProfileForNetwork(QString(), QStringLiteral("public"), QString(), &err));
+    ASSERT_EQ(npm.activeProfile(), QStringLiteral("public"));
+    ASSERT_TRUE(npm.effectiveBlockInbound());
+    ASSERT_TRUE(npm.effectiveAutoStealth());
+
+    ASSERT_TRUE(npm.setProfileForNetwork(QString(), QStringLiteral("home"), QString(), &err));
+    ASSERT_EQ(npm.activeProfile(), QStringLiteral("home"));
+    ASSERT_FALSE(npm.effectiveBlockInbound());
+    ASSERT_FALSE(npm.effectiveAutoStealth());
+
+    ASSERT_EQ(observedProfiles.size(), 3);
 }

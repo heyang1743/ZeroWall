@@ -98,7 +98,7 @@ private:
     bool loadFromDisk();
     bool saveToDiskLocked() const;
     QString computeEffectiveProfileLocked() const;
-    void applyStealthAutoSyncLocked(const QString &newProfile);
+    void applyStealthAutoSync(const QString &newProfile, bool autoStealthOnPublic);
 
 private:
     QString m_filePath;

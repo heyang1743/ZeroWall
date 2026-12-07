@@ -282,6 +282,7 @@ bool NetworkProfileManager::refreshAdapters()
     bool stateChanged = false;
     bool profileChanged = false;
     QString newProfile;
+    bool autoStealthOnPublic = false;
 
     {
         QMutexLocker locker(&m_mutex);
@@ -328,13 +329,16 @@ bool NetworkProfileManager::refreshAdapters()
 
         newProfile = computeEffectiveProfileLocked();
         m_effectiveProfile = newProfile;
+        autoStealthOnPublic = m_policy.autoStealthOnPublic;
 
         stateChanged = (oldKey != m_activeNetworkKey) || (oldCount != m_adapters.size());
         profileChanged = (oldProfile != newProfile);
+    }
 
-        if (profileChanged) {
-            applyStealthAutoSyncLocked(newProfile);
-        }
+    // Must run outside m_mutex: saveFlags() synchronously emits confChanged() -> handleStatusGet()
+    // which re-enters activeProfile() on the same thread.
+    if (profileChanged) {
+        applyStealthAutoSync(newProfile, autoStealthOnPublic);
     }
 
     if (stateChanged || profileChanged) {
@@ -444,6 +448,7 @@ bool NetworkProfileManager::setProfileForNetwork(
     }
 
     QString newEffective;
+    bool autoStealthOnPublic = false;
     {
         QMutexLocker locker(&m_mutex);
 
@@ -480,10 +485,11 @@ bool NetworkProfileManager::setProfileForNetwork(
 
         newEffective = computeEffectiveProfileLocked();
         m_effectiveProfile = newEffective;
-        applyStealthAutoSyncLocked(newEffective);
+        autoStealthOnPublic = m_policy.autoStealthOnPublic;
         saveToDiskLocked();
     }
 
+    applyStealthAutoSync(newEffective, autoStealthOnPublic);
     emit networkStateChanged();
     emit policyChanged();
     return true;
@@ -492,18 +498,19 @@ bool NetworkProfileManager::setProfileForNetwork(
 bool NetworkProfileManager::setPolicy(
         bool autoFollowNetwork, bool autoStealthOnPublic, bool blockInboundOnPublic)
 {
+    QString newEffective;
     {
         QMutexLocker locker(&m_mutex);
         m_policy.autoFollowNetwork = autoFollowNetwork;
         m_policy.autoStealthOnPublic = autoStealthOnPublic;
         m_policy.blockInboundOnPublic = blockInboundOnPublic;
 
-        const QString newEffective = computeEffectiveProfileLocked();
+        newEffective = computeEffectiveProfileLocked();
         m_effectiveProfile = newEffective;
-        applyStealthAutoSyncLocked(newEffective);
         saveToDiskLocked();
     }
 
+    applyStealthAutoSync(newEffective, autoStealthOnPublic);
     emit networkStateChanged();
     emit policyChanged();
     return true;
@@ -569,7 +576,8 @@ QString NetworkProfileManager::computeEffectiveProfileLocked() const
                                                         : QStringLiteral("home");
 }
 
-void NetworkProfileManager::applyStealthAutoSyncLocked(const QString &newProfile)
+void NetworkProfileManager::applyStealthAutoSync(
+        const QString &newProfile, bool autoStealthOnPublic)
 {
     auto *ioc = IoCPinned();
     if (!ioc)
@@ -579,26 +587,35 @@ void NetworkProfileManager::applyStealthAutoSyncLocked(const QString &newProfile
         return;
 
     FirewallConf &conf = confManager->conf();
-    const bool wantAutoStealth =
-            (newProfile == QLatin1String("public") && m_policy.autoStealthOnPublic);
+    const bool wantAutoStealth = (newProfile == QLatin1String("public") && autoStealthOnPublic);
+    bool needSave = false;
+    bool targetStealth = conf.stealthMode();
 
-    if (wantAutoStealth) {
-        if (!m_stealthOverriddenByPublic) {
-            m_stealthBeforePublic = conf.stealthMode();
-            m_stealthOverriddenByPublic = true;
+    {
+        QMutexLocker locker(&m_mutex);
+        if (wantAutoStealth) {
+            if (!m_stealthOverriddenByPublic) {
+                m_stealthBeforePublic = conf.stealthMode();
+                m_stealthOverriddenByPublic = true;
+            }
+            if (!conf.stealthMode()) {
+                targetStealth = true;
+                needSave = true;
+            }
+        } else if (m_stealthOverriddenByPublic) {
+            m_stealthOverriddenByPublic = false;
+            if (conf.stealthMode() != m_stealthBeforePublic) {
+                targetStealth = m_stealthBeforePublic;
+                needSave = true;
+            }
         }
-        if (!conf.stealthMode()) {
-            conf.setStealthMode(true);
-            conf.setFlagsEdited(FirewallConf::AllFlagGroups);
-            confManager->saveFlags();
-        }
-    } else if (m_stealthOverriddenByPublic) {
-        m_stealthOverriddenByPublic = false;
-        if (conf.stealthMode() != m_stealthBeforePublic) {
-            conf.setStealthMode(m_stealthBeforePublic);
-            conf.setFlagsEdited(FirewallConf::AllFlagGroups);
-            confManager->saveFlags();
-        }
+    }
+
+    // Never hold m_mutex while calling saveFlags() — it emits confChanged() synchronously.
+    if (needSave) {
+        conf.setStealthMode(targetStealth);
+        conf.setFlagsEdited(FirewallConf::AllFlagGroups);
+        confManager->saveFlags();
     }
 }
 
@@ -672,15 +689,19 @@ bool NetworkProfileManager::importConfigJson(const QJsonObject &obj, QString &er
         nextKnown.append(std::move(kn));
     }
 
+    QString newEffective;
+    bool autoStealthOnPublic = false;
     {
         QMutexLocker locker(&m_mutex);
         m_policy = std::move(nextPolicy);
         m_knownNetworks = std::move(nextKnown);
-        m_effectiveProfile = computeEffectiveProfileLocked();
-        applyStealthAutoSyncLocked(m_effectiveProfile);
+        newEffective = computeEffectiveProfileLocked();
+        m_effectiveProfile = newEffective;
+        autoStealthOnPublic = m_policy.autoStealthOnPublic;
         saveToDiskLocked();
     }
 
+    applyStealthAutoSync(newEffective, autoStealthOnPublic);
     emit networkStateChanged();
     emit policyChanged();
     return true;

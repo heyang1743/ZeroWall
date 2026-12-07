@@ -603,6 +603,7 @@ void DomainFilterManager::updatePresetsNow()
         url = m_presetUpdateUrl;
         if (!isAllowedPresetsUrl(QUrl(url))) {
             m_presetStatus.lastError = QStringLiteral("Untrusted presets update URL rejected");
+            locker.unlock();
             emit presetsUpdated();
             return;
         }
